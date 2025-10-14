@@ -6,10 +6,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
-import top.r3944realms.eroticdungeongame.content.register.EDGCreativeTabs;
-import top.r3944realms.eroticdungeongame.content.register.EDGEntities;
+import top.r3944realms.eroticdungeongame.content.register.*;
 
 @Mod(EroticDungeon.MOD_ID)
 public class EroticDungeon {
@@ -20,6 +17,7 @@ public class EroticDungeon {
         initialize(eventBus);
     }
     public static void initialize(IEventBus eventBus) {
+        EDGItems.register(eventBus);
         EDGBlocks.register(eventBus);
         EDGBlockEntities.register(eventBus);
         EDGCreativeTabs.register(eventBus);

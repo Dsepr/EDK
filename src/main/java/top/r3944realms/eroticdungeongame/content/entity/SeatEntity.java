@@ -60,7 +60,9 @@ public class SeatEntity extends Entity {
     @Override
     public void onPassengerTurned(@NotNull Entity passenger) {
         super.onPassengerTurned(passenger);
-
+        if(passenger instanceof LivingEntity livingEntity){
+            limitPassengerRotation(livingEntity);
+        }
 //        // 如果不是笼子类型的座椅，限制乘客的旋转 (未做)
 //        if (!SeatType.CAGE.equals(FurnitureHelper.get(this)) &&
 //                passenger instanceof LivingEntity livingEntity) {

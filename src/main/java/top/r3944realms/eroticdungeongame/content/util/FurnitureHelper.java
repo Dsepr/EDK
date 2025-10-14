@@ -60,9 +60,9 @@ public class FurnitureHelper {
                 .orElse(null);
     }
 
-    public static boolean isPlayerBound(UUID playerUuid) {
+    public static boolean isPlayerBound(UUID playerUUID) {
         return DeviceManager.getInstance().entrySet().stream()
-                .anyMatch(entry -> entry.getValue().getBoundPlayerUuid().equals(playerUuid));
+                .anyMatch(entry -> entry.getValue().getBoundPlayerUuid().equals(playerUUID));
     }
     public static void releasePlayerFromDevice(Player player) {
         SeatBlockEntity deviceBlockEntity;

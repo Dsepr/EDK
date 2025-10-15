@@ -1,3 +1,15 @@
+/*
+ * *
+ *  * Copyright (c) 2025 R3944Realms. All rights reserved.
+ *  *
+ *  * This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+ *  * To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
+ *  * or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+ *  *
+ *  * 本作品采用知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议进行许可。
+ *
+ */
+
 package top.r3944realms.eroticdungeongame.content.util;
 
 import net.minecraft.core.BlockPos;
@@ -10,8 +22,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import top.r3944realms.eroticdungeongame.CommonHandler;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.SeatBlockEntity;
+import top.r3944realms.eroticdungeongame.content.capability.DungeonDataSyncManager;
 import top.r3944realms.eroticdungeongame.content.device.SeatType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 
@@ -22,6 +36,7 @@ public class FurnitureHelper {
     }
 
     public static List<Block> RESTRAINT_FURNACES = new ArrayList<>();
+
     public static @Nullable String getEntityDeviceId(@NotNull Entity entity) {
         // "entity.eroticdungeongame.wall_cuff -> 8 + modid -> wall_cuff"
         return entity.getEncodeId() == null ? null : entity.getEncodeId().substring(8 + EroticDungeon.MOD_ID.length());
@@ -60,11 +75,12 @@ public class FurnitureHelper {
                 .orElse(null);
     }
 
-    public static boolean isPlayerBound(UUID playerUUID) {
-        return DeviceManager.getInstance().entrySet().stream()
-                .anyMatch(entry -> entry.getValue().getBoundPlayerUuid().equals(playerUUID));
+    public static boolean isPlayerBound(@NotNull UUID player) {
+        DungeonDataSyncManager dungeonDataSyncManager = Objects.requireNonNull(CommonHandler.Game.dungeonDataSyncManager, "DungeonDataSyncManager is not initialized");
+        return Optional.ofNullable(dungeonDataSyncManager.getPlayerDungeonData(player)).map(i->i.getSeatEntityId() != null).orElse(false);
     }
-    public static void releasePlayerFromDevice(Player player) {
+
+    public static void releasePlayerFromDevice(@NotNull Player player) {
         SeatBlockEntity deviceBlockEntity;
 
         // 检查玩家是否骑乘在实体上
@@ -92,15 +108,7 @@ public class FurnitureHelper {
                     deviceBlockEntity.releasePlayer(player.level(), deviceBlockEntity.getBlockPos());
 
                     // 从设备管理器中移除会话
-                    DeviceManager.getSeatSessions().remove(deviceBlockEntity.getBoundPlayerUUID());
-
-                    // 检查玩家是否仍被其他设备绑定
-                    if (isPlayerBound(player.getUUID())) {
-                        return;
-                    }
-
-                    // 重置玩家的姿势状态
-                    DeviceManager.resetSeatSession(player);
+                    CommonHandler.Game.dungeonDataSyncManager.removePlayerSeatEntity(deviceBlockEntity.getBoundPlayerUUID());
                 }
             }
         }

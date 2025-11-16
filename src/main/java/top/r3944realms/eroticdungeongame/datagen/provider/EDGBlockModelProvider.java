@@ -43,7 +43,6 @@ public class EDGBlockModelProvider extends BlockModelProvider {
         getBuilder("block/cuff_bed/" + color + "_head")
                 .parent(getExistingFile(EroticDungeon.rl("block/base_cuff_bed_head")))
                 .texture("2", rl)
-                .texture("particle", rl)
                 .ao(false);
     }
     private void createCuffBedFootModel(String color) {
@@ -51,7 +50,6 @@ public class EDGBlockModelProvider extends BlockModelProvider {
         getBuilder("block/cuff_bed/" + color + "_foot")
                 .parent(getExistingFile(EroticDungeon.rl("block/base_cuff_bed_foot")))
                 .texture("2", rl)
-                .texture("particle", rl)
                 .ao(false);
 
     }

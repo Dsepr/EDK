@@ -103,11 +103,6 @@ public abstract class AbstractSeatBlock extends Block implements EntityBlock {
         return true;
     }
 
-    @Override
-    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.getValue(OCCUPIED) ? 15 : 0;
-    }
-
 
     @Override
     public boolean isSignalSource(@NotNull BlockState blockState) {
@@ -157,7 +152,7 @@ public abstract class AbstractSeatBlock extends Block implements EntityBlock {
                          @NotNull BlockState newState, boolean moved) {
         if (!level.isClientSide && blockState.getBlock() != newState.getBlock()) {
             SeatBlockEntity deviceEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
-            if (deviceEntity != null && blockState.getValue(OCCUPIED)) {
+            if (deviceEntity != null && blockState.getValue(OCCUPIED) && deviceEntity.getBoundPlayerUUID() != null) {
                 Player boundPlayer = level.getPlayerByUUID(deviceEntity.getBoundPlayerUUID());
                 if (boundPlayer != null) {
                     FurnitureHelper.releasePlayerFromDevice(boundPlayer);

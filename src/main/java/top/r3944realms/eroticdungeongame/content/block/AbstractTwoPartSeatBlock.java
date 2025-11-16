@@ -23,6 +23,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -65,31 +66,22 @@ public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock {
 
     @Override
     public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
-        Direction direction = context.getClickedFace();
-        BlockPos blockPos = context.getClickedPos();
+        Direction direction = context.getHorizontalDirection();
+        BlockPos blockpos = context.getClickedPos();
+        BlockPos blockpos1 = blockpos.relative(direction);
         Level level = context.getLevel();
-        // 如果是垂直方向，转换为水平方向
-        Direction horizontalDirection;
-        if (direction.getAxis().isVertical()) {
-            // 使用玩家的水平朝向
-            horizontalDirection = context.getHorizontalDirection().getOpposite();
-        } else {
-            // 已经是水平方向，直接使用
-            horizontalDirection = direction;
-        }
-        if (level.isInWorldBounds(blockPos) && level.getBlockState(blockPos).canBeReplaced(context)) {
-            return defaultBlockState()
-                    .setValue(FACING, horizontalDirection)
-                    .setValue(PART, SeatPart.FOOT)
-                    .setValue(OCCUPIED, Boolean.FALSE)
-                    .setValue(FLIPPED, Boolean.FALSE);
-        }
-        return null;
+        return level.getBlockState(blockpos1).canBeReplaced(context) && level.getWorldBorder().isWithinBounds(blockpos1) ? this.defaultBlockState().setValue(FACING, direction) : null;
     }
 
     @Override
     public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @Nullable LivingEntity placer, @NotNull ItemStack stack) {
-        level.setBlock(pos.relative(state.getValue(FACING)), state.setValue(PART, SeatPart.HEAD), Block.UPDATE_ALL);
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide) {
+            BlockPos blockpos = pos.relative(state.getValue(FACING));
+            level.setBlock(blockpos, state.setValue(PART, SeatPart.HEAD), Block.UPDATE_ALL);
+            level.blockUpdated(pos, Blocks.AIR);
+            state.updateNeighbourShapes(level, pos, Block.UPDATE_ALL);
+        }
     }
 
     @Override

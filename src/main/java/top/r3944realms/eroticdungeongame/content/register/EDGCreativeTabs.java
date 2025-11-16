@@ -27,7 +27,9 @@ public class EDGCreativeTabs {
     private static final RegistryObject<CreativeModeTab> MAIN = CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.literal("<Placeholder>"))
             .icon(() -> Blocks.BARRIER.asItem().getDefaultInstance())
-            .displayItems((itemDisplayParameters, output) -> {})
+            .displayItems((itemDisplayParameters, output) -> {
+                EDGItems.CUFF_BED_ITEMS.values().forEach(i -> output.accept(i.get()));
+            })
             .build()
     );
 

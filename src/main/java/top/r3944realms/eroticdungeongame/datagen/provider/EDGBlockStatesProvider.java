@@ -75,10 +75,11 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
 
     private int getRotationY(Direction direction) {
         return switch (direction) {
-            case EAST -> 90;
-            case SOUTH -> 180;
-            case WEST -> 270;
-            default -> 0; // NORTH
+            case WEST -> 0;    // 西 - 基准方向，0度
+            case NORTH -> 90;  // 北 - 相对于西旋转90度
+            case EAST -> 180;  // 东 - 相对于西旋转180度
+            case SOUTH -> 270; // 南 - 相对于西旋转270度
+            default -> 0;
         };
     }
 }

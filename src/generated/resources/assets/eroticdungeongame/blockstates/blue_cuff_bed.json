@@ -2,123 +2,123 @@
   "variants": {
     "facing=east,flipped=false,occupied=false,part=foot": {
       "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 90
+      "y": 180
     },
     "facing=east,flipped=false,occupied=false,part=head": {
       "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 90
+      "y": 180
     },
     "facing=east,flipped=false,occupied=true,part=foot": {
       "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 90
+      "y": 180
     },
     "facing=east,flipped=false,occupied=true,part=head": {
       "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 90
+      "y": 180
     },
     "facing=east,flipped=true,occupied=false,part=foot": {
       "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 90
+      "y": 180
     },
     "facing=east,flipped=true,occupied=false,part=head": {
       "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 90
+      "y": 180
     },
     "facing=east,flipped=true,occupied=true,part=foot": {
       "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 90
+      "y": 180
     },
     "facing=east,flipped=true,occupied=true,part=head": {
       "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 90
+      "y": 180
     },
     "facing=north,flipped=false,occupied=false,part=foot": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_foot"
+      "model": "eroticdungeongame:block/cuff_bed/blue_foot",
+      "y": 90
     },
     "facing=north,flipped=false,occupied=false,part=head": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_head"
+      "model": "eroticdungeongame:block/cuff_bed/blue_head",
+      "y": 90
     },
     "facing=north,flipped=false,occupied=true,part=foot": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_foot"
+      "model": "eroticdungeongame:block/cuff_bed/blue_foot",
+      "y": 90
     },
     "facing=north,flipped=false,occupied=true,part=head": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_head"
+      "model": "eroticdungeongame:block/cuff_bed/blue_head",
+      "y": 90
     },
     "facing=north,flipped=true,occupied=false,part=foot": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_foot"
+      "model": "eroticdungeongame:block/cuff_bed/blue_foot",
+      "y": 90
     },
     "facing=north,flipped=true,occupied=false,part=head": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_head"
+      "model": "eroticdungeongame:block/cuff_bed/blue_head",
+      "y": 90
     },
     "facing=north,flipped=true,occupied=true,part=foot": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_foot"
+      "model": "eroticdungeongame:block/cuff_bed/blue_foot",
+      "y": 90
     },
     "facing=north,flipped=true,occupied=true,part=head": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_head"
+      "model": "eroticdungeongame:block/cuff_bed/blue_head",
+      "y": 90
     },
     "facing=south,flipped=false,occupied=false,part=foot": {
       "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 180
+      "y": 270
     },
     "facing=south,flipped=false,occupied=false,part=head": {
       "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 180
+      "y": 270
     },
     "facing=south,flipped=false,occupied=true,part=foot": {
       "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 180
+      "y": 270
     },
     "facing=south,flipped=false,occupied=true,part=head": {
       "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 180
+      "y": 270
     },
     "facing=south,flipped=true,occupied=false,part=foot": {
       "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 180
+      "y": 270
     },
     "facing=south,flipped=true,occupied=false,part=head": {
       "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 180
+      "y": 270
     },
     "facing=south,flipped=true,occupied=true,part=foot": {
       "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 180
+      "y": 270
     },
     "facing=south,flipped=true,occupied=true,part=head": {
       "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 180
+      "y": 270
     },
     "facing=west,flipped=false,occupied=false,part=foot": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 270
+      "model": "eroticdungeongame:block/cuff_bed/blue_foot"
     },
     "facing=west,flipped=false,occupied=false,part=head": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 270
+      "model": "eroticdungeongame:block/cuff_bed/blue_head"
     },
     "facing=west,flipped=false,occupied=true,part=foot": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 270
+      "model": "eroticdungeongame:block/cuff_bed/blue_foot"
     },
     "facing=west,flipped=false,occupied=true,part=head": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 270
+      "model": "eroticdungeongame:block/cuff_bed/blue_head"
     },
     "facing=west,flipped=true,occupied=false,part=foot": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 270
+      "model": "eroticdungeongame:block/cuff_bed/blue_foot"
     },
     "facing=west,flipped=true,occupied=false,part=head": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 270
+      "model": "eroticdungeongame:block/cuff_bed/blue_head"
     },
     "facing=west,flipped=true,occupied=true,part=foot": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_foot",
-      "y": 270
+      "model": "eroticdungeongame:block/cuff_bed/blue_foot"
     },
     "facing=west,flipped=true,occupied=true,part=head": {
-      "model": "eroticdungeongame:block/cuff_bed/blue_head",
-      "y": 270
+      "model": "eroticdungeongame:block/cuff_bed/blue_head"
     }
   }
 }

@@ -45,7 +45,6 @@ public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(PART, SeatPart.FOOT));
     }
-
     @Override
     public BlockEntity newBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         if(blockState.getValue(PART) == SeatPart.FOOT) {
@@ -69,9 +68,18 @@ public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock {
         Direction direction = context.getClickedFace();
         BlockPos blockPos = context.getClickedPos();
         Level level = context.getLevel();
+        // 如果是垂直方向，转换为水平方向
+        Direction horizontalDirection;
+        if (direction.getAxis().isVertical()) {
+            // 使用玩家的水平朝向
+            horizontalDirection = context.getHorizontalDirection().getOpposite();
+        } else {
+            // 已经是水平方向，直接使用
+            horizontalDirection = direction;
+        }
         if (level.isInWorldBounds(blockPos) && level.getBlockState(blockPos).canBeReplaced(context)) {
             return defaultBlockState()
-                    .setValue(FACING, direction)
+                    .setValue(FACING, horizontalDirection)
                     .setValue(PART, SeatPart.FOOT)
                     .setValue(OCCUPIED, Boolean.FALSE)
                     .setValue(FLIPPED, Boolean.FALSE);

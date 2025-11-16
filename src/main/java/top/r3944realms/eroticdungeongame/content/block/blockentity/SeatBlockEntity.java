@@ -42,7 +42,6 @@ public class SeatBlockEntity extends BlockEntity {
         super(EDGBlockEntities.SEAT_BLOCK_ENTITY.get(), blockPos, blockState);
     }
 
-    // Getter/Setter 方法使用有意义的名称
     public UUID getBoundPlayerUUID() {
         return this.boundPlayerUUID;
     }

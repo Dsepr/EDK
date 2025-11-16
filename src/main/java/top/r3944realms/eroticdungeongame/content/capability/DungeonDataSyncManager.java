@@ -15,7 +15,7 @@ package top.r3944realms.eroticdungeongame.content.capability;
 import net.minecraftforge.common.util.LazyOptional;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
-import top.r3944realms.lib39.core.event.CommonHandler;
+import top.r3944realms.lib39.core.event.CommonEventHandler;
 import top.r3944realms.lib39.core.sync.CachedSyncManager;
 
 import java.util.*;
@@ -33,7 +33,7 @@ public class DungeonDataSyncManager extends CachedSyncManager<UUID, AbstractPlay
     }
     public void removePlayerSeatEntity(UUID uuid) {
         try {
-            Optional<AbstractPlayerDungeonData> abstractPlayerDungeonData = Optional.ofNullable(CommonHandler.Game.getServerLevel())
+            Optional<AbstractPlayerDungeonData> abstractPlayerDungeonData = Optional.ofNullable(CommonEventHandler.Game.getServerLevel())
                     .map(i -> i.getEntity(uuid))
                     .map(i -> i.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP))
                     .map(LazyOptional::resolve)

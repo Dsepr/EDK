@@ -16,13 +16,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import top.r3944realms.eroticdungeongame.content.register.*;
 
 @Mod(EroticDungeon.MOD_ID)
 public class EroticDungeon {
-    public static final String MOD_ID = "eroticdungeongame";
+    public static final String MOD_ID = "eroticdungeongame";//Erotic Dungeon Game
     public static final Logger LOGGER = LoggerFactory.getLogger(EroticDungeon.class);
     public EroticDungeon() {
         IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -35,7 +37,11 @@ public class EroticDungeon {
         EDGCreativeTabs.register(eventBus);
         EDGEntities.register(eventBus);
     }
-    public static ResourceLocation rl(String path) {
+    @Contract("_ -> new")
+    public static @NotNull ResourceLocation rl(String path) {
         return new ResourceLocation(MOD_ID, path);
+    }
+    public static Logger getLogger() {
+        return LOGGER;
     }
 }

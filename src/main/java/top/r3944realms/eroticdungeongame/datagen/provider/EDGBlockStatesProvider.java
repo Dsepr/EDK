@@ -1,0 +1,84 @@
+/*
+ * *
+ *  * Copyright (c) 2025 R3944Realms. All rights reserved.
+ *  *
+ *  * This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+ *  * To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
+ *  * or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+ *  *
+ *  * 本作品采用知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议进行许可。
+ *
+ */
+
+package top.r3944realms.eroticdungeongame.datagen.provider;
+
+import net.minecraft.core.Direction;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraftforge.client.model.generators.BlockStateProvider;
+import net.minecraftforge.client.model.generators.ConfiguredModel;
+import net.minecraftforge.client.model.generators.ModelFile;
+import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.EroticDungeon;
+import top.r3944realms.eroticdungeongame.content.block.AbstractTwoPartSeatBlock;
+import top.r3944realms.eroticdungeongame.content.block.CuffBedBlock;
+import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
+import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
+
+public class EDGBlockStatesProvider extends BlockStateProvider {
+    public EDGBlockStatesProvider(PackOutput output, ExistingFileHelper exFileHelper) {
+        super(output, EroticDungeon.MOD_ID, exFileHelper);
+    }
+
+    private ResourceLocation key(Block block) {
+        return ForgeRegistries.BLOCKS.getKey(block);
+    }
+
+    public String name(Block block) {
+        return key(block).getPath();
+    }
+
+    @Override
+    protected void registerStatesAndModels() {
+        generateBedBlockStates();
+    }
+
+    private void generateBedBlockStates() {
+        for (@NotNull CuffBedBlock cuffBedBlock : EDGBlocks.getCuffedBlocks()) {
+
+            // 获取颜色名称
+            String colorName = cuffBedBlock.color.getName();
+
+            // 获取对应的模型文件
+            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/cuff_bed/" + colorName + "_head"));
+            ModelFile footModel = models().getExistingFile(EroticDungeon.rl("block/cuff_bed/" + colorName + "_foot"));
+
+            // 使用 forAllStates 方法简化状态配置
+            getVariantBuilder(cuffBedBlock).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                SeatPart part = state.getValue(AbstractTwoPartSeatBlock.PART);
+
+                ModelFile model = (part == SeatPart.HEAD) ? headModel : footModel;
+                int rotationY = getRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(rotationY)
+                        .build();
+            });
+        }
+    }
+
+    private int getRotationY(Direction direction) {
+        return switch (direction) {
+            case EAST -> 90;
+            case SOUTH -> 180;
+            case WEST -> 270;
+            default -> 0; // NORTH
+        };
+    }
+}

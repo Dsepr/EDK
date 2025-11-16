@@ -12,6 +12,7 @@
 
 package top.r3944realms.eroticdungeongame.content.register;
 
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -25,7 +26,7 @@ public class EDGBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<SeatBlockEntity>> SEAT_BLOCK_ENTITY = BLOCK_ENTITIES.register("seat_block_entity",
             () -> BlockEntityType.Builder
-                    .of(SeatBlockEntity::new, EDGBlocks.CUFF_BED.get())
+                    .of(SeatBlockEntity::new, EDGBlocks.getCuffedBlocks())
                     .build(null)
     );
     public static void register(IEventBus eventBus) {

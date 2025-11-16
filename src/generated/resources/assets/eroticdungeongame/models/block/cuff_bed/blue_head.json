@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/base_cuff_bed_head",
+  "ambientocclusion": false,
+  "textures": {
+    "2": "eroticdungeongame:block/bed/blue"
+  }
+}

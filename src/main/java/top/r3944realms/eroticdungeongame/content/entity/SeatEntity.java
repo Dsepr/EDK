@@ -122,7 +122,7 @@ public class SeatEntity extends Entity {
     public Vec3 getDismountLocationForPassenger(@NotNull LivingEntity passenger) {
         BlockPos blockPos = getLinkedBlockPos().above();
 
-        // 在周围寻找合适的下马位置
+        // 在周围寻找合适的下坐椅子位置
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
                 if (x != 0 || z != 0) {

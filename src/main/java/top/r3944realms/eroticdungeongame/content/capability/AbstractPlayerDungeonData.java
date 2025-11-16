@@ -13,11 +13,11 @@
 package top.r3944realms.eroticdungeongame.content.capability;
 
 import net.minecraft.resources.ResourceLocation;
-import top.r3944realms.lib39.core.sync.NBTSyncData;
+import top.r3944realms.lib39.core.sync.NBTEntitySyncData;
 
 import java.util.UUID;
 
-public sealed abstract class AbstractPlayerDungeonData extends NBTSyncData permits PlayerDungeonData {
+public sealed abstract class AbstractPlayerDungeonData extends NBTEntitySyncData permits PlayerDungeonData {
     protected AbstractPlayerDungeonData(ResourceLocation id) {
         super(id);
     }

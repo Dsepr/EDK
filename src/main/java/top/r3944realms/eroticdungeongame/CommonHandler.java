@@ -15,10 +15,12 @@ package top.r3944realms.eroticdungeongame;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
+import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import top.r3944realms.eroticdungeongame.content.capability.DungeonDataSyncManager;
 import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
+import top.r3944realms.eroticdungeongame.datagen.EDGDataGenEvent;
 import top.r3944realms.lib39.api.event.SyncManagerRegisterEvent;
 
 import java.util.UUID;
@@ -51,6 +53,10 @@ public class CommonHandler {
         @SubscribeEvent
         public static void registerCapability(RegisterCapabilitiesEvent event) {
             EDGCapabilities.registerCapability(event);
+        }
+        @SubscribeEvent
+        public static void gatherData(GatherDataEvent event) {
+            EDGDataGenEvent.gatherData(event);
         }
 
 

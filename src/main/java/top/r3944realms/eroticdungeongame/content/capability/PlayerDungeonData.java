@@ -19,7 +19,7 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
 import top.r3944realms.lib39.core.network.NetworkHandler;
-import top.r3944realms.lib39.core.network.toClient.SyncNBTDataS2CPack;
+import top.r3944realms.lib39.core.network.toClient.SyncNBTCapDataEntityS2CPack;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
 
@@ -54,7 +54,7 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     @Override
     public void checkIfDirtyThenUpdate() {
         if (isDirty() && player instanceof ServerPlayer serverPlayer) {
-            NetworkHandler.sendToPlayer(new SyncNBTDataS2CPack(player.getId(), id(), this), serverPlayer);
+            NetworkHandler.sendToPlayer(new SyncNBTCapDataEntityS2CPack(player.getId(), id(), this), serverPlayer);
         }
     }
 
@@ -71,7 +71,7 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     @Override
     public void setSeatAnimId(Integer seatAnimId) {
         this.setSeatEntityId(seatAnimId);
-        makeDirty();
+        markDirty();
     }
 
     @Override
@@ -82,7 +82,11 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     @Override
     public void setSeatEntityId(Integer seatEntityId) {
         seatAnimationId = seatEntityId;
-        makeDirty();
+        markDirty();
     }
 
+    @Override
+    public int entityId() {
+        return player.getId();
+    }
 }

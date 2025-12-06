@@ -13,21 +13,26 @@
 package top.r3944realms.eroticdungeongame;
 
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import top.r3944realms.eroticdungeongame.client.renderer.block.IronCageBlockRenderer;
 import top.r3944realms.eroticdungeongame.content.animation.AnimationLayers;
+import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
 
 public class ClientHandler {
     public static class Game extends ClientHandler {
 
     }
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-
     public static class Mod extends ClientHandler {
         @SubscribeEvent
         public static void onFMLClientSetUp (FMLClientSetupEvent event) {
             event.enqueueWork(AnimationLayers::initialize);
         }
+        @SubscribeEvent
+        public static void onRegisterRenderer (EntityRenderersEvent.RegisterRenderers event) {
+            event.registerBlockEntityRenderer(EDGBlockEntities.IRON_CAGE_SEAT_BLOCK_ENTITY.get(), context -> new IronCageBlockRenderer());
+        }
     }
-
 }

@@ -16,13 +16,15 @@ import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.animation.type.SeatAnimationType;
-import top.r3944realms.eroticdungeongame.content.block.FurnitureType;
+import top.r3944realms.eroticdungeongame.content.block.FurnitureShapeType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.register.EDGEntities;
 
 @SuppressWarnings("unused")
 public enum SeatType {
-    CUFF_BED(SeatAnimationType.CUFF_BED, FurnitureType.HORIZONTAL_DOUBLE, "cuff_bed", 0.5d, 0.35d, 0.5d, 0.3d, true),
+    CUFF_BED(SeatAnimationType.CUFF_BED, FurnitureShapeType.HORIZONTAL_DOUBLE, "cuff_bed", 0.5d, 0.35d, 0.5d, 0.3d, true),
+    IRON_CAGE(SeatAnimationType.IRON_CAGE, FurnitureShapeType.VERTICAL_DOUBLE, "iron_cage", 0.5d, 0.35d, 0.5d, 0.3d, true),
+    RACK(SeatAnimationType.RACK, FurnitureShapeType.HORIZONTAL_TRIPLE, "rack", 0.5d, 0.35d, 0.5d, 0.3d, true),
     ;
     private final SeatAnimationType animation;
     private final String blockName;
@@ -34,10 +36,10 @@ public enum SeatType {
     private static final SeatTypeRegistry REGISTRY = new SeatTypeRegistry();
 
     static {
-        REGISTRY.register(CUFF_BED, EDGEntities.CUFF_BED_SEAT);
+        REGISTRY.register(CUFF_BED, EDGEntities.SEAT);
     }
-    public FurnitureType getFurnitureType() {
-        return furnitureType;
+    public FurnitureShapeType getFurnitureShapeType() {
+        return furnitureShapeType;
     }
 
     public boolean isOppositeDirection() {
@@ -77,9 +79,9 @@ public enum SeatType {
 
 
     private final boolean isOppositeDirection;
-    private final FurnitureType furnitureType;
+    private final FurnitureShapeType furnitureShapeType;
 
-    SeatType(SeatAnimationType animation, FurnitureType furnitureType, String blockName, double offsetX, double offsetY, double offsetZ, double generalOffset, boolean isOppositeDirection) {
+    SeatType(SeatAnimationType animation, FurnitureShapeType furnitureType, String blockName, double offsetX, double offsetY, double offsetZ, double generalOffset, boolean isOppositeDirection) {
 
         this.animation = animation;
         this.blockName = blockName;
@@ -88,6 +90,6 @@ public enum SeatType {
         this.offsetZ = offsetZ;
         this.generalOffset = generalOffset;
         this.isOppositeDirection = isOppositeDirection;
-        this.furnitureType = furnitureType;
+        this.furnitureShapeType = furnitureType;
     }
 }

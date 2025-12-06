@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/rack_middle",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "minecraft:block/stripped_jungle_log"
+  }
+}

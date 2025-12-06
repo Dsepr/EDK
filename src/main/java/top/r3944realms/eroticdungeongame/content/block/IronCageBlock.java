@@ -1,0 +1,95 @@
+/*
+ * *
+ *  * Copyright (c) 2025 R3944Realms. All rights reserved.
+ *  *
+ *  * This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+ *  * To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
+ *  * or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+ *  *
+ *  * 本作品采用知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议进行许可。
+ *
+ */
+
+package top.r3944realms.eroticdungeongame.content.block;
+
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import top.r3944realms.eroticdungeongame.content.block.blockentity.IronCageBlockEntity;
+import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalDoubleSeatBlock;
+import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
+import top.r3944realms.lib39.util.shape.ShapeUtil;
+
+import java.util.Map;
+
+public class IronCageBlock extends VerticalDoubleSeatBlock {
+    protected Map<Direction, VoxelShape> shapeMap;
+    private static final BlockBehaviour.Properties PROPERTIES =
+            BlockBehaviour.Properties.copy(Blocks.DIRT)
+            .noOcclusion()
+            .sound(SoundType.ANVIL)
+            .isViewBlocking((state, level, pos) -> false)
+            .isSuffocating((state, level, pos) -> false);
+    public IronCageBlock() {
+        super(PROPERTIES);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level pLevel, @NotNull BlockState pState, @NotNull BlockEntityType<T> pBlockEntityType) {
+        return pLevel.isClientSide() ? null : ISeatBlock.createTickerHelper(pBlockEntityType, EDGBlockEntities.IRON_CAGE_SEAT_BLOCK_ENTITY.get(), IronCageBlockEntity::serverTick);
+    }
+
+    @Override
+    public boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
+        // 检查上方一格是否有空间
+        BlockPos abovePos = pos.above();
+        BlockState aboveState = level.getBlockState(abovePos);
+        return aboveState.canBeReplaced();
+    }
+
+    @Override
+    public void setupShape() {
+        VoxelShape voxelShape = ShapeUtil.builder()
+                .addPixelBox(0, 0, 0, 16, 32, 16)
+                .build();
+        shapeMap = ShapeUtil.createUniformDirectionMap(voxelShape);
+    }
+
+    @Override
+    public @NotNull InteractionResult useOnPrimaryPart(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        if(hand == InteractionHand.OFF_HAND) return InteractionResult.SUCCESS;
+        BlockEntity blockEntity = getBlockEntity(blockState, level, blockPos);
+        if (blockEntity instanceof IronCageBlockEntity ironCageBlockEntity) {
+            ironCageBlockEntity.toggleLock();
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public @NotNull RenderShape getRenderShape(@NotNull BlockState state) {
+        return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    @Override
+    @Nullable
+    public BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
+        return EDGBlockEntities.IRON_CAGE_SEAT_BLOCK_ENTITY.get().create(blockPos, blockState);
+    }
+}

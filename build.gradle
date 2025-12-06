@@ -274,10 +274,7 @@ afterEvaluate {
 }
 
 
-// ===================== 构建任务依赖 =====================
-tasks.named('build') {
-    dependsOn apiJar, javadocApiJar
-}
+
 
 tasks.named('clean') {
     delete fileTree(dir: "${project.projectDir}/mcmodsrepo")

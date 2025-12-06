@@ -10,12 +10,14 @@
  *
  */
 
-package top.r3944realms.eroticdungeongame.content.block;
+package top.r3944realms.eroticdungeongame.content.block.blockentity;
 
-public abstract class HorizontalDoubleSeatBlock extends AbstractTwoPartSeatBlock {
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
 
-    public HorizontalDoubleSeatBlock(Properties properties) {
-        super(properties);
-        setupShape();
+public class DefaultSeatBlockEntity extends BaseSeatBlockEntity {
+    public DefaultSeatBlockEntity(BlockPos blockPos, BlockState blockState) {
+        super(EDGBlockEntities.DEFAULT_SEAT_BLOCK_ENTITY.get(), blockPos, blockState);
     }
 }

@@ -17,17 +17,23 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.block.AbstractTwoPartSeatBlock;
+import top.r3944realms.eroticdungeongame.content.block.RackBlock;
+import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractThreePartSeatBlock;
+import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractTwoPartSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.CuffBedBlock;
+import top.r3944realms.eroticdungeongame.content.block.part.AdvanceSeatPart;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
+import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
 public class EDGBlockStatesProvider extends BlockStateProvider {
     public EDGBlockStatesProvider(PackOutput output, ExistingFileHelper exFileHelper) {
@@ -45,8 +51,28 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         generateBedBlockStates();
+        generateIronCageBlockStatesSimple();
+        generateRackBlockStates();
     }
+    private void generateIronCageBlockStatesSimple() {
+        Block ironCageBlock = EDGBlocks.IRON_CAGE.get();
 
+        // 创建GeckoLib模型引用
+        ModelFile geckoModel = new ModelFile.ExistingModelFile(
+                EroticDungeon.rl( "block/iron_cage"),
+                models().existingFileHelper
+        );
+
+        getVariantBuilder(ironCageBlock).forAllStates(state -> {
+            Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            int rotationY = getMainWestRotationY(direction);
+
+            return ConfiguredModel.builder()
+                    .modelFile(geckoModel)
+                    .rotationY(rotationY)
+                    .build();
+        });
+    }
     private void generateBedBlockStates() {
         for (@NotNull CuffBedBlock cuffBedBlock : EDGBlocks.getCuffedBlocks()) {
 
@@ -63,7 +89,31 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
                 SeatPart part = state.getValue(AbstractTwoPartSeatBlock.PART);
 
                 ModelFile model = (part == SeatPart.HEAD) ? headModel : footModel;
-                int rotationY = getRotationY(direction);
+                int rotationY = getMainWestRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(rotationY)
+                        .build();
+            });
+        }
+    }
+    private void generateRackBlockStates() {
+        for (@NotNull RackBlock rackBlock : EDGBlocks.getRackBlocks()) {
+            // 获取木头名称
+            String wood = WoodTypeHelper.getWoodName(rackBlock.getWoodType());
+            // 获取对应的模型文件
+            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/rack/" + wood + "_head"));
+            ModelFile middleModel = models().getExistingFile(EroticDungeon.rl("block/rack/" + wood + "_middle"));
+            ModelFile footModel = models().getExistingFile(EroticDungeon.rl("block/rack/" + wood + "_foot"));
+
+            // 使用 forAllStates 方法简化状态配置
+            getVariantBuilder(rackBlock).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                AdvanceSeatPart part = state.getValue(AbstractThreePartSeatBlock.PART);
+
+                ModelFile model = (part == AdvanceSeatPart.HEAD) ? headModel : (part == AdvanceSeatPart.FOOT) ? footModel : middleModel;
+                int rotationY = getMainNorthRotationY(direction);
 
                 return ConfiguredModel.builder()
                         .modelFile(model)
@@ -73,12 +123,24 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
         }
     }
 
-    private int getRotationY(Direction direction) {
+    @Contract(pure = true)
+    private int getMainWestRotationY(@NotNull Direction direction) {
         return switch (direction) {
             case WEST -> 0;    // 西 - 基准方向，0度
             case NORTH -> 90;  // 北 - 相对于西旋转90度
             case EAST -> 180;  // 东 - 相对于西旋转180度
             case SOUTH -> 270; // 南 - 相对于西旋转270度
+            default -> 0;
+        };
+    }
+
+    @Contract(pure = true)
+    private int getMainNorthRotationY(@NotNull Direction direction) {
+        return switch (direction) {
+            case WEST -> 270;    // 西 - 基准方向，270度
+            case NORTH -> 0;  // 北 - 相对于西旋转0度
+            case EAST -> 90;  // 东 - 相对于西旋转90度
+            case SOUTH -> 180; // 南 - 相对于西旋转180度
             default -> 0;
         };
     }

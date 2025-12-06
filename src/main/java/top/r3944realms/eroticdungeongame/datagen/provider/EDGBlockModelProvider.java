@@ -14,10 +14,12 @@ package top.r3944realms.eroticdungeongame.datagen.provider;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.client.model.generators.BlockModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
+import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
 public class EDGBlockModelProvider extends BlockModelProvider {
 
@@ -28,12 +30,18 @@ public class EDGBlockModelProvider extends BlockModelProvider {
     @Override
     protected void registerModels() {
         generateCuffBedModels();
+        generateRackModels();
+    }
+    private void generateRackModels() {
+        for (WoodType woodType : WoodType.values().toList()) {
+            createRackHeadModel(woodType);
+            createRackMiddleModel(woodType);
+            createRackFootModel(woodType);
+        }
     }
     private void generateCuffBedModels() {
         for (String color : ColorContent.COLORS) {
-            // 生成床头部模型
             createCuffBedHeadModel(color);
-            // 生成床脚部模型
             createCuffBedFootModel(color);
         }
     }
@@ -42,15 +50,40 @@ public class EDGBlockModelProvider extends BlockModelProvider {
         ResourceLocation rl = EroticDungeon.rl("block/bed/" + color);
         getBuilder("block/cuff_bed/" + color + "_head")
                 .parent(getExistingFile(EroticDungeon.rl("block/base_cuff_bed_head")))
-                .texture("2", rl)
+                .texture("bed", rl)
                 .ao(false);
     }
     private void createCuffBedFootModel(String color) {
         ResourceLocation rl = EroticDungeon.rl("block/bed/" + color);
         getBuilder("block/cuff_bed/" + color + "_foot")
                 .parent(getExistingFile(EroticDungeon.rl("block/base_cuff_bed_foot")))
-                .texture("2", rl)
+                .texture("bed", rl)
                 .ao(false);
 
+    }
+    private void createRackHeadModel(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodName(wood);
+        ResourceLocation rl = EroticDungeon.mrl("block/stripped_" + woodString);
+        getBuilder("block/rack/" + woodString + "_head")
+                .parent(getExistingFile(EroticDungeon.rl("block/rack_head")))
+                .texture("wood", rl)
+                .ao(false);
+    }
+    private void createRackMiddleModel(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodName(wood);
+        ResourceLocation rl = EroticDungeon.mrl("block/stripped_" + woodString);
+        getBuilder("block/rack/" + woodString + "_middle")
+                .parent(getExistingFile(EroticDungeon.rl("block/rack_middle")))
+                .texture("wood", rl)
+                .ao(false);
+
+    }
+    private void createRackFootModel(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodName(wood);
+        ResourceLocation rl = EroticDungeon.mrl("block/stripped_" + woodString);
+        getBuilder("block/rack/" + woodString + "_foot")
+                .parent(getExistingFile(EroticDungeon.rl("block/rack_foot")))
+                .texture("wood", rl)
+                .ao(false);
     }
 }

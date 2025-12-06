@@ -25,7 +25,7 @@ import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 
 public class EDGEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, EroticDungeon.MOD_ID);
-    public static final RegistryObject<EntityType<SeatEntity>> CUFF_BED_SEAT = registerSeat(SeatType.CUFF_BED.getBlockName(), SeatEntity::new);
+    public static final RegistryObject<EntityType<SeatEntity>> SEAT = registerSeat(SeatType.CUFF_BED.getBlockName(), SeatEntity::new);
 
     private static <T extends Entity> RegistryObject<EntityType<T>> registerSeat(String str, EntityType.EntityFactory<T> entityFactory) {
         return ENTITIES.register(str, () -> EntityType.Builder

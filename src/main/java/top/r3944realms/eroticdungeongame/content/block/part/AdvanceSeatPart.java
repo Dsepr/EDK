@@ -10,11 +10,24 @@
  *
  */
 
-package top.r3944realms.eroticdungeongame.content.block;
+package top.r3944realms.eroticdungeongame.content.block.part;
 
-public enum FurnitureType {
-    NORMAL,
-    HORIZONTAL_DOUBLE,
-    HORIZONTAL_TRIPLE,
-    VERTICAL_DOUBLE
+import net.minecraft.util.StringRepresentable;
+import org.jetbrains.annotations.NotNull;
+
+public enum AdvanceSeatPart implements StringRepresentable {
+    HEAD("head"),
+    MIDDLE("middle"),
+    FOOT("foot"),
+    ;
+    private final String name;
+    AdvanceSeatPart(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public @NotNull String getSerializedName() {
+        return this.name;
+    }
 }
+

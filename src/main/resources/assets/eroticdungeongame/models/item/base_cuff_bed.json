@@ -2,9 +2,9 @@
 	"format_version": "1.9.0",
 	"credit": "3D Model © 2025 LeisureTimeDock",
 	"textures": {
-		"0": "minecraft:block/anvil_top",
-		"2": "pasted",
-		"particle": "minecraft:block/oak_planks"
+		"0": "block/anvil_top",
+		"2": "#bed",
+		"particle": "block/oak_planks"
 	},
 	"elements": [
 		{

@@ -2,6 +2,6 @@
   "parent": "eroticdungeongame:block/base_cuff_bed_foot",
   "ambientocclusion": false,
   "textures": {
-    "2": "eroticdungeongame:block/bed/red"
+    "bed": "eroticdungeongame:block/bed/red"
   }
 }

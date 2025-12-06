@@ -20,48 +20,61 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
-import top.r3944realms.eroticdungeongame.content.block.blockentity.SeatBlockEntity;
-import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
+import top.r3944realms.eroticdungeongame.content.block.blockentity.DefaultSeatBlockEntity;
 
 import java.util.Map;
 
 @SuppressWarnings({"deprecation", "unused"})
-public abstract class AbstractSeatBlock extends Block implements EntityBlock {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    public static final BooleanProperty OCCUPIED = BooleanProperty.create("occupied");
-    public static final BooleanProperty FLIPPED = BooleanProperty.create("flipped");
-
+public abstract class AbstractSeatBlock extends Block implements ISeatBlock, SimpleWaterloggedBlock {
     /* renamed from: shapeMap */
     protected Map<Direction, VoxelShape> shapeMap;
-
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public AbstractSeatBlock(BlockBehaviour.Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState()
-                .setValue(FACING, Direction.NORTH)
-                .setValue(OCCUPIED, false)
-                .setValue(FLIPPED, false));
+        registerDefaultState(
+                getStateDefinition().any()
+                    .setValue(FACING, Direction.NORTH)
+                    .setValue(OCCUPIED, false)
+                    .setValue(FLIPPED, false)
+                    .setValue(WATERLOGGED, false)
+        );
+        setupShape();
+    }
+    @Override
+    public Map<Direction, VoxelShape> getShapeMap() {
+        return shapeMap;
     }
 
-    /**
-     * 抽象方法：子类必须实现来设置碰撞箱形状
-     */
-    public abstract void setupShape();
+    @Override
+    public void setShapeMap(Map<Direction, VoxelShape> shapeMap) {
+        this.shapeMap = shapeMap;
+    }
+
+    @Override
+    public @NotNull FluidState getFluidState(@NotNull BlockState state) {
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
 
     @Override
     public BlockEntity newBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
-        return new SeatBlockEntity(blockPos, blockState);
+        return new DefaultSeatBlockEntity(blockPos, blockState);
     }
 
     @Override
@@ -77,16 +90,27 @@ public abstract class AbstractSeatBlock extends Block implements EntityBlock {
     @Override
     public @NotNull VoxelShape getShape(@NotNull BlockState blockState, @NotNull BlockGetter blockGetter,
                                @NotNull BlockPos blockPos, @NotNull CollisionContext collisionContext) {
-        return this.shapeMap.get(blockState.getValue(FACING));
+        if (this.shapeMap != null) {
+            return this.shapeMap.get(blockState.getValue(FACING));
+        }
+        return super.getShape(blockState, blockGetter, blockPos, collisionContext);
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, OCCUPIED, FLIPPED);
+    protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, BlockState> builder) {
+        builder.add(FACING, OCCUPIED, FLIPPED, WATERLOGGED);
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
+    public @NotNull BlockState updateShape(@NotNull BlockState state, @NotNull Direction direction, @NotNull BlockState neighborState, @NotNull LevelAccessor level, @NotNull BlockPos pos, @NotNull BlockPos neighborPos) {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
         return defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
                 .setValue(OCCUPIED, false)
@@ -120,51 +144,13 @@ public abstract class AbstractSeatBlock extends Block implements EntityBlock {
     public InteractionResult use(@NotNull BlockState blockState, @NotNull Level level,
                                  @NotNull BlockPos blockPos, @NotNull Player player,
                                  @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
-        // 客户端或副手直接返回
-        if (level.isClientSide || hand == InteractionHand.OFF_HAND) {
-            return InteractionResult.SUCCESS;
-        }
-
-        SeatBlockEntity deviceEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
-        if (deviceEntity != null) {
-            if (blockState.getValue(OCCUPIED)) {
-                // 设备已被占用 - 释放玩家
-                if (FurnitureHelper.isRestraintDevice(blockState.getBlock())) {
-                    Player boundPlayer = level.getPlayerByUUID(deviceEntity.getBoundPlayerUUID());
-                    if (boundPlayer != null) {
-                        deviceEntity.flipSeatDirection(level, blockPos, blockState);
-                        return InteractionResult.SUCCESS;
-                    }
-                }
-            } else {
-                // 设备空闲 - 绑定玩家
-                if (!player.isShiftKeyDown()) {
-                    deviceEntity.bindPlayerToSeat(level, blockPos, blockState, player);
-                    return InteractionResult.SUCCESS;
-                }
-            }
-        }
-        return InteractionResult.SUCCESS;
+        return handleSeatInteraction(blockState, level, blockPos, player, hand, hitResult);
     }
 
     @Override
-    public void onRemove(@NotNull BlockState blockState, Level level, @NotNull BlockPos blockPos,
+    public void onRemove(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos,
                          @NotNull BlockState newState, boolean moved) {
-        if (!level.isClientSide && blockState.getBlock() != newState.getBlock()) {
-            SeatBlockEntity deviceEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
-            if (deviceEntity != null && blockState.getValue(OCCUPIED) && deviceEntity.getBoundPlayerUUID() != null) {
-                Player boundPlayer = level.getPlayerByUUID(deviceEntity.getBoundPlayerUUID());
-                if (boundPlayer != null) {
-                    FurnitureHelper.releasePlayerFromDevice(boundPlayer);
-                }
-            }
-        }
+       onSeatRemoved(blockState, level, blockPos, newState, moved);
         super.onRemove(blockState, level, blockPos, newState, moved);
-    }
-
-    @Override
-    @NotNull
-    public RenderShape getRenderShape(@NotNull BlockState blockState) {
-        return RenderShape.MODEL;
     }
 }

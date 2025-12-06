@@ -14,9 +14,12 @@ package top.r3944realms.eroticdungeongame.content.animation.type;
 
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.content.block.IronCageBlock;
 
 public enum SeatAnimationType implements IAnimationType {
-    CUFF_BED(0, "cuff_bed", "edg_cuff_bed")
+    CUFF_BED(0, "cuff_bed", "edg_cuff_bed"),
+    IRON_CAGE(1, "iron_cage", "edg_iron_cage"),
+    RACK(2, "rack", "edg_rack"),
     ;
     private final String typeName;
     private final String animationName;

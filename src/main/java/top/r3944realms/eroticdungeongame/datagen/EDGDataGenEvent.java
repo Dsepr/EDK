@@ -19,9 +19,9 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.datagen.provider.EDGBlockModelProvider;
-import top.r3944realms.eroticdungeongame.datagen.provider.EDGBlockStatesProvider;
-import top.r3944realms.eroticdungeongame.datagen.provider.EDGItemModelProvider;
+import top.r3944realms.eroticdungeongame.datagen.provider.*;
+import top.r3944realms.lib39.datagen.provider.SimpleLootTableProvider;
+import top.r3944realms.lib39.datagen.provider.SubProvidersWrapper;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -36,6 +36,9 @@ public class EDGDataGenEvent {
         gen.addProvider(true, new EDGItemModelProvider(packOutput, existingFileHelper));
         gen.addProvider(true, new EDGBlockModelProvider(packOutput, existingFileHelper));
         gen.addProvider(true, new EDGBlockStatesProvider(packOutput, existingFileHelper));
+        gen.addProvider(true, new EDGBlockTagsProvider(packOutput, lookupProvider, existingFileHelper));
+        gen.addProvider(true, new EDGSoundDefinitionsProvider(packOutput,existingFileHelper));
+        gen.addProvider(true, new SimpleLootTableProvider(packOutput, new SubProvidersWrapper().addBlockEntry(new EDGBlockLootTables())));
     }
 
 }

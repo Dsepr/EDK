@@ -1,6 +1,6 @@
 {
   "parent": "eroticdungeongame:item/base_cuff_bed",
   "textures": {
-    "2": "eroticdungeongame:block/bed/magenta"
+    "bed": "eroticdungeongame:block/bed/magenta"
   }
 }

@@ -1,0 +1,69 @@
+{
+	"format_version": "1.9.0",
+	"credit": "3D Model © 2025 LeisureTimeDock",
+	"textures": {
+		"12": "#wood",
+		"particle": "#wood"
+	},
+	"elements": [
+		{
+			"name": "plank",
+			"from": [0, 8, 0],
+			"to": [16, 10, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 24]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 2], "texture": "#12"},
+				"east": {"uv": [0, 0, 16, 2], "texture": "#12"},
+				"south": {"uv": [0, 0, 16, 2], "texture": "#12"},
+				"west": {"uv": [0, 0, 16, 2], "texture": "#12"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#12"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#12"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [75, 90, 0],
+			"translation": [0, 2.75, -1.75],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [75, 90, 0],
+			"translation": [0, 2.75, -1.75],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"firstperson_righthand": {
+			"rotation": [15, 90, 0],
+			"translation": [1, 1.25, 0.5],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"firstperson_lefthand": {
+			"rotation": [15, 90, 0],
+			"translation": [1, 1.25, 0.5],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"ground": {
+			"rotation": [87, 0, 0],
+			"translation": [0, 5, 0],
+			"scale": [0.25, 0.25, 0.25]
+		},
+		"gui": {
+			"rotation": [27, -20, 0],
+			"translation": [-0.5, 0.25, 0],
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"head": {
+			"translation": [0, 6.5, 0],
+			"scale": [0.825, 0.825, 0.825]
+		},
+		"fixed": {
+			"rotation": [-90, 0, 0],
+			"translation": [0, 0, -1.75],
+			"scale": [0.325, 0.325, 0.325]
+		},
+		"on_shelf": {
+			"rotation": [90, 3, 0],
+			"scale": [0.325, 0.325, 0.325]
+		}
+	}
+}

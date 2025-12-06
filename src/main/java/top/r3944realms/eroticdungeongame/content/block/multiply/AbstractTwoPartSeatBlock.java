@@ -1,0 +1,178 @@
+/*
+ * *
+ *  * Copyright (c) 2025 R3944Realms. All rights reserved.
+ *  *
+ *  * This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+ *  * To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
+ *  * or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+ *  *
+ *  * 本作品采用知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议进行许可。
+ *
+ */
+
+package top.r3944realms.eroticdungeongame.content.block.multiply;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
+import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
+import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
+
+import java.util.Map;
+
+@SuppressWarnings("unused")
+public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock implements IHasPrimaryPart<SeatPart> {
+    public static final EnumProperty<SeatPart> PART = EnumProperty.create("part", SeatPart.class);
+    protected Map<SeatPart, Map<Direction, VoxelShape>> shapeMap;
+
+    public AbstractTwoPartSeatBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(
+                getStateDefinition().any()
+                        .setValue(PART, getPrimaryPart())
+                        .setValue(FACING, Direction.NORTH)
+                        .setValue(OCCUPIED, false)
+                        .setValue(FLIPPED, false)
+                        .setValue(WATERLOGGED, false)
+        );
+    }
+
+    @Override
+    public final BlockEntity newBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
+        // 只在主部件创建BlockEntity
+        if (isPrimary(blockState)) {
+            return createPrimaryBlockEntity(blockPos, blockState);
+        }
+        return null;
+    }
+
+    @Override
+    public BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
+        return EDGBlockEntities.DEFAULT_SEAT_BLOCK_ENTITY.get().create(blockPos, blockState);
+    }
+
+    // 坑: Forge初始化渲染形状时会加载一次方块形状， 具体实现未<init> 需返回默认值
+    @Override
+    public @NotNull VoxelShape getShape(@NotNull BlockState blockState, @NotNull BlockGetter blockGetter,
+                                        @NotNull BlockPos blockPos, @NotNull CollisionContext collisionContext) {
+        SeatPart part = blockState.getValue(PART);
+        Direction facing = blockState.getValue(FACING);
+
+        if (shapeMap != null && shapeMap.containsKey(part) && shapeMap.get(part).containsKey(facing)) {
+            return shapeMap.get(part).get(facing);
+        }
+        return super.getShape(blockState, blockGetter, blockPos, collisionContext);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(PART);
+    }
+
+    /**
+     * 抽象方法：获取从部件的相对位置
+     * @param primaryPos 主部件位置
+     * @param facing 朝向
+     * @return 从部件位置
+     */
+    protected abstract BlockPos getSecondaryPartPos(BlockPos primaryPos, Direction facing, SeatPart currentPart);
+
+    /**
+     * 抽象方法：放置从部件
+     */
+    protected abstract void placeSecondaryPart(Level level, BlockPos primaryPos, BlockState primaryState,
+                                               LivingEntity placer, ItemStack stack);
+
+    /**
+     * 抽象方法：获取交互时的主部件位置
+     */
+    protected abstract BlockPos getInteractionPrimaryPos(BlockState blockState, BlockPos blockPos);
+
+    /**
+     * 抽象方法：移除时处理从部件
+     */
+    protected abstract void handleSecondaryPartRemoval(Level level, BlockPos blockPos, BlockState blockState);
+
+    @Override
+    public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state,
+                            @Nullable LivingEntity placer, @NotNull ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide) {
+            // 放置从部件
+            placeSecondaryPart(level, pos, state, placer, stack);
+        }
+    }
+
+    @Override
+    public final @NotNull InteractionResult use(@NotNull BlockState blockState, @NotNull Level level,
+                                          @NotNull BlockPos blockPos, @NotNull Player player,
+                                          @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        // 获取主部件位置进行交互
+        BlockPos primaryPos = getInteractionPrimaryPos(blockState, blockPos);
+        return useOnPrimaryPart(blockState, level, primaryPos, player, hand, hitResult);
+    }
+
+    @Override
+    public void onRemove(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos,
+                         @NotNull BlockState newState, boolean moved) {
+        if (blockState.getBlock() != newState.getBlock()) {
+            // 处理从部件的移除
+            handleSecondaryPartRemoval(level, blockPos, blockState);
+        }
+        super.onRemove(blockState, level, blockPos, newState, moved);
+    }
+
+    /**
+     * 检查是否可以作为多部分方块放置
+     */
+    @SuppressWarnings("deprecation")
+    @Override
+    public boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
+        // 检查从部件位置是否可以放置
+        BlockPos secondaryPos = getSecondaryPartPos(pos, state.getValue(FACING), state.getValue(PART));
+        return level.getBlockState(secondaryPos).canBeReplaced() &&
+                super.canSurvive(state, level, pos);
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity getBlockEntity(BlockState state, @NotNull Level level, BlockPos pos) {
+        return super.getBlockEntity(state, level, pos);
+    }
+
+    /**
+     * 获取从部件的方块状态
+     */
+    public BlockState setSecondaryState(@NotNull BlockState currentState) {
+        return currentState.setValue(PART, SeatPart.HEAD);
+    }
+
+    @Override
+    public SeatPart getPrimaryPart() {
+        return SeatPart.FOOT;
+    }
+
+    @Override
+    public EnumProperty<SeatPart> getPartProperty() {
+        return PART;
+    }
+}

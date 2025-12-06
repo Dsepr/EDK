@@ -18,6 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.Contract;
@@ -25,8 +26,9 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.device.SeatType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
+import top.r3944realms.lib39.util.nbt.NBTReader;
+import top.r3944realms.lib39.util.nbt.NBTWriter;
 
 import java.util.UUID;
 
@@ -34,12 +36,20 @@ import java.util.UUID;
  * 地牢座椅方块实体 - 处理玩家坐在束缚设备上的逻辑
  */
 @SuppressWarnings("unused")
-public class SeatBlockEntity extends BlockEntity {
+public abstract class BaseSeatBlockEntity extends BlockEntity {
     private int seatEntityId;
     private UUID boundPlayerUUID;
+    private String lock = "3944Realms";
+    public String getLock() {
+        return lock;
+    }
 
-    public SeatBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(EDGBlockEntities.SEAT_BLOCK_ENTITY.get(), blockPos, blockState);
+    public void setLock(String lock) {
+        this.lock = lock;
+    }
+    public BaseSeatBlockEntity(BlockEntityType<? extends BaseSeatBlockEntity> entity, BlockPos blockPos, BlockState blockState) {
+        super(entity, blockPos, blockState);
+
     }
 
     public UUID getBoundPlayerUUID() {
@@ -63,7 +73,7 @@ public class SeatBlockEntity extends BlockEntity {
     /**
      * 绑定玩家到座椅
      */
-    public void bindPlayerToSeat(Level level, BlockPos blockPos, BlockState blockState, Player player) {
+    public void bindPlayerToSeat(Level level, BlockPos blockPos, @NotNull BlockState blockState, Player player) {
         SeatType furnitureType = FurnitureHelper.getSeatType(blockState.getBlock());
         if (furnitureType == null) {
             return;
@@ -173,41 +183,28 @@ public class SeatBlockEntity extends BlockEntity {
                                   BooleanProperty property, boolean value) {
         SeatType seatType = FurnitureHelper.getSeatType(blockState.getBlock());
         if (seatType == null) return;
-
-        // 根据家具类型更新相关的方块
-        switch (seatType.getFurnitureType()) {
-            case NORMAL ->
-                    FurnitureHelper.setBlockStates(level, property, value, blockPos);
-            case HORIZONTAL_DOUBLE ->
-                    FurnitureHelper.setBlockStates(level, property, value, blockPos,
-                            blockPos.relative(blockState.getValue(AbstractSeatBlock.FACING)));
-            case HORIZONTAL_TRIPLE ->
-                    FurnitureHelper.setBlockStates(level, property, value, blockPos,
-                            blockPos.relative(blockState.getValue(AbstractSeatBlock.FACING)),
-                            blockPos.relative(blockState.getValue(AbstractSeatBlock.FACING).getClockWise()));
-            case VERTICAL_DOUBLE ->
-                    FurnitureHelper.setBlockStates(level, property, value, blockPos,
-                            blockPos.above());
-        }
+        FurnitureHelper.setBlockStates(level, property, value, seatType.getFurnitureShapeType().getAllPositions(level, blockState, blockPos));
     }
 
     @Override
     public void saveAdditional(@NotNull CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
-        if (this.boundPlayerUUID != null) {
-            compoundTag.putInt("SeatEntityID", this.seatEntityId);
-            compoundTag.putUUID("PlayerUUID", this.boundPlayerUUID);
-        }
+        boolean hasBoundPlayer = this.boundPlayerUUID != null;
+        NBTWriter.of(compoundTag)
+                        .string("Lock", lock)
+                        .intValueIf("SeatEntityID", this.seatEntityId, hasBoundPlayer)
+                        .uuidValueIf("PlayerUUID", this.boundPlayerUUID, hasBoundPlayer);
     }
 
     @Override
     public void load(@NotNull CompoundTag compoundTag) {
         super.load(compoundTag);
-        if (compoundTag.contains("SeatEntityID")) {
-            this.seatEntityId = compoundTag.getInt("SeatEntityID");
-        }
-        if (compoundTag.contains("PlayerUUID")) {
-            this.boundPlayerUUID = compoundTag.getUUID("PlayerUUID");
-        }
+        NBTReader.of(compoundTag)
+                .string("Lock",this::setLock)
+                .intValue("SeatEntityID", this::setSeatEntityId)
+                .uuid("PlayerUUID", this::setBoundPlayerUUID);
     }
+
+
+
 }

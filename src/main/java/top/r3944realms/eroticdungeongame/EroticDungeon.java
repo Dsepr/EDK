@@ -20,6 +20,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import software.bernie.geckolib.GeckoLib;
 import top.r3944realms.eroticdungeongame.content.register.*;
 
 @Mod(EroticDungeon.MOD_ID)
@@ -31,15 +32,25 @@ public class EroticDungeon {
         initialize(eventBus);
     }
     public static void initialize(IEventBus eventBus) {
+        GeckoLib.initialize();
         EDGItems.register(eventBus);
         EDGBlocks.register(eventBus);
         EDGBlockEntities.register(eventBus);
         EDGCreativeTabs.register(eventBus);
         EDGEntities.register(eventBus);
+        EDGSoundEvents.register(eventBus);
     }
     @Contract("_ -> new")
     public static @NotNull ResourceLocation rl(String path) {
         return new ResourceLocation(MOD_ID, path);
+    }
+    @Contract("_, _ -> new")
+    public static @NotNull ResourceLocation rl(String modId, String path) {
+        return new ResourceLocation(modId, path);
+    }
+    @Contract("_ -> new")
+    public static @NotNull ResourceLocation mrl(String path) {
+        return new ResourceLocation(path);
     }
     public static Logger getLogger() {
         return LOGGER;

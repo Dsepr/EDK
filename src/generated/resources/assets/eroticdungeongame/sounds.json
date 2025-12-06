@@ -1,0 +1,14 @@
+{
+  "lock": {
+    "sounds": [
+      "eroticdungeongame:lock/lock"
+    ],
+    "subtitle": "sound.eroticdungeongame.subtitle.lock"
+  },
+  "unlock": {
+    "sounds": [
+      "eroticdungeongame:lock/unlock"
+    ],
+    "subtitle": "sound.eroticdungeongame.subtitle.unlock"
+  }
+}

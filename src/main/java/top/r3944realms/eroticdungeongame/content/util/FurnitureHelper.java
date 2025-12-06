@@ -24,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.CommonHandler;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.block.blockentity.SeatBlockEntity;
+import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.capability.DungeonDataSyncManager;
 import top.r3944realms.eroticdungeongame.content.device.SeatType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
@@ -46,9 +46,9 @@ public class FurnitureHelper {
         return Optional.ofNullable(level.getEntity(entityId));
     }
 
-    public static @Nullable SeatBlockEntity getSeatBlockEntity(@NotNull Level level, BlockPos blockPos) {
+    public static @Nullable BaseSeatBlockEntity getSeatBlockEntity(@NotNull Level level, BlockPos blockPos) {
         BlockEntity blockEntity = level.getBlockEntity(blockPos);
-        if (blockEntity instanceof SeatBlockEntity seatBlockEntity) {
+        if (blockEntity instanceof BaseSeatBlockEntity seatBlockEntity) {
             return seatBlockEntity;
         }
         return null;
@@ -81,7 +81,7 @@ public class FurnitureHelper {
     }
 
     public static void releasePlayerFromDevice(@NotNull Player player) {
-        SeatBlockEntity deviceBlockEntity;
+        BaseSeatBlockEntity deviceBlockEntity;
 
         // 检查玩家是否骑乘在实体上
         if (player.isPassenger()) {

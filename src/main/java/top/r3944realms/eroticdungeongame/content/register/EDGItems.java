@@ -12,22 +12,20 @@
 
 package top.r3944realms.eroticdungeongame.content.register;
 
-import net.minecraft.world.item.BedItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.block.CuffBedBlock;
+import top.r3944realms.eroticdungeongame.content.item.IronCageItem;
 import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class EDGItems {
@@ -35,6 +33,7 @@ public class EDGItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, EroticDungeon.MOD_ID);
     // 床物品列表
     public static final Map<ColorContent, RegistryObject<Item>> CUFF_BED_ITEMS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Item>> RACK_ITEMS = new HashMap<>();
     // 床物品注册
     public static final RegistryObject<Item> WHITE_CUFF_BED = registerCuffBedItem(ColorContent.WHITE);
     public static final RegistryObject<Item> ORANGE_CUFF_BED = registerCuffBedItem(ColorContent.ORANGE);
@@ -52,7 +51,18 @@ public class EDGItems {
     public static final RegistryObject<Item> GREEN_CUFF_BED = registerCuffBedItem(ColorContent.GREEN);
     public static final RegistryObject<Item> RED_CUFF_BED = registerCuffBedItem(ColorContent.RED);
     public static final RegistryObject<Item> BLACK_CUFF_BED = registerCuffBedItem(ColorContent.BLACK);
-
+    public static final RegistryObject<Item> OAK_RACK =  registerRackItem(WoodType.OAK);
+    public static final RegistryObject<Item> SPRUCE_RACK =  registerRackItem(WoodType.SPRUCE);
+    public static final RegistryObject<Item> BIRCH_RACK =  registerRackItem(WoodType.BIRCH);
+    public static final RegistryObject<Item> ACACIA_RACK =  registerRackItem(WoodType.ACACIA);
+    public static final RegistryObject<Item> CHERRY_RACK =  registerRackItem(WoodType.CHERRY);
+    public static final RegistryObject<Item> JUNGLE_RACK =  registerRackItem(WoodType.JUNGLE);
+    public static final RegistryObject<Item> DARK_OAK_RACK =  registerRackItem(WoodType.DARK_OAK);
+    public static final RegistryObject<Item> CRIMSON_RACK =  registerRackItem(WoodType.CRIMSON);
+    public static final RegistryObject<Item> WARPED_RACK =  registerRackItem(WoodType.WARPED);
+    public static final RegistryObject<Item> MANGROVE_RACK =  registerRackItem(WoodType.MANGROVE);
+    public static final RegistryObject<Item> BAMBOO_RACK =  registerRackItem(WoodType.BAMBOO);
+    public static final RegistryObject<Item> IRON_CAGE_ITEM = ITEMS.register("iron_cage", () -> new IronCageItem(new Item.Properties()));
 
 
     private static RegistryObject<Item> registerCuffBedItem(@NotNull ColorContent color) {
@@ -62,6 +72,15 @@ public class EDGItems {
                 ,new Item.Properties()
         ));
         CUFF_BED_ITEMS.put(color,item);
+        return item;
+    }
+    private static RegistryObject<Item> registerRackItem(@NotNull WoodType wood) {
+        String name = wood.name() + "_rack";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getRackBlock(wood)
+                ,new Item.Properties()
+        ));
+        RACK_ITEMS.put(wood,item);
         return item;
     }
 

@@ -97,6 +97,7 @@ public abstract class HorizontalDoubleSeatBlock extends AbstractTwoPartSeatBlock
     public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
         Direction direction = context.getHorizontalDirection();
         BlockPos pos = context.getClickedPos();
+
         BlockPos secondaryPos = pos.relative(direction);
         Level level = context.getLevel();
 

@@ -1,5 +1,5 @@
 {
-  "parent": "eroticdungeongame:item/rack",
+  "parent": "eroticdungeongame:item/base_rack",
   "textures": {
     "wood": "minecraft:block/stripped_cherry_log"
   }

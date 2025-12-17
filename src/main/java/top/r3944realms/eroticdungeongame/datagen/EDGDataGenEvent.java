@@ -38,7 +38,10 @@ public class EDGDataGenEvent {
         gen.addProvider(true, new EDGBlockStatesProvider(packOutput, existingFileHelper));
         gen.addProvider(true, new EDGBlockTagsProvider(packOutput, lookupProvider, existingFileHelper));
         gen.addProvider(true, new EDGSoundDefinitionsProvider(packOutput,existingFileHelper));
-        gen.addProvider(true, new SimpleLootTableProvider(packOutput, new SubProvidersWrapper().addBlockEntry(new EDGBlockLootTables())));
+        gen.addProvider(true, new SimpleLootTableProvider(packOutput,
+                new SubProvidersWrapper()
+                        .addBlockEntry(new EDGBlockLootTables()))
+        );
     }
 
 }

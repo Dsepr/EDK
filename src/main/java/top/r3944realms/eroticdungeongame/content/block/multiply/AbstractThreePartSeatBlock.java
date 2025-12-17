@@ -90,9 +90,6 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
      */
     protected abstract BlockPos getInteractionPrimaryPos(BlockState blockState, BlockPos blockPos);
 
-    /**
-     * 抽象方法：移除时处理其他部件
-     */
     protected void handleOtherPartsRemoval(Level level, BlockPos blockPos, BlockState blockState) {
         BlockPos[] otherPartPositions = getOtherPartPositions(blockPos, blockState);
         for (BlockPos otherPos : otherPartPositions) {
@@ -191,27 +188,5 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
     public BlockEntity getBlockEntity(BlockState state, @NotNull Level level, BlockPos pos) {
         return super.getBlockEntity(state, level, getInteractionPrimaryPos(state, pos));
     }
-
-    /**
-     * 设置主部件状态（带部件类型）
-     */
-    public BlockState setPrimaryStatePart(@NotNull BlockState state) {
-        return state.setValue(PART, AdvanceSeatPart.FOOT);
-    }
-
-    /**
-     * 设置中间部件状态
-     */
-    public BlockState setMiddleStatePart(@NotNull BlockState state) {
-        return state.setValue(PART, AdvanceSeatPart.MIDDLE);
-    }
-
-    /**
-     * 设置顶部部件状态
-     */
-    public BlockState setTopStatePart(@NotNull BlockState state) {
-        return state.setValue(PART, AdvanceSeatPart.HEAD);
-    }
-
 
 }

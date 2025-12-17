@@ -92,13 +92,15 @@ public abstract class VerticalDoubleSeatBlock extends AbstractTwoPartSeatBlock {
         BlockPos pos = context.getClickedPos();
         BlockPos abovePos = pos.above();
         Level level = context.getLevel();
+        Direction direction = context.getHorizontalDirection();
 
         // 检查上方位置是否可以放置
         if (level.getBlockState(abovePos).canBeReplaced(context) &&
                 level.getWorldBorder().isWithinBounds(abovePos)) {
+
             return setPrimaryStatePart(
                     this.defaultBlockState()
-                        .setValue(FACING, context.getHorizontalDirection())
+                        .setValue(FACING, direction)
             );
         }
         return null;

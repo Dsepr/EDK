@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/base_rack_head",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "minecraft:block/stripped_oak_log"
+  }
+}

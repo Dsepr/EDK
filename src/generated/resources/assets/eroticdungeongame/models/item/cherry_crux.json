@@ -1,0 +1,6 @@
+{
+  "parent": "eroticdungeongame:item/base_crux",
+  "textures": {
+    "wood": "minecraft:block/cherry_planks"
+  }
+}

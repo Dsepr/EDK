@@ -15,8 +15,7 @@ package top.r3944realms.eroticdungeongame.datagen.provider;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
-import top.r3944realms.eroticdungeongame.content.block.CuffBedBlock;
-import top.r3944realms.eroticdungeongame.content.block.RackBlock;
+import top.r3944realms.eroticdungeongame.content.block.type.*;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
 import top.r3944realms.lib39.datagen.provider.subprovider.BlockLootTables;
 
@@ -29,6 +28,16 @@ public class EDGBlockLootTables extends BlockLootTables {
         for (CuffBedBlock cuffedBlock : EDGBlocks.getCuffedBlocks()) {
             dropSelf(cuffedBlock);
         }
+        for (CruxBlock cruxBlock : EDGBlocks.getCruxBlocks()) {
+            dropSelf(cruxBlock);
+        }
+        for (PetrineCrossBlock petrineCrossBlock : EDGBlocks.getPetrineCrossBlocks()) {
+            dropSelf(petrineCrossBlock);
+        }
+        for (XCrossBlock xCrossBlock : EDGBlocks.getXCrossBlocks()) {
+            dropSelf(xCrossBlock);
+        }
+
     }
 
     @Override

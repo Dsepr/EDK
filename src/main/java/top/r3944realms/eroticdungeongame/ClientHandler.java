@@ -17,7 +17,6 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import top.r3944realms.eroticdungeongame.client.renderer.block.IronCageBlockRenderer;
-import top.r3944realms.eroticdungeongame.content.animation.AnimationLayers;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
 
 public class ClientHandler {
@@ -28,7 +27,7 @@ public class ClientHandler {
     public static class Mod extends ClientHandler {
         @SubscribeEvent
         public static void onFMLClientSetUp (FMLClientSetupEvent event) {
-            event.enqueueWork(AnimationLayers::initialize);
+//            event.enqueueWork(AnimationLayers::initialize);
         }
         @SubscribeEvent
         public static void onRegisterRenderer (EntityRenderersEvent.RegisterRenderers event) {

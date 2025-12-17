@@ -12,11 +12,27 @@
 
 package top.r3944realms.eroticdungeongame.util;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.EroticDungeon;
 
 public class WoodTypeHelper {
-    public static @NotNull String getWoodName(@NotNull WoodType woodType) {
+    public static WoodType[] SUPPORTED_WOOD_TYPES = new WoodType[] {
+        WoodType.OAK,
+        WoodType.SPRUCE,
+        WoodType.BIRCH,
+        WoodType.ACACIA,
+        WoodType.CHERRY,
+        WoodType.JUNGLE,
+        WoodType.DARK_OAK,
+        WoodType.CRIMSON,
+        WoodType.WARPED,
+        WoodType.MANGROVE,
+        WoodType.BAMBOO,
+    };
+
+    public static @NotNull String getWoodSpecialFullName(@NotNull WoodType woodType) {
         String wood = woodType.name();
         if (woodType.equals(WoodType.CRIMSON) || woodType.equals(WoodType.WARPED)) {
             wood += "_stem";
@@ -25,5 +41,23 @@ public class WoodTypeHelper {
         }
         else wood += "_log";
         return wood;
+    }
+    public static @NotNull String getStrippedWoodName(@NotNull WoodType woodType) {
+        return "stripped_" + getWoodSpecialFullName(woodType);
+    }
+    public static @NotNull String getWoodPlankName(@NotNull WoodType woodType) {
+        return getWoodSimpleName(woodType) + "_planks";
+    }
+
+    public static @NotNull ResourceLocation getStrippedWoodRL(@NotNull WoodType woodType) {
+        return EroticDungeon.mrl("block/" + getStrippedWoodName(woodType));
+    }
+
+    public static @NotNull ResourceLocation getWoodPlankRL(@NotNull WoodType woodType) {
+        return EroticDungeon.mrl("block/" + getWoodPlankName(woodType));
+    }
+
+    public static @NotNull String getWoodSimpleName(@NotNull WoodType woodType) {
+        return woodType.name();
     }
 }

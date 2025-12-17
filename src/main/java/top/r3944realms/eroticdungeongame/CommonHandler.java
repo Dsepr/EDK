@@ -48,7 +48,6 @@ public class CommonHandler {
 
     }
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)
-
     public static class Mod extends CommonHandler {
         @SubscribeEvent
         public static void registerCapability(RegisterCapabilitiesEvent event) {

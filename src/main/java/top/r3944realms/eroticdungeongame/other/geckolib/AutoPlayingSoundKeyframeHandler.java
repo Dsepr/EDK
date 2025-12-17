@@ -12,7 +12,6 @@
 
 package top.r3944realms.eroticdungeongame.other.geckolib;
 
-import com.eliotlash.mclib.math.functions.limit.Min;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -31,6 +30,7 @@ public class AutoPlayingSoundKeyframeHandler<A extends GeoAnimatable> implements
     @Override
     public void handle(@NotNull SoundKeyframeEvent<A> event) {
         String[] segments = event.getKeyframeData().getSound().split("\\|");
+        //noinspection deprecation
         SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation(segments[0]));
 
         if (sound != null) {

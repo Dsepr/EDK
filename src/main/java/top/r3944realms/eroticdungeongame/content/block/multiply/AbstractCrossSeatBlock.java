@@ -1,0 +1,205 @@
+/*
+ * *
+ *  * Copyright (c) 2025 R3944Realms. All rights reserved.
+ *  *
+ *  * This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+ *  * To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
+ *  * or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+ *  *
+ *  * 本作品采用知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议进行许可。
+ *
+ */
+
+package top.r3944realms.eroticdungeongame.content.block.multiply;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
+import top.r3944realms.eroticdungeongame.content.block.part.CrossSeatPart;
+import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
+
+import java.util.Map;
+
+public abstract class AbstractCrossSeatBlock extends AbstractSeatBlock implements IHasPrimaryPart<CrossSeatPart> {
+    public static final EnumProperty<CrossSeatPart> PART =
+            EnumProperty.create("part", CrossSeatPart.class);
+    protected Map<CrossSeatPart, Map<Direction, VoxelShape>> shapeMap;
+    public AbstractCrossSeatBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(
+                setPrimaryStatePart(
+                        getStateDefinition().any()
+                                .setValue(PART, getPrimaryPart())
+                                .setValue(FACING, Direction.NORTH)
+                                .setValue(OCCUPIED, false)
+                                .setValue(FLIPPED, false)
+                                .setValue(WATERLOGGED, false)
+                )
+        );
+    }
+    /**
+     * 抽象方法：获取MAIN_MIDDLE主干部件的位置
+     * @param primaryPos 主部件位置
+     * @param facing 朝向
+     * @return 中间部件位置
+     */
+    protected abstract BlockPos getMiddlePartPos(BlockPos primaryPos, Direction facing);
+
+    /**
+     * 根据当前部分获取其他部分位置
+     */
+    public BlockPos[] getOtherPartPositions(BlockPos currentPos, BlockState currentState) {
+        return getOtherPartPositions(currentPos, currentState.getValue(PART), currentState.getValue(FACING));
+    }
+    /**
+     * 抽象方法：根据当前部分获取其他部分位置
+     */
+    public abstract BlockPos[] getOtherPartPositions(BlockPos currentPos,CrossSeatPart part , Direction facing);
+    /**
+     * 抽象方法：放置其他部件
+     */
+    protected abstract void placeOtherParts(Level level, BlockPos primaryPos, BlockState primaryState,
+                                            LivingEntity placer, ItemStack stack);
+    /**
+     * 抽象方法：获取交互时的方块实体位置(方块实体只会在底部)
+     */
+    protected abstract BlockPos getInteractionBEPos(BlockState blockState, BlockPos blockPos);
+
+    protected void handleOtherPartsRemoval(Level level, BlockPos blockPos, BlockState blockState) {
+        BlockPos[] otherPartPositions = getOtherPartPositions(blockPos, blockState);
+        for (BlockPos otherPos : otherPartPositions) {
+            removeIfSameBlock(level, otherPos);
+        }
+    }
+
+    @Override
+    public final @Nullable BlockEntity newBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
+        // 只在主部件创建BlockEntity
+        if (isPrimary(blockState)) {
+            return createPrimaryBlockEntity(blockPos, blockState);
+        }
+        return null;
+    }
+
+    @Override
+    public EnumProperty<CrossSeatPart> getPartProperty() {
+        return PART;
+    }
+
+    @Override
+    public BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
+        return EDGBlockEntities.DEFAULT_SEAT_BLOCK_ENTITY.get().create(blockPos, blockState);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(PART);
+    }
+
+    @Override
+    public @NotNull VoxelShape getShape(@NotNull BlockState blockState, @NotNull BlockGetter blockGetter,
+                                        @NotNull BlockPos blockPos, @NotNull CollisionContext collisionContext) {
+        CrossSeatPart part = blockState.getValue(PART);
+        Direction facing = blockState.getValue(FACING);
+
+        if (shapeMap != null && shapeMap.containsKey(part) && shapeMap.get(part).containsKey(facing)) {
+            return shapeMap.get(part).get(facing);
+        }
+        return super.getShape(blockState, blockGetter, blockPos, collisionContext);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
+        // 检查所有其他部件位置是否可以放置
+        BlockPos[] otherPositions = getOtherPartPositions(pos, state);
+
+        for (BlockPos otherPos : otherPositions) {
+            if (!level.getBlockState(otherPos).canBeReplaced()) {
+                return false;
+            }
+        }
+
+        return super.canSurvive(state, level, pos);
+    }
+
+    @Override
+    public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state,
+                            @Nullable LivingEntity placer, @NotNull ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide) {
+            // 放置其他部件
+            placeOtherParts(level, pos, state, placer, stack);
+        }
+    }
+    @Override
+    public @NotNull InteractionResult use(@NotNull BlockState blockState, @NotNull Level level,
+                                          @NotNull BlockPos blockPos, @NotNull Player player,
+                                          @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        // 获取主部件位置进行交互
+        BlockPos primaryPos = getInteractionBEPos(blockState, blockPos);
+        return useOnPrimaryPart(blockState, level, primaryPos, player, hand, hitResult);
+    }
+
+    @Override
+    public void onRemove(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos,
+                         @NotNull BlockState newState, boolean moved) {
+        if (blockState.getBlock() != newState.getBlock()) {
+            // 处理其他部件的移除
+            handleOtherPartsRemoval(level, blockPos, blockState);
+        }
+        super.onRemove(blockState, level, blockPos, newState, moved);
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity getBlockEntity(BlockState state, @NotNull Level level, BlockPos pos) {
+        return super.getBlockEntity(state, level, getInteractionBEPos(state, pos));
+    }
+
+    public BlockState setPrimaryStatePart(@NotNull BlockState state) {
+        return state.setValue(PART, getPrimaryPart());
+    }
+
+    public BlockPos[] getPlaceOtherPartPositions(@NotNull BlockPos blockPos, Direction direction) {
+        return getOtherPartPositions(blockPos, getPrimaryPart(), direction);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
+        Direction direction = context.getHorizontalDirection().getOpposite();
+        BlockPos pos = context.getClickedPos();
+        Level level = context.getLevel();
+
+        // 检查其它位置是否可以放置
+        BlockPos[] otherPartPositions = getPlaceOtherPartPositions(pos, direction);
+        for (BlockPos otherPos : otherPartPositions) {
+            if (!level.getBlockState(otherPos).canBeReplaced() || !level.getWorldBorder().isWithinBounds(otherPos)) {
+                return null;
+            }
+        }
+        return this.defaultBlockState()
+                .setValue(FACING, direction)
+                .setValue(PART, getPrimaryPart());
+    }
+}

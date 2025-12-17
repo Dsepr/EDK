@@ -1,0 +1,484 @@
+{
+  "variants": {
+    "facing=east,flipped=false,occupied=false,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 90
+    },
+    "facing=north,flipped=false,occupied=false,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left"
+    },
+    "facing=north,flipped=false,occupied=false,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left"
+    },
+    "facing=north,flipped=false,occupied=false,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle"
+    },
+    "facing=north,flipped=false,occupied=false,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle"
+    },
+    "facing=north,flipped=false,occupied=false,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right"
+    },
+    "facing=north,flipped=false,occupied=false,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right"
+    },
+    "facing=north,flipped=false,occupied=false,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot"
+    },
+    "facing=north,flipped=false,occupied=false,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot"
+    },
+    "facing=north,flipped=false,occupied=true,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left"
+    },
+    "facing=north,flipped=false,occupied=true,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left"
+    },
+    "facing=north,flipped=false,occupied=true,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle"
+    },
+    "facing=north,flipped=false,occupied=true,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle"
+    },
+    "facing=north,flipped=false,occupied=true,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right"
+    },
+    "facing=north,flipped=false,occupied=true,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right"
+    },
+    "facing=north,flipped=false,occupied=true,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot"
+    },
+    "facing=north,flipped=false,occupied=true,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot"
+    },
+    "facing=north,flipped=true,occupied=false,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left"
+    },
+    "facing=north,flipped=true,occupied=false,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left"
+    },
+    "facing=north,flipped=true,occupied=false,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle"
+    },
+    "facing=north,flipped=true,occupied=false,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle"
+    },
+    "facing=north,flipped=true,occupied=false,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right"
+    },
+    "facing=north,flipped=true,occupied=false,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right"
+    },
+    "facing=north,flipped=true,occupied=false,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot"
+    },
+    "facing=north,flipped=true,occupied=false,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot"
+    },
+    "facing=north,flipped=true,occupied=true,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left"
+    },
+    "facing=north,flipped=true,occupied=true,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left"
+    },
+    "facing=north,flipped=true,occupied=true,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle"
+    },
+    "facing=north,flipped=true,occupied=true,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle"
+    },
+    "facing=north,flipped=true,occupied=true,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right"
+    },
+    "facing=north,flipped=true,occupied=true,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right"
+    },
+    "facing=north,flipped=true,occupied=true,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot"
+    },
+    "facing=north,flipped=true,occupied=true,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot"
+    },
+    "facing=south,flipped=false,occupied=false,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 180
+    },
+    "facing=west,flipped=false,occupied=false,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=main_left,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=main_left,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_left",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=main_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=main_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_middle",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=main_right,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=main_right,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_head_right",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=secondary_middle,waterlogged=false": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=secondary_middle,waterlogged=true": {
+      "model": "eroticdungeongame:block/crux/jungle_foot",
+      "y": 270
+    }
+  }
+}

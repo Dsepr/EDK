@@ -21,6 +21,7 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.bernie.geckolib.GeckoLib;
+import top.r3944realms.eroticdungeongame.content.animation.EDGAnimationHandler;
 import top.r3944realms.eroticdungeongame.content.register.*;
 
 @Mod(EroticDungeon.MOD_ID)
@@ -39,6 +40,7 @@ public class EroticDungeon {
         EDGCreativeTabs.register(eventBus);
         EDGEntities.register(eventBus);
         EDGSoundEvents.register(eventBus);
+        EDGAnimationHandler.register();
     }
     @Contract("_ -> new")
     public static @NotNull ResourceLocation rl(String path) {

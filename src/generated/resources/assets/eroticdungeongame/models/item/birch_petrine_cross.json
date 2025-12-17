@@ -1,0 +1,6 @@
+{
+  "parent": "eroticdungeongame:item/base_petrine_cross",
+  "textures": {
+    "wood": "minecraft:block/birch_planks"
+  }
+}

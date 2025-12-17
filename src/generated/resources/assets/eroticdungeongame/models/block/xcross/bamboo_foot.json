@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/base_x_cross_foot",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "minecraft:block/stripped_bamboo_block"
+  }
+}

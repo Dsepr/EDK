@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/base_crux_head_left",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "minecraft:block/oak_planks"
+  }
+}

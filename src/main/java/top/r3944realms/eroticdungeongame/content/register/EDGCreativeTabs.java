@@ -30,6 +30,9 @@ public class EDGCreativeTabs {
             .displayItems((itemDisplayParameters, output) -> {
                 EDGItems.CUFF_BED_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.RACK_ITEMS.values().forEach(i -> output.accept(i.get()));
+                EDGItems.CRUX_ITEMS.values().forEach(i -> output.accept(i.get()));
+                EDGItems.X_CROSS_ITEMS.values().forEach(i -> output.accept(i.get()));
+                EDGItems.PETRINE_CROSS_ITEMS.values().forEach(i -> output.accept(i.get()));
                 output.accept(EDGItems.IRON_CAGE_ITEM.get());
             })
             .build()

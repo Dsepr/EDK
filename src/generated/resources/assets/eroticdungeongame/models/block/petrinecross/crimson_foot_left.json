@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/base_petrine_cross_foot_left",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "minecraft:block/crimson_planks"
+  }
+}

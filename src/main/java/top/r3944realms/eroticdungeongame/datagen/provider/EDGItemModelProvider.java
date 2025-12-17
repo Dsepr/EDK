@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
+import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
@@ -30,41 +31,67 @@ public class EDGItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         generateCuffBedItemModels();
         generateIronCageItemModel();
-        generateRackItemModels();
+        generateAllWoodenItemModels();
     }
-    private void generateIronCageItemModel() {
+
+    protected void generateIronCageItemModel() {
         getBuilder("iron_cage")
                 .parent(getExistingFile(EroticDungeon.rl("block/iron_cage")));
     }
-    private void generateCuffBedItemModels() {
+
+    protected void generateCuffBedItemModels() {
         for (String color : ColorContent.COLORS) {
             // 为每种颜色的床物品创建模型
             createCuffBedItemModel(color);
         }
 
     }
-    private void generateRackItemModels() {
-        for(WoodType woodType : WoodType.values().toList()) {
+
+    protected void generateAllWoodenItemModels() {
+        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
+            createXCrossItemModel(woodType);
+            createPetrineCrossItemModel(woodType);
+            createCruxItemModel(woodType);
             createRackItemModel(woodType);
         }
     }
 
+    private void createRackItemModel(@NotNull WoodType wood) {
+        String itemName = wood.name() + "_rack";
+        ResourceLocation rl = WoodTypeHelper.getStrippedWoodRL(wood);
+        getBuilder(itemName)
+                .parent(getExistingFile(EroticDungeon.rl("item/base_rack")))
+                .texture("wood", rl);
+    }
+
     private void createCuffBedItemModel(String color) {
         String itemName = color + "_cuff_bed";
-
-        // 使用完整的床模型作为物品模型
         getBuilder(itemName)
                 .parent(getExistingFile(EroticDungeon.rl("item/base_cuff_bed")))
                 .texture("bed", EroticDungeon.rl("block/bed/" + color));
     }
 
-    private void createRackItemModel(WoodType wood) {
-        String itemName = wood.name() + "_rack";
-        String woodString = WoodTypeHelper.getWoodName(wood);
-        ResourceLocation rl = EroticDungeon.mrl("block/stripped_" + woodString);
-        // 使用完整的床模型作为物品模型
+    private void createXCrossItemModel(@NotNull WoodType wood) {
+        String itemName = wood.name() + "_x_cross";
+        ResourceLocation rl = WoodTypeHelper.getStrippedWoodRL(wood);
         getBuilder(itemName)
-                .parent(getExistingFile(EroticDungeon.rl("item/rack")))
+                .parent(getExistingFile(EroticDungeon.rl("item/base_x_cross")))
+                .texture("wood", rl);
+    }
+
+    private void createCruxItemModel(@NotNull WoodType wood) {
+        String itemName = wood.name() + "_crux";
+        ResourceLocation rl = WoodTypeHelper.getWoodPlankRL(wood);
+        getBuilder(itemName)
+                .parent(getExistingFile(EroticDungeon.rl("item/base_crux")))
+                .texture("wood", rl);
+    }
+
+    private void createPetrineCrossItemModel(@NotNull WoodType wood) {
+        String itemName = wood.name() + "_petrine_cross";
+        ResourceLocation rl = WoodTypeHelper.getWoodPlankRL(wood);
+        getBuilder(itemName)
+                .parent(getExistingFile(EroticDungeon.rl("item/base_petrine_cross")))
                 .texture("wood", rl);
     }
 }

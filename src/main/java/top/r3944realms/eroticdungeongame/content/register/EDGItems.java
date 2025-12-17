@@ -34,6 +34,9 @@ public class EDGItems {
     // 床物品列表
     public static final Map<ColorContent, RegistryObject<Item>> CUFF_BED_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> RACK_ITEMS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Item>> X_CROSS_ITEMS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Item>> PETRINE_CROSS_ITEMS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Item>> CRUX_ITEMS = new HashMap<>();
     // 床物品注册
     public static final RegistryObject<Item> WHITE_CUFF_BED = registerCuffBedItem(ColorContent.WHITE);
     public static final RegistryObject<Item> ORANGE_CUFF_BED = registerCuffBedItem(ColorContent.ORANGE);
@@ -51,6 +54,7 @@ public class EDGItems {
     public static final RegistryObject<Item> GREEN_CUFF_BED = registerCuffBedItem(ColorContent.GREEN);
     public static final RegistryObject<Item> RED_CUFF_BED = registerCuffBedItem(ColorContent.RED);
     public static final RegistryObject<Item> BLACK_CUFF_BED = registerCuffBedItem(ColorContent.BLACK);
+
     public static final RegistryObject<Item> OAK_RACK =  registerRackItem(WoodType.OAK);
     public static final RegistryObject<Item> SPRUCE_RACK =  registerRackItem(WoodType.SPRUCE);
     public static final RegistryObject<Item> BIRCH_RACK =  registerRackItem(WoodType.BIRCH);
@@ -62,6 +66,43 @@ public class EDGItems {
     public static final RegistryObject<Item> WARPED_RACK =  registerRackItem(WoodType.WARPED);
     public static final RegistryObject<Item> MANGROVE_RACK =  registerRackItem(WoodType.MANGROVE);
     public static final RegistryObject<Item> BAMBOO_RACK =  registerRackItem(WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> OAK_X_CROSS =  registerXCrossItem(WoodType.OAK);
+    public static final RegistryObject<Item> SPRUCE_X_CROSS =  registerXCrossItem(WoodType.SPRUCE);
+    public static final RegistryObject<Item> BIRCH_X_CROSS =  registerXCrossItem(WoodType.BIRCH);
+    public static final RegistryObject<Item> ACACIA_X_CROSS =  registerXCrossItem(WoodType.ACACIA);
+    public static final RegistryObject<Item> CHERRY_X_CROSS =  registerXCrossItem(WoodType.CHERRY);
+    public static final RegistryObject<Item> JUNGLE_X_CROSS =  registerXCrossItem(WoodType.JUNGLE);
+    public static final RegistryObject<Item> DARK_OAK_X_CROSS =  registerXCrossItem(WoodType.DARK_OAK);
+    public static final RegistryObject<Item> CRIMSON_X_CROSS =  registerXCrossItem(WoodType.CRIMSON);
+    public static final RegistryObject<Item> WARPED_X_CROSS =  registerXCrossItem(WoodType.WARPED);
+    public static final RegistryObject<Item> MANGROVE_X_CROSS =  registerXCrossItem(WoodType.MANGROVE);
+    public static final RegistryObject<Item> BAMBOO_X_CROSS =  registerXCrossItem(WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> OAK_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.OAK);
+    public static final RegistryObject<Item> SPRUCE_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.SPRUCE);
+    public static final RegistryObject<Item> BIRCH_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.BIRCH);
+    public static final RegistryObject<Item> ACACIA_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.ACACIA);
+    public static final RegistryObject<Item> CHERRY_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.CHERRY);
+    public static final RegistryObject<Item> JUNGLE_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.JUNGLE);
+    public static final RegistryObject<Item> DARK_OAK_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.DARK_OAK);
+    public static final RegistryObject<Item> CRIMSON_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.CRIMSON);
+    public static final RegistryObject<Item> WARPED_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.WARPED);
+    public static final RegistryObject<Item> MANGROVE_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.MANGROVE);
+    public static final RegistryObject<Item> BAMBOO_PETRINE_CROSS =  registerPetrineCrossItem(WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> OAK_CRUX =  registerCruxItem(WoodType.OAK);
+    public static final RegistryObject<Item> SPRUCE_CRUX =  registerCruxItem(WoodType.SPRUCE);
+    public static final RegistryObject<Item> BIRCH_CRUX =  registerCruxItem(WoodType.BIRCH);
+    public static final RegistryObject<Item> ACACIA_CRUX =  registerCruxItem(WoodType.ACACIA);
+    public static final RegistryObject<Item> CHERRY_CRUX =  registerCruxItem(WoodType.CHERRY);
+    public static final RegistryObject<Item> JUNGLE_CRUX =  registerCruxItem(WoodType.JUNGLE);
+    public static final RegistryObject<Item> DARK_OAK_CRUX =  registerCruxItem(WoodType.DARK_OAK);
+    public static final RegistryObject<Item> CRIMSON_CRUX =  registerCruxItem(WoodType.CRIMSON);
+    public static final RegistryObject<Item> WARPED_CRUX =  registerCruxItem(WoodType.WARPED);
+    public static final RegistryObject<Item> MANGROVE_CRUX =  registerCruxItem(WoodType.MANGROVE);
+    public static final RegistryObject<Item> BAMBOO_CRUX =  registerCruxItem(WoodType.BAMBOO);
+
     public static final RegistryObject<Item> IRON_CAGE_ITEM = ITEMS.register("iron_cage", () -> new IronCageItem(new Item.Properties()));
 
 
@@ -74,6 +115,7 @@ public class EDGItems {
         CUFF_BED_ITEMS.put(color,item);
         return item;
     }
+
     private static RegistryObject<Item> registerRackItem(@NotNull WoodType wood) {
         String name = wood.name() + "_rack";
         RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
@@ -81,6 +123,36 @@ public class EDGItems {
                 ,new Item.Properties()
         ));
         RACK_ITEMS.put(wood,item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerXCrossItem(@NotNull WoodType wood) {
+        String name = wood.name() + "_x_cross";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getXCrossBlock(wood),
+                new Item.Properties()
+        ));
+        X_CROSS_ITEMS.put(wood, item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerPetrineCrossItem(@NotNull WoodType wood) {
+        String name = wood.name() + "_petrine_cross";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getPetrineCrossBlock(wood),
+                new Item.Properties()
+        ));
+        PETRINE_CROSS_ITEMS.put(wood, item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerCruxItem(@NotNull WoodType wood) {
+        String name = wood.name() + "_crux";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getCruxBlock(wood),
+                new Item.Properties()
+        ));
+        CRUX_ITEMS.put(wood ,item);
         return item;
     }
 

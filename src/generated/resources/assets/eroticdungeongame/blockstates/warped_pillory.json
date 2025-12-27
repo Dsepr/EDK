@@ -1,0 +1,484 @@
+{
+  "variants": {
+    "closed=false,facing=east,flipped=false,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=false,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=false,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=false,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=false,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=false,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=false,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=false,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=true,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=true,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=true,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=true,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=true,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=true,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=true,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 90
+    },
+    "closed=false,facing=east,flipped=true,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 90
+    },
+    "closed=false,facing=north,flipped=false,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=false,facing=north,flipped=false,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=false,facing=north,flipped=false,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened"
+    },
+    "closed=false,facing=north,flipped=false,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened"
+    },
+    "closed=false,facing=north,flipped=false,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=false,facing=north,flipped=false,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=false,facing=north,flipped=false,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened"
+    },
+    "closed=false,facing=north,flipped=false,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened"
+    },
+    "closed=false,facing=north,flipped=true,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=false,facing=north,flipped=true,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=false,facing=north,flipped=true,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened"
+    },
+    "closed=false,facing=north,flipped=true,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened"
+    },
+    "closed=false,facing=north,flipped=true,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=false,facing=north,flipped=true,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=false,facing=north,flipped=true,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened"
+    },
+    "closed=false,facing=north,flipped=true,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened"
+    },
+    "closed=false,facing=south,flipped=false,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=false,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=false,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=false,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=false,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=false,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=false,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=false,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=true,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=true,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=true,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=true,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=true,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=true,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=true,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 180
+    },
+    "closed=false,facing=south,flipped=true,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 180
+    },
+    "closed=false,facing=west,flipped=false,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=false,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=false,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=false,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=false,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=false,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=false,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=false,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=true,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=true,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=true,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=true,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=true,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=true,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=true,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 270
+    },
+    "closed=false,facing=west,flipped=true,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_opened",
+      "y": 270
+    },
+    "closed=true,facing=east,flipped=false,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=false,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=false,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=false,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=false,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=false,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=false,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=false,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=true,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=true,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=true,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=true,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=true,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=true,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=true,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 90
+    },
+    "closed=true,facing=east,flipped=true,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 90
+    },
+    "closed=true,facing=north,flipped=false,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=true,facing=north,flipped=false,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=true,facing=north,flipped=false,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed"
+    },
+    "closed=true,facing=north,flipped=false,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed"
+    },
+    "closed=true,facing=north,flipped=false,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=true,facing=north,flipped=false,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=true,facing=north,flipped=false,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed"
+    },
+    "closed=true,facing=north,flipped=false,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed"
+    },
+    "closed=true,facing=north,flipped=true,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=true,facing=north,flipped=true,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=true,facing=north,flipped=true,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed"
+    },
+    "closed=true,facing=north,flipped=true,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed"
+    },
+    "closed=true,facing=north,flipped=true,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=true,facing=north,flipped=true,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot"
+    },
+    "closed=true,facing=north,flipped=true,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed"
+    },
+    "closed=true,facing=north,flipped=true,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed"
+    },
+    "closed=true,facing=south,flipped=false,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=false,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=false,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=false,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=false,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=false,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=false,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=false,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=true,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=true,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=true,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=true,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=true,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=true,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=true,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 180
+    },
+    "closed=true,facing=south,flipped=true,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 180
+    },
+    "closed=true,facing=west,flipped=false,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=false,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=false,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=false,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=false,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=false,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=false,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=false,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=true,occupied=false,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=true,occupied=false,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=true,occupied=false,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=true,occupied=false,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=true,occupied=true,part=foot,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=true,occupied=true,part=foot,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_foot",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=true,occupied=true,part=head,waterlogged=false": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 270
+    },
+    "closed=true,facing=west,flipped=true,occupied=true,part=head,waterlogged=true": {
+      "model": "eroticdungeongame:block/pillory/warped_head_closed",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/base_pillory_head_opened",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "minecraft:block/warped_planks"
+  }
+}

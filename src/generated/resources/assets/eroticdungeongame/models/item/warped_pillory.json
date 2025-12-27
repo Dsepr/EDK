@@ -1,0 +1,6 @@
+{
+  "parent": "eroticdungeongame:item/base_pillory",
+  "textures": {
+    "wood": "minecraft:block/warped_planks"
+  }
+}

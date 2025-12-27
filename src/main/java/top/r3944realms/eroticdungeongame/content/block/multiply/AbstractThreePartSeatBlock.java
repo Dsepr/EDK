@@ -110,7 +110,10 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
         return EDGBlockEntities.DEFAULT_SEAT_BLOCK_ENTITY.get().create(blockPos, blockState);
     }
 
-
+    @Override
+    public InteractionResult useOnPrimaryPart(@NotNull BlockState useBlockState, @NotNull Level level, @NotNull BlockPos primaryBlockPos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        return handleSeatInteraction(useBlockState, level, primaryBlockPos, player, hand, hitResult);
+    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, BlockState> builder) {

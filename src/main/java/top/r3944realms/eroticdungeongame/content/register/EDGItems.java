@@ -14,7 +14,6 @@ package top.r3944realms.eroticdungeongame.content.register;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -23,6 +22,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.item.IronCageItem;
+import top.r3944realms.eroticdungeongame.content.item.SpanishDonkeyItem;
 import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
 
 import java.util.HashMap;
@@ -37,6 +37,8 @@ public class EDGItems {
     public static final Map<WoodType, RegistryObject<Item>> X_CROSS_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> PETRINE_CROSS_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> CRUX_ITEMS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Item>> SPANISH_DONKEY_ITEMS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Item>> PILLORY_ITEMS = new HashMap<>();
     // 床物品注册
     public static final RegistryObject<Item> WHITE_CUFF_BED = registerCuffBedItem(ColorContent.WHITE);
     public static final RegistryObject<Item> ORANGE_CUFF_BED = registerCuffBedItem(ColorContent.ORANGE);
@@ -103,8 +105,32 @@ public class EDGItems {
     public static final RegistryObject<Item> MANGROVE_CRUX =  registerCruxItem(WoodType.MANGROVE);
     public static final RegistryObject<Item> BAMBOO_CRUX =  registerCruxItem(WoodType.BAMBOO);
 
-    public static final RegistryObject<Item> IRON_CAGE_ITEM = ITEMS.register("iron_cage", () -> new IronCageItem(new Item.Properties()));
+    public static final RegistryObject<Item> OAK_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.OAK);
+    public static final RegistryObject<Item> SPRUCE_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.SPRUCE);
+    public static final RegistryObject<Item> BIRCH_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.BIRCH);
+    public static final RegistryObject<Item> ACACIA_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.ACACIA);
+    public static final RegistryObject<Item> CHERRY_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.CHERRY);
+    public static final RegistryObject<Item> JUNGLE_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.JUNGLE);
+    public static final RegistryObject<Item> DARK_OAK_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.DARK_OAK);
+    public static final RegistryObject<Item> CRIMSON_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.CRIMSON);
+    public static final RegistryObject<Item> WARPED_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.WARPED);
+    public static final RegistryObject<Item> MANGROVE_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.MANGROVE);
+    public static final RegistryObject<Item> BAMBOO_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.BAMBOO);
 
+
+   public static final RegistryObject<Item> OAK_PILLORY =  registerPilloryItem(WoodType.OAK);
+   public static final RegistryObject<Item> SPRUCE_PILLORY =  registerPilloryItem(WoodType.SPRUCE);
+   public static final RegistryObject<Item> BIRCH_PILLORY =  registerPilloryItem(WoodType.BIRCH);
+   public static final RegistryObject<Item> ACACIA_PILLORY =  registerPilloryItem(WoodType.ACACIA);
+   public static final RegistryObject<Item> CHERRY_PILLORY =  registerPilloryItem(WoodType.CHERRY);
+   public static final RegistryObject<Item> JUNGLE_PILLORY =  registerPilloryItem(WoodType.JUNGLE);
+   public static final RegistryObject<Item> DARK_OAK_PILLORY =  registerPilloryItem(WoodType.DARK_OAK);
+   public static final RegistryObject<Item> CRIMSON_PILLORY =  registerPilloryItem(WoodType.CRIMSON);
+   public static final RegistryObject<Item> WARPED_PILLORY =  registerPilloryItem(WoodType.WARPED);
+   public static final RegistryObject<Item> MANGROVE_PILLORY =  registerPilloryItem(WoodType.MANGROVE);
+   public static final RegistryObject<Item> BAMBOO_PILLORY =  registerPilloryItem(WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> IRON_CAGE_ITEM = ITEMS.register("iron_cage", () -> new IronCageItem(new Item.Properties()));
 
     private static RegistryObject<Item> registerCuffBedItem(@NotNull ColorContent color) {
         String name = color.getName() + "_cuff_bed";
@@ -153,6 +179,26 @@ public class EDGItems {
                 new Item.Properties()
         ));
         CRUX_ITEMS.put(wood ,item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerSpanishDonkeyItem(@NotNull WoodType wood) {
+        String name = wood.name() + "_spanish_donkey";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new SpanishDonkeyItem(
+                wood,
+                new Item.Properties()
+        ));
+        SPANISH_DONKEY_ITEMS.put(wood ,item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerPilloryItem(@NotNull WoodType woodType) {
+        String name = woodType.name() + "_pillory";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getPilloryBlock(woodType)
+                ,new Item.Properties()
+        ));
+        PILLORY_ITEMS.put(woodType,item);
         return item;
     }
 

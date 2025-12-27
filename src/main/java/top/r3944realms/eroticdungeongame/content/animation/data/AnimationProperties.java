@@ -13,7 +13,9 @@
 package top.r3944realms.eroticdungeongame.content.animation.data;
 
 import com.linearpast.sccore.animation.data.GenericAnimationData;
+import com.linearpast.sccore.animation.data.Ride;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 @SuppressWarnings("unused")
@@ -76,11 +78,16 @@ public class AnimationProperties {
 
     public AnimationProperties copyOf(AnimationProperties properties){
         this.animation.withLyingType(properties.animation.getLyingType())
-                .withCamY(properties.animation.getCamY())
+                .withHeightModifier(properties.animation.getHeightModifier())
+                .withCamComputePriority(properties.animation.getCamComputePriority())
+                .withCamPosOffsetRelative(properties.animation.isCamPosOffsetRelative())
                 .withCamPitch(properties.animation.getCamPitch())
                 .withCamRoll(properties.animation.getCamRoll())
                 .withCamYaw(properties.animation.getCamYaw())
-                .withHeightModifier(properties.animation.getHeightModifier());
+                .withRide(properties.animation.getRide());
+        if(!properties.animation.getCamPosOffset().equals(Vec3.ZERO)){
+            this.animation.setCamPosOffset(properties.animation.getCamPosOffset());
+        }
         this.jumpModifier = properties.jumpModifier;
         return this;
     }
@@ -90,8 +97,18 @@ public class AnimationProperties {
         return this;
     }
 
-    public AnimationProperties withCamY(float camY) {
-        this.animation.withCamY(camY);
+    public AnimationProperties withCamPosOffset(Vec3 offset) {
+        this.animation.setCamPosOffset(offset);
+        return this;
+    }
+
+    public AnimationProperties withCamPosOffsetRelative(boolean relative) {
+        this.animation.withCamPosOffsetRelative(relative);
+        return this;
+    }
+
+    public AnimationProperties withCamComputePriority(int priority) {
+        this.animation.withCamComputePriority(priority);
         return this;
     }
 
@@ -112,6 +129,11 @@ public class AnimationProperties {
 
     public AnimationProperties withLyingType(GenericAnimationData.LyingType lyingType) {
         this.animation.withLyingType(lyingType);
+        return this;
+    }
+
+    public AnimationProperties withRide(Ride ride) {
+        this.animation.withRide(ride);
         return this;
     }
 

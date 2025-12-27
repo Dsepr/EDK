@@ -37,6 +37,12 @@ public class EDGBlockLootTables extends BlockLootTables {
         for (XCrossBlock xCrossBlock : EDGBlocks.getXCrossBlocks()) {
             dropSelf(xCrossBlock);
         }
+        for (SpanishDonkeyBlock spanishDonkeyBlock : EDGBlocks.getSpanishDonkeyBlocks()) {
+            dropSelf(spanishDonkeyBlock);
+        }
+        for (PilloryBlock pilloryBlock : EDGBlocks.getPilloryBlocks()) {
+            dropSelf(pilloryBlock);
+        }
 
     }
 

@@ -13,6 +13,7 @@
 package top.r3944realms.eroticdungeongame.content.util;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -24,6 +25,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.CommonHandler;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
+import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.capability.DungeonDataSyncManager;
 import top.r3944realms.eroticdungeongame.content.device.SeatType;
@@ -42,8 +44,11 @@ public class FurnitureHelper {
         return entity.getEncodeId() == null ? null : entity.getEncodeId().substring(8 + EroticDungeon.MOD_ID.length());
     }
 
-    public static Optional<Entity> getEntityById(@NotNull Level level, int entityId) {
-        return Optional.ofNullable(level.getEntity(entityId));
+    public static Optional<Entity> getEntityByUUID(@NotNull Level level, UUID entityId) {
+        if (level instanceof ServerLevel serverLevel) {
+            return Optional.ofNullable(serverLevel.getEntity(entityId));
+        }
+        return Optional.empty();
     }
 
     public static @Nullable BaseSeatBlockEntity getSeatBlockEntity(@NotNull Level level, BlockPos blockPos) {
@@ -55,7 +60,7 @@ public class FurnitureHelper {
     }
 
     public static boolean isRestraintDevice(Block block) {
-        return RESTRAINT_FURNACES.contains(block);
+        return block instanceof AbstractSeatBlock;
     }
 
     public static void setBlockStates(Level level, BooleanProperty property, boolean value, BlockPos @NotNull ... blockPositions) {
@@ -68,9 +73,8 @@ public class FurnitureHelper {
     }
 
     public static SeatType getSeatType(@NotNull Block block) {
-        String registryName = block.getName().toString();
         return Arrays.stream(SeatType.values())
-                .filter(seatType -> seatType.name().equals(registryName))
+                .filter(seatType -> seatType.getBlockClass().equals(block.getClass()))
                 .findFirst()
                 .orElse(null);
     }
@@ -113,4 +117,40 @@ public class FurnitureHelper {
             }
         }
     }
+//    public static void bindPlayerToSeat(
+//            @NotNull Level level,
+//            @NotNull BlockPos pos,
+//            @NotNull Player player,
+//            @NotNull SeatType seatType
+//    ) {
+//        if (level.isClientSide) return;
+//
+//        // 防止重复绑定
+//        if (player.isPassenger()) return;
+//
+//        SeatEntity seatEntity = EDGEntities.SEAT.get().create(level);
+//
+//        // 关键：位置一定要对
+//        if (seatEntity != null) {
+//            seatEntity.setPos(
+//                    pos.getX() + 0.5,
+//                    pos.getY() + 0.0,   // 根据座椅高度微调
+//                    pos.getZ() + 0.5
+//            );
+//            // 绑定 BlockPos（你 release 时要用）
+//            seatEntity.setLinkedBlockPos(pos);
+//
+//
+//            // 生成到世界
+//            level.addFreshEntity(seatEntity);
+//
+//            // 让玩家骑上去（这是最关键的一行）
+//            player.startRiding(seatEntity, true);
+//
+//            // 同步到你的 DungeonData
+//            player.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).ifPresent(i -> i.setSeatEntityId(seatEntity.getId()));
+//        }
+//
+//
+//    }
 }

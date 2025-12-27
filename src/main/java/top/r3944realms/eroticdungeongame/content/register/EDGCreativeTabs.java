@@ -33,6 +33,8 @@ public class EDGCreativeTabs {
                 EDGItems.CRUX_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.X_CROSS_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.PETRINE_CROSS_ITEMS.values().forEach(i -> output.accept(i.get()));
+                EDGItems.SPANISH_DONKEY_ITEMS.values().forEach(i -> output.accept(i.get()));
+                EDGItems.PILLORY_ITEMS.values().forEach(i -> output.accept(i.get()));
                 output.accept(EDGItems.IRON_CAGE_ITEM.get());
             })
             .build()

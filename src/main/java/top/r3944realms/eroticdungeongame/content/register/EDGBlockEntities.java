@@ -20,6 +20,7 @@ import net.minecraftforge.registries.RegistryObject;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.DefaultSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.IronCageBlockEntity;
+import top.r3944realms.eroticdungeongame.content.block.blockentity.SpanishDonkeyBlockEntity;
 
 public class EDGBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, EroticDungeon.MOD_ID);
@@ -33,6 +34,13 @@ public class EDGBlockEntities {
     public static final RegistryObject<BlockEntityType<IronCageBlockEntity>> IRON_CAGE_SEAT_BLOCK_ENTITY = BLOCK_ENTITIES.register("iron_cage",
             () -> BlockEntityType.Builder
                     .of(IronCageBlockEntity::new, EDGBlocks.IRON_CAGE.get())
+                    .build(null)
+    );
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<SpanishDonkeyBlockEntity>> SPANISH_DONKEY_BLOCK_ENTITY = BLOCK_ENTITIES.register("spanish_donkey",
+            () -> BlockEntityType.Builder
+                    .of(SpanishDonkeyBlockEntity::new, EDGBlocks.getSpanishDonkeyBlocks())
                     .build(null)
     );
     public static void register(IEventBus eventBus) {

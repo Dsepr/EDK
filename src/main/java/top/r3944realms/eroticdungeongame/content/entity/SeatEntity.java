@@ -41,8 +41,6 @@ public class SeatEntity extends Entity {
 
     @Override
     public void positionRider(@NotNull Entity passenger, @NotNull MoveFunction callback) {
-        super.positionRider(passenger);
-
         // 客户端不需要处理
         if (this.level().isClientSide()) {
             return;

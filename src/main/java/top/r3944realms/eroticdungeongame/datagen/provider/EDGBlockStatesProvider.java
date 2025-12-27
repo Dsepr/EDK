@@ -17,11 +17,13 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
@@ -34,6 +36,8 @@ import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.eroticdungeongame.content.block.type.*;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
+
+import java.util.Map;
 
 public class EDGBlockStatesProvider extends BlockStateProvider {
     public EDGBlockStatesProvider(PackOutput output, ExistingFileHelper exFileHelper) {
@@ -52,10 +56,12 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         generateBedBlockStates();
         generateIronCageBlockStatesSimple();
+        generateSpanishDonkeyBlockStatesSimple();
         generateRackBlockStates();
         generateXCrossBlockStates();
         generateCruxBlockStates();
         generatePetrineCrossBlockStates();
+        generatePilloryBlockStates();
     }
     private void generateIronCageBlockStatesSimple() {
         Block ironCageBlock = EDGBlocks.IRON_CAGE.get();
@@ -75,6 +81,27 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
                     .rotationY(rotationY)
                     .build();
         });
+    }
+    private void generateSpanishDonkeyBlockStatesSimple() {
+        Map<WoodType, RegistryObject<Block>> spanishDonkeyBlocks = EDGBlocks.SPANISH_DONKEY_BLOCKS;
+
+        for (Map.Entry<WoodType, RegistryObject<Block>> entry : spanishDonkeyBlocks.entrySet()) {
+            // 创建GeckoLib模型引用
+            ModelFile geckoModel = new ModelFile.ExistingModelFile(
+                    EroticDungeon.rl( "block/spanish_donkey/" + entry.getKey().name()),
+                    models().existingFileHelper
+            );
+
+            getVariantBuilder(entry.getValue().get()).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                int rotationY = getMainWestRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(geckoModel)
+                        .rotationY(rotationY)
+                        .build();
+            });
+        };
     }
     private void generateBedBlockStates() {
         for (@NotNull CuffBedBlock cuffBedBlock : EDGBlocks.getCuffedBlocks()) {
@@ -132,8 +159,8 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
             // 获取木头名称
             String wood = WoodTypeHelper.getWoodSimpleName(xCrossBlock.getWoodType());
             // 获取对应的模型文件
-            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/xcross/" + wood + "_head"));;
-            ModelFile footModel = models().getExistingFile(EroticDungeon.rl("block/xcross/" + wood + "_foot"));
+            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/x_cross/" + wood + "_head"));;
+            ModelFile footModel = models().getExistingFile(EroticDungeon.rl("block/x_cross/" + wood + "_foot"));
 
             // 使用 forAllStates 方法简化状态配置
             getVariantBuilder(xCrossBlock).forAllStates(state -> {
@@ -182,10 +209,10 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
             // 获取木头名称
             String wood = WoodTypeHelper.getWoodSimpleName(petrineCrossBlock.getWoodType());
             // 获取对应的模型文件
-            ModelFile footMiddleModel = models().getExistingFile(EroticDungeon.rl("block/petrinecross/" + wood + "_foot_middle"));
-            ModelFile footLeftModel = models().getExistingFile(EroticDungeon.rl("block/petrinecross/" + wood + "_foot_left"));
-            ModelFile footRightModel = models().getExistingFile(EroticDungeon.rl("block/petrinecross/" + wood + "_foot_right"));
-            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/petrinecross/" + wood + "_head"));
+            ModelFile footMiddleModel = models().getExistingFile(EroticDungeon.rl("block/petrine_cross/" + wood + "_foot_middle"));
+            ModelFile footLeftModel = models().getExistingFile(EroticDungeon.rl("block/petrine_cross/" + wood + "_foot_left"));
+            ModelFile footRightModel = models().getExistingFile(EroticDungeon.rl("block/petrine_cross/" + wood + "_foot_right"));
+            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/petrine_cross/" + wood + "_head"));
 
             // 使用 forAllStates 方法简化状态配置
             getVariantBuilder(petrineCrossBlock).forAllStates(state -> {
@@ -193,6 +220,32 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
                 CrossSeatPart part = state.getValue(AbstractCrossSeatBlock.PART);
 
                 ModelFile model = (part == CrossSeatPart.MAIN_MIDDLE) ? footMiddleModel : (part == CrossSeatPart.SECONDARY_MIDDLE) ? headModel : (part == CrossSeatPart.MAIN_LEFT) ? footLeftModel : footRightModel;
+                int rotationY = getMainNorthRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(rotationY)
+                        .build();
+            });
+        }
+    }
+
+    private void generatePilloryBlockStates() {
+        for (@NotNull PilloryBlock pilloryBlock : EDGBlocks.getPilloryBlocks()) {
+            // 获取木头名称
+            String wood = WoodTypeHelper.getWoodSimpleName(pilloryBlock.getWoodType());
+            // 获取对应的模型文件
+
+            ModelFile openedHeadModel = models().getExistingFile(EroticDungeon.rl("block/pillory/" + wood + "_head_opened"));
+            ModelFile closedHeadModel = models().getExistingFile(EroticDungeon.rl("block/pillory/" + wood + "_head_closed"));
+            ModelFile footModel = models().getExistingFile(EroticDungeon.rl("block/pillory/" + wood + "_foot"));
+
+            // 使用 forAllStates 方法简化状态配置
+            getVariantBuilder(pilloryBlock).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                SeatPart part = state.getValue(AbstractTwoPartSeatBlock.PART);
+                Boolean isClose = state.getValue(PilloryBlock.CLOSED);
+                ModelFile model = (part == SeatPart.HEAD) ? isClose ? closedHeadModel : openedHeadModel : footModel;
                 int rotationY = getMainNorthRotationY(direction);
 
                 return ConfiguredModel.builder()

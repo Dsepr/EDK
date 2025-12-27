@@ -16,16 +16,23 @@ import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.block.FurnitureShapeType;
+import top.r3944realms.eroticdungeongame.content.block.type.*;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.register.EDGEntities;
 
 @SuppressWarnings("unused")
 public enum SeatType {
-    CUFF_BED(FurnitureShapeType.HORIZONTAL_DOUBLE, "cuff_bed", 0.5d, 0.35d, 0.5d, 0.3d, true),
-    IRON_CAGE(FurnitureShapeType.VERTICAL_DOUBLE, "iron_cage", 0.5d, 0.35d, 0.5d, 0.3d, true),
-    RACK(FurnitureShapeType.HORIZONTAL_TRIPLE, "rack", 0.5d, 0.35d, 0.5d, 0.3d, true),
+    CUFF_BED(FurnitureShapeType.HORIZONTAL_DOUBLE, "cuff_bed", CuffBedBlock.class,  0.5d, 0.35d, 0.5d, 0.3d, true),
+    IRON_CAGE(FurnitureShapeType.VERTICAL_DOUBLE, "iron_cage", IronCageBlock.class, 0.5d, 0.35d, 0.5d, 0.3d, true),
+    RACK(FurnitureShapeType.HORIZONTAL_TRIPLE, "rack", RackBlock.class,0.5d, 0.35d, 0.5d, 0.3d, true),
+    CRUX(FurnitureShapeType.CRUX, "crux", CruxBlock.class,0.5d, 0.35d, 0.5d, 0.3d, true),
+    PETRINE_CROSS(FurnitureShapeType.PETRINE_CROSS, "petrine_cross", PetrineCrossBlock.class,0.5d, 0.35d, 0.5d, 0.3d, true),
+    X_CROSS(FurnitureShapeType.VERTICAL_DOUBLE, "x_cross", XCrossBlock.class,0.5d, 0.35d, 0.5d, 0.3d, true),
+    SPANISH_DONKEY(FurnitureShapeType.NORMAL, "spanish_donkey", SpanishDonkeyBlock.class, 0.5d, 0.35d, 0.5d, 0.3d, true),
+    PILLORY(FurnitureShapeType.VERTICAL_DOUBLE, "pillory", PilloryBlock.class, 0.5d, 0.35d, 0.5d, 0.3d, true),
     ;
-    private final String blockName;
+    private final String name;
+    private final Class<?> blockClass;
     private final double offsetX;
     private final double offsetY;
     private final double offsetZ;
@@ -37,6 +44,10 @@ public enum SeatType {
         REGISTRY.register(CUFF_BED, EDGEntities.SEAT);
         REGISTRY.register(IRON_CAGE, EDGEntities.SEAT);
         REGISTRY.register(RACK, EDGEntities.SEAT);
+        REGISTRY.register(SPANISH_DONKEY, EDGEntities.SEAT);
+        REGISTRY.register(CRUX, EDGEntities.SEAT);
+        REGISTRY.register(PETRINE_CROSS, EDGEntities.SEAT);
+        REGISTRY.register(X_CROSS, EDGEntities.SEAT);
     }
     public FurnitureShapeType getFurnitureShapeType() {
         return furnitureShapeType;
@@ -62,9 +73,13 @@ public enum SeatType {
         return offsetX + partialTick;
     }
 
+    public Class<?> getBlockClass() {
+        return blockClass;
+    }
+
     @Contract(pure = true)
-    public @NotNull String getBlockName() {
-        return blockName + "_seat";
+    public @NotNull String getName() {
+        return name + "_seat";
     }
 
     /**
@@ -78,9 +93,9 @@ public enum SeatType {
     private final boolean isOppositeDirection;
     private final FurnitureShapeType furnitureShapeType;
 
-    SeatType(FurnitureShapeType furnitureType, String blockName, double offsetX, double offsetY, double offsetZ, double generalOffset, boolean isOppositeDirection) {
-
-        this.blockName = blockName;
+    SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, double generalOffset, boolean isOppositeDirection) {
+        this.name = name;
+        this.blockClass = blockClass;
         this.offsetX = offsetX;
         this.offsetY = offsetY;
         this.offsetZ = offsetZ;

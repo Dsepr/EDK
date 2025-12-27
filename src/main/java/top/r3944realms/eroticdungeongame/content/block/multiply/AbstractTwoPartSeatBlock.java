@@ -123,12 +123,17 @@ public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock impleme
     }
 
     @Override
-    public final @NotNull InteractionResult use(@NotNull BlockState blockState, @NotNull Level level,
+    public @NotNull InteractionResult use(@NotNull BlockState blockState, @NotNull Level level,
                                           @NotNull BlockPos blockPos, @NotNull Player player,
                                           @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         // 获取主部件位置进行交互
         BlockPos primaryPos = getInteractionPrimaryPos(blockState, blockPos);
         return useOnPrimaryPart(blockState, level, primaryPos, player, hand, hitResult);
+    }
+
+    @Override
+    public InteractionResult useOnPrimaryPart(@NotNull BlockState useBlockState, @NotNull Level level, @NotNull BlockPos primaryBlockPos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        return handleSeatInteraction(useBlockState, level, primaryBlockPos, player, hand, hitResult);
     }
 
     @Override

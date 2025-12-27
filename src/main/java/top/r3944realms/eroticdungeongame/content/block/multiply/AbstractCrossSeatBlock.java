@@ -170,6 +170,10 @@ public abstract class AbstractCrossSeatBlock extends AbstractSeatBlock implement
         }
         super.onRemove(blockState, level, blockPos, newState, moved);
     }
+    @Override
+    public InteractionResult useOnPrimaryPart(@NotNull BlockState useBlockState, @NotNull Level level, @NotNull BlockPos primaryBlockPos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        return handleSeatInteraction(useBlockState, level, primaryBlockPos, player, hand, hitResult);
+    }
 
     @Nullable
     @Override

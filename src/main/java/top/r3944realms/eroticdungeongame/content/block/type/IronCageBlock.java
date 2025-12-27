@@ -80,13 +80,13 @@ public class IronCageBlock extends VerticalDoubleSeatBlock {
     }
 
     @Override
-    public @NotNull InteractionResult useOnPrimaryPart(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+    public @NotNull InteractionResult useOnPrimaryPart(@NotNull BlockState useBlockState, @NotNull Level level, @NotNull BlockPos primaryBlockPos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         if(hand == InteractionHand.OFF_HAND) return InteractionResult.SUCCESS;
-        BlockEntity blockEntity = getBlockEntity(blockState, level, blockPos);
-        if (blockEntity instanceof IronCageBlockEntity ironCageBlockEntity) {
+        BlockEntity blockEntity = getBlockEntity(useBlockState, level, primaryBlockPos);
+        if (player.isShiftKeyDown() && blockEntity instanceof IronCageBlockEntity ironCageBlockEntity) {
             ironCageBlockEntity.toggleLock();
         }
-        return InteractionResult.SUCCESS;
+        return super.useOnPrimaryPart(useBlockState, level, primaryBlockPos, player, hand, hitResult);
     }
 
     @SuppressWarnings("deprecation")

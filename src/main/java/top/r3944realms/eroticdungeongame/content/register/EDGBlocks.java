@@ -37,6 +37,8 @@ public class EDGBlocks {
     public static final Map<WoodType, RegistryObject<Block>> X_CROSS_BLOCKS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Block>> PETRINE_CROSS_BLOCKS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Block>> CRUX_BLOCKS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Block>> SPANISH_DONKEY_BLOCKS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Block>> PILLORY_BLOCKS = new HashMap<>();
 
     public static final RegistryObject<Block> WHITE_CUFF_BED = registerCuffBed(ColorContent.WHITE);
     public static final RegistryObject<Block> ORANGE_CUFF_BED = registerCuffBed(ColorContent.ORANGE);
@@ -103,11 +105,78 @@ public class EDGBlocks {
     public static final RegistryObject<Block> MANGROVE_CRUX =  registerCrux(WoodType.MANGROVE);
     public static final RegistryObject<Block> BAMBOO_CRUX =  registerCrux(WoodType.BAMBOO);
 
+
     public static final RegistryObject<Block> IRON_CAGE = BlockRegistryBuilder
             .create()
             .withName("iron_cage")
             .registerBlock(BLOCKS, IronCageBlock::new)
             .build();
+
+    public static final RegistryObject<Block> OAK_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.OAK);
+    public static final RegistryObject<Block> SPRUCE_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.SPRUCE);
+    public static final RegistryObject<Block> BIRCH_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.BIRCH);
+    public static final RegistryObject<Block> ACACIA_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.ACACIA);
+    public static final RegistryObject<Block> CHERRY_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.CHERRY);
+    public static final RegistryObject<Block> JUNGLE_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.JUNGLE);
+    public static final RegistryObject<Block> DARK_OAK_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.DARK_OAK);
+    public static final RegistryObject<Block> CRIMSON_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.CRIMSON);
+    public static final RegistryObject<Block> WARPED_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.WARPED);
+    public static final RegistryObject<Block> MANGROVE_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.MANGROVE);
+    public static final RegistryObject<Block> BAMBOO_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.BAMBOO);
+
+
+    public static final RegistryObject<Block> OAK_PILLORY =  registerPillory(WoodType.OAK);
+    public static final RegistryObject<Block> SPRUCE_PILLORY =  registerPillory(WoodType.SPRUCE);
+    public static final RegistryObject<Block> BIRCH_PILLORY =  registerPillory(WoodType.BIRCH);
+    public static final RegistryObject<Block> ACACIA_PILLORY =  registerPillory(WoodType.ACACIA);
+    public static final RegistryObject<Block> CHERRY_PILLORY =  registerPillory(WoodType.CHERRY);
+    public static final RegistryObject<Block> JUNGLE_PILLORY =  registerPillory(WoodType.JUNGLE);
+    public static final RegistryObject<Block> DARK_OAK_PILLORY =  registerPillory(WoodType.DARK_OAK);
+    public static final RegistryObject<Block> CRIMSON_PILLORY =  registerPillory(WoodType.CRIMSON);
+    public static final RegistryObject<Block> WARPED_PILLORY =  registerPillory(WoodType.WARPED);
+    public static final RegistryObject<Block> MANGROVE_PILLORY =  registerPillory(WoodType.MANGROVE);
+    public static final RegistryObject<Block> BAMBOO_PILLORY =  registerPillory(WoodType.BAMBOO);
+
+    private static RegistryObject<Block> registerPillory(@NotNull WoodType woodType) {
+        String name = woodType.name() + "_pillory";
+        RegistryObject<Block> block = BlockRegistryBuilder
+                .create()
+                .withName(name)
+                .registerBlock(BLOCKS, () -> new PilloryBlock(woodType))
+                .build();
+        PILLORY_BLOCKS.put(woodType, block);
+        SEAT_BLOCKS.add(block);
+        return block;
+    }
+
+    public static @NotNull PilloryBlock getPilloryBlock(WoodType content) {
+        return (PilloryBlock) PILLORY_BLOCKS.get(content).get();
+    }
+
+    public static @NotNull PilloryBlock @NotNull [] getPilloryBlocks() {
+        return PILLORY_BLOCKS.values().stream().map(RegistryObject::get).map(PilloryBlock.class::cast).toArray(PilloryBlock[]::new);
+    }
+
+    private static RegistryObject<Block> registerSpanishDonkey(@NotNull WoodType woodType) {
+        String name = woodType.name() + "_spanish_donkey";
+        RegistryObject<Block> block = BlockRegistryBuilder
+                .create()
+                .withName(name)
+                .registerBlock(BLOCKS, () -> new SpanishDonkeyBlock(woodType))
+                .build();
+        SPANISH_DONKEY_BLOCKS.put(woodType, block);
+        SEAT_BLOCKS.add(block);
+        return block;
+    }
+
+    public static @NotNull SpanishDonkeyBlock getSpanishDonkeyBlock(WoodType content) {
+        return (SpanishDonkeyBlock) SPANISH_DONKEY_BLOCKS.get(content).get();
+    }
+
+    public static @NotNull SpanishDonkeyBlock @NotNull [] getSpanishDonkeyBlocks() {
+        return SPANISH_DONKEY_BLOCKS.values().stream().map(RegistryObject::get).map(SpanishDonkeyBlock.class::cast).toArray(SpanishDonkeyBlock[]::new);
+    }
+
 
     public static @NotNull CuffBedBlock getCuffedBlock(ColorContent content) {
         return (CuffBedBlock) CUFF_BED_BLOCKS.get(content).get();
@@ -176,6 +245,7 @@ public class EDGBlocks {
         SEAT_BLOCKS.add(block);
         return block;
     }
+
     public static @NotNull XCrossBlock @NotNull [] getXCrossBlocks() {
         return X_CROSS_BLOCKS.values().stream().map(RegistryObject::get).map(XCrossBlock.class::cast).toArray(XCrossBlock[]::new);
     }
@@ -187,7 +257,6 @@ public class EDGBlocks {
     public static @NotNull PetrineCrossBlock @NotNull [] getPetrineCrossBlocks() {
         return PETRINE_CROSS_BLOCKS.values().stream().map(RegistryObject::get).map(PetrineCrossBlock.class::cast).toArray(PetrineCrossBlock[]::new);
     }
-
 
     public static @NotNull PetrineCrossBlock getPetrineCrossBlock(WoodType content) {
         return (PetrineCrossBlock) PETRINE_CROSS_BLOCKS.get(content).get();

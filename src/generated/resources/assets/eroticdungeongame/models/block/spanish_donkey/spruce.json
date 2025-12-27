@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/spanish_donkey",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "minecraft:block/spruce_planks"
+  }
+}

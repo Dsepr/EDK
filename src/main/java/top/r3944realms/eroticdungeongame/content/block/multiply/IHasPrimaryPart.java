@@ -34,8 +34,8 @@ public interface IHasPrimaryPart<T extends Enum<T> & StringRepresentable> {
     default BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return null;
     }
-    default InteractionResult useOnPrimaryPart(@NotNull BlockState blockState, @NotNull Level level,
-                                               @NotNull BlockPos blockPos, @NotNull Player player,
+    default InteractionResult useOnPrimaryPart(@NotNull BlockState useBlockState, @NotNull Level level,
+                                               @NotNull BlockPos primaryBlockPos, @NotNull Player player,
                                                @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         return InteractionResult.SUCCESS;
     }

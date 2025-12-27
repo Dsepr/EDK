@@ -83,13 +83,14 @@ public interface ISeatBlock extends EntityBlock {
         BaseSeatBlockEntity deviceEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
         if (deviceEntity != null) {
             if (blockState.getValue(OCCUPIED)) {
-                // 设备已被占用 - 释放玩家
+                // 设备已被占用
                 if (isRestraintDevice()) {
                     Player boundPlayer = level.getPlayerByUUID(deviceEntity.getBoundPlayerUUID());
                     if (boundPlayer != null) {
                         flipSeatDirection(level, blockPos, blockState);
                         return InteractionResult.SUCCESS;
                     }
+
                 }
             } else {
                 // 设备空闲 - 绑定玩家

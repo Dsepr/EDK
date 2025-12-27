@@ -57,6 +57,14 @@ public class WoodTypeHelper {
         return EroticDungeon.mrl("block/" + getWoodPlankName(woodType));
     }
 
+    public static @NotNull ResourceLocation getDirectlyStrippedWoodRL(@NotNull WoodType woodType) {
+        return EroticDungeon.mrl("textures/block/" + getStrippedWoodName(woodType) + ".png");
+    }
+
+    public static @NotNull ResourceLocation getDirectlyWoodPlankRL(@NotNull WoodType woodType) {
+        return EroticDungeon.mrl("textures/block/" + getWoodPlankName(woodType) + ".png");
+    }
+
     public static @NotNull String getWoodSimpleName(@NotNull WoodType woodType) {
         return woodType.name();
     }

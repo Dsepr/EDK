@@ -15,6 +15,9 @@ package top.r3944realms.eroticdungeongame.content.block.blockentity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -37,7 +40,7 @@ import java.util.UUID;
  */
 @SuppressWarnings("unused")
 public abstract class BaseSeatBlockEntity extends BlockEntity {
-    private int seatEntityId;
+    private UUID seatEntityUUID;
     private UUID boundPlayerUUID;
     private String lock = "3944Realms";
     public String getLock() {
@@ -61,12 +64,12 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         setChanged();
     }
 
-    public int getSeatEntityId() {
-        return this.seatEntityId;
+    public UUID getSeatEntityUUID() {
+        return this.seatEntityUUID;
     }
 
-    public void setSeatEntityId(int entityId) {
-        this.seatEntityId = entityId;
+    public void setSeatEntityId(UUID entityId) {
+        this.seatEntityUUID = entityId;
         setChanged();
     }
 
@@ -99,7 +102,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         seatEntity.setLinkedBlockPos(blockPos);
 
         // 更新方块实体数据
-        setSeatEntityId(seatEntity.getId());
+        setSeatEntityId(seatEntity.getUUID());
         setBoundPlayerUUID(player.getUUID());
 
         // 更新方块状态
@@ -120,7 +123,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         float yaw = calculateSeatYaw(isFlipped ? direction : direction.getOpposite());
 
         // 更新实体朝向
-        FurnitureHelper.getEntityById(level, getSeatEntityId())
+        FurnitureHelper.getEntityByUUID(level, getSeatEntityUUID())
                 .filter(e -> e instanceof SeatEntity)
                 .ifPresent(seat -> seat.setYRot(yaw));
 
@@ -137,7 +140,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         updateBlockState(level, blockPos, blockState, AbstractSeatBlock.FLIPPED, false);
 
         // 清理数据
-        this.seatEntityId = 0;
+        this.seatEntityUUID = null;
         this.boundPlayerUUID = null;
         setChanged();
     }
@@ -192,8 +195,8 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         boolean hasBoundPlayer = this.boundPlayerUUID != null;
         NBTWriter.of(compoundTag)
                         .string("Lock", lock)
-                        .intValueIf("SeatEntityID", this.seatEntityId, hasBoundPlayer)
-                        .uuidValueIf("PlayerUUID", this.boundPlayerUUID, hasBoundPlayer);
+                        .uuidValueIf("SeatEntityUUID",() -> this.seatEntityUUID, hasBoundPlayer)
+                        .uuidValueIf("PlayerUUID", () -> this.boundPlayerUUID, hasBoundPlayer);
     }
 
     @Override
@@ -201,10 +204,17 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         super.load(compoundTag);
         NBTReader.of(compoundTag)
                 .string("Lock",this::setLock)
-                .intValue("SeatEntityID", this::setSeatEntityId)
+                .uuid("SeatEntityUUID", this::setSeatEntityId)
                 .uuid("PlayerUUID", this::setBoundPlayerUUID);
     }
 
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 
-
+    @Override
+    public @NotNull CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
+    }
 }

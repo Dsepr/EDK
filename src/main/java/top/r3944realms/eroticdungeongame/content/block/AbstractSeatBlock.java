@@ -97,6 +97,7 @@ public abstract class AbstractSeatBlock extends Block implements ISeatBlock, Sim
         return super.getShape(blockState, blockGetter, blockPos, collisionContext);
     }
 
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, BlockState> builder) {
         builder.add(FACING, OCCUPIED, FLIPPED, WATERLOGGED);

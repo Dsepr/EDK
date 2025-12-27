@@ -79,8 +79,8 @@ public class PetrineCrossBlock extends AbstractCrossSeatBlock {
             }
             case SECONDARY_MIDDLE -> {
                 positions[0] = currentPos.below();                                   // 下边
-                positions[1] = positions[0].relative(facing.getClockWise());  // 左边
-                positions[2] = positions[0].relative(facing.getCounterClockWise());         // 右边
+                positions[1] = positions[0].relative(facing.getClockWise());         // 左边
+                positions[2] = positions[0].relative(facing.getCounterClockWise());  // 右边
             }
         }
 

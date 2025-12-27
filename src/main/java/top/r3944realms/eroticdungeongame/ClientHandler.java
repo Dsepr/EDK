@@ -12,12 +12,28 @@
 
 package top.r3944realms.eroticdungeongame;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.client.renderer.block.IronCageBlockRenderer;
+import top.r3944realms.eroticdungeongame.client.renderer.block.SpanishDonkeyBlockRenderer;
+import top.r3944realms.eroticdungeongame.client.renderer.entity.EmptySeatRenderer;
+import top.r3944realms.eroticdungeongame.content.block.blockentity.SpanishDonkeyBlockEntity;
+import top.r3944realms.eroticdungeongame.content.block.type.SpanishDonkeyBlock;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
+import top.r3944realms.eroticdungeongame.content.register.EDGEntities;
+import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class ClientHandler {
     public static class Game extends ClientHandler {
@@ -29,9 +45,41 @@ public class ClientHandler {
         public static void onFMLClientSetUp (FMLClientSetupEvent event) {
 //            event.enqueueWork(AnimationLayers::initialize);
         }
+        private static final Map<WoodType, SpanishDonkeyBlockRenderer> SPANISH_DONKEY_RENDERERS = new HashMap<>();
         @SubscribeEvent
         public static void onRegisterRenderer (EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(EDGBlockEntities.IRON_CAGE_SEAT_BLOCK_ENTITY.get(), context -> new IronCageBlockRenderer());
+            for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
+                SpanishDonkeyBlockRenderer renderer = new SpanishDonkeyBlockRenderer(woodType);
+                SPANISH_DONKEY_RENDERERS.put(woodType, renderer);
+            }
+            event.registerBlockEntityRenderer(
+                    EDGBlockEntities.SPANISH_DONKEY_BLOCK_ENTITY.get(),
+                    new BlockEntityRendererProvider<>() {
+                        @Override
+                        public @NotNull BlockEntityRenderer<SpanishDonkeyBlockEntity> create(@NotNull Context context) {
+                            return new BlockEntityRenderer<>() {
+                                private final Map<WoodType, SpanishDonkeyBlockRenderer> renderers = SPANISH_DONKEY_RENDERERS;
+
+                                @Override
+                                public void render(@NotNull SpanishDonkeyBlockEntity blockEntity, float partialTick, @NotNull PoseStack poseStack, @NotNull MultiBufferSource multiBufferSource, int packedLight, int packedOverlay) {
+                                    BlockState state = blockEntity.getBlockState();
+                                    // 从方块状态获取WoodType
+                                    WoodType woodType;
+                                    if (state.getBlock() instanceof SpanishDonkeyBlock spanishDonkeyBlock) {
+                                        woodType = spanishDonkeyBlock.getWoodType();
+                                    } else throw new RuntimeException("Unknown blockType: " + state.getBlock().getClass());
+                                    SpanishDonkeyBlockRenderer renderer = renderers.get(woodType);
+                                    if (renderer != null) {
+                                        renderer.render(blockEntity, partialTick, poseStack, multiBufferSource, packedLight, packedOverlay);
+                                    }
+                                }
+                            };
+
+                        }
+                    }
+            );
+            event.registerEntityRenderer(EDGEntities.SEAT.get(), EmptySeatRenderer::new);
         }
     }
 }

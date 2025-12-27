@@ -57,21 +57,21 @@ public enum FurnitureShapeType {
 
             // 总是添加主部件位置（FOOT）
             positions.add(pBlockPos);
-
+            currentBlock = level.getBlockState(pBlockPos.relative(facing)).getBlock();
             // 检查中间部件位置（MIDDLE）
             BlockPos middlePos = pBlockPos.relative(facing);
             BlockState middleState = level.getBlockState(middlePos);
 
             if (middleState.getBlock() == currentBlock) {
                 positions.add(middlePos);
+            }
 
-                // 检查顶部部件位置（HEAD）
-                BlockPos headPos = pBlockPos.relative(facing, 2);
-                BlockState headState = level.getBlockState(headPos);
+            // 检查顶部部件位置（HEAD）
+            BlockPos headPos = pBlockPos.relative(facing, 2);
+            BlockState headState = level.getBlockState(headPos);
 
-                if (headState.getBlock() == currentBlock) {
-                    positions.add(headPos);
-                }
+            if (headState.getBlock() == currentBlock) {
+                positions.add(headPos);
             }
 
             return positions.toArray(new BlockPos[0]);
@@ -111,19 +111,90 @@ public enum FurnitureShapeType {
 
             if (middleState.getBlock() == currentBlock) {
                 positions.add(middlePos);
+            }
 
-                // 检查顶部部件位置（HEAD）
-                BlockPos headPos = pBlockPos.above(2);
-                BlockState headState = level.getBlockState(headPos);
+            // 检查顶部部件位置（HEAD）
+            BlockPos headPos = pBlockPos.above(2);
+            BlockState headState = level.getBlockState(headPos);
 
-                if (headState.getBlock() == currentBlock) {
-                    positions.add(headPos);
-                }
+            if (headState.getBlock() == currentBlock) {
+                positions.add(headPos);
             }
 
             return positions.toArray(new BlockPos[0]);
         }
-    };
+    },
+    CRUX {
+        @Override
+        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
+            List<BlockPos> positions = new ArrayList<>();
+            Block currentBlock = pBlockState.getBlock();
+            Direction facing = pBlockState.getValue(AbstractSeatBlock.FACING);
+
+            // 总是添加主部件位置
+            positions.add(pBlockPos);
+
+            BlockPos above = pBlockPos.above(); // 上面
+            BlockState aboveBS = level.getBlockState(above);
+            
+            if (aboveBS.getBlock() == currentBlock) {
+                positions.add(above);
+            }
+
+            BlockPos right = above.relative(facing.getClockWise()); // 右边
+            BlockState rightBS = level.getBlockState(right);
+            positions.add(right);         
+            
+            if (rightBS.getBlock() == currentBlock) { 
+                positions.add(above);
+            }
+            
+            BlockPos left = above.relative(facing.getCounterClockWise()); // 左边
+            BlockState leftBS = level.getBlockState(left);
+            positions.add(left);  
+            
+            if (leftBS.getBlock() == currentBlock) { 
+                positions.add(above);
+            }
+            return positions.toArray(new BlockPos[0]);
+        }
+    },
+    PETRINE_CROSS {
+        @Override
+        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
+            List<BlockPos> positions = new ArrayList<>();
+            Block currentBlock = pBlockState.getBlock();
+            Direction facing = pBlockState.getValue(AbstractSeatBlock.FACING);
+
+            // 总是添加主部件位置
+            positions.add(pBlockPos);
+
+            BlockPos above = pBlockPos.above(); // 上面
+            BlockState aboveBS = level.getBlockState(above);
+
+            if (aboveBS.getBlock() == currentBlock) {
+                positions.add(above);
+            }
+
+            BlockPos right = pBlockPos.relative(facing.getClockWise()); // 右边
+            BlockState rightBS = level.getBlockState(right);
+            positions.add(right);
+
+            if (rightBS.getBlock() == currentBlock) {
+                positions.add(above);
+            }
+
+            BlockPos left = pBlockPos.relative(facing.getCounterClockWise()); // 左边
+            BlockState leftBS = level.getBlockState(left);
+            positions.add(left);
+
+            if (leftBS.getBlock() == currentBlock) {
+                positions.add(above);
+            }
+            return positions.toArray(new BlockPos[0]);
+        }
+    }
+    ;
 
     /**
      * 获取从主部件开始的所有相连部件位置
@@ -141,16 +212,17 @@ public enum FurnitureShapeType {
      * 获取理论上的所有位置（不考虑实际是否存在对应方块）
      */
     public BlockPos[] getTheoreticalPositions(BlockState pBlockState, BlockPos pBlockPos) {
+        final Direction direction = pBlockState.getValue(AbstractSeatBlock.FACING);
         return switch (this) {
             case NORMAL -> new BlockPos[]{pBlockPos};
             case HORIZONTAL_DOUBLE -> new BlockPos[]{
                     pBlockPos,
-                    pBlockPos.relative(pBlockState.getValue(AbstractSeatBlock.FACING))
+                    pBlockPos.relative(direction)
             };
             case HORIZONTAL_TRIPLE -> new BlockPos[]{
                     pBlockPos,
-                    pBlockPos.relative(pBlockState.getValue(AbstractSeatBlock.FACING)),
-                    pBlockPos.relative(pBlockState.getValue(AbstractSeatBlock.FACING), 2)
+                    pBlockPos.relative(direction),
+                    pBlockPos.relative(direction, 2)
             };
             case VERTICAL_DOUBLE -> new BlockPos[]{
                     pBlockPos,
@@ -160,6 +232,21 @@ public enum FurnitureShapeType {
                     pBlockPos,
                     pBlockPos.above(),
                     pBlockPos.above(2)
+            };
+            case CRUX -> {
+                BlockPos above = pBlockPos.above();
+                yield new BlockPos[]{
+                        pBlockPos,
+                        above,
+                        above.relative(direction.getClockWise()),
+                        above.relative(direction.getCounterClockWise())
+                };
+            }
+            case PETRINE_CROSS -> new BlockPos[] {
+                    pBlockPos,
+                    pBlockPos.above(),
+                    pBlockPos.relative(direction.getClockWise()),
+                    pBlockPos.relative(direction.getCounterClockWise())
             };
         };
     }

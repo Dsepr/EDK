@@ -14,8 +14,6 @@ package top.r3944realms.eroticdungeongame.content.block.type;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
@@ -24,7 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalDoubleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
@@ -52,7 +49,7 @@ public class XCrossBlock extends VerticalDoubleSeatBlock {
     @Override
     public void setupShape() {
         VoxelShape voxelShape = ShapeUtil.builder()
-                .addPixelBox(0, 0, 14.45, 16, 16, 16)
+                .addPixelBox(-2, 0, 14, 18, 16, 16)
                 .build();
         Map<Direction, VoxelShape> uniformDirectionMap = ShapeUtil.createUniformDirectionMap(voxelShape);
         EnumMap<SeatPart, Map<Direction, VoxelShape>> shapes = new EnumMap<>(SeatPart.class);

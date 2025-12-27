@@ -33,9 +33,9 @@ public class EDGDataGenEvent {
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         PackOutput packOutput = gen.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
-        gen.addProvider(true, new EDGItemModelProvider(packOutput, existingFileHelper));
         gen.addProvider(true, new EDGBlockModelProvider(packOutput, existingFileHelper));
         gen.addProvider(true, new EDGBlockStatesProvider(packOutput, existingFileHelper));
+        gen.addProvider(true, new EDGItemModelProvider(packOutput, existingFileHelper));
         gen.addProvider(true, new EDGBlockTagsProvider(packOutput, lookupProvider, existingFileHelper));
         gen.addProvider(true, new EDGSoundDefinitionsProvider(packOutput,existingFileHelper));
         gen.addProvider(true, new SimpleLootTableProvider(packOutput,

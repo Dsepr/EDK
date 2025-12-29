@@ -16,6 +16,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -25,8 +26,8 @@ public class EDGCreativeTabs {
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, EroticDungeon.MOD_ID);
 
     private static final RegistryObject<CreativeModeTab> MAIN = CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
-            .title(Component.literal("<Placeholder>"))
-            .icon(() -> Blocks.BARRIER.asItem().getDefaultInstance())
+            .title(Component.translatable(EroticDungeon.MOD_ID + ".name"))
+            .icon(() -> EDGItems.OAK_SPANISH_DONKEY.get().getDefaultInstance())
             .displayItems((itemDisplayParameters, output) -> {
                 EDGItems.CUFF_BED_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.RACK_ITEMS.values().forEach(i -> output.accept(i.get()));
@@ -35,7 +36,10 @@ public class EDGCreativeTabs {
                 EDGItems.PETRINE_CROSS_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.SPANISH_DONKEY_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.PILLORY_ITEMS.values().forEach(i -> output.accept(i.get()));
+                EDGItems.WALL_RACK_ITEMS.values().forEach(i -> output.accept(i.get()));
                 output.accept(EDGItems.IRON_CAGE_ITEM.get());
+                EDGItems.CUFF_POLE_ITEMS.values().forEach(i -> output.accept(i.get()));
+                EDGItems.PRONE_BENCH_ITEMS.values().forEach(i -> output.accept(i.get()));
             })
             .build()
     );

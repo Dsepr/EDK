@@ -50,9 +50,9 @@ public abstract class AbstractCrossSeatBlock extends AbstractSeatBlock implement
                         getStateDefinition().any()
                                 .setValue(PART, getPrimaryPart())
                                 .setValue(FACING, Direction.NORTH)
-                                .setValue(OCCUPIED, false)
-                                .setValue(FLIPPED, false)
-                                .setValue(WATERLOGGED, false)
+                                .setValue(OCCUPIED, Boolean.FALSE)
+                                .setValue(FLIPPED, Boolean.FALSE)
+                                .setValue(WATERLOGGED, Boolean.FALSE)
                 )
         );
     }

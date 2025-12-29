@@ -22,9 +22,14 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
+import top.r3944realms.eroticdungeongame.content.device.SeatType;
+import top.r3944realms.eroticdungeongame.content.register.EDGEntities;
+import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 
 /**
  * 座椅实体 - 用于处理玩家坐在束缚设备上的逻辑
@@ -36,17 +41,30 @@ public class SeatEntity extends Entity {
 
     public SeatEntity(EntityType<? extends SeatEntity> entityType, Level level) {
         super(entityType, level);
+        this.noPhysics = true;
         this.isRemoving = false;
+    }
+    public SeatEntity(Level level) {
+        super(EDGEntities.SEAT.get(), level);
+        this.noPhysics = true;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if(!this.level().isClientSide) {
+            if(this.getPassengers().isEmpty() || this.level().isEmptyBlock(this.blockPosition())) {
+                this.remove(RemovalReason.DISCARDED);
+                this.level().updateNeighbourForOutputSignal(blockPosition(), this.level().getBlockState(blockPosition()).getBlock());
+            }
+        }
     }
 
     @Override
     public void positionRider(@NotNull Entity passenger, @NotNull MoveFunction callback) {
         // 客户端不需要处理
-        if (this.level().isClientSide()) {
-            return;
-        }
-
-        updateLinkedBlock();
+       super.positionRider(passenger, callback);
+       updateLinkedBlock();
     }
 
     @Override
@@ -96,6 +114,11 @@ public class SeatEntity extends Entity {
     }
 
     @Override
+    protected boolean canRide(@NotNull Entity vehicle) {
+        return true;
+    }
+
+    @Override
     public boolean shouldRiderSit() {
         return false;
     }
@@ -118,27 +141,7 @@ public class SeatEntity extends Entity {
     @Override
     @NotNull
     public Vec3 getDismountLocationForPassenger(@NotNull LivingEntity passenger) {
-        BlockPos blockPos = getLinkedBlockPos().above();
-
-        // 在周围寻找合适的下坐椅子位置
-        for (int x = -1; x <= 1; x++) {
-            for (int z = -1; z <= 1; z++) {
-                if (x != 0 || z != 0) {
-                    BlockPos checkPos = blockPos.offset(x, 0, z);
-                    if (this.level().isEmptyBlock(checkPos) &&
-                            this.level().isEmptyBlock(checkPos.above())) {
-                        return new Vec3(
-                                checkPos.getX() + 0.5d,
-                                checkPos.getY(),
-                                checkPos.getZ() + 0.5d
-                        );
-                    }
-                }
-            }
-        }
-
-        // 如果没有找到合适位置，返回当前位置
-        return position();
+        return super.getDismountLocationForPassenger(passenger);
     }
 
     @Override
@@ -193,15 +196,14 @@ public class SeatEntity extends Entity {
         this.isRemoving = removing;
     }
 
-    /**
-     * 安全地移除座椅实体
-     */
-    public void safeRemove() {
-        if (!this.level().isClientSide()) {
-            // 先释放所有乘客
-            getPassengers().forEach(this::removePassenger);
-            // 然后移除实体
-            discard();
+    @Override
+    public void remove(@NotNull RemovalReason reason) {
+        super.remove(reason);
+        if(!level().isClientSide) {
+            BlockPos linkedBlockPos1 = getLinkedBlockPos();
+            BlockState blockState = level().getBlockState(linkedBlockPos1);
+            SeatType seatType = FurnitureHelper.getSeatType(blockState.getBlock());
+            FurnitureHelper.setBlockStates(level(), ISeatBlock.OCCUPIED, Boolean.FALSE, seatType.getFurnitureShapeType().getAllPositions(level(), blockState, linkedBlockPos1));
         }
     }
 }

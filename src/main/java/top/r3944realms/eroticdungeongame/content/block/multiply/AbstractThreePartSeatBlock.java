@@ -51,9 +51,9 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
                         getStateDefinition().any()
                         .setValue(PART, getPrimaryPart())
                         .setValue(FACING, Direction.NORTH)
-                        .setValue(OCCUPIED, false)
-                        .setValue(FLIPPED, false)
-                        .setValue(WATERLOGGED, false)
+                        .setValue(OCCUPIED, Boolean.FALSE)
+                        .setValue(FLIPPED, Boolean.FALSE)
+                        .setValue(WATERLOGGED, Boolean.FALSE)
                 )
         );
     }
@@ -146,6 +146,7 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
     @SuppressWarnings("deprecation")
     @Override
     public boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
+        Direction facing = state.getValue(FACING);
         // 检查所有其他部件位置是否可以放置
         BlockPos[] otherPositions = getOtherPartPositions(pos, state);
 
@@ -155,7 +156,7 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
             }
         }
 
-        return super.canSurvive(state, level, pos);
+        return true;
     }
     @Override
     public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state,

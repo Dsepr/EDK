@@ -43,7 +43,15 @@ public class EDGBlockLootTables extends BlockLootTables {
         for (PilloryBlock pilloryBlock : EDGBlocks.getPilloryBlocks()) {
             dropSelf(pilloryBlock);
         }
-
+        for (WallRackBlock wallRackBlock : EDGBlocks.getWallRackBlocks()) {
+            dropSelf(wallRackBlock);
+        }
+        for (ProneBenchBlock proneBenchBlock : EDGBlocks.getProneBenchBlocks()) {
+            dropSelf(proneBenchBlock);
+        }
+        for (CuffPoleBlock cuffPoleBlock : EDGBlocks.getCuffPoleBlocks()) {
+            dropSelf(cuffPoleBlock);
+        }
     }
 
     @Override

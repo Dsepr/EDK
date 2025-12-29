@@ -62,6 +62,9 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
         generateCruxBlockStates();
         generatePetrineCrossBlockStates();
         generatePilloryBlockStates();
+        generateWallRackBlockStates();
+        generateCuffPoleStates();
+        generateProneBenchBlockStatesSimple();
     }
     private void generateIronCageBlockStatesSimple() {
         Block ironCageBlock = EDGBlocks.IRON_CAGE.get();
@@ -83,16 +86,14 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
         });
     }
     private void generateSpanishDonkeyBlockStatesSimple() {
-        Map<WoodType, RegistryObject<Block>> spanishDonkeyBlocks = EDGBlocks.SPANISH_DONKEY_BLOCKS;
+        for (SpanishDonkeyBlock spanishDonkeyBlock : EDGBlocks.getSpanishDonkeyBlocks()) {
 
-        for (Map.Entry<WoodType, RegistryObject<Block>> entry : spanishDonkeyBlocks.entrySet()) {
-            // 创建GeckoLib模型引用
             ModelFile geckoModel = new ModelFile.ExistingModelFile(
-                    EroticDungeon.rl( "block/spanish_donkey/" + entry.getKey().name()),
+                    EroticDungeon.rl( "block/spanish_donkey/" + spanishDonkeyBlock.getWoodType().name()),
                     models().existingFileHelper
             );
 
-            getVariantBuilder(entry.getValue().get()).forAllStates(state -> {
+            getVariantBuilder(spanishDonkeyBlock).forAllStates(state -> {
                 Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
                 int rotationY = getMainWestRotationY(direction);
 
@@ -101,7 +102,7 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
                         .rotationY(rotationY)
                         .build();
             });
-        };
+        }
     }
     private void generateBedBlockStates() {
         for (@NotNull CuffBedBlock cuffBedBlock : EDGBlocks.getCuffedBlocks()) {
@@ -177,6 +178,53 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
             });
         }
     }
+
+    private void generateCuffPoleStates() {
+        for (@NotNull CuffPoleBlock cuffPoleBlock : EDGBlocks.getCuffPoleBlocks()) {
+            // 获取木头名称
+            String wood = WoodTypeHelper.getWoodSimpleName(cuffPoleBlock.getWoodType());
+            // 获取对应的模型文件
+            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/cuff_pole/" + wood + "_head"));;
+            ModelFile footModel = models().getExistingFile(EroticDungeon.rl("block/cuff_pole/" + wood + "_foot"));
+
+            // 使用 forAllStates 方法简化状态配置
+            getVariantBuilder(cuffPoleBlock).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                SeatPart part = state.getValue(XCrossBlock.PART);
+
+                ModelFile model = (part == SeatPart.HEAD) ? headModel : footModel;
+                int rotationY = getMainNorthRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(rotationY)
+                        .build();
+            });
+        }
+    }
+
+
+    private void generateProneBenchBlockStatesSimple() {
+        for (ProneBenchBlock proneBenchBlock : EDGBlocks.getProneBenchBlocks()) {
+
+            ModelFile model = new ModelFile.ExistingModelFile(
+                    EroticDungeon.rl( "block/prone_bench/" + proneBenchBlock.getColor().getName() + "_" + proneBenchBlock.getWoodType().name()),
+                    models().existingFileHelper
+            );
+
+            getVariantBuilder(proneBenchBlock).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                int rotationY = getMainNorthRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(rotationY)
+                        .build();
+            });
+        }
+
+    }
+
 
     private void generateCruxBlockStates() {
         for (@NotNull CruxBlock cruxBlock : EDGBlocks.getCruxBlocks()) {
@@ -255,6 +303,32 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
             });
         }
     }
+
+    private void generateWallRackBlockStates() {
+        for (@NotNull WallRackBlock wallRackBlock : EDGBlocks.getWallRackBlocks()) {
+            // 获取木头名称
+            String wood = WoodTypeHelper.getWoodSimpleName(wallRackBlock.getWoodType());
+            // 获取对应的模型文件
+            ModelFile leftModel = models().getExistingFile(EroticDungeon.rl("block/wall_rack/" + wood + "_left"));
+            ModelFile middleModel = models().getExistingFile(EroticDungeon.rl("block/wall_rack/" + wood + "_middle"));
+            ModelFile rightModel = models().getExistingFile(EroticDungeon.rl("block/wall_rack/" + wood + "_right"));
+
+            // 使用 forAllStates 方法简化状态配置
+            getVariantBuilder(wallRackBlock).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                AdvanceSeatPart part = state.getValue(AbstractThreePartSeatBlock.PART);
+
+                ModelFile model = (part == AdvanceSeatPart.HEAD) ? leftModel : (part == AdvanceSeatPart.FOOT) ? rightModel : middleModel;
+                int rotationY = getMainNorthRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(rotationY)
+                        .build();
+            });
+        }
+    }
+
 
     @Contract(pure = true)
     private int getMainWestRotationY(@NotNull Direction direction) {

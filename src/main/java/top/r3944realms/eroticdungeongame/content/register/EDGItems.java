@@ -24,6 +24,7 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.item.IronCageItem;
 import top.r3944realms.eroticdungeongame.content.item.SpanishDonkeyItem;
 import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
+import top.r3944realms.lib39.util.lang.Pair;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -39,6 +40,10 @@ public class EDGItems {
     public static final Map<WoodType, RegistryObject<Item>> CRUX_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> SPANISH_DONKEY_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> PILLORY_ITEMS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Item>> WALL_RACK_ITEMS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Item>> CUFF_POLE_ITEMS = new HashMap<>();
+    public static final Map<Pair<ColorContent, WoodType>, RegistryObject<Item>> PRONE_BENCH_ITEMS = new HashMap<>();
+    
     // 床物品注册
     public static final RegistryObject<Item> WHITE_CUFF_BED = registerCuffBedItem(ColorContent.WHITE);
     public static final RegistryObject<Item> ORANGE_CUFF_BED = registerCuffBedItem(ColorContent.ORANGE);
@@ -117,7 +122,6 @@ public class EDGItems {
     public static final RegistryObject<Item> MANGROVE_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.MANGROVE);
     public static final RegistryObject<Item> BAMBOO_SPANISH_DONKEY =  registerSpanishDonkeyItem(WoodType.BAMBOO);
 
-
    public static final RegistryObject<Item> OAK_PILLORY =  registerPilloryItem(WoodType.OAK);
    public static final RegistryObject<Item> SPRUCE_PILLORY =  registerPilloryItem(WoodType.SPRUCE);
    public static final RegistryObject<Item> BIRCH_PILLORY =  registerPilloryItem(WoodType.BIRCH);
@@ -129,6 +133,223 @@ public class EDGItems {
    public static final RegistryObject<Item> WARPED_PILLORY =  registerPilloryItem(WoodType.WARPED);
    public static final RegistryObject<Item> MANGROVE_PILLORY =  registerPilloryItem(WoodType.MANGROVE);
    public static final RegistryObject<Item> BAMBOO_PILLORY =  registerPilloryItem(WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> OAK_WALL_RACK =  registerWallRackItem(WoodType.OAK);
+    public static final RegistryObject<Item> SPRUCE_WALL_RACK =  registerWallRackItem(WoodType.SPRUCE);
+    public static final RegistryObject<Item> BIRCH_WALL_RACK =  registerWallRackItem(WoodType.BIRCH);
+    public static final RegistryObject<Item> ACACIA_WALL_RACK =  registerWallRackItem(WoodType.ACACIA);
+    public static final RegistryObject<Item> CHERRY_WALL_RACK =  registerWallRackItem(WoodType.CHERRY);
+    public static final RegistryObject<Item> JUNGLE_WALL_RACK =  registerWallRackItem(WoodType.JUNGLE);
+    public static final RegistryObject<Item> DARK_OAK_WALL_RACK =  registerWallRackItem(WoodType.DARK_OAK);
+    public static final RegistryObject<Item> CRIMSON_WALL_RACK =  registerWallRackItem(WoodType.CRIMSON);
+    public static final RegistryObject<Item> WARPED_WALL_RACK =  registerWallRackItem(WoodType.WARPED);
+    public static final RegistryObject<Item> MANGROVE_WALL_RACK =  registerWallRackItem(WoodType.MANGROVE);
+    public static final RegistryObject<Item> BAMBOO_WALL_RACK =  registerWallRackItem(WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> OAK_CUFF_POLE =  registerCuffPoleItem(WoodType.OAK);
+    public static final RegistryObject<Item> SPRUCE_CUFF_POLE =  registerCuffPoleItem(WoodType.SPRUCE);
+    public static final RegistryObject<Item> BIRCH_CUFF_POLE =  registerCuffPoleItem(WoodType.BIRCH);
+    public static final RegistryObject<Item> ACACIA_CUFF_POLE =  registerCuffPoleItem(WoodType.ACACIA);
+    public static final RegistryObject<Item> CHERRY_CUFF_POLE =  registerCuffPoleItem(WoodType.CHERRY);
+    public static final RegistryObject<Item> JUNGLE_CUFF_POLE =  registerCuffPoleItem(WoodType.JUNGLE);
+    public static final RegistryObject<Item> DARK_OAK_CUFF_POLE =  registerCuffPoleItem(WoodType.DARK_OAK);
+    public static final RegistryObject<Item> CRIMSON_CUFF_POLE =  registerCuffPoleItem(WoodType.CRIMSON);
+    public static final RegistryObject<Item> WARPED_CUFF_POLE =  registerCuffPoleItem(WoodType.WARPED);
+    public static final RegistryObject<Item> MANGROVE_CUFF_POLE =  registerCuffPoleItem(WoodType.MANGROVE);
+    public static final RegistryObject<Item> BAMBOO_CUFF_POLE =  registerCuffPoleItem(WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> WHITE_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.OAK);
+    public static final RegistryObject<Item> WHITE_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.SPRUCE);
+    public static final RegistryObject<Item> WHITE_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.BIRCH);
+    public static final RegistryObject<Item> WHITE_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.ACACIA);
+    public static final RegistryObject<Item> WHITE_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.CHERRY);
+    public static final RegistryObject<Item> WHITE_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.JUNGLE);
+    public static final RegistryObject<Item> WHITE_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> WHITE_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.CRIMSON);
+    public static final RegistryObject<Item> WHITE_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.WARPED);
+    public static final RegistryObject<Item> WHITE_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.MANGROVE);
+    public static final RegistryObject<Item> WHITE_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.WHITE, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> ORANGE_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.OAK);
+    public static final RegistryObject<Item> ORANGE_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.SPRUCE);
+    public static final RegistryObject<Item> ORANGE_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.BIRCH);
+    public static final RegistryObject<Item> ORANGE_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.ACACIA);
+    public static final RegistryObject<Item> ORANGE_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.CHERRY);
+    public static final RegistryObject<Item> ORANGE_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.JUNGLE);
+    public static final RegistryObject<Item> ORANGE_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> ORANGE_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.CRIMSON);
+    public static final RegistryObject<Item> ORANGE_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.WARPED);
+    public static final RegistryObject<Item> ORANGE_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.MANGROVE);
+    public static final RegistryObject<Item> ORANGE_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.ORANGE, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> MAGENTA_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.OAK);
+    public static final RegistryObject<Item> MAGENTA_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.SPRUCE);
+    public static final RegistryObject<Item> MAGENTA_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.BIRCH);
+    public static final RegistryObject<Item> MAGENTA_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.ACACIA);
+    public static final RegistryObject<Item> MAGENTA_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.CHERRY);
+    public static final RegistryObject<Item> MAGENTA_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.JUNGLE);
+    public static final RegistryObject<Item> MAGENTA_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> MAGENTA_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.CRIMSON);
+    public static final RegistryObject<Item> MAGENTA_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.WARPED);
+    public static final RegistryObject<Item> MAGENTA_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.MANGROVE);
+    public static final RegistryObject<Item> MAGENTA_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.MAGENTA, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> LIGHT_BLUE_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.OAK);
+    public static final RegistryObject<Item> LIGHT_BLUE_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.SPRUCE);
+    public static final RegistryObject<Item> LIGHT_BLUE_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.BIRCH);
+    public static final RegistryObject<Item> LIGHT_BLUE_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.ACACIA);
+    public static final RegistryObject<Item> LIGHT_BLUE_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.CHERRY);
+    public static final RegistryObject<Item> LIGHT_BLUE_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.JUNGLE);
+    public static final RegistryObject<Item> LIGHT_BLUE_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> LIGHT_BLUE_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.CRIMSON);
+    public static final RegistryObject<Item> LIGHT_BLUE_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.WARPED);
+    public static final RegistryObject<Item> LIGHT_BLUE_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.MANGROVE);
+    public static final RegistryObject<Item> LIGHT_BLUE_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_BLUE, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> YELLOW_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.OAK);
+    public static final RegistryObject<Item> YELLOW_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.SPRUCE);
+    public static final RegistryObject<Item> YELLOW_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.BIRCH);
+    public static final RegistryObject<Item> YELLOW_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.ACACIA);
+    public static final RegistryObject<Item> YELLOW_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.CHERRY);
+    public static final RegistryObject<Item> YELLOW_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.JUNGLE);
+    public static final RegistryObject<Item> YELLOW_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> YELLOW_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.CRIMSON);
+    public static final RegistryObject<Item> YELLOW_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.WARPED);
+    public static final RegistryObject<Item> YELLOW_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.MANGROVE);
+    public static final RegistryObject<Item> YELLOW_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.YELLOW, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> LIME_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.OAK);
+    public static final RegistryObject<Item> LIME_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.SPRUCE);
+    public static final RegistryObject<Item> LIME_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.BIRCH);
+    public static final RegistryObject<Item> LIME_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.ACACIA);
+    public static final RegistryObject<Item> LIME_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.CHERRY);
+    public static final RegistryObject<Item> LIME_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.JUNGLE);
+    public static final RegistryObject<Item> LIME_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> LIME_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.CRIMSON);
+    public static final RegistryObject<Item> LIME_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.WARPED);
+    public static final RegistryObject<Item> LIME_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.MANGROVE);
+    public static final RegistryObject<Item> LIME_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIME, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> PINK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.OAK);
+    public static final RegistryObject<Item> PINK_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.SPRUCE);
+    public static final RegistryObject<Item> PINK_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.BIRCH);
+    public static final RegistryObject<Item> PINK_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.ACACIA);
+    public static final RegistryObject<Item> PINK_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.CHERRY);
+    public static final RegistryObject<Item> PINK_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.JUNGLE);
+    public static final RegistryObject<Item> PINK_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> PINK_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.CRIMSON);
+    public static final RegistryObject<Item> PINK_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.WARPED);
+    public static final RegistryObject<Item> PINK_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.MANGROVE);
+    public static final RegistryObject<Item> PINK_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.PINK, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> GRAY_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.OAK);
+    public static final RegistryObject<Item> GRAY_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.SPRUCE);
+    public static final RegistryObject<Item> GRAY_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.BIRCH);
+    public static final RegistryObject<Item> GRAY_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.ACACIA);
+    public static final RegistryObject<Item> GRAY_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.CHERRY);
+    public static final RegistryObject<Item> GRAY_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.JUNGLE);
+    public static final RegistryObject<Item> GRAY_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> GRAY_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.CRIMSON);
+    public static final RegistryObject<Item> GRAY_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.WARPED);
+    public static final RegistryObject<Item> GRAY_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.MANGROVE);
+    public static final RegistryObject<Item> GRAY_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.GRAY, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> LIGHT_GRAY_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.OAK);
+    public static final RegistryObject<Item> LIGHT_GRAY_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.SPRUCE);
+    public static final RegistryObject<Item> LIGHT_GRAY_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.BIRCH);
+    public static final RegistryObject<Item> LIGHT_GRAY_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.ACACIA);
+    public static final RegistryObject<Item> LIGHT_GRAY_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.CHERRY);
+    public static final RegistryObject<Item> LIGHT_GRAY_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.JUNGLE);
+    public static final RegistryObject<Item> LIGHT_GRAY_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> LIGHT_GRAY_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.CRIMSON);
+    public static final RegistryObject<Item> LIGHT_GRAY_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.WARPED);
+    public static final RegistryObject<Item> LIGHT_GRAY_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.MANGROVE);
+    public static final RegistryObject<Item> LIGHT_GRAY_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.LIGHT_GRAY, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> CYAN_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.OAK);
+    public static final RegistryObject<Item> CYAN_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.SPRUCE);
+    public static final RegistryObject<Item> CYAN_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.BIRCH);
+    public static final RegistryObject<Item> CYAN_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.ACACIA);
+    public static final RegistryObject<Item> CYAN_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.CHERRY);
+    public static final RegistryObject<Item> CYAN_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.JUNGLE);
+    public static final RegistryObject<Item> CYAN_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> CYAN_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.CRIMSON);
+    public static final RegistryObject<Item> CYAN_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.WARPED);
+    public static final RegistryObject<Item> CYAN_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.MANGROVE);
+    public static final RegistryObject<Item> CYAN_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.CYAN, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> PURPLE_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.OAK);
+    public static final RegistryObject<Item> PURPLE_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.SPRUCE);
+    public static final RegistryObject<Item> PURPLE_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.BIRCH);
+    public static final RegistryObject<Item> PURPLE_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.ACACIA);
+    public static final RegistryObject<Item> PURPLE_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.CHERRY);
+    public static final RegistryObject<Item> PURPLE_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.JUNGLE);
+    public static final RegistryObject<Item> PURPLE_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> PURPLE_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.CRIMSON);
+    public static final RegistryObject<Item> PURPLE_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.WARPED);
+    public static final RegistryObject<Item> PURPLE_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.MANGROVE);
+    public static final RegistryObject<Item> PURPLE_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.PURPLE, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> BLUE_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.OAK);
+    public static final RegistryObject<Item> BLUE_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.SPRUCE);
+    public static final RegistryObject<Item> BLUE_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.BIRCH);
+    public static final RegistryObject<Item> BLUE_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.ACACIA);
+    public static final RegistryObject<Item> BLUE_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.CHERRY);
+    public static final RegistryObject<Item> BLUE_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.JUNGLE);
+    public static final RegistryObject<Item> BLUE_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> BLUE_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.CRIMSON);
+    public static final RegistryObject<Item> BLUE_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.WARPED);
+    public static final RegistryObject<Item> BLUE_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.MANGROVE);
+    public static final RegistryObject<Item> BLUE_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLUE, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> BROWN_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.OAK);
+    public static final RegistryObject<Item> BROWN_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.SPRUCE);
+    public static final RegistryObject<Item> BROWN_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.BIRCH);
+    public static final RegistryObject<Item> BROWN_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.ACACIA);
+    public static final RegistryObject<Item> BROWN_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.CHERRY);
+    public static final RegistryObject<Item> BROWN_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.JUNGLE);
+    public static final RegistryObject<Item> BROWN_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> BROWN_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.CRIMSON);
+    public static final RegistryObject<Item> BROWN_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.WARPED);
+    public static final RegistryObject<Item> BROWN_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.MANGROVE);
+    public static final RegistryObject<Item> BROWN_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.BROWN, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> GREEN_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.OAK);
+    public static final RegistryObject<Item> GREEN_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.SPRUCE);
+    public static final RegistryObject<Item> GREEN_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.BIRCH);
+    public static final RegistryObject<Item> GREEN_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.ACACIA);
+    public static final RegistryObject<Item> GREEN_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.CHERRY);
+    public static final RegistryObject<Item> GREEN_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.JUNGLE);
+    public static final RegistryObject<Item> GREEN_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> GREEN_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.CRIMSON);
+    public static final RegistryObject<Item> GREEN_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.WARPED);
+    public static final RegistryObject<Item> GREEN_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.MANGROVE);
+    public static final RegistryObject<Item> GREEN_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.GREEN, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> RED_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.OAK);
+    public static final RegistryObject<Item> RED_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.SPRUCE);
+    public static final RegistryObject<Item> RED_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.BIRCH);
+    public static final RegistryObject<Item> RED_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.ACACIA);
+    public static final RegistryObject<Item> RED_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.CHERRY);
+    public static final RegistryObject<Item> RED_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.JUNGLE);
+    public static final RegistryObject<Item> RED_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> RED_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.CRIMSON);
+    public static final RegistryObject<Item> RED_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.WARPED);
+    public static final RegistryObject<Item> RED_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.MANGROVE);
+    public static final RegistryObject<Item> RED_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.RED, WoodType.BAMBOO);
+
+    public static final RegistryObject<Item> BLACK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.OAK);
+    public static final RegistryObject<Item> BLACK_SPRUCE_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.SPRUCE);
+    public static final RegistryObject<Item> BLACK_BIRCH_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.BIRCH);
+    public static final RegistryObject<Item> BLACK_ACACIA_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.ACACIA);
+    public static final RegistryObject<Item> BLACK_CHERRY_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.CHERRY);
+    public static final RegistryObject<Item> BLACK_JUNGLE_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.JUNGLE);
+    public static final RegistryObject<Item> BLACK_DARK_OAK_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.DARK_OAK);
+    public static final RegistryObject<Item> BLACK_CRIMSON_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.CRIMSON);
+    public static final RegistryObject<Item> BLACK_WARPED_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.WARPED);
+    public static final RegistryObject<Item> BLACK_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.MANGROVE);
+    public static final RegistryObject<Item> BLACK_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.BAMBOO);
+
 
     public static final RegistryObject<Item> IRON_CAGE_ITEM = ITEMS.register("iron_cage", () -> new IronCageItem(new Item.Properties()));
 
@@ -199,6 +420,35 @@ public class EDGItems {
                 ,new Item.Properties()
         ));
         PILLORY_ITEMS.put(woodType,item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerWallRackItem(@NotNull WoodType woodType) {
+        String name = woodType.name() + "_wall_rack";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getWallRackBlock(woodType)
+                ,new Item.Properties()
+        ));
+        WALL_RACK_ITEMS.put(woodType,item);
+        return item;
+    }
+    private static RegistryObject<Item> registerProneBenchItem(@NotNull ColorContent color, WoodType woodType) {
+        String name = color.getName() +"_" + woodType.name() + "_prone_bench";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getProneBenchBlock(color, woodType)
+                ,new Item.Properties()
+        ));
+        PRONE_BENCH_ITEMS.put(Pair.of(color, woodType),item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerCuffPoleItem(@NotNull WoodType wood) {
+        String name = wood.name() + "_cuff_pole";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getCuffPoleBlock(wood)
+                ,new Item.Properties()
+        ));
+        CUFF_POLE_ITEMS.put(wood,item);
         return item;
     }
 

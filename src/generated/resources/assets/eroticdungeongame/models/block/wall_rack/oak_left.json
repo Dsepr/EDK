@@ -1,0 +1,8 @@
+{
+  "parent": "eroticdungeongame:block/base_wall_rack_left",
+  "ambientocclusion": false,
+  "textures": {
+    "plank": "minecraft:block/oak_planks",
+    "wood": "minecraft:block/oak_log"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/base_cuff_pole_head",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "minecraft:block/oak_log"
+  }
+}

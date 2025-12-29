@@ -2,7 +2,6 @@
 	"format_version": "1.8.0",
 	"animations": {
 		"iron_cage.locking": {
-			"loop": "hold_on_last_frame",
 			"animation_length": 1.375,
 			"bones": {
 				"lock": {
@@ -57,7 +56,6 @@
 			}
 		},
 		"iron_cage.unlocking": {
-			"loop": "hold_on_last_frame",
 			"animation_length": 1.25,
 			"bones": {
 				"lock": {
@@ -126,10 +124,10 @@
 					},
 					"position": {
 						"0.0": {
-							"vector": [0, 0, 0]
+							"vector": [0, 5, 0]
 						},
 						"0.5": {
-							"vector": [0, 0, 0]
+							"vector": [0, 5, 0]
 						}
 					},
 					"scale": {

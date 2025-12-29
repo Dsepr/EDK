@@ -87,7 +87,7 @@ public interface ISeatBlock extends EntityBlock {
                 if (isRestraintDevice()) {
                     Player boundPlayer = level.getPlayerByUUID(deviceEntity.getBoundPlayerUUID());
                     if (boundPlayer != null) {
-                        flipSeatDirection(level, blockPos, blockState);
+//                        flipSeatDirection(level, blockPos, blockState);
                         return InteractionResult.SUCCESS;
                     }
 

@@ -124,6 +124,34 @@ public enum FurnitureShapeType {
             return positions.toArray(new BlockPos[0]);
         }
     },
+    OVERRIDE_VERTICAL_TRIPLE {
+        @Override
+        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
+            List<BlockPos> positions = new ArrayList<>();
+            Block currentBlock = pBlockState.getBlock();
+            Direction facing = pBlockState.getValue(AbstractSeatBlock.FACING);
+
+            // 总是添加主部件位置（MIDDLE）
+            positions.add(pBlockPos);
+
+            BlockPos right = pBlockPos.relative(facing.getClockWise()); // 右边
+            BlockState rightBS = level.getBlockState(right);
+
+            if (rightBS.getBlock() == currentBlock) {
+                positions.add(right);
+            }
+
+            BlockPos left = pBlockPos.relative(facing.getCounterClockWise()); // 左边
+            BlockState leftBS = level.getBlockState(left);
+
+            if (leftBS.getBlock() == currentBlock) {
+                positions.add(left);
+            }
+            positions.add(left);
+
+            return positions.toArray(new BlockPos[0]);
+        }
+    },
     CRUX {
         @Override
         public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
@@ -143,14 +171,17 @@ public enum FurnitureShapeType {
 
             BlockPos right = above.relative(facing.getClockWise()); // 右边
             BlockState rightBS = level.getBlockState(right);
-            positions.add(right);         
-            
+
             if (rightBS.getBlock() == currentBlock) { 
-                positions.add(above);
+                positions.add(right);
             }
             
             BlockPos left = above.relative(facing.getCounterClockWise()); // 左边
             BlockState leftBS = level.getBlockState(left);
+
+            if (leftBS.getBlock() == currentBlock) {
+                positions.add(left);
+            }
             positions.add(left);  
             
             if (leftBS.getBlock() == currentBlock) { 
@@ -232,6 +263,11 @@ public enum FurnitureShapeType {
                     pBlockPos,
                     pBlockPos.above(),
                     pBlockPos.above(2)
+            };
+            case OVERRIDE_VERTICAL_TRIPLE -> new BlockPos[]{
+                    pBlockPos,
+                    pBlockPos.relative(direction.getClockWise()),
+                    pBlockPos.relative(direction.getCounterClockWise())
             };
             case CRUX -> {
                 BlockPos above = pBlockPos.above();

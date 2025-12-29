@@ -30,6 +30,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalDoubleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.lib39.util.lang.Pair;
@@ -38,15 +39,10 @@ import top.r3944realms.lib39.util.shape.ShapeUtil;
 import java.util.HashMap;
 import java.util.Map;
 
-public class PilloryBlock extends VerticalDoubleSeatBlock {
+public class PilloryBlock extends VerticalDoubleSeatBlock implements IWoodTypeBlock {
     private final WoodType woodType;
     protected Map<Pair<SeatPart, Boolean>, Map<Direction, VoxelShape>> shapeMap;
     public static final BooleanProperty CLOSED = BooleanProperty.create("closed");
-    private static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
-            .strength(2.0f)
-            .explosionResistance(3.0f)
-            .sound(SoundType.WOOD)
-            .noOcclusion();
 
     public PilloryBlock(WoodType woodType) {
         super(PROPERTIES);
@@ -56,9 +52,9 @@ public class PilloryBlock extends VerticalDoubleSeatBlock {
                         getStateDefinition().any()
                                 .setValue(PART, getPrimaryPart())
                                 .setValue(FACING, Direction.NORTH)
-                                .setValue(OCCUPIED, false)
-                                .setValue(FLIPPED, false)
-                                .setValue(WATERLOGGED, false)
+                                .setValue(OCCUPIED, Boolean.FALSE)
+                                .setValue(FLIPPED, Boolean.FALSE)
+                                .setValue(WATERLOGGED, Boolean.FALSE)
                                 .setValue(CLOSED, Boolean.FALSE)
                 )
         );
@@ -68,11 +64,11 @@ public class PilloryBlock extends VerticalDoubleSeatBlock {
         return woodType;
     }
 
-    public void setClosed(Level level, BlockPos pos, BlockState state, boolean v) {
+    public void setClosed(@NotNull Level level, BlockPos pos, @NotNull BlockState state, boolean v) {
         level.setBlock(pos, state.setValue(CLOSED, v), UPDATE_NEIGHBORS);
     }
 
-    public boolean getClosed(BlockState state) {
+    public boolean getClosed(@NotNull BlockState state) {
         return state.getValue(CLOSED);
     }
 

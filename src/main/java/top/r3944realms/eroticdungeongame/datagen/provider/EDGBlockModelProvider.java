@@ -36,41 +36,19 @@ public class EDGBlockModelProvider extends BlockModelProvider {
         generatePetrineCrossModels();
         generateSpanishDonkeyModels();
         generatePilloryModels();
+        generateWallRackModels();
+        generateCuffPoleModels();
+        generateProneBenchModels();
     }
+
+    /*Spanish Donkey*/
+    //============= BEGIN
     protected void generateSpanishDonkeyModels() {
         for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
             createSpanishDonkeyModel(woodType);
         }
     }
-    protected void generateRackModels() {
-        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
-            createRackHeadModel(woodType);
-            createRackMiddleModel(woodType);
-            createRackFootModel(woodType);
-        }
-    }
-    protected void generateCuffBedModels() {
-        for (String color : ColorContent.COLORS) {
-            createCuffBedHeadModel(color);
-            createCuffBedFootModel(color);
-        }
-    }
-    protected void generateXCrossModels() {
-        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
-           createXCrossHeadModel(woodType);
-           createXCrossFootModel(woodType);
-        }
-    }
 
-    protected void generatePilloryModels() {
-        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
-            createPilloryClosedHeadModel(woodType);
-            createPilloryOpenedHeadModel(woodType);
-            createPilloryFootModel(woodType);
-        }
-    }
-    /*Spanish Donkey*/
-    //============= BEGIN
     private void createSpanishDonkeyModel(WoodType woodType) {
         ResourceLocation texture = WoodTypeHelper.getWoodPlankRL(woodType);
         getBuilder("block/spanish_donkey/" + woodType.name())
@@ -82,6 +60,13 @@ public class EDGBlockModelProvider extends BlockModelProvider {
 
     /*Cuff Bed*/
     //============= BEGIN
+    protected void generateCuffBedModels() {
+        for (String color : ColorContent.COLORS) {
+            createCuffBedHeadModel(color);
+            createCuffBedFootModel(color);
+        }
+    }
+
     private void createCuffBedHeadModel(String color) {
         ResourceLocation rl = EroticDungeon.rl("block/bed/" + color);
         getBuilder("block/cuff_bed/" + color + "_head")
@@ -102,6 +87,14 @@ public class EDGBlockModelProvider extends BlockModelProvider {
 
     /*Rack*/
     //============= BEGIN
+    protected void generateRackModels() {
+        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
+            createRackHeadModel(woodType);
+            createRackMiddleModel(woodType);
+            createRackFootModel(woodType);
+        }
+    }
+
     private void createRackHeadModel(WoodType wood) {
         String woodString = WoodTypeHelper.getWoodSimpleName(wood);
         ResourceLocation rl = WoodTypeHelper.getStrippedWoodRL(wood);
@@ -133,6 +126,13 @@ public class EDGBlockModelProvider extends BlockModelProvider {
 
     /*X Cross*/
     //============= BEGIN
+    protected void generateXCrossModels() {
+        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
+            createXCrossHeadModel(woodType);
+            createXCrossFootModel(woodType);
+        }
+    }
+
     private void createXCrossHeadModel(WoodType wood) {
         String woodString = WoodTypeHelper.getWoodSimpleName(wood);
         ResourceLocation rl = WoodTypeHelper.getStrippedWoodRL(wood);
@@ -155,7 +155,7 @@ public class EDGBlockModelProvider extends BlockModelProvider {
 
     /*Petrine Cross*/
     //============= BEGIN
-    private void generatePetrineCrossModels() {
+    protected void generatePetrineCrossModels() {
         for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
             createPetrineCrossHeadModel(woodType);
             createPetrineCrossFootLeftModel(woodType);
@@ -203,7 +203,7 @@ public class EDGBlockModelProvider extends BlockModelProvider {
 
     /*Crux*/
     //============= BEGIN
-    private void generateCruxModels() {
+    protected void generateCruxModels() {
         for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
             createCruxFootModel(woodType);
             createCruxHeadRightModel(woodType);
@@ -252,7 +252,15 @@ public class EDGBlockModelProvider extends BlockModelProvider {
 
     /*Pillory*/
     //============= BEGIN
-    private void createPilloryOpenedHeadModel(WoodType wood) {
+    protected void generatePilloryModels() {
+        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
+            createPilloryClosedHeadModel(woodType);
+            createPilloryOpenedHeadModel(woodType);
+            createPilloryFootModel(woodType);
+        }
+    }
+
+    protected void createPilloryOpenedHeadModel(WoodType wood) {
         String woodString = WoodTypeHelper.getWoodSimpleName(wood);
         ResourceLocation rl = WoodTypeHelper.getWoodPlankRL(wood);
         getBuilder("block/pillory/" + woodString + "_head_opened")
@@ -280,4 +288,101 @@ public class EDGBlockModelProvider extends BlockModelProvider {
 
     }
     //============= END
+
+    /*Wall Rack*/
+    //============= BEGIN
+    private void generateWallRackModels() {
+        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
+            createWallRackLeftModel(woodType);
+            createWallRackMiddleModel(woodType);
+            createWallRackRightModel(woodType);
+        }
+    }
+
+    private void createWallRackLeftModel(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodSimpleName(wood);
+        ResourceLocation woodPlankRL = WoodTypeHelper.getWoodPlankRL(wood);
+        ResourceLocation woodLogRL = WoodTypeHelper.getWoodLogRL(wood);
+        getBuilder("block/wall_rack/" + woodString + "_left")
+                .parent(getExistingFile(EroticDungeon.rl("block/base_wall_rack_left")))
+                .texture("plank", woodPlankRL)
+                .texture("wood", woodLogRL)
+                .ao(false);
+    }
+
+    private void createWallRackRightModel(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodSimpleName(wood);
+        ResourceLocation woodPlankRL = WoodTypeHelper.getWoodPlankRL(wood);
+        ResourceLocation woodLogRL = WoodTypeHelper.getWoodLogRL(wood);
+        getBuilder("block/wall_rack/" + woodString + "_right")
+                .parent(getExistingFile(EroticDungeon.rl("block/base_wall_rack_right")))
+                .texture("plank", woodPlankRL)
+                .texture("wood", woodLogRL)
+                .ao(false);
+    }
+
+    private void createWallRackMiddleModel(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodSimpleName(wood);
+        ResourceLocation woodPlankRL = WoodTypeHelper.getWoodPlankRL(wood);
+        ResourceLocation woodLogRL = WoodTypeHelper.getWoodLogRL(wood);
+        getBuilder("block/wall_rack/" + woodString + "_middle")
+                .parent(getExistingFile(EroticDungeon.rl("block/base_wall_rack_middle")))
+                .texture("plank", woodPlankRL)
+                .texture("wood", woodLogRL)
+                .ao(false);
+    }
+
+    //============= END
+
+    /*Cuff Pole*/
+    //============= BEGIN
+    protected void generateCuffPoleModels() {
+        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
+            createCuffPoleHeadModel(woodType);
+            createCuffPoleFootModel(woodType);
+        }
+    }
+
+    private void createCuffPoleHeadModel(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodSimpleName(wood);
+        ResourceLocation rl = WoodTypeHelper.getWoodLogRL(wood);
+        getBuilder("block/cuff_pole/" + woodString + "_head")
+                .parent(getExistingFile(EroticDungeon.rl("block/base_cuff_pole_head")))
+                .texture("wood", rl)
+                .ao(false);
+    }
+
+    private void createCuffPoleFootModel(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodSimpleName(wood);
+        ResourceLocation rl = WoodTypeHelper.getWoodLogRL(wood);
+        getBuilder("block/cuff_pole/" + woodString + "_foot")
+                .parent(getExistingFile(EroticDungeon.rl("block/base_cuff_pole_foot")))
+                .texture("wood", rl)
+                .ao(false);
+
+    }
+    //============= END
+
+    /*Prone Bench*/
+    //============= BEGIN
+    protected void generateProneBenchModels() {
+        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
+            for (String content : ColorContent.COLORS) {
+                createProneBenchModel(content, woodType);
+            }
+        }
+    }
+
+    private void createProneBenchModel(String color, WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodSimpleName(wood);
+        ResourceLocation woodRl = WoodTypeHelper.getStrippedWoodRL(wood);
+        ResourceLocation woolRl = EroticDungeon.mrl("block/" + color + "_wool");
+        getBuilder("block/prone_bench/" + color + "_" + woodString )
+                .parent(getExistingFile(EroticDungeon.rl("block/base_prone_bench")))
+                .texture("wood", woodRl)
+                .texture("wool", woolRl)
+                .ao(false);
+    }
+    //============= END
+
 }

@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.content.block.IColorBlock;
 import top.r3944realms.eroticdungeongame.content.block.multiply.horizontal.HorizontalDoubleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
@@ -29,7 +30,7 @@ import top.r3944realms.lib39.util.shape.ShapeUtil;
 import java.util.EnumMap;
 import java.util.Map;
 
-public class CuffBedBlock extends HorizontalDoubleSeatBlock {
+public class CuffBedBlock extends HorizontalDoubleSeatBlock implements IColorBlock {
     public final ColorContent color;
     private static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
             .strength(2.0f)

@@ -13,6 +13,7 @@
 package top.r3944realms.eroticdungeongame.content.util;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.CommonHandler;
@@ -36,7 +38,6 @@ import java.util.*;
 public class FurnitureHelper {
     private FurnitureHelper() {
     }
-
     public static List<Block> RESTRAINT_FURNACES = new ArrayList<>();
 
     public static @Nullable String getEntityDeviceId(@NotNull Entity entity) {
@@ -83,6 +84,8 @@ public class FurnitureHelper {
         DungeonDataSyncManager dungeonDataSyncManager = Objects.requireNonNull(CommonHandler.Game.dungeonDataSyncManager, "DungeonDataSyncManager is not initialized");
         return Optional.ofNullable(dungeonDataSyncManager.getPlayerDungeonData(player)).map(i->i.getSeatEntityId() != null).orElse(false);
     }
+
+
 
     public static void releasePlayerFromDevice(@NotNull Player player) {
         BaseSeatBlockEntity deviceBlockEntity;

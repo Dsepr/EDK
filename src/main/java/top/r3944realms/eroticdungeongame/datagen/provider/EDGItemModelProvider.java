@@ -52,7 +52,6 @@ public class EDGItemModelProvider extends ItemModelProvider {
             // 为每种颜色的床物品创建模型
             createCuffBedItemModel(color);
         }
-
     }
 
     protected void generateAllWoodenItemModels() {
@@ -62,7 +61,29 @@ public class EDGItemModelProvider extends ItemModelProvider {
             createCruxItemModel(woodType);
             createRackItemModel(woodType);
             createPilloryItemModel(woodType);
+            createWallRackItemModel(woodType);
+            createCuffPoleItemModel(woodType);
+            for (String color : ColorContent.COLORS) {
+                createProneBenchItemModel(color, woodType);
+            }
         }
+    }
+
+    private void createCuffPoleItemModel(@NotNull WoodType wood) {
+        String itemName = wood.name() + "_cuff_pole";
+        ResourceLocation rl = WoodTypeHelper.getWoodLogRL(wood);
+        getBuilder(itemName)
+                .parent(getExistingFile(EroticDungeon.rl("item/base_cuff_pole")))
+                .texture("wood", rl);
+    }
+    private void createProneBenchItemModel(@NotNull String color, @NotNull WoodType wood) {
+        String itemName =  color + "_" + wood.name() + "_prone_bench";
+        ResourceLocation woodRl = WoodTypeHelper.getStrippedWoodRL(wood);
+        ResourceLocation woolRl = EroticDungeon.mrl("block/" + color + "_wool");
+        getBuilder(itemName)
+                .parent(getExistingFile(EroticDungeon.rl("block/base_prone_bench")))
+                .texture("wool", woolRl)
+                .texture("wood", woodRl);
     }
 
     private void createRackItemModel(@NotNull WoodType wood) {
@@ -110,5 +131,15 @@ public class EDGItemModelProvider extends ItemModelProvider {
         getBuilder(itemName)
                 .parent(getExistingFile(EroticDungeon.rl("item/base_pillory")))
                 .texture("wood", rl);
+    }
+
+    private void createWallRackItemModel(@NotNull WoodType wood) {
+        String itemName = wood.name() + "_wall_rack";
+        ResourceLocation woodPlankRL = WoodTypeHelper.getWoodPlankRL(wood);
+        ResourceLocation woodLogRL = WoodTypeHelper.getWoodLogRL(wood);
+        getBuilder(itemName)
+                .parent(getExistingFile(EroticDungeon.rl("item/base_wall_rack")))
+                .texture("plank", woodPlankRL)
+                .texture("wood", woodLogRL);
     }
 }

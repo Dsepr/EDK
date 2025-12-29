@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.block.multiply.horizontal.HorizontalTripleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.AdvanceSeatPart;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
@@ -24,13 +25,9 @@ import top.r3944realms.lib39.util.shape.ShapeUtil;
 import java.util.EnumMap;
 import java.util.Map;
 
-public class RackBlock extends HorizontalTripleSeatBlock {
+public class RackBlock extends HorizontalTripleSeatBlock implements IWoodTypeBlock {
     private final WoodType woodType;
-    private static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
-            .strength(2.0f)
-            .explosionResistance(3.0f)
-            .sound(SoundType.WOOD)
-            .noOcclusion();
+
     public RackBlock(WoodType woodType) {
         super(PROPERTIES);
         this.woodType = woodType;

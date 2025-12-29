@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/base_prone_bench",
+  "textures": {
+    "wood": "minecraft:block/stripped_warped_stem",
+    "wool": "minecraft:block/magenta_wool"
+  }
+}

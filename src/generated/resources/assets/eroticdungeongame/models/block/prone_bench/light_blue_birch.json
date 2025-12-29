@@ -1,0 +1,8 @@
+{
+  "parent": "eroticdungeongame:block/base_prone_bench",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "minecraft:block/stripped_birch_log",
+    "wool": "minecraft:block/light_blue_wool"
+  }
+}

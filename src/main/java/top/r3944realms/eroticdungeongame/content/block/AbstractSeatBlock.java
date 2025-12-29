@@ -52,9 +52,9 @@ public abstract class AbstractSeatBlock extends Block implements ISeatBlock, Sim
         registerDefaultState(
                 getStateDefinition().any()
                     .setValue(FACING, Direction.NORTH)
-                    .setValue(OCCUPIED, false)
-                    .setValue(FLIPPED, false)
-                    .setValue(WATERLOGGED, false)
+                    .setValue(OCCUPIED, Boolean.FALSE)
+                    .setValue(FLIPPED, Boolean.FALSE)
+                    .setValue(WATERLOGGED, Boolean.FALSE)
         );
         setupShape();
     }
@@ -115,8 +115,8 @@ public abstract class AbstractSeatBlock extends Block implements ISeatBlock, Sim
     public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
         return defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(OCCUPIED, false)
-                .setValue(FLIPPED, false);
+                .setValue(OCCUPIED, Boolean.FALSE)
+                .setValue(FLIPPED, Boolean.FALSE);
     }
 
     @Override

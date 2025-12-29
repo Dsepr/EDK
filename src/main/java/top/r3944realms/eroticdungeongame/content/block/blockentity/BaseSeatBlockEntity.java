@@ -88,7 +88,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         }
 
         // 创建座椅实体
-        SeatEntity seatEntity = new SeatEntity(furnitureType.getEntityType(), level);
+        SeatEntity seatEntity = new SeatEntity(level);
         double[] seatPosition = calculateSeatPosition(blockPos, direction, furnitureType);
 
         seatEntity.setPos(seatPosition[0], seatPosition[1], seatPosition[2]);
@@ -106,8 +106,8 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         setBoundPlayerUUID(player.getUUID());
 
         // 更新方块状态
-        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.OCCUPIED, true);
-        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.FLIPPED, false);
+        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.OCCUPIED, Boolean.TRUE);
+        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.FLIPPED, Boolean.FALSE);
 
         // 让玩家乘坐座椅
         player.startRiding(seatEntity, true);
@@ -136,8 +136,8 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
      */
     public void releasePlayer(@NotNull Level level, BlockPos blockPos) {
         BlockState blockState = level.getBlockState(blockPos);
-        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.OCCUPIED, false);
-        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.FLIPPED, false);
+        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.OCCUPIED, Boolean.FALSE);
+        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.FLIPPED, Boolean.FALSE);
 
         // 清理数据
         this.seatEntityUUID = null;

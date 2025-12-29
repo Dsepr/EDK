@@ -20,8 +20,11 @@ import net.minecraftforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.datagen.provider.*;
+import top.r3944realms.eroticdungeongame.datagen.value.EDGLangKey;
+import top.r3944realms.lib39.datagen.provider.SimpleLanguageProvider;
 import top.r3944realms.lib39.datagen.provider.SimpleLootTableProvider;
 import top.r3944realms.lib39.datagen.provider.SubProvidersWrapper;
+import top.r3944realms.lib39.datagen.value.McLocale;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -33,6 +36,10 @@ public class EDGDataGenEvent {
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         PackOutput packOutput = gen.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+        gen.addProvider(true, new SimpleLanguageProvider(packOutput, EroticDungeon.MOD_ID, McLocale.EN_US, EDGLangKey.INSTANCE));
+        gen.addProvider(true, new SimpleLanguageProvider(packOutput, EroticDungeon.MOD_ID, McLocale.ZH_CN, EDGLangKey.INSTANCE));
+        gen.addProvider(true, new SimpleLanguageProvider(packOutput, EroticDungeon.MOD_ID, McLocale.ZH_TW, EDGLangKey.INSTANCE));
+        gen.addProvider(true, new SimpleLanguageProvider(packOutput, EroticDungeon.MOD_ID, McLocale.LZH, EDGLangKey.INSTANCE));
         gen.addProvider(true, new EDGBlockModelProvider(packOutput, existingFileHelper));
         gen.addProvider(true, new EDGBlockStatesProvider(packOutput, existingFileHelper));
         gen.addProvider(true, new EDGItemModelProvider(packOutput, existingFileHelper));

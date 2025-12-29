@@ -33,12 +33,13 @@ import top.r3944realms.lib39.util.nbt.NBTWriter;
 
 public class IronCageBlockEntity extends BaseSeatBlockEntity implements GeoBlockEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    public static final RawAnimation UNLOCKED_ANIM = RawAnimation.begin().thenPlayAndHold("iron_cage.unlocked");
-    public static final RawAnimation LOCKED_ANIM = RawAnimation.begin().thenPlayAndHold("iron_cage.locked");
-    public static final RawAnimation UNLOCKING_ANIM = RawAnimation.begin().thenPlay("iron_cage.unlocking").thenPlayAndHold("iron_cage.unlocked");
-    public static final RawAnimation LOCKING_ANIM = RawAnimation.begin().thenPlay("iron_cage.locking").thenPlayAndHold("iron_cage.locked");
+    public static final RawAnimation UNLOCKED_ANIM = RawAnimation.begin().thenPlay("iron_cage.unlocked");
+    public static final RawAnimation LOCKED_ANIM = RawAnimation.begin().thenPlay("iron_cage.locked");
+    public static final RawAnimation UNLOCKING_ANIM = RawAnimation.begin().thenPlay("iron_cage.unlocking").thenPlay("iron_cage.unlocked");
+    public static final RawAnimation LOCKING_ANIM = RawAnimation.begin().thenPlay("iron_cage.locking").thenPlay("iron_cage.locked");
 
     private volatile boolean isLocked = false;
+
     private volatile boolean shouldPlayUnlocking = false;
     private volatile boolean shouldPlayLocking = false;
 
@@ -96,11 +97,11 @@ public class IronCageBlockEntity extends BaseSeatBlockEntity implements GeoBlock
             }
 
             // 如果没有过渡动画要播放，根据当前动画决定
-            if (state.isCurrentAnimation(UNLOCKING_ANIM)) {
+            if (state.isCurrentAnimationStage("iron_cage.unlocking")) {
                 return state.setAndContinue(UNLOCKING_ANIM);
             }
 
-            if (state.isCurrentAnimation(LOCKING_ANIM)) {
+            if (state.isCurrentAnimationStage("iron_cage.locking")) {
                 return state.setAndContinue(LOCKING_ANIM);
             }
 
@@ -130,9 +131,9 @@ public class IronCageBlockEntity extends BaseSeatBlockEntity implements GeoBlock
     public void load(@NotNull CompoundTag compoundTag) {
         super.load(compoundTag);
         NBTReader.of(compoundTag)
-                .booleanValue("isLocked", i -> isLocked = i)
-                .booleanValue("shouldPlayUnlocking", i -> shouldPlayUnlocking = i)
-                .booleanValue("shouldPlayLocking", i -> shouldPlayLocking = i);
+                .booleanValue("isLocked", this::setLocked)
+                .booleanValue("shouldPlayUnlocking", this::setShouldPlayUnlocking)
+                .booleanValue("shouldPlayLocking", this::setShouldPlayLocking);
     }
 
     @Override
@@ -157,5 +158,21 @@ public class IronCageBlockEntity extends BaseSeatBlockEntity implements GeoBlock
         }
 
         return super.getRenderBoundingBox();
+    }
+
+    public boolean isShouldPlayUnlocking() {
+        return shouldPlayUnlocking;
+    }
+
+    public void setShouldPlayUnlocking(boolean shouldPlayUnlocking) {
+        this.shouldPlayUnlocking = shouldPlayUnlocking;
+    }
+
+    public boolean isShouldPlayLocking() {
+        return shouldPlayLocking;
+    }
+
+    public void setShouldPlayLocking(boolean shouldPlayLocking) {
+        this.shouldPlayLocking = shouldPlayLocking;
     }
 }

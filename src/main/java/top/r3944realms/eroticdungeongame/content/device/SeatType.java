@@ -22,14 +22,17 @@ import top.r3944realms.eroticdungeongame.content.register.EDGEntities;
 
 @SuppressWarnings("unused")
 public enum SeatType {
-    CUFF_BED(FurnitureShapeType.HORIZONTAL_DOUBLE, "cuff_bed", CuffBedBlock.class,  0.5d, 0.35d, 0.5d, 0.3d, true),
-    IRON_CAGE(FurnitureShapeType.VERTICAL_DOUBLE, "iron_cage", IronCageBlock.class, 0.5d, 0.35d, 0.5d, 0.3d, true),
-    RACK(FurnitureShapeType.HORIZONTAL_TRIPLE, "rack", RackBlock.class,0.5d, 0.35d, 0.5d, 0.3d, true),
-    CRUX(FurnitureShapeType.CRUX, "crux", CruxBlock.class,0.5d, 0.35d, 0.5d, 0.3d, true),
-    PETRINE_CROSS(FurnitureShapeType.PETRINE_CROSS, "petrine_cross", PetrineCrossBlock.class,0.5d, 0.35d, 0.5d, 0.3d, true),
-    X_CROSS(FurnitureShapeType.VERTICAL_DOUBLE, "x_cross", XCrossBlock.class,0.5d, 0.35d, 0.5d, 0.3d, true),
-    SPANISH_DONKEY(FurnitureShapeType.NORMAL, "spanish_donkey", SpanishDonkeyBlock.class, 0.5d, 0.35d, 0.5d, 0.3d, true),
-    PILLORY(FurnitureShapeType.VERTICAL_DOUBLE, "pillory", PilloryBlock.class, 0.5d, 0.35d, 0.5d, 0.3d, true),
+    CUFF_BED(FurnitureShapeType.HORIZONTAL_DOUBLE, "cuff_bed", CuffBedBlock.class,  0.0d, 0.0d, 0.0d, 0.0d, true),
+    IRON_CAGE(FurnitureShapeType.VERTICAL_DOUBLE, "iron_cage", IronCageBlock.class, 0.0d, 0.0d, 0.00d, 0.0d, true),
+    RACK(FurnitureShapeType.HORIZONTAL_TRIPLE, "rack", RackBlock.class,0.0d, 0.0d, 0.0d, 0.0d,true),
+    CRUX(FurnitureShapeType.CRUX, "crux", CruxBlock.class,0.0d, 0.0d, 0.0d, 0.0d, true),
+    PETRINE_CROSS(FurnitureShapeType.PETRINE_CROSS, "petrine_cross", PetrineCrossBlock.class,0.0d, 0.0d, 0.0d, 0.0d, true),
+    X_CROSS(FurnitureShapeType.VERTICAL_DOUBLE, "x_cross", XCrossBlock.class,0.0d, 0.0d, 0.0d, 0.0d,true),
+    SPANISH_DONKEY(FurnitureShapeType.NORMAL, "spanish_donkey", SpanishDonkeyBlock.class, 0.0d, 0.0d, 0.0d, 0.0d,true),
+    PILLORY(FurnitureShapeType.VERTICAL_DOUBLE, "pillory", PilloryBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
+    WALL_RACK(FurnitureShapeType.OVERRIDE_VERTICAL_TRIPLE, "wall_rack", WallRackBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
+    CUFF_POLE(FurnitureShapeType.VERTICAL_DOUBLE, "cuff_pole", CuffPoleBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
+    PRONE_BENCH(FurnitureShapeType.NORMAL, "prone_bench", ProneBenchBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
     ;
     private final String name;
     private final Class<?> blockClass;
@@ -48,6 +51,10 @@ public enum SeatType {
         REGISTRY.register(CRUX, EDGEntities.SEAT);
         REGISTRY.register(PETRINE_CROSS, EDGEntities.SEAT);
         REGISTRY.register(X_CROSS, EDGEntities.SEAT);
+        REGISTRY.register(PILLORY, EDGEntities.SEAT);
+        REGISTRY.register(WALL_RACK, EDGEntities.SEAT);
+        REGISTRY.register(CUFF_POLE, EDGEntities.SEAT);
+        REGISTRY.register(PRONE_BENCH, EDGEntities.SEAT);
     }
     public FurnitureShapeType getFurnitureShapeType() {
         return furnitureShapeType;

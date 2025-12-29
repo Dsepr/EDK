@@ -16,12 +16,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalDoubleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
@@ -29,13 +28,8 @@ import top.r3944realms.lib39.util.shape.ShapeUtil;
 import java.util.EnumMap;
 import java.util.Map;
 
-public class XCrossBlock extends VerticalDoubleSeatBlock {
+public class XCrossBlock extends VerticalDoubleSeatBlock implements IWoodTypeBlock {
     private final WoodType woodType;
-    private static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
-            .strength(2.0f)
-            .explosionResistance(3.0f)
-            .sound(SoundType.WOOD)
-            .noOcclusion();
 
     public XCrossBlock(WoodType woodType) {
         super(PROPERTIES);

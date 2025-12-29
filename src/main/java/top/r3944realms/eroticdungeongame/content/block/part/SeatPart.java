@@ -16,7 +16,13 @@ import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
 public enum SeatPart implements StringRepresentable {
+    /**
+     * Override: Left
+     */
     HEAD("head"),
+    /**
+     * Override: Right
+     */
     FOOT("foot"),
     ;
     private final String name;

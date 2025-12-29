@@ -1,0 +1,6 @@
+{
+  "parent": "eroticdungeongame:item/base_cuff_pole",
+  "textures": {
+    "wood": "minecraft:block/jungle_log"
+  }
+}

@@ -34,10 +34,11 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public static final RawAnimation SHOCK_WOR_ANIM = RawAnimation.begin().thenPlay("donkey.shock_without_route");
     public static final RawAnimation SHOCK_WR_ANIM = RawAnimation.begin().thenPlay("donkey.shock_with_route");
-    public static final RawAnimation RI_ANIM = RawAnimation.begin().thenPlay("donkey.routing");
-    public static final RawAnimation URI_ANIM = RawAnimation.begin().thenPlay("donkey.unrouting");
     public static final RawAnimation R_ANIM = RawAnimation.begin().thenPlay("donkey.routed");
     public static final RawAnimation UR_ANIM = RawAnimation.begin().thenPlay("donkey.unrouted");
+    public static final RawAnimation RI_ANIM = RawAnimation.begin().thenPlay("donkey.routing").thenPlayAndHold("donkey.routed");
+    public static final RawAnimation URI_ANIM = RawAnimation.begin().thenPlay("donkey.unrouting").thenPlayAndHold("donkey.unrouted");
+
     private volatile boolean isShock = false;
     private volatile boolean isRoute = false;
 
@@ -127,8 +128,15 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
                             shouldPlayUnrouting = false;
                             return state.setAndContinue(URI_ANIM);
                         }
-                        if (isRoute) return state.setAndContinue(R_ANIM);
-                        else return state.setAndContinue(UR_ANIM);
+                        if (state.isCurrentAnimationStage("donkey.routing")) {
+                            return state.setAndContinue(RI_ANIM);
+                        }
+
+                        if (state.isCurrentAnimationStage("donkey.unrouting")) {
+                            return state.setAndContinue(URI_ANIM);
+                        }
+                        return isRoute ? state.setAndContinue(R_ANIM) :
+                        state.setAndContinue(UR_ANIM);
                     }
                 })
         );
@@ -145,8 +153,8 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
         NBTWriter.of(compoundTag)
                 .booleanValue("shock", isShock)
                 .booleanValue("isRoute", isRoute)
-                .booleanValue("shouldPlayRouting", shouldPlayRouting)
-                .booleanValue("shouldPlayUnrouting", shouldPlayUnrouting);
+                .booleanValue("shouldPlayRouting", isShouldPlayRouting())
+                .booleanValue("shouldPlayUnrouting", isShouldPlayUnrouting());
     }
 
     @Override

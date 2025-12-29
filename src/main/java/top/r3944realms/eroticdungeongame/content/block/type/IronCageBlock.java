@@ -18,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
@@ -29,11 +30,13 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.IronCageBlockEntity;
+import top.r3944realms.eroticdungeongame.content.block.blockentity.SpanishDonkeyBlockEntity;
 import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalDoubleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
@@ -85,6 +88,7 @@ public class IronCageBlock extends VerticalDoubleSeatBlock {
         BlockEntity blockEntity = getBlockEntity(useBlockState, level, primaryBlockPos);
         if (player.isShiftKeyDown() && blockEntity instanceof IronCageBlockEntity ironCageBlockEntity) {
             ironCageBlockEntity.toggleLock();
+            ironCageBlockEntity.setChanged();
         }
         return super.useOnPrimaryPart(useBlockState, level, primaryBlockPos, player, hand, hitResult);
     }
@@ -99,5 +103,18 @@ public class IronCageBlock extends VerticalDoubleSeatBlock {
     @Nullable
     public BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return EDGBlockEntities.IRON_CAGE_SEAT_BLOCK_ENTITY.get().create(blockPos, blockState);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onPlace(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull BlockState oldState, boolean movedByPiston) {
+        if (!level.isClientSide) {
+            return;
+        }
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof IronCageBlockEntity ironCageBlockEntity) {
+            ironCageBlockEntity.setShouldPlayLocking(false);
+            ironCageBlockEntity.setShouldPlayUnlocking(false);
+        }
     }
 }

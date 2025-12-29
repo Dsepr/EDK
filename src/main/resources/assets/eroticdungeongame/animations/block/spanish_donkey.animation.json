@@ -85,7 +85,6 @@
 			}
 		},
 		"donkey.routing": {
-			"loop": "hold_on_last_frame",
 			"animation_length": 0.25,
 			"bones": {
 				"roate": {
@@ -111,15 +110,14 @@
 			}
 		},
 		"donkey.unrouting": {
-			"loop": "hold_on_last_frame",
-			"animation_length": 0.2917,
+			"animation_length": 0.25,
 			"bones": {
 				"roate": {
 					"rotation": {
 						"0.0": {
 							"vector": [-65, 0, 0]
 						},
-						"0.2917": {
+						"0.25": {
 							"vector": [0, 0, 0]
 						}
 					}
@@ -129,7 +127,7 @@
 						"0.0": {
 							"vector": [65, 0, 0]
 						},
-						"0.2917": {
+						"0.25": {
 							"vector": [0, 0, 0]
 						}
 					}

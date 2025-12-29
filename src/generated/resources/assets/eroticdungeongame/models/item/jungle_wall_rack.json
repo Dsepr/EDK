@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:item/base_wall_rack",
+  "textures": {
+    "plank": "minecraft:block/jungle_planks",
+    "wood": "minecraft:block/jungle_log"
+  }
+}

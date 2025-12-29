@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractCrossSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.CrossSeatPart;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
@@ -33,14 +34,8 @@ import top.r3944realms.lib39.util.shape.ShapeUtil;
 import java.util.EnumMap;
 import java.util.Map;
 
-public class CruxBlock extends AbstractCrossSeatBlock {
-
+public class CruxBlock extends AbstractCrossSeatBlock implements IWoodTypeBlock {
     private final WoodType woodType;
-    private static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
-            .strength(2.0f)
-            .explosionResistance(3.0f)
-            .sound(SoundType.WOOD)
-            .noOcclusion();
 
     public CruxBlock(WoodType woodType) {
         super(PROPERTIES);

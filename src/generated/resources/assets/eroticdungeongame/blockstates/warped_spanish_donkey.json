@@ -1,123 +1,243 @@
 {
   "variants": {
-    "facing=east,flipped=false,occupied=false,waterlogged=false": {
+    "facing=east,flipped=false,occupied=false,powered=false,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 180
     },
-    "facing=east,flipped=false,occupied=false,waterlogged=true": {
+    "facing=east,flipped=false,occupied=false,powered=false,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 180
     },
-    "facing=east,flipped=false,occupied=true,waterlogged=false": {
+    "facing=east,flipped=false,occupied=false,powered=true,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 180
     },
-    "facing=east,flipped=false,occupied=true,waterlogged=true": {
+    "facing=east,flipped=false,occupied=false,powered=true,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 180
     },
-    "facing=east,flipped=true,occupied=false,waterlogged=false": {
+    "facing=east,flipped=false,occupied=true,powered=false,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 180
     },
-    "facing=east,flipped=true,occupied=false,waterlogged=true": {
+    "facing=east,flipped=false,occupied=true,powered=false,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 180
     },
-    "facing=east,flipped=true,occupied=true,waterlogged=false": {
+    "facing=east,flipped=false,occupied=true,powered=true,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 180
     },
-    "facing=east,flipped=true,occupied=true,waterlogged=true": {
+    "facing=east,flipped=false,occupied=true,powered=true,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 180
     },
-    "facing=north,flipped=false,occupied=false,waterlogged=false": {
+    "facing=east,flipped=true,occupied=false,powered=false,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 180
+    },
+    "facing=east,flipped=true,occupied=false,powered=false,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 180
+    },
+    "facing=east,flipped=true,occupied=false,powered=true,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 180
+    },
+    "facing=east,flipped=true,occupied=false,powered=true,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 180
+    },
+    "facing=east,flipped=true,occupied=true,powered=false,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 180
+    },
+    "facing=east,flipped=true,occupied=true,powered=false,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 180
+    },
+    "facing=east,flipped=true,occupied=true,powered=true,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 180
+    },
+    "facing=east,flipped=true,occupied=true,powered=true,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 180
+    },
+    "facing=north,flipped=false,occupied=false,powered=false,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 90
     },
-    "facing=north,flipped=false,occupied=false,waterlogged=true": {
+    "facing=north,flipped=false,occupied=false,powered=false,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 90
     },
-    "facing=north,flipped=false,occupied=true,waterlogged=false": {
+    "facing=north,flipped=false,occupied=false,powered=true,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 90
     },
-    "facing=north,flipped=false,occupied=true,waterlogged=true": {
+    "facing=north,flipped=false,occupied=false,powered=true,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 90
     },
-    "facing=north,flipped=true,occupied=false,waterlogged=false": {
+    "facing=north,flipped=false,occupied=true,powered=false,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 90
     },
-    "facing=north,flipped=true,occupied=false,waterlogged=true": {
+    "facing=north,flipped=false,occupied=true,powered=false,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 90
     },
-    "facing=north,flipped=true,occupied=true,waterlogged=false": {
+    "facing=north,flipped=false,occupied=true,powered=true,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 90
     },
-    "facing=north,flipped=true,occupied=true,waterlogged=true": {
+    "facing=north,flipped=false,occupied=true,powered=true,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 90
     },
-    "facing=south,flipped=false,occupied=false,waterlogged=false": {
+    "facing=north,flipped=true,occupied=false,powered=false,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 90
+    },
+    "facing=north,flipped=true,occupied=false,powered=false,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 90
+    },
+    "facing=north,flipped=true,occupied=false,powered=true,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 90
+    },
+    "facing=north,flipped=true,occupied=false,powered=true,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 90
+    },
+    "facing=north,flipped=true,occupied=true,powered=false,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 90
+    },
+    "facing=north,flipped=true,occupied=true,powered=false,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 90
+    },
+    "facing=north,flipped=true,occupied=true,powered=true,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 90
+    },
+    "facing=north,flipped=true,occupied=true,powered=true,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 90
+    },
+    "facing=south,flipped=false,occupied=false,powered=false,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 270
     },
-    "facing=south,flipped=false,occupied=false,waterlogged=true": {
+    "facing=south,flipped=false,occupied=false,powered=false,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 270
     },
-    "facing=south,flipped=false,occupied=true,waterlogged=false": {
+    "facing=south,flipped=false,occupied=false,powered=true,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 270
     },
-    "facing=south,flipped=false,occupied=true,waterlogged=true": {
+    "facing=south,flipped=false,occupied=false,powered=true,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 270
     },
-    "facing=south,flipped=true,occupied=false,waterlogged=false": {
+    "facing=south,flipped=false,occupied=true,powered=false,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 270
     },
-    "facing=south,flipped=true,occupied=false,waterlogged=true": {
+    "facing=south,flipped=false,occupied=true,powered=false,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 270
     },
-    "facing=south,flipped=true,occupied=true,waterlogged=false": {
+    "facing=south,flipped=false,occupied=true,powered=true,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 270
     },
-    "facing=south,flipped=true,occupied=true,waterlogged=true": {
+    "facing=south,flipped=false,occupied=true,powered=true,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped",
       "y": 270
     },
-    "facing=west,flipped=false,occupied=false,waterlogged=false": {
+    "facing=south,flipped=true,occupied=false,powered=false,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 270
+    },
+    "facing=south,flipped=true,occupied=false,powered=false,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 270
+    },
+    "facing=south,flipped=true,occupied=false,powered=true,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 270
+    },
+    "facing=south,flipped=true,occupied=false,powered=true,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 270
+    },
+    "facing=south,flipped=true,occupied=true,powered=false,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 270
+    },
+    "facing=south,flipped=true,occupied=true,powered=false,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 270
+    },
+    "facing=south,flipped=true,occupied=true,powered=true,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 270
+    },
+    "facing=south,flipped=true,occupied=true,powered=true,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,powered=false,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped"
     },
-    "facing=west,flipped=false,occupied=false,waterlogged=true": {
+    "facing=west,flipped=false,occupied=false,powered=false,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped"
     },
-    "facing=west,flipped=false,occupied=true,waterlogged=false": {
+    "facing=west,flipped=false,occupied=false,powered=true,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped"
     },
-    "facing=west,flipped=false,occupied=true,waterlogged=true": {
+    "facing=west,flipped=false,occupied=false,powered=true,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped"
     },
-    "facing=west,flipped=true,occupied=false,waterlogged=false": {
+    "facing=west,flipped=false,occupied=true,powered=false,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped"
     },
-    "facing=west,flipped=true,occupied=false,waterlogged=true": {
+    "facing=west,flipped=false,occupied=true,powered=false,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped"
     },
-    "facing=west,flipped=true,occupied=true,waterlogged=false": {
+    "facing=west,flipped=false,occupied=true,powered=true,waterlogged=false": {
       "model": "eroticdungeongame:block/spanish_donkey/warped"
     },
-    "facing=west,flipped=true,occupied=true,waterlogged=true": {
+    "facing=west,flipped=false,occupied=true,powered=true,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped"
+    },
+    "facing=west,flipped=true,occupied=false,powered=false,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped"
+    },
+    "facing=west,flipped=true,occupied=false,powered=false,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped"
+    },
+    "facing=west,flipped=true,occupied=false,powered=true,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped"
+    },
+    "facing=west,flipped=true,occupied=false,powered=true,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped"
+    },
+    "facing=west,flipped=true,occupied=true,powered=false,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped"
+    },
+    "facing=west,flipped=true,occupied=true,powered=false,waterlogged=true": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped"
+    },
+    "facing=west,flipped=true,occupied=true,powered=true,waterlogged=false": {
+      "model": "eroticdungeongame:block/spanish_donkey/warped"
+    },
+    "facing=west,flipped=true,occupied=true,powered=true,waterlogged=true": {
       "model": "eroticdungeongame:block/spanish_donkey/warped"
     }
   }

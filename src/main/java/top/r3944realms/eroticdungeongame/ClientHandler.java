@@ -13,9 +13,11 @@
 package top.r3944realms.eroticdungeongame;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.api.distmarker.Dist;
@@ -23,6 +25,7 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.client.gui.screens.DungeonCraftingScreen;
 import top.r3944realms.eroticdungeongame.client.renderer.block.IronCageBlockRenderer;
 import top.r3944realms.eroticdungeongame.client.renderer.block.SpanishDonkeyBlockRenderer;
 import top.r3944realms.eroticdungeongame.client.renderer.entity.EmptySeatRenderer;
@@ -30,20 +33,22 @@ import top.r3944realms.eroticdungeongame.content.block.blockentity.SpanishDonkey
 import top.r3944realms.eroticdungeongame.content.block.type.SpanishDonkeyBlock;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
 import top.r3944realms.eroticdungeongame.content.register.EDGEntities;
+import top.r3944realms.eroticdungeongame.content.register.EDGMenuTypes;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class ClientHandler {
-    public static class Game extends ClientHandler {
-
-    }
+    public static class Game extends ClientHandler { }
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class Mod extends ClientHandler {
         @SubscribeEvent
         public static void onFMLClientSetUp (FMLClientSetupEvent event) {
 //            event.enqueueWork(AnimationLayers::initialize);
+            event.enqueueWork(() -> {
+                MenuScreens.register(EDGMenuTypes.DUNGEON_CRAFTING_MENU.get(), DungeonCraftingScreen::new);
+            });
         }
         private static final Map<WoodType, SpanishDonkeyBlockRenderer> SPANISH_DONKEY_RENDERERS = new HashMap<>();
         @SubscribeEvent

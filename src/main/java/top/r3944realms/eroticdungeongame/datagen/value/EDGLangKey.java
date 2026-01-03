@@ -12,10 +12,13 @@
 
 package top.r3944realms.eroticdungeongame.datagen.value;
 
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.Unmodifiable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.type.*;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
 import top.r3944realms.eroticdungeongame.content.register.EDGItems;
+import top.r3944realms.eroticdungeongame.content.register.EDGSoundEvents;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 import top.r3944realms.lib39.datagen.value.ILangKeyValue;
 import top.r3944realms.lib39.datagen.value.ILangKeyValueCollection;
@@ -47,6 +50,40 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         addLang(
                 LangKeyValue.ofKey(EroticDungeon.MOD_ID + ".name", ModPartEnum.DEFAULT,
                         "Erotic Dungeon", "地牢游戏", "地牢游戲", "牢戯"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey(EDGSoundEvents.getSubTitleTranslateKey("lock"), ModPartEnum.SOUND,
+                        "Lock", "上锁", "上鎖", "鎖"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey(EDGSoundEvents.getSubTitleTranslateKey("unlock"), ModPartEnum.SOUND,
+                        "Unlock", "解锁", "解鎖", "解"
+                )
+        );
+        LangKeyValue dungeonTable = LangKeyValue.ofSupplier(EDGBlocks.DUNGEON_CRAFTING_TABLE, ModPartEnum.BLOCK,
+                "Dungeon Crafting Table", "地牢工作台", "地牢工作台", "牢戯製物案"
+        );
+        addLang(
+                LangKeyValue.ofKey("stat."+ EroticDungeon.MOD_ID + ".interact_with_dungeon_crafting_table", ModPartEnum.DESCRIPTION,
+                        "Interactions with Dungeon Crafting Table", "与地牢工作台交互", "與地牢工作台交互", "操持地牢造物案"
+
+                )
+        );
+        addLang(
+                LangKeyValue.copyOf(EDGItems.DUNGEON_CRAFTING_TABLE, ModPartEnum.ITEM,
+                        dungeonTable
+                )
+        );
+        addLang(
+                LangKeyValue.copyOf(ModPartEnum.CONTAINER.getFullKey(EroticDungeon.MOD_ID, "crafting_table"), ModPartEnum.CONTAINER,
+                        dungeonTable
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("entity.minecraft.villager.eroticdungeongame.dungeon_craftsman", ModPartEnum.ENTITY,
+                        "Dungeon Craftsman", "地牢工匠", "地牢工匠" ,"牢戯匠"
                 )
         );
 
@@ -158,8 +195,8 @@ public enum EDGLangKey implements ILangKeyValueCollection {
             LangKeyValue keyValue = LangKeyValue.ofSupplier(
                     () -> spanishDonkeyBlock, ModPartEnum.BLOCK,
                     woodNameTranslation.get(0) + " Spanish Donkey",
-                    woodNameTranslation.get(1) + "西班牙驴刑",
-                    woodNameTranslation.get(2) + "西班牙驢刑",
+                    woodNameTranslation.get(1) + "木马",
+                    woodNameTranslation.get(2) + "木馬",
                     woodNameTranslation.get(3) + "木驢"
             );
             addLang(
@@ -206,6 +243,26 @@ public enum EDGLangKey implements ILangKeyValueCollection {
             addLang(
                     LangKeyValue.copyOf(
                             EDGItems.WALL_RACK_ITEMS.get(wallRackBlock.getWoodType()), ModPartEnum.ITEM,
+                            keyValue
+                    )
+            );
+        }
+
+        for (HangingPostBlock hangingPostBlock : EDGBlocks.getHangingPostBlocks()) {
+            Tuple woodNameTranslation = WoodTypeHelper.getWoodNameTranslation(hangingPostBlock.getWoodType());
+            LangKeyValue keyValue = LangKeyValue.ofSupplier(
+                    () -> hangingPostBlock, ModPartEnum.BLOCK,
+                    woodNameTranslation.get(0) + " Hanging Post",
+                    woodNameTranslation.get(1) + "悬挂架",
+                    woodNameTranslation.get(2) + "懸挂架",
+                    woodNameTranslation.get(3) + "絞刑架"
+            );
+            addLang(
+                    keyValue
+            );
+            addLang(
+                    LangKeyValue.copyOf(
+                            EDGItems.HANGING_POST_ITEMS.get(hangingPostBlock.getWoodType()), ModPartEnum.ITEM,
                             keyValue
                     )
             );
@@ -266,8 +323,9 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         }
     }
 
+    @Contract(pure = true)
     @Override
-    public List<? extends ILangKeyValue> getValues() {
+    public @Unmodifiable List<? extends ILangKeyValue> getValues() {
         return List.copyOf(langKeyValues);
     }
 

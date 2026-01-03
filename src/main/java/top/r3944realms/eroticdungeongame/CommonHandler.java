@@ -14,15 +14,23 @@ package top.r3944realms.eroticdungeongame;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraftforge.client.event.RegisterRecipeBookCategoriesEvent;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import top.r3944realms.eroticdungeongame.content.EDGVillagerTrades;
 import top.r3944realms.eroticdungeongame.content.capability.DungeonDataSyncManager;
+import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookType;
+import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
 import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
+import top.r3944realms.eroticdungeongame.content.register.EDGRecipeTypes;
 import top.r3944realms.eroticdungeongame.datagen.EDGDataGenEvent;
 import top.r3944realms.lib39.api.event.SyncManagerRegisterEvent;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Function;
 
@@ -50,6 +58,12 @@ public class CommonHandler {
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)
     public static class Mod extends CommonHandler {
         @SubscribeEvent
+        public static void onSetUp (FMLCommonSetupEvent event) {
+            event.enqueueWork(() -> {
+                EDGVillagerTrades.init(VillagerTrades.TRADES);
+            });
+        }
+        @SubscribeEvent
         public static void registerCapability(RegisterCapabilitiesEvent event) {
             EDGCapabilities.registerCapability(event);
         }
@@ -57,7 +71,13 @@ public class CommonHandler {
         public static void gatherData(GatherDataEvent event) {
             EDGDataGenEvent.gatherData(event);
         }
-
+        @SubscribeEvent
+        public static void RegisterRecipeBookCategories (RegisterRecipeBookCategoriesEvent event) {
+            EDGRecipeTypeCategories.reload();
+            event.registerBookCategories(EDGRecipeBookType.DUNGEON_CRAFTING, List.of(
+                    EDGRecipeTypeCategories.WOODEN_DEVICE, EDGRecipeTypeCategories.METAL_DEVICE
+            ));
+        }
 
     }
 }

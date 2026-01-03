@@ -159,13 +159,14 @@ public class SpanishDonkeyBlock extends AbstractSeatBlock implements IWoodTypeBl
     public @NotNull InteractionResult use(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         BlockEntity blockEntity = getBlockEntity(blockState, level, blockPos);
         if (player.isShiftKeyDown() && blockEntity instanceof SpanishDonkeyBlockEntity spanishDonkeyBlock) {
-
             if (!spanishDonkeyBlock.isShock()) {
                 spanishDonkeyBlock.toggleRoute();
                 spanishDonkeyBlock.setChanged();
             }
+            return InteractionResult.SUCCESS;
+        } else {
+            return handleSeatInteraction(blockState, level, blockPos, player, hand, hitResult);
         }
-        return InteractionResult.SUCCESS;
     }
 
     public WoodType getWoodType() {

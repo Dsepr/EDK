@@ -14,6 +14,7 @@ package top.r3944realms.eroticdungeongame.content.register;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -27,12 +28,15 @@ import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
 import top.r3944realms.lib39.util.lang.Pair;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 public class EDGItems {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, EroticDungeon.MOD_ID);
     // 床物品列表
+    public static final Set<RegistryObject<Item>> SEAT_ITEMS = new HashSet<>();
     public static final Map<ColorContent, RegistryObject<Item>> CUFF_BED_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> RACK_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> X_CROSS_ITEMS = new HashMap<>();
@@ -43,7 +47,11 @@ public class EDGItems {
     public static final Map<WoodType, RegistryObject<Item>> WALL_RACK_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> CUFF_POLE_ITEMS = new HashMap<>();
     public static final Map<Pair<ColorContent, WoodType>, RegistryObject<Item>> PRONE_BENCH_ITEMS = new HashMap<>();
-    
+    public static final Map<WoodType, RegistryObject<Item>> HANGING_POST_ITEMS = new HashMap<>();
+
+    public static final RegistryObject<Item> DUNGEON_CRAFTING_TABLE = ITEMS.register("dungeon_crafting_table", () ->
+            new BlockItem(EDGBlocks.DUNGEON_CRAFTING_TABLE.get(), new Item.Properties())
+    );
     // 床物品注册
     public static final RegistryObject<Item> WHITE_CUFF_BED = registerCuffBedItem(ColorContent.WHITE);
     public static final RegistryObject<Item> ORANGE_CUFF_BED = registerCuffBedItem(ColorContent.ORANGE);
@@ -350,6 +358,17 @@ public class EDGItems {
     public static final RegistryObject<Item> BLACK_MANGROVE_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.MANGROVE);
     public static final RegistryObject<Item> BLACK_BAMBOO_PRONE_BENCH =  registerProneBenchItem(ColorContent.BLACK, WoodType.BAMBOO);
 
+    public static final RegistryObject<Item> OAK_HANGING_POST =  registerHangingPostItem(WoodType.OAK);
+    public static final RegistryObject<Item> SPRUCE_HANGING_POST =  registerHangingPostItem(WoodType.SPRUCE);
+    public static final RegistryObject<Item> BIRCH_HANGING_POST =  registerHangingPostItem(WoodType.BIRCH);
+    public static final RegistryObject<Item> ACACIA_HANGING_POST =  registerHangingPostItem(WoodType.ACACIA);
+    public static final RegistryObject<Item> CHERRY_HANGING_POST =  registerHangingPostItem(WoodType.CHERRY);
+    public static final RegistryObject<Item> JUNGLE_HANGING_POST =  registerHangingPostItem(WoodType.JUNGLE);
+    public static final RegistryObject<Item> DARK_OAK_HANGING_POST =  registerHangingPostItem(WoodType.DARK_OAK);
+    public static final RegistryObject<Item> CRIMSON_HANGING_POST =  registerHangingPostItem(WoodType.CRIMSON);
+    public static final RegistryObject<Item> WARPED_HANGING_POST =  registerHangingPostItem(WoodType.WARPED);
+    public static final RegistryObject<Item> MANGROVE_HANGING_POST =  registerHangingPostItem(WoodType.MANGROVE);
+    public static final RegistryObject<Item> BAMBOO_HANGING_POST =  registerHangingPostItem(WoodType.BAMBOO);
 
     public static final RegistryObject<Item> IRON_CAGE_ITEM = ITEMS.register("iron_cage", () -> new IronCageItem(new Item.Properties()));
 
@@ -360,6 +379,18 @@ public class EDGItems {
                 ,new Item.Properties()
         ));
         CUFF_BED_ITEMS.put(color,item);
+        SEAT_ITEMS.add(item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerHangingPostItem(@NotNull WoodType wood) {
+        String name = wood.name() + "_hanging_post";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getHangingPostBlock(wood)
+                ,new Item.Properties()
+        ));
+        HANGING_POST_ITEMS.put(wood,item);
+        SEAT_ITEMS.add(item);
         return item;
     }
 
@@ -370,6 +401,7 @@ public class EDGItems {
                 ,new Item.Properties()
         ));
         RACK_ITEMS.put(wood,item);
+        SEAT_ITEMS.add(item);
         return item;
     }
 
@@ -380,6 +412,7 @@ public class EDGItems {
                 new Item.Properties()
         ));
         X_CROSS_ITEMS.put(wood, item);
+        SEAT_ITEMS.add(item);
         return item;
     }
 
@@ -390,6 +423,7 @@ public class EDGItems {
                 new Item.Properties()
         ));
         PETRINE_CROSS_ITEMS.put(wood, item);
+        SEAT_ITEMS.add(item);
         return item;
     }
 
@@ -400,6 +434,7 @@ public class EDGItems {
                 new Item.Properties()
         ));
         CRUX_ITEMS.put(wood ,item);
+        SEAT_ITEMS.add(item);
         return item;
     }
 
@@ -410,6 +445,7 @@ public class EDGItems {
                 new Item.Properties()
         ));
         SPANISH_DONKEY_ITEMS.put(wood ,item);
+        SEAT_ITEMS.add(item);
         return item;
     }
 
@@ -420,6 +456,7 @@ public class EDGItems {
                 ,new Item.Properties()
         ));
         PILLORY_ITEMS.put(woodType,item);
+        SEAT_ITEMS.add(item);
         return item;
     }
 
@@ -430,6 +467,7 @@ public class EDGItems {
                 ,new Item.Properties()
         ));
         WALL_RACK_ITEMS.put(woodType,item);
+        SEAT_ITEMS.add(item);
         return item;
     }
     private static RegistryObject<Item> registerProneBenchItem(@NotNull ColorContent color, WoodType woodType) {
@@ -439,6 +477,7 @@ public class EDGItems {
                 ,new Item.Properties()
         ));
         PRONE_BENCH_ITEMS.put(Pair.of(color, woodType),item);
+        SEAT_ITEMS.add(item);
         return item;
     }
 
@@ -449,6 +488,7 @@ public class EDGItems {
                 ,new Item.Properties()
         ));
         CUFF_POLE_ITEMS.put(wood,item);
+        SEAT_ITEMS.add(item);
         return item;
     }
 

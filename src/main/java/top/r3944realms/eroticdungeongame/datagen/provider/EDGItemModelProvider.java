@@ -33,13 +33,19 @@ public class EDGItemModelProvider extends ItemModelProvider {
         generateIronCageItemModel();
         generateAllWoodenItemModels();
         generateSpanishDonkeyItemModels();
+        generateDungeonCraftingTableItemModel();
+    }
 
+    protected void generateDungeonCraftingTableItemModel() {
+        getBuilder("dungeon_crafting_table")
+                .parent(getExistingFile(EroticDungeon.rl("block/dungeon_crafting_table")));
     }
 
     protected void generateIronCageItemModel() {
         getBuilder("iron_cage")
                 .parent(getExistingFile(EroticDungeon.rl("block/iron_cage")));
     }
+
     protected void generateSpanishDonkeyItemModels() {
         for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES){
             getBuilder(woodType.name() + "_spanish_donkey")
@@ -63,6 +69,7 @@ public class EDGItemModelProvider extends ItemModelProvider {
             createPilloryItemModel(woodType);
             createWallRackItemModel(woodType);
             createCuffPoleItemModel(woodType);
+            createHangingPostItemModel(woodType);
             for (String color : ColorContent.COLORS) {
                 createProneBenchItemModel(color, woodType);
             }
@@ -122,6 +129,14 @@ public class EDGItemModelProvider extends ItemModelProvider {
         ResourceLocation rl = WoodTypeHelper.getWoodPlankRL(wood);
         getBuilder(itemName)
                 .parent(getExistingFile(EroticDungeon.rl("item/base_petrine_cross")))
+                .texture("wood", rl);
+    }
+
+    private void createHangingPostItemModel(@NotNull WoodType wood) {
+        String itemName = wood.name() + "_hanging_post";
+        ResourceLocation rl = WoodTypeHelper.getStrippedWoodRL(wood);
+        getBuilder(itemName)
+                .parent(getExistingFile(EroticDungeon.rl("item/base_hanging_post")))
                 .texture("wood", rl);
     }
 

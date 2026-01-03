@@ -12,7 +12,7 @@
 - 需保留原始版权声明（见下方示例）。
 
 ## 2. 材质许可
-本项目使用的材质归Mojang Studios所有，遵循《Mojang最终用户许可协议》(EULA)。
+本项目使用的部分材质隶属Minecraft，归Mojang Studios所有，遵循《Mojang最终用户许可协议》(EULA)。
 - 材质文件不得单独分发。
 - 仅限在《我的世界》相关生态中使用。
 - 官方EULA链接：https://www.minecraft.net/zh-hans/eula

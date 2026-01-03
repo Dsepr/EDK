@@ -1,0 +1,6 @@
+{
+  "parent": "eroticdungeongame:item/base_hanging_post",
+  "textures": {
+    "wood": "minecraft:block/stripped_warped_stem"
+  }
+}

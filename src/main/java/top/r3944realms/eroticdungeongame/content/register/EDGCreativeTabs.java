@@ -27,8 +27,9 @@ public class EDGCreativeTabs {
 
     private static final RegistryObject<CreativeModeTab> MAIN = CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable(EroticDungeon.MOD_ID + ".name"))
-            .icon(() -> EDGItems.OAK_SPANISH_DONKEY.get().getDefaultInstance())
+            .icon(() -> EDGItems.DUNGEON_CRAFTING_TABLE.get().getDefaultInstance())
             .displayItems((itemDisplayParameters, output) -> {
+                output.accept(EDGItems.DUNGEON_CRAFTING_TABLE.get());
                 EDGItems.CUFF_BED_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.RACK_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.CRUX_ITEMS.values().forEach(i -> output.accept(i.get()));
@@ -40,6 +41,7 @@ public class EDGCreativeTabs {
                 output.accept(EDGItems.IRON_CAGE_ITEM.get());
                 EDGItems.CUFF_POLE_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.PRONE_BENCH_ITEMS.values().forEach(i -> output.accept(i.get()));
+                EDGItems.HANGING_POST_ITEMS.values().forEach(i -> output.accept(i.get()));
             })
             .build()
     );

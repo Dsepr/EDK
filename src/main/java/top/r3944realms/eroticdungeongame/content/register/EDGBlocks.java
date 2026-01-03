@@ -13,6 +13,8 @@
 package top.r3944realms.eroticdungeongame.content.register;
 
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -25,14 +27,11 @@ import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
 import top.r3944realms.lib39.util.block.BlockRegistryBuilder;
 import top.r3944realms.lib39.util.lang.Pair;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class EDGBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, EroticDungeon.MOD_ID);
-    public static final List<RegistryObject<Block>> SEAT_BLOCKS = new ArrayList<>();
+    public static final Set<RegistryObject<Block>> SEAT_BLOCKS = new HashSet<>();
     public static final Map<ColorContent,RegistryObject<Block>> CUFF_BED_BLOCKS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Block>> RACK_BLOCKS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Block>> X_CROSS_BLOCKS = new HashMap<>();
@@ -43,7 +42,12 @@ public class EDGBlocks {
     public static final Map<WoodType, RegistryObject<Block>> WALL_RACK_BLOCKS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Block>> CUFF_POLE_BLOCKS = new HashMap<>();
     public static final Map<Pair<ColorContent, WoodType>, RegistryObject<Block>> PRONE_BENCH_BLOCKS = new HashMap<>();
+    public static final Map<WoodType, RegistryObject<Block>> HANGING_POST_BLOCKS = new HashMap<>();
 
+public static final RegistryObject<Block> DUNGEON_CRAFTING_TABLE = BlockRegistryBuilder.create()
+        .withName("dungeon_crafting_table")
+        .registerBlock(BLOCKS, () -> new DungeonCraftingTableBlock(BlockBehaviour.Properties.copy(Blocks.CRAFTING_TABLE)))
+        .build();
 
     public static final RegistryObject<Block> WHITE_CUFF_BED = registerCuffBed(ColorContent.WHITE);
     public static final RegistryObject<Block> ORANGE_CUFF_BED = registerCuffBed(ColorContent.ORANGE);
@@ -164,6 +168,18 @@ public class EDGBlocks {
     public static final RegistryObject<Block> WARPED_CUFF_POLE =  registerCuffPole(WoodType.WARPED);
     public static final RegistryObject<Block> MANGROVE_CUFF_POLE =  registerCuffPole(WoodType.MANGROVE);
     public static final RegistryObject<Block> BAMBOO_CUFF_POLE =  registerCuffPole(WoodType.BAMBOO);
+
+    public static final RegistryObject<Block> OAK_HANGING_POST =  registerHangingPost(WoodType.OAK);
+    public static final RegistryObject<Block> SPRUCE_HANGING_POST =  registerHangingPost(WoodType.SPRUCE);
+    public static final RegistryObject<Block> BIRCH_HANGING_POST =  registerHangingPost(WoodType.BIRCH);
+    public static final RegistryObject<Block> ACACIA_HANGING_POST =  registerHangingPost(WoodType.ACACIA);
+    public static final RegistryObject<Block> CHERRY_HANGING_POST =  registerHangingPost(WoodType.CHERRY);
+    public static final RegistryObject<Block> JUNGLE_HANGING_POST =  registerHangingPost(WoodType.JUNGLE);
+    public static final RegistryObject<Block> DARK_OAK_HANGING_POST =  registerHangingPost(WoodType.DARK_OAK);
+    public static final RegistryObject<Block> CRIMSON_HANGING_POST =  registerHangingPost(WoodType.CRIMSON);
+    public static final RegistryObject<Block> WARPED_HANGING_POST =  registerHangingPost(WoodType.WARPED);
+    public static final RegistryObject<Block> MANGROVE_HANGING_POST =  registerHangingPost(WoodType.MANGROVE);
+    public static final RegistryObject<Block> BAMBOO_HANGING_POST =  registerHangingPost(WoodType.BAMBOO);
 
     public static final RegistryObject<Block> WHITE_OAK_PRONE_BENCH =  registerProneBench(ColorContent.WHITE, WoodType.OAK);
     public static final RegistryObject<Block> WHITE_SPRUCE_PRONE_BENCH =  registerProneBench(ColorContent.WHITE, WoodType.SPRUCE);
@@ -555,6 +571,26 @@ public class EDGBlocks {
 
     public static @NotNull CruxBlock getCruxBlock(WoodType content) {
         return (CruxBlock) CRUX_BLOCKS.get(content).get();
+    }
+
+    private static RegistryObject<Block> registerHangingPost(@NotNull WoodType woodType) {
+        String name = woodType.name() + "_hanging_post";
+        RegistryObject<Block> block = BlockRegistryBuilder
+                .create()
+                .withName(name)
+                .registerBlock(BLOCKS, () -> new HangingPostBlock(woodType))
+                .build();
+        HANGING_POST_BLOCKS.put(woodType, block);
+        SEAT_BLOCKS.add(block);
+        return block;
+    }
+
+    public static @NotNull HangingPostBlock getHangingPostBlock(WoodType content) {
+        return (HangingPostBlock) HANGING_POST_BLOCKS.get(content).get();
+    }
+
+    public static @NotNull HangingPostBlock @NotNull [] getHangingPostBlocks() {
+        return HANGING_POST_BLOCKS.values().stream().map(RegistryObject::get).map(HangingPostBlock.class::cast).toArray(HangingPostBlock[]::new);
     }
 
     public static void register(IEventBus eventBus) {

@@ -22,6 +22,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.bernie.geckolib.GeckoLib;
 import top.r3944realms.eroticdungeongame.content.animation.EDGAnimationHandler;
+import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookType;
+import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
 import top.r3944realms.eroticdungeongame.content.register.*;
 
 @Mod(EroticDungeon.MOD_ID)
@@ -40,7 +42,14 @@ public class EroticDungeon {
         EDGCreativeTabs.register(eventBus);
         EDGEntities.register(eventBus);
         EDGSoundEvents.register(eventBus);
+        EDGPois.register(eventBus);
+        EDGVillagers.register(eventBus);
+        EDGMenuTypes.register(eventBus);
         EDGAnimationHandler.register();
+        EDGRecipeTypes.register(eventBus);
+        EDGCustomStats.register(eventBus);
+        EDGRecipeBookType.init();
+        EDGRecipeTypeCategories.init();
     }
     @Contract("_ -> new")
     public static @NotNull ResourceLocation rl(String path) {

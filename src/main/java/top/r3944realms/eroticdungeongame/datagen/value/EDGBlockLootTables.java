@@ -1,6 +1,6 @@
 /*
  * *
- *  * Copyright (c) 2025 R3944Realms. All rights reserved.
+ *  * Copyright (c) 2026 R3944Realms. All rights reserved.
  *  *
  *  * This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
  *  * To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -10,17 +10,15 @@
  *
  */
 
-package top.r3944realms.eroticdungeongame.datagen.provider;
+package top.r3944realms.eroticdungeongame.datagen.value;
 
-import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.RegistryObject;
-import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.block.type.*;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
 import top.r3944realms.lib39.datagen.provider.subprovider.BlockLootTables;
 
 public class EDGBlockLootTables extends BlockLootTables {
     public EDGBlockLootTables() {
+        super(EDGBlocks.BLOCKS);
         dropSelf(EDGBlocks.IRON_CAGE);
         for (RackBlock rackBlock : EDGBlocks.getRackBlocks()) {
             dropSelf(rackBlock);
@@ -52,10 +50,9 @@ public class EDGBlockLootTables extends BlockLootTables {
         for (CuffPoleBlock cuffPoleBlock : EDGBlocks.getCuffPoleBlocks()) {
             dropSelf(cuffPoleBlock);
         }
-    }
-
-    @Override
-    protected @NotNull Iterable<Block> getKnownBlocks() {
-        return EDGBlocks.BLOCKS.getEntries().stream().map(RegistryObject::get)::iterator;
+        for (HangingPostBlock hangingPostBlock : EDGBlocks.getHangingPostBlocks()) {
+            dropSelf(hangingPostBlock);
+        }
+        dropSelf(EDGBlocks.DUNGEON_CRAFTING_TABLE);
     }
 }

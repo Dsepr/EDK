@@ -1,2 +1,14 @@
-// 1.20.1	2025-12-29T21:37:14.6007147	Tags for minecraft:block mod id eroticdungeongame
-ee15a9e4b0b14dbbb809b73cc62198a3d133a47c data/carryon/tags/blocks/block_blacklist.json
+// 1.20.1	2026-01-03T21:02:34.9012663	Tags for minecraft:block mod id eroticdungeongame
+fc8597d16f1d5e2aa1929dcd7f7006082ecbdc19 data/carryon/tags/blocks/block_blacklist.json
+7c992df9112a603125ad4c2f084eed4108be6c8e data/eroticdungeongame/tags/blocks/crux.json
+9443d0a553410c1bbbaf5349fe10b8af948a8d8c data/eroticdungeongame/tags/blocks/cuff_bed.json
+13c398d213822bc89832bdfafb96042d3f3108da data/eroticdungeongame/tags/blocks/cuff_pole.json
+06e4471642272716076e9c980bbc735423c086c2 data/eroticdungeongame/tags/blocks/hanging_post.json
+2ab5e6ab41c7d0efa5fa4166e40211f3b0b6227f data/eroticdungeongame/tags/blocks/petrine_cross.json
+c8590e726484b25081a663cc673ac39d842f09bb data/eroticdungeongame/tags/blocks/pillory.json
+e3a1329c9f9a8a489d44d663181e9b10d31d2fc1 data/eroticdungeongame/tags/blocks/prone_bench.json
+12845cc02ffce36defb13bb264e1f35340979258 data/eroticdungeongame/tags/blocks/rack.json
+b477cda3e4f97d6fa55f8df5a2fa3a8f5dcb9880 data/eroticdungeongame/tags/blocks/seat.json
+915455cfaa2d8dd3f0585e0737296b0e12d0d6b9 data/eroticdungeongame/tags/blocks/spanish_donkey.json
+b195dab803cffc72a4cf6a8078e8dc347ae2db4f data/eroticdungeongame/tags/blocks/wall_rack.json
+fc40ddc18a98e9255a5e73ea3d3a56a7cbf2d350 data/eroticdungeongame/tags/blocks/x_cross.json

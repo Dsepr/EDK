@@ -115,6 +115,7 @@ public class IronCageBlock extends VerticalDoubleSeatBlock {
         if (blockEntity instanceof IronCageBlockEntity ironCageBlockEntity) {
             ironCageBlockEntity.setShouldPlayLocking(false);
             ironCageBlockEntity.setShouldPlayUnlocking(false);
+            ironCageBlockEntity.setChanged();
         }
     }
 }

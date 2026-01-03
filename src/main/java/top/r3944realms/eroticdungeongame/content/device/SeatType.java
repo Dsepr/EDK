@@ -33,6 +33,7 @@ public enum SeatType {
     WALL_RACK(FurnitureShapeType.OVERRIDE_VERTICAL_TRIPLE, "wall_rack", WallRackBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
     CUFF_POLE(FurnitureShapeType.VERTICAL_DOUBLE, "cuff_pole", CuffPoleBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
     PRONE_BENCH(FurnitureShapeType.NORMAL, "prone_bench", ProneBenchBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
+    HANGING_POST(FurnitureShapeType.VERTICAL_TRIPLE, "hanging_post", HangingPostBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
     ;
     private final String name;
     private final Class<?> blockClass;
@@ -55,6 +56,7 @@ public enum SeatType {
         REGISTRY.register(WALL_RACK, EDGEntities.SEAT);
         REGISTRY.register(CUFF_POLE, EDGEntities.SEAT);
         REGISTRY.register(PRONE_BENCH, EDGEntities.SEAT);
+        REGISTRY.register(HANGING_POST, EDGEntities.SEAT);
     }
     public FurnitureShapeType getFurnitureShapeType() {
         return furnitureShapeType;

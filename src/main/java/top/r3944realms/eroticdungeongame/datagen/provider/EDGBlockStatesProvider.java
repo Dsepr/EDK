@@ -30,6 +30,7 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractCrossSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractThreePartSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractTwoPartSeatBlock;
+import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalTripleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.AdvanceSeatPart;
 import top.r3944realms.eroticdungeongame.content.block.part.CrossSeatPart;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
@@ -65,6 +66,20 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
         generateWallRackBlockStates();
         generateCuffPoleStates();
         generateProneBenchBlockStatesSimple();
+        generateHandingPostBlockStates();
+        generateDungeonCraftingBlockStates();
+    }
+    private void generateDungeonCraftingBlockStates() {
+        Block block = EDGBlocks.DUNGEON_CRAFTING_TABLE.get();
+        ModelFile model = new ModelFile.ExistingModelFile(
+                EroticDungeon.rl( "block/dungeon_crafting_table"),
+                models().existingFileHelper
+        );
+        getVariantBuilder(block).forAllStates(blockState ->
+                ConfiguredModel.builder()
+                        .modelFile(model)
+                        .build()
+        );
     }
     private void generateIronCageBlockStatesSimple() {
         Block ironCageBlock = EDGBlocks.IRON_CAGE.get();
@@ -319,6 +334,32 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
                 AdvanceSeatPart part = state.getValue(AbstractThreePartSeatBlock.PART);
 
                 ModelFile model = (part == AdvanceSeatPart.HEAD) ? leftModel : (part == AdvanceSeatPart.FOOT) ? rightModel : middleModel;
+                int rotationY = getMainNorthRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(rotationY)
+                        .build();
+            });
+        }
+    }
+
+
+    private void generateHandingPostBlockStates() {
+        for (@NotNull HangingPostBlock hangingPostBlock : EDGBlocks.getHangingPostBlocks()) {
+            // 获取木头名称
+            String wood = WoodTypeHelper.getWoodSimpleName(hangingPostBlock.getWoodType());
+            // 获取对应的模型文件
+            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/hanging_post/" + wood + "_head"));
+            ModelFile middleModel = models().getExistingFile(EroticDungeon.rl("block/hanging_post/" + wood + "_middle"));
+            ModelFile footModel = models().getExistingFile(EroticDungeon.rl("block/hanging_post/" + wood + "_foot"));
+
+            // 使用 forAllStates 方法简化状态配置
+            getVariantBuilder(hangingPostBlock).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                AdvanceSeatPart part = state.getValue(VerticalTripleSeatBlock.PART);
+
+                ModelFile model = (part == AdvanceSeatPart.MIDDLE) ? middleModel : (part == AdvanceSeatPart.FOOT) ? footModel : headModel;
                 int rotationY = getMainNorthRotationY(direction);
 
                 return ConfiguredModel.builder()

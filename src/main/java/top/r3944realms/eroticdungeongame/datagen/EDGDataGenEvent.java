@@ -20,6 +20,7 @@ import net.minecraftforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.datagen.provider.*;
+import top.r3944realms.eroticdungeongame.datagen.value.EDGBlockLootTables;
 import top.r3944realms.eroticdungeongame.datagen.value.EDGLangKey;
 import top.r3944realms.lib39.datagen.provider.SimpleLanguageProvider;
 import top.r3944realms.lib39.datagen.provider.SimpleLootTableProvider;
@@ -43,12 +44,16 @@ public class EDGDataGenEvent {
         gen.addProvider(true, new EDGBlockModelProvider(packOutput, existingFileHelper));
         gen.addProvider(true, new EDGBlockStatesProvider(packOutput, existingFileHelper));
         gen.addProvider(true, new EDGItemModelProvider(packOutput, existingFileHelper));
-        gen.addProvider(true, new EDGBlockTagsProvider(packOutput, lookupProvider, existingFileHelper));
+        EDGBlockTagsProvider blockTagsProvider = new EDGBlockTagsProvider(packOutput, lookupProvider, existingFileHelper);
+        gen.addProvider(true, blockTagsProvider);
+        gen.addProvider(true, new EDGItemTagProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
         gen.addProvider(true, new EDGSoundDefinitionsProvider(packOutput,existingFileHelper));
         gen.addProvider(true, new SimpleLootTableProvider(packOutput,
                 new SubProvidersWrapper()
                         .addBlockEntry(new EDGBlockLootTables()))
         );
+        gen.addProvider(true, new EDGRecipeProvider(packOutput));
+        gen.addProvider(true, new EDGPoiTypeTagsProvider(packOutput, lookupProvider, existingFileHelper));
     }
 
 }

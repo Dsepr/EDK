@@ -76,6 +76,12 @@ public class ProneBenchBlock extends AbstractSeatBlock implements IColorBlock, I
                                                 .addPixelBox(10.75, 8, 14.5, 15.25, 9, 19.5)
                                                 .build()
                                 )
+                                .addShape(
+                                        ShapeUtil.builder()
+                                                .addPixelBox(4.325, 9, 1, 4.4, 13.950000000000001, 11.625)
+                                                .addPixelBox(11.549999999999999, 9, 1, 11.625, 13.950000000000001, 11.625)
+                                                .build()
+                                )
                                 .build()
                 )
                 .addShape(

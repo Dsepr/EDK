@@ -117,8 +117,8 @@ public class CruxBlock extends AbstractCrossSeatBlock implements IWoodTypeBlock 
         Direction facing = blockState.getValue(FACING);
         return switch (part) {
             case MAIN_MIDDLE -> blockPos.below();
-            case MAIN_LEFT -> blockPos.relative(facing.getClockWise()).below();
-            case MAIN_RIGHT -> blockPos.relative(facing.getCounterClockWise()).below();
+            case MAIN_LEFT -> blockPos.relative(facing.getCounterClockWise()).below();
+            case MAIN_RIGHT -> blockPos.relative(facing.getClockWise()).below();
             case SECONDARY_MIDDLE -> blockPos;
         };
     }

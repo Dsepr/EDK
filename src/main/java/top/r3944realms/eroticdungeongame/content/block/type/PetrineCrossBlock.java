@@ -118,8 +118,8 @@ public class PetrineCrossBlock extends AbstractCrossSeatBlock implements IWoodTy
         Direction facing = blockState.getValue(FACING);
         return switch (part) {
             case MAIN_MIDDLE -> blockPos;
-            case MAIN_LEFT -> blockPos.relative(facing.getClockWise());
-            case MAIN_RIGHT -> blockPos.relative(facing.getCounterClockWise());
+            case MAIN_LEFT -> blockPos.relative(facing.getCounterClockWise());
+            case MAIN_RIGHT -> blockPos.relative(facing.getClockWise());
             case SECONDARY_MIDDLE -> blockPos.below();
         };
     }

@@ -39,6 +39,24 @@ public class EDGBlockModelProvider extends BlockModelProvider {
         generateWallRackModels();
         generateCuffPoleModels();
         generateProneBenchModels();
+        generateHangingPostModels();
+        generateDungeonCraftingTableModels();
+    }
+
+    protected void generateDungeonCraftingTableModels() {
+        ResourceLocation bottom = EroticDungeon.rl("block/dungeon_crafting_table_bottom");
+        ResourceLocation top = EroticDungeon.rl("block/dungeon_crafting_table_top");
+        ResourceLocation side = EroticDungeon.rl("block/dungeon_crafting_table_side");
+        ResourceLocation front = EroticDungeon.rl("block/dungeon_crafting_table_front");
+        getBuilder("block/dungeon_crafting_table")
+                .parent(getExistingFile(mcLoc("block/cube")))
+                .texture("down",bottom)
+                .texture("east",side)
+                .texture("north",front)
+                .texture("south",side)
+                .texture("west",front)
+                .texture("up",top)
+                .texture("particle",bottom);
     }
 
     /*Spanish Donkey*/
@@ -381,6 +399,43 @@ public class EDGBlockModelProvider extends BlockModelProvider {
                 .parent(getExistingFile(EroticDungeon.rl("block/base_prone_bench")))
                 .texture("wood", woodRl)
                 .texture("wool", woolRl)
+                .ao(false);
+    }
+    //============= END
+
+    /*Prone Bench*/
+    //============= BEGIN
+    protected void generateHangingPostModels() {
+        for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
+            createHangingPostModelFoot(woodType);
+            createHangingPostModelMiddle(woodType);
+            createHangingPostModelHead(woodType);
+        }
+    }
+
+    private void createHangingPostModelHead(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodSimpleName(wood);
+        ResourceLocation woodRl = WoodTypeHelper.getStrippedWoodRL(wood);
+
+        getBuilder("block/hanging_post/"  + woodString + "_head")
+                .parent(getExistingFile(EroticDungeon.rl("block/base_hanging_post_head")))
+                .texture("wood", woodRl)
+                .ao(false);
+    }
+    private void createHangingPostModelMiddle(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodSimpleName(wood);
+        ResourceLocation woodRl = WoodTypeHelper.getStrippedWoodRL(wood);
+        getBuilder("block/hanging_post/" + woodString + "_middle" )
+                .parent(getExistingFile(EroticDungeon.rl("block/base_hanging_post_middle")))
+                .texture("wood", woodRl)
+                .ao(false);
+    }
+    private void createHangingPostModelFoot(WoodType wood) {
+        String woodString = WoodTypeHelper.getWoodSimpleName(wood);
+        ResourceLocation woodRl = WoodTypeHelper.getStrippedWoodRL(wood);
+        getBuilder("block/hanging_post/" + woodString  + "_foot")
+                .parent(getExistingFile(EroticDungeon.rl("block/base_hanging_post_foot")))
+                .texture("wood", woodRl)
                 .ao(false);
     }
     //============= END

@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_prone_bench": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "eroticdungeongame:prone_bench"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "eroticdungeongame:dyed_cyan_spruce_prone_bench"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_prone_bench",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "eroticdungeongame:dyed_cyan_spruce_prone_bench"
+    ]
+  },
+  "sends_telemetry_event": false
+}

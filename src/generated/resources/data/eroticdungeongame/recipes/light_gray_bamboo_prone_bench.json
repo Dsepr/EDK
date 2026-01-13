@@ -1,0 +1,30 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "prone_bench",
+  "key": {
+    "X": [
+      {
+        "item": "minecraft:stripped_bamboo_block"
+      },
+      {
+        "item": "minecraft:stripped_bamboo_block"
+      }
+    ],
+    "Y": {
+      "item": "minecraft:light_gray_wool"
+    },
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "ZYZ",
+    "XXX",
+    "X X"
+  ],
+  "result": {
+    "item": "eroticdungeongame:light_gray_bamboo_prone_bench"
+  },
+  "show_notification": true
+}

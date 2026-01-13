@@ -79,7 +79,7 @@ public class IronCageBlock extends VerticalDoubleSeatBlock {
         EnumMap<SeatPart, Map<Direction, VoxelShape>> shapes = new EnumMap<>(SeatPart.class);
         shapes.put(SeatPart.FOOT, uniformDirectionMap);
         shapes.put(SeatPart.HEAD, uniformDirectionMap);
-        this.shapeMap = shapes;
+        setPartMap(shapes);
     }
 
     @Override

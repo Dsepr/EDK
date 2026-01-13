@@ -112,7 +112,7 @@ public class CruxBlock extends AbstractCrossSeatBlock implements IWoodTypeBlock 
     }
 
     @Override
-    protected BlockPos getInteractionBEPos(@NotNull BlockState blockState, BlockPos blockPos) {
+    public BlockPos getPrimaryPartPos(@NotNull BlockState blockState, BlockPos blockPos) {
         CrossSeatPart part = blockState.getValue(PART);
         Direction facing = blockState.getValue(FACING);
         return switch (part) {
@@ -146,7 +146,7 @@ public class CruxBlock extends AbstractCrossSeatBlock implements IWoodTypeBlock 
         shapes.put(CrossSeatPart.MAIN_MIDDLE, ShapeUtil.createUniformDirectionMap(head));
         shapes.put(CrossSeatPart.MAIN_LEFT, ShapeUtil.createUniformDirectionMap(left));
         shapes.put(CrossSeatPart.MAIN_RIGHT, ShapeUtil.createUniformDirectionMap(right));
-        this.shapeMap = shapes;
+        setPartMap(shapes);
     }
 
     @Override

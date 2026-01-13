@@ -1,4 +1,4 @@
-// 1.20.1	2026-01-03T16:21:27.8470493	Item Models: eroticdungeongame
+// 1.20.1	2026-01-11T15:38:52.8855068	Item Models: eroticdungeongame
 82fc4ced6e245f3b9c179ba64b6c33bb14875c05 assets/eroticdungeongame/models/item/acacia_crux.json
 235bf133bbe7baa607c8fa80425424341be81d90 assets/eroticdungeongame/models/item/acacia_cuff_pole.json
 9a9de545641ce9b44c2d07f17f65af231777628c assets/eroticdungeongame/models/item/acacia_hanging_post.json
@@ -268,6 +268,7 @@ ffd6e16a905ac74bbf5ae8717f1c91a127f1a23d assets/eroticdungeongame/models/item/wa
 0c065972540dd086ae83b1dcecceea64dda25f13 assets/eroticdungeongame/models/item/warped_spanish_donkey.json
 fc394f53d5b43c252fc29246708fcfa9b3d678ae assets/eroticdungeongame/models/item/warped_wall_rack.json
 abdac2206b17ff1c75a392e0d09f51619e88abcb assets/eroticdungeongame/models/item/warped_x_cross.json
+c57fc3171839f29b7e360a1a738dcb45b52bc8a6 assets/eroticdungeongame/models/item/whip.json
 b9585a61b0d74cdbb3f643502a3d19c9830f72ea assets/eroticdungeongame/models/item/white_acacia_prone_bench.json
 409147b55817645eaf5d906be491c2bbb08a55e5 assets/eroticdungeongame/models/item/white_bamboo_prone_bench.json
 9e7a7c16d6c36a68a7a4583b4727aeb190fe7279 assets/eroticdungeongame/models/item/white_birch_prone_bench.json

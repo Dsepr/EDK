@@ -69,7 +69,7 @@ public class CuffBedBlock extends HorizontalDoubleSeatBlock implements IColorBlo
         EnumMap<SeatPart, Map<Direction, VoxelShape>> shapeMap = new EnumMap<>(SeatPart.class);
         shapeMap.put(SeatPart.HEAD, ShapeUtil.createUniformDirectionMap(group1));
         shapeMap.put(SeatPart.FOOT, ShapeUtil.createUniformDirectionMap(group2));
-        this.shapeMap = shapeMap;
+        setPartMap(shapeMap);
     }
 
     public void updateEntityAfterFallOn(@NotNull BlockGetter level, @NotNull Entity entity) {

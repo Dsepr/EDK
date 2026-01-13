@@ -1,0 +1,29 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "crux",
+  "key": {
+    "V": {
+      "item": "minecraft:oak_slab"
+    },
+    "X": {
+      "item": "minecraft:oak_planks"
+    },
+    "Y": {
+      "item": "minecraft:chain"
+    },
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "VXV",
+    "ZXZ",
+    "YXY"
+  ],
+  "result": {
+    "count": 3,
+    "item": "eroticdungeongame:oak_crux"
+  },
+  "show_notification": true
+}

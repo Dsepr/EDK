@@ -1,0 +1,30 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "prone_bench",
+  "key": {
+    "X": [
+      {
+        "item": "minecraft:stripped_birch_log"
+      },
+      {
+        "item": "minecraft:stripped_birch_wood"
+      }
+    ],
+    "Y": {
+      "item": "minecraft:red_wool"
+    },
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "ZYZ",
+    "XXX",
+    "X X"
+  ],
+  "result": {
+    "item": "eroticdungeongame:red_birch_prone_bench"
+  },
+  "show_notification": true
+}

@@ -29,11 +29,18 @@ public class EDGItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
+        generateWhipItemModel();
         generateCuffBedItemModels();
         generateIronCageItemModel();
         generateAllWoodenItemModels();
         generateSpanishDonkeyItemModels();
         generateDungeonCraftingTableItemModel();
+    }
+
+    protected void generateWhipItemModel() {
+        getBuilder("whip")
+                .texture("layer0", "item/whip")
+                .parent(getExistingFile(EroticDungeon.mrl("item/handheld")));
     }
 
     protected void generateDungeonCraftingTableItemModel() {

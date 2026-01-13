@@ -15,6 +15,7 @@ package top.r3944realms.eroticdungeongame.content.capability;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
@@ -29,8 +30,8 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     public final String SEAT_ANIMATION_ID = "seat_animation_id";
     public final String SEAT_ENTITY_ID = "seat_entity_id";
     public final Player player;
-    public Integer seatAnimationId;
-    public Integer seatEntityId;
+    public String seatAnimationId;
+    public UUID seatEntityId;
     public PlayerDungeonData(Player player) {
         super(EroticDungeon.rl(EDGCapabilities.DUNGEON_DATA));
         this.player = player;
@@ -39,16 +40,16 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     @Override
     public CompoundTag serializeNBT() {
         return NBTWriter.builder()
-                    .intValue(SEAT_ANIMATION_ID, seatAnimationId)
-                    .intValue(SEAT_ENTITY_ID, seatEntityId)
+                    .string(SEAT_ANIMATION_ID, seatAnimationId)
+                    .uuid(SEAT_ENTITY_ID, seatEntityId)
                     .build();
     }
 
     @Override
     public void deserializeNBT(CompoundTag compoundTag) {
         NBTReader.of(compoundTag)
-                .intValue(SEAT_ANIMATION_ID, i -> seatAnimationId = i)
-                .intValue(SEAT_ENTITY_ID, i -> seatEntityId = i);
+                .string(SEAT_ANIMATION_ID, this::setSeatAnimId)
+                .uuid(SEAT_ENTITY_ID, this::setSeatEntityId);
     }
 
     @Override
@@ -64,24 +65,24 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     }
 
     @Override
-    public Integer getSeatAnimId() {
+    public String getSeatAnimId() {
         return seatAnimationId;
     }
 
     @Override
-    public void setSeatAnimId(Integer seatAnimId) {
-        this.setSeatEntityId(seatAnimId);
+    public void setSeatAnimId(String seatAnimId) {
+        this.seatAnimationId = seatAnimationId;
         markDirty();
     }
 
     @Override
-    public Integer getSeatEntityId() {
+    public UUID getSeatEntityId() {
         return seatEntityId;
     }
 
     @Override
-    public void setSeatEntityId(Integer seatEntityId) {
-        seatAnimationId = seatEntityId;
+    public void setSeatEntityId(UUID seatEntityId) {
+        this.seatEntityId = seatEntityId;
         markDirty();
     }
 

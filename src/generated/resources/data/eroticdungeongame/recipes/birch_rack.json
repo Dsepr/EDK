@@ -1,0 +1,30 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "rack",
+  "key": {
+    "X": [
+      {
+        "item": "minecraft:stripped_birch_log"
+      },
+      {
+        "item": "minecraft:stripped_birch_wood"
+      }
+    ],
+    "Y": {
+      "item": "minecraft:chain"
+    },
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "ZYZ",
+    "XXX"
+  ],
+  "result": {
+    "count": 3,
+    "item": "eroticdungeongame:birch_rack"
+  },
+  "show_notification": true
+}

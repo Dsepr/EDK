@@ -1,0 +1,25 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "pillory",
+  "key": {
+    "W": {
+      "item": "minecraft:warped_slab"
+    },
+    "X": {
+      "item": "minecraft:warped_fence_gate"
+    },
+    "Z": {
+      "item": "minecraft:warped_fence"
+    }
+  },
+  "pattern": [
+    " X ",
+    " W ",
+    " Z "
+  ],
+  "result": {
+    "item": "eroticdungeongame:warped_pillory"
+  },
+  "show_notification": true
+}

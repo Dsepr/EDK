@@ -96,7 +96,7 @@ public abstract class HorizontalTripleSeatBlock extends AbstractThreePartSeatBlo
     }
 
     @Override
-    protected BlockPos getInteractionPrimaryPos(@NotNull BlockState blockState, BlockPos blockPos) {
+    public BlockPos getPrimaryPartPos(@NotNull BlockState blockState, BlockPos blockPos) {
         AdvanceSeatPart part = blockState.getValue(PART);
         Direction facing = blockState.getValue(FACING);
 

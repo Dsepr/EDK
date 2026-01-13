@@ -1,0 +1,13 @@
+{
+  "camPitch": -90.0,
+  "camPosOffset": {
+    "relative": false,
+    "x": 0.0,
+    "y": -0.75,
+    "z": -1.0
+  },
+  "heightModifier": 0.25,
+  "key": "eroticdungeongame:rack_pose_01",
+  "name": "rack",
+  "priority": 0
+}

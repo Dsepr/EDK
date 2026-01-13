@@ -18,6 +18,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -26,6 +28,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import software.bernie.geckolib.core.animation.Animation;
+import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.device.SeatType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
@@ -94,7 +98,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         seatEntity.setPos(seatPosition[0], seatPosition[1], seatPosition[2]);
 
         // 设置座椅和玩家的朝向
-        float yaw = calculateSeatYaw(direction);
+        float yaw = calculateSeatYaw(direction, furnitureType);
         seatEntity.setYRot(yaw);
         player.setYRot(yaw);
 
@@ -111,7 +115,17 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
 
         // 让玩家乘坐座椅
         player.startRiding(seatEntity, true);
+        setChanged();
+
+        EDGAnimation animation = furnitureType.getAnimation();
+        if (animation != null) {
+            playAnimation(player, animation);
+        }
     }
+    protected void playAnimation(Player player, @NotNull EDGAnimation animation) {
+        animation.play(player);
+    }
+
 
     /**
      * 翻转座椅方向
@@ -119,8 +133,12 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
     public void flipSeatDirection(Level level, BlockPos blockPos, @NotNull BlockState blockState) {
         Direction direction = blockState.getValue(AbstractSeatBlock.FACING);
         boolean isFlipped = blockState.getValue(AbstractSeatBlock.FLIPPED);
+        SeatType furnitureType = FurnitureHelper.getSeatType(blockState.getBlock());
+        if (furnitureType == null) {
+            return;
+        }
 
-        float yaw = calculateSeatYaw(isFlipped ? direction : direction.getOpposite());
+        float yaw = calculateSeatYaw(isFlipped ? direction : direction.getOpposite(), furnitureType);
 
         // 更新实体朝向
         FurnitureHelper.getEntityByUUID(level, getSeatEntityUUID())
@@ -138,45 +156,106 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         BlockState blockState = level.getBlockState(blockPos);
         updateBlockState(level, blockPos, blockState, AbstractSeatBlock.OCCUPIED, Boolean.FALSE);
         updateBlockState(level, blockPos, blockState, AbstractSeatBlock.FLIPPED, Boolean.FALSE);
-
+        if(level instanceof ServerLevel serverLevel) {
+            Entity entity = null;
+            Player playerByUUID = null;
+            if (seatEntityUUID != null && boundPlayerUUID != null) {
+                entity = serverLevel.getEntity(seatEntityUUID);
+                playerByUUID = level.getPlayerByUUID(boundPlayerUUID);
+            }
+            if(playerByUUID != null) {
+                EDGAnimation.stop(playerByUUID);
+            }
+            if(entity instanceof SeatEntity seatEntity) {
+                seatEntity.discard();
+            }
+        }
         // 清理数据
         this.seatEntityUUID = null;
         this.boundPlayerUUID = null;
         setChanged();
     }
 
+
     /**
      * 计算座椅位置
      */
     @Contract("_, _, _ -> new")
     private double @NotNull [] calculateSeatPosition(@NotNull BlockPos blockPos, @NotNull Direction direction, @NotNull SeatType furnitureType) {
-        double x = furnitureType.getOffsetX(blockPos.getX());
-        double y = furnitureType.getOffsetY(blockPos.getY());
-        double z = furnitureType.getOffsetZ(blockPos.getZ());
-        double offset = furnitureType.getGeneralOffset();
+        double baseX = blockPos.getX();
+        double baseY = blockPos.getY() + 0.5;
+        double baseZ = blockPos.getZ();
 
-        // 根据方向调整位置
-        switch (direction) {
-            case NORTH -> x -= offset;
-            case SOUTH -> x += offset;
-            case WEST -> z -= offset;
-            case EAST -> z += offset;
+        double offsetX = furnitureType.getOffsetX();
+        double offsetY = furnitureType.getOffsetY() ;
+        double offsetZ = furnitureType.getOffsetZ();
+
+        // 如果isOppositeDirection为true，则取反x和z偏移量
+        if (furnitureType.isOppositeDirection()) {
+            offsetX = -offsetX;
+            offsetZ = -offsetZ;
         }
 
-        return new double[]{x, y, z};
+        // 计算方向向量
+        double frontX = direction.getStepX();
+        double frontZ = direction.getStepZ();
+        double rightX = frontZ;
+        double rightZ = -frontX;
+
+        // 计算左边前边角位置
+        double leftFrontCornerX;
+        double leftFrontCornerZ;
+
+        // 左边前边角 = 没有向右偏移 + 向前1个单位
+        // 更准确地说：左边 = 右方向的相反方向，前边 = 前方向
+
+        if (frontX != 0) { // EAST或WEST方向
+            // 对于东西方向，左边是右方向的z分量的相反方向
+            leftFrontCornerX = frontX > 0 ? 0 : 1; // 东：x=0，西：x=1
+
+            // 右边方向z>0表示南，我们要左边（北）
+            // 右边方向z<0表示北，我们要左边（南）
+            if (rightZ > 0) { // 右边是南
+                leftFrontCornerZ = 1; // 左边是北（z=1）
+            } else { // 右边是北
+                leftFrontCornerZ = 0; // 左边是南（z=0）
+            }
+        } else { // NORTH或SOUTH方向
+            // 对于南北方向，左边是右方向的x分量的相反方向
+            leftFrontCornerZ = frontZ > 0 ? 0 : 1; // 南：z=0，北：z=1
+
+            //右边方向x>0表示东，我们要左边（西）
+            // 右边方向x<0表示西，我们要左边（东）
+            if (rightX > 0) { // 右边是东
+                leftFrontCornerX = 1; // 左边是西（x=1）
+            } else { // 右边是西
+                leftFrontCornerX = 0; // 左边是东（x=0）
+            }
+        }
+
+        // 计算最终位置
+        double finalX = baseX + leftFrontCornerX + rightX * offsetX + frontX * offsetZ;
+        double finalZ = baseZ + leftFrontCornerZ + rightZ * offsetX + frontZ * offsetZ;
+
+        return new double[]{finalX, baseY + offsetY, finalZ};
     }
 
     /**
      * 计算座椅朝向
      */
     @Contract(pure = true)
-    private float calculateSeatYaw(@NotNull Direction direction) {
-        return switch (direction) {
-            case NORTH -> 180.0f;
-            case WEST -> 90.0f;
-            case EAST -> 270.0f;
-            default -> 0.0f;
+    private float calculateSeatYaw(@NotNull Direction direction, SeatType furnitureType) {
+        float yaw = switch (direction) {
+//            case NORTH -> furnitureType.isOppositeDirection() ? 180.0f : 0.0f;
+//            case WEST -> furnitureType.isOppositeDirection() ? 90.0f : 270.0f;
+//            case EAST -> furnitureType.isOppositeDirection() ? 270.0f : 90.0f;
+//            default -> furnitureType.isOppositeDirection() ? 0.0f : 180.0f;
+            case NORTH -> 0.0f;
+            case WEST -> 270.0f;
+            case EAST -> 90.0f;
+            default -> 180.0f;
         };
+        return yaw + (furnitureType.isOppositeDirection() ? -furnitureType.getYawOffset(): furnitureType.getYawOffset());
     }
 
     /**

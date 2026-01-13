@@ -1,0 +1,29 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "crux",
+  "key": {
+    "V": {
+      "item": "minecraft:bamboo_slab"
+    },
+    "X": {
+      "item": "minecraft:bamboo_planks"
+    },
+    "Y": {
+      "item": "minecraft:chain"
+    },
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "VXV",
+    "ZXZ",
+    "YXY"
+  ],
+  "result": {
+    "count": 3,
+    "item": "eroticdungeongame:bamboo_crux"
+  },
+  "show_notification": true
+}

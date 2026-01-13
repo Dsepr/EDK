@@ -76,7 +76,7 @@ public abstract class HorizontalTriplePlankSeatBlock extends HorizontalTripleSea
     }
 
     @Override
-    protected BlockPos getInteractionPrimaryPos(@NotNull BlockState blockState, BlockPos blockPos) {
+    public BlockPos getPrimaryPartPos(@NotNull BlockState blockState, BlockPos blockPos) {
         AdvanceSeatPart part = blockState.getValue(PART);
         Direction facing = blockState.getValue(FACING);
 
@@ -100,16 +100,6 @@ public abstract class HorizontalTriplePlankSeatBlock extends HorizontalTripleSea
         for (BlockPos otherPos : otherPartPositions) {
             removeIfSameBlock(level, otherPos);
         }
-    }
-
-    @Override
-    public void onRemove(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos,
-                         @NotNull BlockState newState, boolean moved) {
-        if (blockState.getBlock() != newState.getBlock()) {
-            // 处理其他部件的移除
-            handleOtherPartsRemoval(level, blockPos, blockState);
-        }
-        super.onRemove(blockState, level, blockPos, newState, moved);
     }
 
     @Override

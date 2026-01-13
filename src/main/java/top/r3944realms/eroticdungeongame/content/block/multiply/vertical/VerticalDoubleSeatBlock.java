@@ -62,7 +62,7 @@ public abstract class VerticalDoubleSeatBlock extends AbstractTwoPartSeatBlock {
     }
 
     @Override
-    protected BlockPos getInteractionPrimaryPos(BlockState blockState, BlockPos blockPos) {
+    public BlockPos getPrimaryPartPos(BlockState blockState, BlockPos blockPos) {
         if (!isPrimary(blockState)) {
             // 如果点击的是从部件（上部），找到主部件位置（下部）
             return blockPos.below();

@@ -1,0 +1,60 @@
+{
+  "type": "eroticdungeongame:dungeon_shapeless_recipe",
+  "category": "wooden_device",
+  "group": "dyed_prone_bench",
+  "ingredients": [
+    {
+      "item": "minecraft:green_dye"
+    },
+    [
+      {
+        "item": "eroticdungeongame:red_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:purple_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:yellow_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:gray_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:white_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:light_blue_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:orange_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:lime_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:cyan_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:pink_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:magenta_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:light_gray_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:blue_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:brown_jungle_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:black_jungle_prone_bench"
+      }
+    ]
+  ],
+  "result": {
+    "item": "eroticdungeongame:green_jungle_prone_bench"
+  }
+}

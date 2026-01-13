@@ -20,24 +20,27 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
+import top.r3944realms.eroticdungeongame.content.block.blockentity.DefaultSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalDoubleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.lib39.util.lang.Pair;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class PilloryBlock extends VerticalDoubleSeatBlock implements IWoodTypeBlock {
     private final WoodType woodType;
@@ -76,6 +79,30 @@ public class PilloryBlock extends VerticalDoubleSeatBlock implements IWoodTypeBl
     public @NotNull InteractionResult use(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         if (!player.isCrouching() && !level.isClientSide && blockState.getValue(PART) == SeatPart.HEAD) {
             boolean value = !getClosed(blockState);
+            BlockEntity blockEntity = getBlockEntity(blockState, level, getPrimaryPartPos(blockState, blockPos));
+            if (value) {
+                if (!blockState.getValue(OCCUPIED)) {
+                    List<Player> entitiesOfClass = level.getEntitiesOfClass(Player.class, AABB.ofSize(blockPos.getCenter(), 2.0, 2.0, 2.0));
+                    if (!entitiesOfClass.isEmpty()){
+                        Player player1 = entitiesOfClass.get(0);
+
+                        if (blockEntity instanceof DefaultSeatBlockEntity entity) {
+                            if (Objects.equals(player.getUUID(), entity.getBoundPlayerUUID())) {
+                                return InteractionResult.FAIL;
+                            }
+                            entity.bindPlayerToSeat(level, blockPos.below(), blockState, player1);
+                        }
+                    }
+                }
+            } else {
+
+                if (blockEntity instanceof DefaultSeatBlockEntity entity) {
+                    if (Objects.equals(player.getUUID(), entity.getBoundPlayerUUID())) {
+                        return InteractionResult.FAIL;
+                    }
+                    entity.releasePlayer(level, blockPos);
+                }
+            }
             //TODO: 声音
             level.setBlock(blockPos, blockState.setValue(CLOSED, value),UPDATE_ALL_IMMEDIATE);
         }

@@ -1,0 +1,30 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "prone_bench",
+  "key": {
+    "X": [
+      {
+        "item": "minecraft:stripped_warped_stem"
+      },
+      {
+        "item": "minecraft:stripped_warped_hyphae"
+      }
+    ],
+    "Y": {
+      "item": "minecraft:light_gray_wool"
+    },
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "ZYZ",
+    "XXX",
+    "X X"
+  ],
+  "result": {
+    "item": "eroticdungeongame:light_gray_warped_prone_bench"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,28 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "x_cross",
+  "key": {
+    "X": [
+      {
+        "item": "minecraft:stripped_dark_oak_log"
+      },
+      {
+        "item": "minecraft:stripped_dark_oak_wood"
+      }
+    ],
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "XZX",
+    " X ",
+    "XZX"
+  ],
+  "result": {
+    "count": 3,
+    "item": "eroticdungeongame:dark_oak_x_cross"
+  },
+  "show_notification": true
+}

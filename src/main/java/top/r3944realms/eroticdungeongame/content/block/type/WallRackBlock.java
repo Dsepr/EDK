@@ -69,7 +69,7 @@ public class WallRackBlock extends HorizontalTriplePlankSeatBlock implements IWo
         shapes.put(AdvanceSeatPart.HEAD, ShapeUtil.createUniformDirectionMap(left));
         shapes.put(AdvanceSeatPart.MIDDLE, ShapeUtil.createUniformDirectionMap(middle));
         shapes.put(AdvanceSeatPart.FOOT, ShapeUtil.createUniformDirectionMap(right));
-        this.shapeMap = shapes;
+        setPartMap(shapes);
     }
 
     @Override

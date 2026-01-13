@@ -12,18 +12,13 @@
 
 package top.r3944realms.eroticdungeongame.content.block.type;
 
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.minecraft.world.phys.shapes.BooleanOp;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.IColorBlock;
 import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
-
-import java.util.stream.Stream;
 
 public class ProneBenchBlock extends AbstractSeatBlock implements IColorBlock, IWoodTypeBlock {
     private final WoodType woodType;
@@ -109,7 +104,7 @@ public class ProneBenchBlock extends AbstractSeatBlock implements IColorBlock, I
                                 .build()
                 )
                 .build();
-        this.shapeMap = ShapeUtil.createUniformDirectionMap(shape);
+       setShapeCacheMap(ShapeUtil.createUniformDirectionMap(shape));
     }
 
     @Override

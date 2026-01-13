@@ -1,0 +1,22 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "cuff_pole",
+  "key": {
+    "X": {
+      "item": "minecraft:acacia_log"
+    },
+    "Y": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "YXY",
+    " X "
+  ],
+  "result": {
+    "count": 4,
+    "item": "eroticdungeongame:acacia_cuff_pole"
+  },
+  "show_notification": true
+}

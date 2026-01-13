@@ -1,0 +1,25 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "pillory",
+  "key": {
+    "W": {
+      "item": "minecraft:crimson_slab"
+    },
+    "X": {
+      "item": "minecraft:crimson_fence_gate"
+    },
+    "Z": {
+      "item": "minecraft:crimson_fence"
+    }
+  },
+  "pattern": [
+    " X ",
+    " W ",
+    " Z "
+  ],
+  "result": {
+    "item": "eroticdungeongame:crimson_pillory"
+  },
+  "show_notification": true
+}

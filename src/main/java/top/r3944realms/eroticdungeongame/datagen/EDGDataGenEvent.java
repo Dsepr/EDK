@@ -54,6 +54,8 @@ public class EDGDataGenEvent {
         );
         gen.addProvider(true, new EDGRecipeProvider(packOutput));
         gen.addProvider(true, new EDGPoiTypeTagsProvider(packOutput, lookupProvider, existingFileHelper));
+        gen.addProvider(true, new EDGAnimationProvider(gen));
+        gen.addProvider(true, new EDGAnimationLayerProvider(gen));
     }
 
 }

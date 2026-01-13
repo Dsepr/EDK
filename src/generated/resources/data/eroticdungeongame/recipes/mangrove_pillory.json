@@ -1,0 +1,25 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "pillory",
+  "key": {
+    "W": {
+      "item": "minecraft:mangrove_slab"
+    },
+    "X": {
+      "item": "minecraft:mangrove_fence_gate"
+    },
+    "Z": {
+      "item": "minecraft:mangrove_fence"
+    }
+  },
+  "pattern": [
+    " X ",
+    " W ",
+    " Z "
+  ],
+  "result": {
+    "item": "eroticdungeongame:mangrove_pillory"
+  },
+  "show_notification": true
+}

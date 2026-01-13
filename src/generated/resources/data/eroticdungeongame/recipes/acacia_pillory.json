@@ -1,0 +1,25 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "pillory",
+  "key": {
+    "W": {
+      "item": "minecraft:acacia_slab"
+    },
+    "X": {
+      "item": "minecraft:acacia_fence_gate"
+    },
+    "Z": {
+      "item": "minecraft:acacia_fence"
+    }
+  },
+  "pattern": [
+    " X ",
+    " W ",
+    " Z "
+  ],
+  "result": {
+    "item": "eroticdungeongame:acacia_pillory"
+  },
+  "show_notification": true
+}

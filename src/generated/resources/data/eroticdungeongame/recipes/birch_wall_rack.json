@@ -1,0 +1,25 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "wall_rack",
+  "key": {
+    "X": {
+      "item": "minecraft:birch_log"
+    },
+    "Y": {
+      "item": "minecraft:birch_planks"
+    },
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "Z Z",
+    "XYX"
+  ],
+  "result": {
+    "count": 3,
+    "item": "eroticdungeongame:birch_wall_rack"
+  },
+  "show_notification": true
+}

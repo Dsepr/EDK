@@ -1,0 +1,28 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "x_cross",
+  "key": {
+    "X": [
+      {
+        "item": "minecraft:stripped_crimson_stem"
+      },
+      {
+        "item": "minecraft:stripped_crimson_hyphae"
+      }
+    ],
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "XZX",
+    " X ",
+    "XZX"
+  ],
+  "result": {
+    "count": 3,
+    "item": "eroticdungeongame:crimson_x_cross"
+  },
+  "show_notification": true
+}

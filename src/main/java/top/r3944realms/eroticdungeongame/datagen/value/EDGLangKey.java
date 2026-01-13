@@ -53,6 +53,11 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 )
         );
         addLang(
+                LangKeyValue.ofSupplier(EDGItems.WHIP, ModPartEnum.ITEM,
+                        "Whip", "鞭子", "鞭子", "鞭"
+                )
+        );
+        addLang(
                 LangKeyValue.ofKey(EDGSoundEvents.getSubTitleTranslateKey("lock"), ModPartEnum.SOUND,
                         "Lock", "上锁", "上鎖", "鎖"
                 )

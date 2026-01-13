@@ -13,14 +13,17 @@
 package top.r3944realms.eroticdungeongame.content.recipe;
 
 import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.register.EDGRecipeTypes;
 
-public abstract class DungeonRecipe implements Recipe<CraftingContainer> {
+public interface DungeonRecipe extends Recipe<CraftingContainer> {
     @Override
-    public @NotNull RecipeType<?> getType() {
+    default @NotNull RecipeType<?> getType() {
         return EDGRecipeTypes.DUNGEON_CRAFTING.get();
     }
+    DungeonCraftingBookCategory category();
+    ItemStack getOutput();
 }

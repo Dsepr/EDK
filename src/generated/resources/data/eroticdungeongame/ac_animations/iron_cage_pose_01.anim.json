@@ -1,0 +1,12 @@
+{
+  "camPosOffset": {
+    "relative": true,
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.75
+  },
+  "heightModifier": 1.0,
+  "key": "eroticdungeongame:iron_cage_pose_01",
+  "name": "iron_cage",
+  "priority": 0
+}

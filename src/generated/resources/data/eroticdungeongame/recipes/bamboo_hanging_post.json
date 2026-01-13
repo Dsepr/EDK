@@ -1,0 +1,27 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "hanging_post",
+  "key": {
+    "X": [
+      {
+        "item": "minecraft:stripped_bamboo_block"
+      },
+      {
+        "item": "minecraft:stripped_bamboo_block"
+      }
+    ],
+    "Y": {
+      "item": "minecraft:chain"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "X Y",
+    "X  "
+  ],
+  "result": {
+    "item": "eroticdungeongame:bamboo_hanging_post"
+  },
+  "show_notification": true
+}

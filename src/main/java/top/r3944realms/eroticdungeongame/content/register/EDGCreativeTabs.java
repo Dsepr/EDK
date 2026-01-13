@@ -30,6 +30,7 @@ public class EDGCreativeTabs {
             .icon(() -> EDGItems.DUNGEON_CRAFTING_TABLE.get().getDefaultInstance())
             .displayItems((itemDisplayParameters, output) -> {
                 output.accept(EDGItems.DUNGEON_CRAFTING_TABLE.get());
+                output.accept(EDGItems.WHIP.get());
                 EDGItems.CUFF_BED_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.RACK_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.CRUX_ITEMS.values().forEach(i -> output.accept(i.get()));

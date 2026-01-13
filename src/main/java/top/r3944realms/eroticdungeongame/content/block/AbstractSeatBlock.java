@@ -34,6 +34,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -44,8 +45,6 @@ import java.util.Map;
 
 @SuppressWarnings({"deprecation", "unused"})
 public abstract class AbstractSeatBlock extends Block implements ISeatBlock, SimpleWaterloggedBlock {
-    /* renamed from: shapeMap */
-    protected Map<Direction, VoxelShape> shapeMap;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public AbstractSeatBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -56,16 +55,45 @@ public abstract class AbstractSeatBlock extends Block implements ISeatBlock, Sim
                     .setValue(FLIPPED, Boolean.FALSE)
                     .setValue(WATERLOGGED, Boolean.FALSE)
         );
-        setupShape();
-    }
-    @Override
-    public Map<Direction, VoxelShape> getShapeMap() {
-        return shapeMap;
+        initCache();
     }
 
     @Override
-    public void setShapeMap(Map<Direction, VoxelShape> shapeMap) {
-        this.shapeMap = shapeMap;
+    public void initCache() {
+        Class<? extends AbstractSeatBlock> clazz = this.getClass();
+
+        // 检查是否已有缓存
+        if (!CLASS_CACHE.containsKey(clazz)) {
+            synchronized (clazz) {
+                if (!CLASS_CACHE.containsKey(clazz)) {
+                    // 创建新缓存
+                    setupShape();
+                }
+            }
+        }
+    }
+
+    @Override
+    public Map<Direction, VoxelShape> getShapeCacheMap(Object key) {
+        Map<?, Map<Direction, VoxelShape>> map = CLASS_CACHE.get(this.getClass());
+        if (map != null) return map.get(key);
+        else return null;
+    }
+
+    @Override
+    public void reloadShapesCache() {
+        Class<? extends AbstractSeatBlock> clazz = this.getClass();
+        synchronized (clazz) {
+           setupShape();
+        }
+    }
+
+    @Override
+    public abstract void setupShape();
+
+    @Override
+    public void setShapeCacheMap(Map<Direction, VoxelShape> shapeMap) {
+        CLASS_CACHE.put(this.getClass(), Map.of(SINGLE, shapeMap));
     }
 
     @Override
@@ -91,8 +119,13 @@ public abstract class AbstractSeatBlock extends Block implements ISeatBlock, Sim
     @Override
     public @NotNull VoxelShape getShape(@NotNull BlockState blockState, @NotNull BlockGetter blockGetter,
                                @NotNull BlockPos blockPos, @NotNull CollisionContext collisionContext) {
-        if (this.shapeMap != null) {
-            return this.shapeMap.get(blockState.getValue(FACING));
+        Map<Direction, VoxelShape> shapes = getShapeMap();
+        if (shapes != null) {
+            Direction facing = blockState.getValue(FACING);
+            VoxelShape shape = shapes.get(facing);
+            if (shape != null) {
+                return shape;
+            }
         }
         return super.getShape(blockState, blockGetter, blockPos, collisionContext);
     }
@@ -152,7 +185,12 @@ public abstract class AbstractSeatBlock extends Block implements ISeatBlock, Sim
     @Override
     public void onRemove(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos,
                          @NotNull BlockState newState, boolean moved) {
-       onSeatRemoved(blockState, level, blockPos, newState, moved);
+        onSeatRemoved(blockState, level, blockPos, newState, moved);
         super.onRemove(blockState, level, blockPos, newState, moved);
+    }
+
+    @Override
+    public boolean isPathfindable(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull PathComputationType type) {
+        return false;
     }
 }

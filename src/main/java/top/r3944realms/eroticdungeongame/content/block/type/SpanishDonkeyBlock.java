@@ -17,7 +17,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,7 +27,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -195,7 +193,7 @@ public class SpanishDonkeyBlock extends AbstractSeatBlock implements IWoodTypeBl
                 .addPixelBox(13, 2.325, 2, 16, 4.45, 3)
                 .addPixelBox(13, 4.475, 3, 16, 6.449999999999999, 4)
                 .build();
-        shapeMap = ShapeUtil.createUniformDirectionMap(voxelShape);
+        setShapeCacheMap(ShapeUtil.createUniformDirectionMap(voxelShape));
     }
 
 }

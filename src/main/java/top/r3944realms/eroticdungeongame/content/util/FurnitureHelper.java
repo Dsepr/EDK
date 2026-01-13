@@ -13,7 +13,6 @@
 package top.r3944realms.eroticdungeongame.content.util;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -22,10 +21,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import top.r3944realms.eroticdungeongame.CommonHandler;
+import top.r3944realms.eroticdungeongame.content.block.multiply.IHasPrimaryPart;
+import top.r3944realms.eroticdungeongame.core.event.CommonHandler;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
@@ -53,6 +52,17 @@ public class FurnitureHelper {
     }
 
     public static @Nullable BaseSeatBlockEntity getSeatBlockEntity(@NotNull Level level, BlockPos blockPos) {
+        BlockState blockState = level.getBlockState(blockPos);
+        if (blockState.getBlock() instanceof IHasPrimaryPart<?> primaryPart) {
+            BlockPos interactionBEPos = primaryPart.getPrimaryPartPos(blockState, blockPos);
+            return getBaseSeatBlockEntity(level, interactionBEPos);
+        } else if (blockState.getBlock() instanceof AbstractSeatBlock) {
+            return getBaseSeatBlockEntity(level, blockPos);
+        } else
+        return null;
+    }
+
+    private static @Nullable BaseSeatBlockEntity getBaseSeatBlockEntity(@NotNull Level level, BlockPos blockPos) {
         BlockEntity blockEntity = level.getBlockEntity(blockPos);
         if (blockEntity instanceof BaseSeatBlockEntity seatBlockEntity) {
             return seatBlockEntity;

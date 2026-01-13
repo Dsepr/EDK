@@ -12,6 +12,7 @@
 
 package top.r3944realms.eroticdungeongame.content.menu;
 
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -22,10 +23,10 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.common.ForgeHooks;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
-import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookType;
+import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
 import top.r3944realms.eroticdungeongame.content.register.EDGMenuTypes;
 import top.r3944realms.eroticdungeongame.content.register.EDGRecipeTypes;
@@ -62,6 +63,35 @@ public class DungeonCraftingMenu extends RecipeBookMenu<CraftingContainer> {
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) {
                 return false;
+            }
+
+            @Override
+            public void onTake(@NotNull Player player, @NotNull ItemStack stack) {
+                this.checkTakeAchievements(stack);
+                ForgeHooks.setCraftingPlayer(player);
+                NonNullList<ItemStack> nonnulllist = player.level().getRecipeManager().getRemainingItemsFor(EDGRecipeTypes.DUNGEON_CRAFTING.get(), DungeonCraftingMenu.this.craftSlots, player.level());
+                ForgeHooks.setCraftingPlayer(null);
+
+                for(int i = 0; i < nonnulllist.size(); ++i) {
+                    ItemStack itemstack = DungeonCraftingMenu.this.craftSlots.getItem(i);
+                    ItemStack itemstack1 = nonnulllist.get(i);
+                    if (!itemstack.isEmpty()) {
+                        DungeonCraftingMenu.this.craftSlots.removeItem(i, 1);
+                        itemstack = DungeonCraftingMenu.this.craftSlots.getItem(i);
+                    }
+
+                    if (!itemstack1.isEmpty()) {
+                        if (itemstack.isEmpty()) {
+                            DungeonCraftingMenu.this.craftSlots.setItem(i, itemstack1);
+                        } else if (ItemStack.isSameItemSameTags(itemstack, itemstack1)) {
+                            itemstack1.grow(itemstack.getCount());
+                            DungeonCraftingMenu.this.craftSlots.setItem(i, itemstack1);
+                        } else if (!DungeonCraftingMenu.this.player.getInventory().add(itemstack1)) {
+                            DungeonCraftingMenu.this.player.drop(itemstack1, false);
+                        }
+                    }
+                }
+
             }
         });
 
@@ -154,7 +184,7 @@ public class DungeonCraftingMenu extends RecipeBookMenu<CraftingContainer> {
 
     @Override
     public @NotNull RecipeBookType getRecipeBookType() {
-        return EDGRecipeBookType.DUNGEON_CRAFTING;
+        return EDGRecipeBookTypes.DUNGEON_CRAFTING;
     }
 
     @Override

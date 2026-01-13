@@ -1,0 +1,27 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "hanging_post",
+  "key": {
+    "X": [
+      {
+        "item": "minecraft:stripped_spruce_log"
+      },
+      {
+        "item": "minecraft:stripped_spruce_wood"
+      }
+    ],
+    "Y": {
+      "item": "minecraft:chain"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "X Y",
+    "X  "
+  ],
+  "result": {
+    "item": "eroticdungeongame:spruce_hanging_post"
+  },
+  "show_notification": true
+}

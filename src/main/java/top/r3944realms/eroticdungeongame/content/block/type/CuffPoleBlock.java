@@ -78,7 +78,7 @@ public class CuffPoleBlock extends VerticalDoubleSeatBlock implements IWoodTypeB
         EnumMap<SeatPart, Map<Direction, VoxelShape>> shapes = new EnumMap<>(SeatPart.class);
         shapes.put(SeatPart.FOOT, ShapeUtil.createUniformDirectionMap(foot));
         shapes.put(SeatPart.HEAD, ShapeUtil.createUniformDirectionMap(head));
-        this.shapeMap = shapes;
+        setPartMap(shapes);
     }
 
     @Override

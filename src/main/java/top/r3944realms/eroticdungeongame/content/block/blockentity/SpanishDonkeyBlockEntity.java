@@ -14,9 +14,11 @@ package top.r3944realms.eroticdungeongame.content.block.blockentity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -25,10 +27,13 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
+import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.type.SpanishDonkeyBlock;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
+
+import java.util.UUID;
 
 public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements GeoBlockEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -48,8 +53,25 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
     public SpanishDonkeyBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(EDGBlockEntities.SPANISH_DONKEY_BLOCK_ENTITY.get(), blockPos, blockState);
     }
-    public static void serverTick(Level pLevel, BlockPos pPos, BlockState pState, SpanishDonkeyBlockEntity pBlockEntity) {
-        // 可以在这里添加服务端逻辑
+    @Contract(pure = true)
+    public static void serverTick(Level pLevel, BlockPos pPos, BlockState pState, @NotNull SpanishDonkeyBlockEntity pBlockEntity) {
+        if (pBlockEntity.shouldPlayRouting) {
+            UUID boundPlayerUUID = pBlockEntity.getBoundPlayerUUID();
+            if (boundPlayerUUID != null) {
+                Player playerByUUID = pLevel.getPlayerByUUID(boundPlayerUUID);
+                if (playerByUUID != null && !EDGAnimation.isPlayerAnimation(playerByUUID, EDGAnimation.SPANISH_DONKEY, 3)) {
+                    EDGAnimation.SPANISH_DONKEY.play(playerByUUID, 3);
+                }
+            }
+        } else if (pBlockEntity.shouldPlayUnrouting) {
+            UUID boundPlayerUUID = pBlockEntity.getBoundPlayerUUID();
+            if (boundPlayerUUID != null) {
+                Player playerByUUID = pLevel.getPlayerByUUID(boundPlayerUUID);
+                if (playerByUUID != null && !EDGAnimation.isPlayerAnimation(playerByUUID, EDGAnimation.SPANISH_DONKEY, 4)) {
+                    EDGAnimation.SPANISH_DONKEY.play(playerByUUID, 4);
+                }
+            }
+        }
     }
     public boolean isShock() {
         return isShock;
@@ -140,6 +162,13 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
                     }
                 })
         );
+    }
+
+    @Override
+    protected void playAnimation(Player player, @NotNull EDGAnimation animation) {
+        if (isRoute()) {
+            animation.play(player, 2);
+        } else animation.play(player);
     }
 
     @Override

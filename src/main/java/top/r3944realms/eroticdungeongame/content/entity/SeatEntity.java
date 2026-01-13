@@ -13,7 +13,11 @@
 package top.r3944realms.eroticdungeongame.content.entity;
 
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.ChatScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -21,15 +25,21 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
+import top.r3944realms.eroticdungeongame.content.block.blockentity.DefaultSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.device.SeatType;
 import top.r3944realms.eroticdungeongame.content.register.EDGEntities;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
+
+import java.util.List;
+import java.util.UUID;
 
 /**
  * 座椅实体 - 用于处理玩家坐在束缚设备上的逻辑
@@ -52,10 +62,23 @@ public class SeatEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        List<Entity> passengers = getPassengers();
         if(!this.level().isClientSide) {
-            if(this.getPassengers().isEmpty() || this.level().isEmptyBlock(this.blockPosition())) {
+            if(passengers.isEmpty() || this.level().isEmptyBlock(linkedBlockPos)) {
                 this.remove(RemovalReason.DISCARDED);
-                this.level().updateNeighbourForOutputSignal(blockPosition(), this.level().getBlockState(blockPosition()).getBlock());
+                if(this.level().getBlockEntity(linkedBlockPos) != null) {
+                    this.level().updateNeighbourForOutputSignal(linkedBlockPos, this.level().getBlockState(linkedBlockPos).getBlock());
+                }
+            }
+        } else {
+            if(!passengers.isEmpty()){
+                Entity passenger = passengers.get(0);
+                if (passenger instanceof LivingEntity) {
+                    float vehicleYaw = this.getYRot();
+                    passenger.setYBodyRot(vehicleYaw);
+                    passenger.setYRot(vehicleYaw);
+                    passenger.yRotO = vehicleYaw;
+                }
             }
         }
     }
@@ -77,12 +100,6 @@ public class SeatEntity extends Entity {
         }
 
         updateLinkedBlock();
-
-        // 如果是生物实体，设置其位置
-        if (passenger instanceof LivingEntity livingEntity) {
-            Vec3 dismountPosition = getDismountLocationForPassenger(livingEntity);
-            passenger.setPos(dismountPosition.x(), dismountPosition.y(), dismountPosition.z());
-        }
     }
 
     @Override
@@ -103,14 +120,7 @@ public class SeatEntity extends Entity {
      * 限制乘客的旋转角度
      */
     private void limitPassengerRotation(LivingEntity passenger) {
-        passenger.setYBodyRot(getYRot());
 
-        float deltaYaw = Mth.wrapDegrees(passenger.getYRot() - getYRot());
-        float clampedYaw = Mth.clamp(deltaYaw, -90.0f, 90.0f);
-
-        passenger.yRotO += clampedYaw - deltaYaw;
-        passenger.setYRot(passenger.getYRot() + clampedYaw - deltaYaw);
-        passenger.setYHeadRot(passenger.getYRot());
     }
 
     @Override
@@ -141,6 +151,16 @@ public class SeatEntity extends Entity {
     @Override
     @NotNull
     public Vec3 getDismountLocationForPassenger(@NotNull LivingEntity passenger) {
+        Direction original = this.getDirection();
+        Direction[] offsets = {original, original.getClockWise(), original.getCounterClockWise(), original.getOpposite()};
+        for(Direction dir : offsets)
+        {
+            Vec3 safeVec = DismountHelper.findSafeDismountLocation(passenger.getType(), this.level(), this.blockPosition().relative(dir), false);
+            if(safeVec != null)
+            {
+                return safeVec.add(0, 0.25, 0);
+            }
+        }
         return super.getDismountLocationForPassenger(passenger);
     }
 
@@ -203,7 +223,19 @@ public class SeatEntity extends Entity {
             BlockPos linkedBlockPos1 = getLinkedBlockPos();
             BlockState blockState = level().getBlockState(linkedBlockPos1);
             SeatType seatType = FurnitureHelper.getSeatType(blockState.getBlock());
-            FurnitureHelper.setBlockStates(level(), ISeatBlock.OCCUPIED, Boolean.FALSE, seatType.getFurnitureShapeType().getAllPositions(level(), blockState, linkedBlockPos1));
+            if (seatType != null) {
+                FurnitureHelper.setBlockStates(level(), ISeatBlock.OCCUPIED, Boolean.FALSE, seatType.getFurnitureShapeType().getAllPositions(level(), blockState, linkedBlockPos1));
+                if (level().getBlockEntity(linkedBlockPos) instanceof DefaultSeatBlockEntity entity) {
+                    UUID boundPlayerUUID = entity.getBoundPlayerUUID();
+                    if (boundPlayerUUID != null) {
+                        EDGAnimation.stop((level().getPlayerByUUID(boundPlayerUUID)));
+                        entity.setBoundPlayerUUID(null);
+                    }
+                    entity.setSeatEntityId(null);
+                    entity.setChanged();
+
+                }
+            }
         }
     }
 }

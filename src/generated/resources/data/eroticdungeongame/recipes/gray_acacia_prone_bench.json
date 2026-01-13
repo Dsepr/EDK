@@ -1,0 +1,30 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "prone_bench",
+  "key": {
+    "X": [
+      {
+        "item": "minecraft:stripped_acacia_log"
+      },
+      {
+        "item": "minecraft:stripped_acacia_wood"
+      }
+    ],
+    "Y": {
+      "item": "minecraft:gray_wool"
+    },
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "ZYZ",
+    "XXX",
+    "X X"
+  ],
+  "result": {
+    "item": "eroticdungeongame:gray_acacia_prone_bench"
+  },
+  "show_notification": true
+}

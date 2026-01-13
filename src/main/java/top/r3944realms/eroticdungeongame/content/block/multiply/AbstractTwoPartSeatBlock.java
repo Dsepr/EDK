@@ -41,8 +41,6 @@ import java.util.Map;
 @SuppressWarnings("unused")
 public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock implements IHasPrimaryPart<SeatPart> {
     public static final EnumProperty<SeatPart> PART = EnumProperty.create("part", SeatPart.class);
-    protected Map<SeatPart, Map<Direction, VoxelShape>> shapeMap;
-
     public AbstractTwoPartSeatBlock(Properties properties) {
         super(properties);
         registerDefaultState(
@@ -56,12 +54,17 @@ public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock impleme
     }
 
     @Override
-    public final BlockEntity newBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
+    public final @Nullable BlockEntity newBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         // 只在主部件创建BlockEntity
         if (isPrimary(blockState)) {
             return createPrimaryBlockEntity(blockPos, blockState);
         }
         return null;
+    }
+
+    @Override
+    public void setPartMap(Map<SeatPart, Map<Direction, VoxelShape>> map) {
+        CLASS_CACHE.put(getClass(), map);
     }
 
     @Override
@@ -75,9 +78,9 @@ public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock impleme
                                         @NotNull BlockPos blockPos, @NotNull CollisionContext collisionContext) {
         SeatPart part = blockState.getValue(PART);
         Direction facing = blockState.getValue(FACING);
-
-        if (shapeMap != null && shapeMap.containsKey(part) && shapeMap.get(part).containsKey(facing)) {
-            return shapeMap.get(part).get(facing);
+        Map<Direction, VoxelShape> map = getShapeCacheMap(part);
+        if (isCacheInitialized(part) && map.containsKey(facing)) {
+            return map.get(facing);
         }
         return super.getShape(blockState, blockGetter, blockPos, collisionContext);
     }
@@ -103,11 +106,6 @@ public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock impleme
                                                LivingEntity placer, ItemStack stack);
 
     /**
-     * 抽象方法：获取交互时的主部件位置
-     */
-    protected abstract BlockPos getInteractionPrimaryPos(BlockState blockState, BlockPos blockPos);
-
-    /**
      * 抽象方法：移除时处理从部件
      */
     protected abstract void handleSecondaryPartRemoval(Level level, BlockPos blockPos, BlockState blockState);
@@ -127,7 +125,7 @@ public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock impleme
                                           @NotNull BlockPos blockPos, @NotNull Player player,
                                           @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         // 获取主部件位置进行交互
-        BlockPos primaryPos = getInteractionPrimaryPos(blockState, blockPos);
+        BlockPos primaryPos = getPrimaryPartPos(blockState, blockPos);
         return useOnPrimaryPart(blockState, level, primaryPos, player, hand, hitResult);
     }
 

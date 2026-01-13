@@ -1,0 +1,25 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "pillory",
+  "key": {
+    "W": {
+      "item": "minecraft:dark_oak_slab"
+    },
+    "X": {
+      "item": "minecraft:dark_oak_fence_gate"
+    },
+    "Z": {
+      "item": "minecraft:dark_oak_fence"
+    }
+  },
+  "pattern": [
+    " X ",
+    " W ",
+    " Z "
+  ],
+  "result": {
+    "item": "eroticdungeongame:dark_oak_pillory"
+  },
+  "show_notification": true
+}

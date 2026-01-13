@@ -62,7 +62,7 @@ public abstract class HorizontalDoubleSeatBlock extends AbstractTwoPartSeatBlock
     }
 
     @Override
-    protected BlockPos getInteractionPrimaryPos(BlockState blockState, BlockPos blockPos) {
+    public BlockPos getPrimaryPartPos(BlockState blockState, BlockPos blockPos) {
         if (!isPrimary(blockState)) {
             // 如果点击的是从部件，找到主部件位置
             Direction facing = blockState.getValue(FACING);

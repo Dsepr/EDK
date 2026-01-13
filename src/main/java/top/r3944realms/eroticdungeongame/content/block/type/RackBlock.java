@@ -62,6 +62,6 @@ public class RackBlock extends HorizontalTripleSeatBlock implements IWoodTypeBlo
         shapes.put(AdvanceSeatPart.HEAD, ShapeUtil.createUniformDirectionMap(head));
         shapes.put(AdvanceSeatPart.MIDDLE, ShapeUtil.createUniformDirectionMap(middle));
         shapes.put(AdvanceSeatPart.FOOT, ShapeUtil.createUniformDirectionMap(foot));
-        this.shapeMap = shapes;
+        setPartMap(shapes);
     }
 }

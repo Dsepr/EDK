@@ -1,0 +1,60 @@
+{
+  "type": "eroticdungeongame:dungeon_shapeless_recipe",
+  "category": "wooden_device",
+  "group": "dyed_prone_bench",
+  "ingredients": [
+    {
+      "item": "minecraft:red_dye"
+    },
+    [
+      {
+        "item": "eroticdungeongame:gray_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:light_blue_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:lime_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:cyan_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:purple_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:light_gray_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:magenta_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:pink_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:white_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:orange_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:green_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:yellow_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:brown_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:blue_dark_oak_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:black_dark_oak_prone_bench"
+      }
+    ]
+  ],
+  "result": {
+    "item": "eroticdungeongame:red_dark_oak_prone_bench"
+  }
+}

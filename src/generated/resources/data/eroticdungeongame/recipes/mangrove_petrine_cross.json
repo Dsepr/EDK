@@ -1,0 +1,29 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "petrine_cross",
+  "key": {
+    "V": {
+      "item": "minecraft:mangrove_slab"
+    },
+    "X": {
+      "item": "minecraft:mangrove_planks"
+    },
+    "Y": {
+      "item": "minecraft:chain"
+    },
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "ZXZ",
+    "YXY",
+    "VXV"
+  ],
+  "result": {
+    "count": 3,
+    "item": "eroticdungeongame:mangrove_petrine_cross"
+  },
+  "show_notification": true
+}

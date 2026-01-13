@@ -15,32 +15,38 @@ package top.r3944realms.eroticdungeongame.content.device;
 import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.FurnitureShapeType;
 import top.r3944realms.eroticdungeongame.content.block.type.*;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.register.EDGEntities;
 
+import java.util.Map;
+import java.util.WeakHashMap;
+
 @SuppressWarnings("unused")
 public enum SeatType {
-    CUFF_BED(FurnitureShapeType.HORIZONTAL_DOUBLE, "cuff_bed", CuffBedBlock.class,  0.0d, 0.0d, 0.0d, 0.0d, true),
-    IRON_CAGE(FurnitureShapeType.VERTICAL_DOUBLE, "iron_cage", IronCageBlock.class, 0.0d, 0.0d, 0.00d, 0.0d, true),
-    RACK(FurnitureShapeType.HORIZONTAL_TRIPLE, "rack", RackBlock.class,0.0d, 0.0d, 0.0d, 0.0d,true),
-    CRUX(FurnitureShapeType.CRUX, "crux", CruxBlock.class,0.0d, 0.0d, 0.0d, 0.0d, true),
-    PETRINE_CROSS(FurnitureShapeType.PETRINE_CROSS, "petrine_cross", PetrineCrossBlock.class,0.0d, 0.0d, 0.0d, 0.0d, true),
-    X_CROSS(FurnitureShapeType.VERTICAL_DOUBLE, "x_cross", XCrossBlock.class,0.0d, 0.0d, 0.0d, 0.0d,true),
-    SPANISH_DONKEY(FurnitureShapeType.NORMAL, "spanish_donkey", SpanishDonkeyBlock.class, 0.0d, 0.0d, 0.0d, 0.0d,true),
-    PILLORY(FurnitureShapeType.VERTICAL_DOUBLE, "pillory", PilloryBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
-    WALL_RACK(FurnitureShapeType.OVERRIDE_VERTICAL_TRIPLE, "wall_rack", WallRackBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
-    CUFF_POLE(FurnitureShapeType.VERTICAL_DOUBLE, "cuff_pole", CuffPoleBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
-    PRONE_BENCH(FurnitureShapeType.NORMAL, "prone_bench", ProneBenchBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
-    HANGING_POST(FurnitureShapeType.VERTICAL_TRIPLE, "hanging_post", HangingPostBlock.class, 0.0d, 0.0d, 0.0d, 0.0d, true),
+    CUFF_BED(FurnitureShapeType.HORIZONTAL_DOUBLE, "cuff_bed", CuffBedBlock.class,  -0.5d, -0.2d, 0.75d, false),
+    IRON_CAGE(FurnitureShapeType.VERTICAL_DOUBLE, "iron_cage", IronCageBlock.class, -0.5d, -0.1d, 0.5d, false),
+    RACK(FurnitureShapeType.HORIZONTAL_TRIPLE, "rack", RackBlock.class,-0.5d, 0.0d, 0.0d, false),
+    CRUX(FurnitureShapeType.CRUX, "crux", CruxBlock.class,0.5d, 0.0d, -0.5d, true),
+    PETRINE_CROSS(FurnitureShapeType.PETRINE_CROSS, "petrine_cross", PetrineCrossBlock.class,0.5d, 0.0d, -0.5d, true),
+    X_CROSS(FurnitureShapeType.VERTICAL_DOUBLE, "x_cross", XCrossBlock.class,0.5d, -0.15d, -0.5d, true),
+    SPANISH_DONKEY(FurnitureShapeType.NORMAL, "spanish_donkey", SpanishDonkeyBlock.class, -0.5d, 0.0d, 0.0d, 90.0f, false),
+    PILLORY(FurnitureShapeType.VERTICAL_DOUBLE, "pillory", PilloryBlock.class, -0.5d, 0.0d, 0.75d, false),
+    WALL_RACK(FurnitureShapeType.OVERRIDE_VERTICAL_TRIPLE, "wall_rack", WallRackBlock.class, 0.5d, -1.0d, -0.5d, true),
+    CUFF_POLE(FurnitureShapeType.VERTICAL_DOUBLE, "cuff_pole", CuffPoleBlock.class, 0.5d, 0.0d, -0.5d, true),
+    PRONE_BENCH(FurnitureShapeType.NORMAL, "prone_bench", ProneBenchBlock.class, 0.5d, 0.10d, -0.7d, true),
+    HANGING_POST(FurnitureShapeType.VERTICAL_TRIPLE, "hanging_post", HangingPostBlock.class, 0.5d, 0.0d, -0.5d, true),
     ;
     private final String name;
     private final Class<?> blockClass;
     private final double offsetX;
     private final double offsetY;
     private final double offsetZ;
-    private final double generalOffset;
+
+    private final float yawOffset;
+    public final Map<SeatType, EDGAnimation> cache = new WeakHashMap<>();
 
     private static final SeatTypeRegistry REGISTRY = new SeatTypeRegistry();
 
@@ -66,27 +72,39 @@ public enum SeatType {
         return isOppositeDirection;
     }
 
-    public double getGeneralOffset() {
-        return generalOffset;
+    public double getOffsetZ() {
+        return offsetZ;
     }
 
-    public double getOffsetZ(double partialTick) {
-        return offsetZ + partialTick;
+    public double getOffsetY() {
+        return offsetY;
     }
 
-    public double getOffsetY(double partialTick) {
-        return offsetY + partialTick;
-    }
-
-    public double getOffsetX(double partialTick) {
-        return offsetX + partialTick;
+    public double getOffsetX() {
+        return offsetX;
     }
 
     public Class<?> getBlockClass() {
         return blockClass;
     }
 
-    @Contract(pure = true)
+    public float getYawOffset() {
+        return yawOffset;
+    }
+
+    public EDGAnimation getAnimation() {
+        EDGAnimation edgAnimation = cache.get(this);
+        if (edgAnimation == null) {
+            EDGAnimation animation = EDGAnimation.getAnimation(blockClass);
+            if (animation != null) {
+                cache.put(this, animation);
+                return animation;
+            } return null;
+        }
+        return edgAnimation;
+    }
+
+    @Contract()
     public @NotNull String getName() {
         return name + "_seat";
     }
@@ -102,13 +120,24 @@ public enum SeatType {
     private final boolean isOppositeDirection;
     private final FurnitureShapeType furnitureShapeType;
 
-    SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, double generalOffset, boolean isOppositeDirection) {
+    SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, boolean isOppositeDirection) {
         this.name = name;
         this.blockClass = blockClass;
         this.offsetX = offsetX;
         this.offsetY = offsetY;
         this.offsetZ = offsetZ;
-        this.generalOffset = generalOffset;
+        this.yawOffset = 0;
+        this.isOppositeDirection = isOppositeDirection;
+        this.furnitureShapeType = furnitureType;
+    }
+
+    SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, float yawOffset, boolean isOppositeDirection) {
+        this.name = name;
+        this.blockClass = blockClass;
+        this.offsetX = offsetX;
+        this.offsetY = offsetY;
+        this.offsetZ = offsetZ;
+        this.yawOffset = yawOffset;
         this.isOppositeDirection = isOppositeDirection;
         this.furnitureShapeType = furnitureType;
     }

@@ -22,10 +22,10 @@ public sealed abstract class AbstractPlayerDungeonData extends NBTEntitySyncData
         super(id);
     }
     abstract public UUID getPlayerUUID();
-    abstract public Integer getSeatAnimId();
-    abstract public void setSeatAnimId(Integer seatAnimId);
-    abstract public Integer getSeatEntityId();
-    abstract public void setSeatEntityId(Integer seatEntityId);
+    abstract public String getSeatAnimId();
+    abstract public void setSeatAnimId(String seatAnimId);
+    abstract public UUID getSeatEntityId();
+    abstract public void setSeatEntityId(UUID seatEntityId);
     public void removeSeatAnimId() {
         setSeatAnimId(null);
     }

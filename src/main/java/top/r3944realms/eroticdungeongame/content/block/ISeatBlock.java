@@ -37,12 +37,14 @@ import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 
 import javax.annotation.Nullable;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 座椅方块接口
  * 定义所有座椅类方块应该实现的基本功能
  */
-public interface ISeatBlock extends EntityBlock {
+public interface ISeatBlock extends EntityBlock, IShapeCache<Map<Direction, VoxelShape>> {
+    Map<Class<? extends ISeatBlock>, Map<?, Map<Direction, VoxelShape>>> CLASS_CACHE = new ConcurrentHashMap<>();
     DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     BooleanProperty OCCUPIED = BooleanProperty.create("occupied");
     BooleanProperty FLIPPED = BooleanProperty.create("flipped");
@@ -55,13 +57,17 @@ public interface ISeatBlock extends EntityBlock {
      * 获取形状映射
      * @return 方向到形状的映射
      */
-    Map<Direction, VoxelShape> getShapeMap();
+    default Map<Direction, VoxelShape> getShapeMap() {
+        return getShapeCacheMap();
+    }
 
     /**
      * 设置形状映射
      * @param shapeMap 方向到形状的映射
      */
-    void setShapeMap(Map<Direction, VoxelShape> shapeMap);
+    default void setShapeMap(Map<Direction, VoxelShape> shapeMap) {
+        setShapeCacheMap(shapeMap);
+    }
 
     /**
      * 处理玩家与座椅的交互
@@ -87,7 +93,6 @@ public interface ISeatBlock extends EntityBlock {
                 if (isRestraintDevice()) {
                     Player boundPlayer = level.getPlayerByUUID(deviceEntity.getBoundPlayerUUID());
                     if (boundPlayer != null) {
-//                        flipSeatDirection(level, blockPos, blockState);
                         return InteractionResult.SUCCESS;
                     }
 
@@ -230,6 +235,7 @@ public interface ISeatBlock extends EntityBlock {
         BlockEntity blockentity = level.getBlockEntity(pos);
         return blockentity instanceof MenuProvider ? (MenuProvider)blockentity : null;
     }
+
     @Nullable
     default BlockEntity getBlockEntity(BlockState state, @NotNull Level level, BlockPos pos) {
         BlockEntity blockentity = level.getBlockEntity(pos);

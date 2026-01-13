@@ -16,6 +16,7 @@ import net.minecraft.client.RecipeBookCategories;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.registries.RegistryObject;
 import top.r3944realms.eroticdungeongame.content.register.EDGItems;
 
@@ -25,7 +26,9 @@ public class EDGRecipeTypeCategories {
     public static RecipeBookCategories WOODEN_DEVICE;
     public static RecipeBookCategories METAL_DEVICE;
     public static RecipeBookCategories OTHER_DEVICE;
+    public static RecipeBookCategories EQUIPMENT;
     public static RecipeBookCategories MISC_THING;
+    public static RecipeBookCategories EDG_CRAFTING_SEARCH;
 
 
     public static void init() {
@@ -33,10 +36,12 @@ public class EDGRecipeTypeCategories {
     }
     @SuppressWarnings("UnreachableCode")
     public static void reload() {
-        WOODEN_DEVICE = RecipeBookCategories.create("wooden_device", EDGItems.SPANISH_DONKEY_ITEMS.values().stream().map(i -> getOrDefault(i, Items.BARRIER::getDefaultInstance)).toArray(ItemStack[]::new));
-        METAL_DEVICE = RecipeBookCategories.create("metal_device", getOrDefault(EDGItems.IRON_CAGE_ITEM, Items.BARRIER::getDefaultInstance));
-        OTHER_DEVICE = RecipeBookCategories.create("other_device", Items.STRUCTURE_VOID.getDefaultInstance());
-        MISC_THING = RecipeBookCategories.create("misc_thing",  getOrDefault(EDGItems.DUNGEON_CRAFTING_TABLE, Items.BARRIER::getDefaultInstance));
+        EDG_CRAFTING_SEARCH = RecipeBookCategories.create("edg_crafting_search", Items.COMPASS.getDefaultInstance());
+        WOODEN_DEVICE = RecipeBookCategories.create("edg_wooden_device", EDGItems.OAK_SPANISH_DONKEY.get().getDefaultInstance(), EDGItems.OAK_CUFF_POLE.get().getDefaultInstance());
+        METAL_DEVICE = RecipeBookCategories.create("edg_metal_device", getOrDefault(EDGItems.IRON_CAGE_ITEM, Items.BARRIER::getDefaultInstance));
+        OTHER_DEVICE = RecipeBookCategories.create("edg_other_device", Items.STRUCTURE_VOID.getDefaultInstance());
+        MISC_THING = RecipeBookCategories.create("edg_misc_thing",  getOrDefault(EDGItems.DUNGEON_CRAFTING_TABLE, Items.BARRIER::getDefaultInstance));
+        EQUIPMENT = RecipeBookCategories.create("edg_equipment",  getOrDefault(EDGItems.WHIP, Items.DIAMOND_HELMET::getDefaultInstance));
     }
     private static ItemStack getOrDefault(RegistryObject<Item> registryObject,
                                           Supplier<ItemStack> defaultValue) {
@@ -44,4 +49,5 @@ public class EDGRecipeTypeCategories {
                 registryObject.get().getDefaultInstance() :
                 defaultValue.get();
     }
+
 }

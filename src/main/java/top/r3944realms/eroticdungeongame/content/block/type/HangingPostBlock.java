@@ -45,7 +45,7 @@ public class HangingPostBlock extends VerticalTripleSeatBlock implements IWoodTy
         shapes.put(AdvanceSeatPart.FOOT, mf);
         shapes.put(AdvanceSeatPart.MIDDLE, mf);
         shapes.put(AdvanceSeatPart.HEAD, ShapeUtil.createUniformDirectionMap(head));
-        this.shapeMap = shapes;
+        setPartMap(shapes);
     }
 
     @Override

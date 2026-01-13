@@ -100,7 +100,7 @@ public class DungeonCraftingScreen extends AbstractContainerScreen<DungeonCrafti
         return this.recipeBookComponent.hasClickedOutside(pMouseX, pMouseY, this.leftPos, this.topPos, this.imageWidth, this.imageHeight, pMouseButton) && $$5;
     }
 
-    protected void slotClicked(@NotNull Slot pSlot, int pSlotId, int pMouseButton, ClickType pType) {
+    protected void slotClicked(@NotNull Slot pSlot, int pSlotId, int pMouseButton, @NotNull ClickType pType) {
         super.slotClicked(pSlot, pSlotId, pMouseButton, pType);
         this.recipeBookComponent.slotClicked(pSlot);
     }

@@ -1,0 +1,12 @@
+{
+  "camPosOffset": {
+    "relative": false,
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.75
+  },
+  "heightModifier": 0.75,
+  "key": "eroticdungeongame:spanish_donkey_pose_03",
+  "name": "spanish_donkey_change_route",
+  "priority": 0
+}

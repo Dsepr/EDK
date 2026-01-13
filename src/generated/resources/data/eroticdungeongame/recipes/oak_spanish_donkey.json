@@ -1,0 +1,27 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "spanish_donkey",
+  "key": {
+    "V": {
+      "item": "minecraft:oak_slab"
+    },
+    "X": {
+      "item": "minecraft:oak_planks"
+    },
+    "Y": {
+      "item": "minecraft:redstone"
+    },
+    "Z": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "VXV",
+    "ZYZ"
+  ],
+  "result": {
+    "item": "eroticdungeongame:oak_spanish_donkey"
+  },
+  "show_notification": true
+}

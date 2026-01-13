@@ -1,0 +1,22 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "cuff_pole",
+  "key": {
+    "X": {
+      "item": "minecraft:cherry_log"
+    },
+    "Y": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "YXY",
+    " X "
+  ],
+  "result": {
+    "count": 4,
+    "item": "eroticdungeongame:cherry_cuff_pole"
+  },
+  "show_notification": true
+}

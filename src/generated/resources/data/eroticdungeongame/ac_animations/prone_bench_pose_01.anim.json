@@ -1,0 +1,13 @@
+{
+  "camPitch": 90.0,
+  "camPosOffset": {
+    "relative": true,
+    "x": 0.0,
+    "y": -0.75,
+    "z": 0.75
+  },
+  "heightModifier": 0.35,
+  "key": "eroticdungeongame:prone_bench_pose_01",
+  "name": "prone_bench",
+  "priority": 0
+}

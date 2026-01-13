@@ -12,7 +12,12 @@
 
 package top.r3944realms.eroticdungeongame.datagen.value;
 
+import com.google.common.collect.BiMap;
+import com.google.common.collect.HashBiMap;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.lib39.util.lang.Tuple;
@@ -58,6 +63,46 @@ public enum ColorContent implements StringRepresentable {
             Map.entry(BLACK, Tuple.of("Black", "黑色", "黑色", "黑"))
     );
 
+    public final static Map<ColorContent, Item> COLOR_DYE_ITEM_MAP = Map.ofEntries(
+            Map.entry(WHITE,        Items.WHITE_DYE),
+            Map.entry(ORANGE,       Items.ORANGE_DYE),
+            Map.entry(MAGENTA,      Items.MAGENTA_DYE),
+            Map.entry(LIGHT_BLUE,   Items.LIGHT_BLUE_DYE),
+            Map.entry(YELLOW,       Items.YELLOW_DYE),
+            Map.entry(LIME,         Items.LIME_DYE),
+            Map.entry(PINK,         Items.PINK_DYE),
+            Map.entry(GRAY,         Items.GRAY_DYE),
+            Map.entry(LIGHT_GRAY,   Items.LIGHT_GRAY_DYE),
+            Map.entry(CYAN,         Items.CYAN_DYE),
+            Map.entry(PURPLE,       Items.PURPLE_DYE),
+            Map.entry(BLUE,         Items.BLUE_DYE),
+            Map.entry(BROWN,        Items.BROWN_DYE),
+            Map.entry(GREEN,        Items.GREEN_DYE),
+            Map.entry(RED,          Items.RED_DYE),
+            Map.entry(BLACK,        Items.BLACK_DYE)
+    );
+
+    public final static Map<ColorContent, Item> COLOR_WOOL_ITEM_MAP = Map.ofEntries(
+            Map.entry(WHITE,        Items.WHITE_WOOL),
+            Map.entry(ORANGE,       Items.ORANGE_WOOL),
+            Map.entry(MAGENTA,      Items.MAGENTA_WOOL),
+            Map.entry(LIGHT_BLUE,   Items.LIGHT_BLUE_WOOL),
+            Map.entry(YELLOW,       Items.YELLOW_WOOL),
+            Map.entry(LIME,         Items.LIME_WOOL),
+            Map.entry(PINK,         Items.PINK_WOOL),
+            Map.entry(GRAY,         Items.GRAY_WOOL),
+            Map.entry(LIGHT_GRAY,   Items.LIGHT_GRAY_WOOL),
+            Map.entry(CYAN,         Items.CYAN_WOOL),
+            Map.entry(PURPLE,       Items.PURPLE_WOOL),
+            Map.entry(BLUE,         Items.BLUE_WOOL),
+            Map.entry(BROWN,        Items.BROWN_WOOL),
+            Map.entry(GREEN,        Items.GREEN_WOOL),
+            Map.entry(RED,          Items.RED_WOOL),
+            Map.entry(BLACK,        Items.BLACK_WOOL)
+    );
+
+    public final static BiMap<ColorContent, DyeColor> COLOR_DYE_MAP = HashBiMap.create();
+
     private final String name;
 
     ColorContent(String name) {
@@ -97,5 +142,26 @@ public enum ColorContent implements StringRepresentable {
 
     public static Tuple getColorNameTranslation(ColorContent color) {
         return COLOR_LANG_MAP.get(color);
+    }
+    public static void init() {
+        COLOR_DYE_MAP.put(WHITE,        DyeColor.WHITE);
+        COLOR_DYE_MAP.put(ORANGE,       DyeColor.ORANGE);
+        COLOR_DYE_MAP.put(MAGENTA,      DyeColor.MAGENTA);
+        COLOR_DYE_MAP.put(LIGHT_BLUE,   DyeColor.LIGHT_BLUE);
+        COLOR_DYE_MAP.put(YELLOW,       DyeColor.YELLOW);
+        COLOR_DYE_MAP.put(LIME,         DyeColor.LIME);
+        COLOR_DYE_MAP.put(PINK,         DyeColor.PINK);
+        COLOR_DYE_MAP.put(GRAY,         DyeColor.GRAY);
+        COLOR_DYE_MAP.put(LIGHT_GRAY,   DyeColor.LIGHT_GRAY);
+        COLOR_DYE_MAP.put(CYAN,         DyeColor.CYAN);
+        COLOR_DYE_MAP.put(PURPLE,       DyeColor.PURPLE);
+        COLOR_DYE_MAP.put(BLUE,         DyeColor.BLUE);
+        COLOR_DYE_MAP.put(BROWN,        DyeColor.BROWN);
+        COLOR_DYE_MAP.put(GREEN,        DyeColor.GREEN);
+        COLOR_DYE_MAP.put(RED,          DyeColor.RED);
+        COLOR_DYE_MAP.put(BLACK,        DyeColor.BLACK);
+    }
+    static {
+        init();
     }
 }

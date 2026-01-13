@@ -1,0 +1,60 @@
+{
+  "type": "eroticdungeongame:dungeon_shapeless_recipe",
+  "category": "wooden_device",
+  "group": "dyed_prone_bench",
+  "ingredients": [
+    {
+      "item": "minecraft:black_dye"
+    },
+    [
+      {
+        "item": "eroticdungeongame:blue_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:orange_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:yellow_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:magenta_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:purple_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:brown_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:light_blue_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:gray_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:light_gray_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:pink_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:red_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:green_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:white_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:lime_warped_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:cyan_warped_prone_bench"
+      }
+    ]
+  ],
+  "result": {
+    "item": "eroticdungeongame:black_warped_prone_bench"
+  }
+}

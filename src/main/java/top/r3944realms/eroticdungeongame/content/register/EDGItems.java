@@ -24,6 +24,7 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.item.IronCageItem;
 import top.r3944realms.eroticdungeongame.content.item.SpanishDonkeyItem;
+import top.r3944realms.eroticdungeongame.content.item.WhipItem;
 import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
 import top.r3944realms.lib39.util.lang.Pair;
 
@@ -52,6 +53,7 @@ public class EDGItems {
     public static final RegistryObject<Item> DUNGEON_CRAFTING_TABLE = ITEMS.register("dungeon_crafting_table", () ->
             new BlockItem(EDGBlocks.DUNGEON_CRAFTING_TABLE.get(), new Item.Properties())
     );
+    public static final RegistryObject<Item> WHIP = ITEMS.register("whip", () -> new WhipItem(new Item.Properties().stacksTo(1), 5));
     // 床物品注册
     public static final RegistryObject<Item> WHITE_CUFF_BED = registerCuffBedItem(ColorContent.WHITE);
     public static final RegistryObject<Item> ORANGE_CUFF_BED = registerCuffBedItem(ColorContent.ORANGE);

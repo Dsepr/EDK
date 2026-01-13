@@ -1,0 +1,60 @@
+{
+  "type": "eroticdungeongame:dungeon_shapeless_recipe",
+  "category": "wooden_device",
+  "group": "dyed_prone_bench",
+  "ingredients": [
+    {
+      "item": "minecraft:light_gray_dye"
+    },
+    [
+      {
+        "item": "eroticdungeongame:cyan_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:lime_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:brown_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:pink_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:light_blue_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:black_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:orange_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:green_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:red_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:white_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:blue_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:magenta_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:purple_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:yellow_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:gray_crimson_prone_bench"
+      }
+    ]
+  ],
+  "result": {
+    "item": "eroticdungeongame:light_gray_crimson_prone_bench"
+  }
+}

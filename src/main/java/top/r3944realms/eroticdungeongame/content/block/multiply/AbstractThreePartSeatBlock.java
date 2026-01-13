@@ -42,8 +42,6 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
     public static final EnumProperty<AdvanceSeatPart> PART =
             EnumProperty.create("part", AdvanceSeatPart.class);
 
-    protected Map<AdvanceSeatPart, Map<Direction, VoxelShape>> shapeMap;
-
     public AbstractThreePartSeatBlock(Properties properties) {
         super(properties);
         registerDefaultState(
@@ -85,11 +83,6 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
     protected abstract void placeOtherParts(Level level, BlockPos primaryPos, BlockState primaryState,
                                             LivingEntity placer, ItemStack stack);
 
-    /**
-     * 抽象方法：获取交互时的主部件位置
-     */
-    protected abstract BlockPos getInteractionPrimaryPos(BlockState blockState, BlockPos blockPos);
-
     protected void handleOtherPartsRemoval(Level level, BlockPos blockPos, BlockState blockState) {
         BlockPos[] otherPartPositions = getOtherPartPositions(blockPos, blockState);
         for (BlockPos otherPos : otherPartPositions) {
@@ -121,6 +114,10 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
         builder.add(PART);
     }
 
+    @Override
+    public void setPartMap(Map<AdvanceSeatPart, Map<Direction, VoxelShape>> map) {
+        CLASS_CACHE.put(getClass(), map);
+    }
 
     @Override
     public EnumProperty<AdvanceSeatPart> getPartProperty() {
@@ -137,8 +134,9 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
         AdvanceSeatPart part = blockState.getValue(PART);
         Direction facing = blockState.getValue(FACING);
 
-        if (shapeMap != null && shapeMap.containsKey(part) && shapeMap.get(part).containsKey(facing)) {
-            return shapeMap.get(part).get(facing);
+        Map<Direction, VoxelShape> map = getShapeCacheMap(part);
+        if (isCacheInitialized(part) && map.containsKey(facing)) {
+            return map.get(facing);
         }
         return super.getShape(blockState, blockGetter, blockPos, collisionContext);
     }
@@ -146,7 +144,6 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
     @SuppressWarnings("deprecation")
     @Override
     public boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
-        Direction facing = state.getValue(FACING);
         // 检查所有其他部件位置是否可以放置
         BlockPos[] otherPositions = getOtherPartPositions(pos, state);
 
@@ -173,7 +170,7 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
                                           @NotNull BlockPos blockPos, @NotNull Player player,
                                           @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         // 获取主部件位置进行交互
-        BlockPos primaryPos = getInteractionPrimaryPos(blockState, blockPos);
+        BlockPos primaryPos = getPrimaryPartPos(blockState, blockPos);
         return useOnPrimaryPart(blockState, level, primaryPos, player, hand, hitResult);
     }
 
@@ -190,7 +187,7 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
     @Nullable
     @Override
     public BlockEntity getBlockEntity(BlockState state, @NotNull Level level, BlockPos pos) {
-        return super.getBlockEntity(state, level, getInteractionPrimaryPos(state, pos));
+        return super.getBlockEntity(state, level, getPrimaryPartPos(state, pos));
     }
 
 }

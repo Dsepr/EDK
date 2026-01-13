@@ -88,7 +88,7 @@ public abstract class VerticalTripleSeatBlock extends AbstractThreePartSeatBlock
     }
 
     @Override
-    protected BlockPos getInteractionPrimaryPos(@NotNull BlockState blockState, BlockPos blockPos) {
+    public BlockPos getPrimaryPartPos(@NotNull BlockState blockState, BlockPos blockPos) {
         AdvanceSeatPart part = blockState.getValue(PART);
 
         return switch (part) {

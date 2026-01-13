@@ -1,0 +1,29 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "petrine_cross",
+  "key": {
+    "V": {
+      "item": "minecraft:jungle_slab"
+    },
+    "X": {
+      "item": "minecraft:jungle_planks"
+    },
+    "Y": {
+      "item": "minecraft:chain"
+    },
+    "Z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "ZXZ",
+    "YXY",
+    "VXV"
+  ],
+  "result": {
+    "count": 3,
+    "item": "eroticdungeongame:jungle_petrine_cross"
+  },
+  "show_notification": true
+}

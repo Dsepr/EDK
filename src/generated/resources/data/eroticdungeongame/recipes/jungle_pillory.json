@@ -1,0 +1,25 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "pillory",
+  "key": {
+    "W": {
+      "item": "minecraft:jungle_slab"
+    },
+    "X": {
+      "item": "minecraft:jungle_fence_gate"
+    },
+    "Z": {
+      "item": "minecraft:jungle_fence"
+    }
+  },
+  "pattern": [
+    " X ",
+    " W ",
+    " Z "
+  ],
+  "result": {
+    "item": "eroticdungeongame:jungle_pillory"
+  },
+  "show_notification": true
+}

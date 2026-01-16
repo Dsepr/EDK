@@ -67,6 +67,11 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                         "Unlock", "解锁", "解鎖", "解"
                 )
         );
+        addLang(
+                LangKeyValue.ofKey(EDGSoundEvents.getSubTitleTranslateKey("whip"), ModPartEnum.SOUND,
+                        "Whip Hit", "鞭子击打", "鞭子擊打", "鞭擊"
+                )
+        );
         LangKeyValue dungeonTable = LangKeyValue.ofSupplier(EDGBlocks.DUNGEON_CRAFTING_TABLE, ModPartEnum.BLOCK,
                 "Dungeon Crafting Table", "地牢工作台", "地牢工作台", "牢戯製物案"
         );
@@ -87,7 +92,12 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 )
         );
         addLang(
-                LangKeyValue.ofKey("entity.minecraft.villager.eroticdungeongame.dungeon_craftsman", ModPartEnum.ENTITY,
+                LangKeyValue.copyOf("emi.category." + EroticDungeon.MOD_ID + ".dungeon_crafting_table", ModPartEnum.TITLE,
+                        dungeonTable
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("entity.minecraft.villager." + EroticDungeon.MOD_ID + ".dungeon_craftsman", ModPartEnum.ENTITY,
                         "Dungeon Craftsman", "地牢工匠", "地牢工匠" ,"牢戯匠"
                 )
         );

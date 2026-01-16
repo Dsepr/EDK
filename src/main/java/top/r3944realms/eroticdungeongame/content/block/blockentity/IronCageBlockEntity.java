@@ -14,6 +14,7 @@ package top.r3944realms.eroticdungeongame.content.block.blockentity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -26,6 +27,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractTwoPartSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
+import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
 import top.r3944realms.eroticdungeongame.other.geckolib.AutoPlayingSoundKeyframeHandler;
 import top.r3944realms.lib39.util.nbt.NBTReader;
@@ -71,6 +73,10 @@ public class IronCageBlockEntity extends BaseSeatBlockEntity implements GeoBlock
         shouldPlayLocking = true;
         shouldPlayUnlocking = false;
         isLocked = true; // 更新状态
+    }
+
+    public void passengerRot(@NotNull Entity passenger, @NotNull SeatEntity seat) {
+        //noop
     }
 
     public synchronized void toggleLock() {

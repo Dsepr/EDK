@@ -28,15 +28,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
-import software.bernie.geckolib.core.animation.Animation;
 import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.device.SeatType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
+import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
+import top.r3944realms.eroticdungeongame.content.service.SeatService;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
 
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -44,7 +46,6 @@ import java.util.UUID;
  */
 @SuppressWarnings("unused")
 public abstract class BaseSeatBlockEntity extends BlockEntity {
-    private UUID seatEntityUUID;
     private UUID boundPlayerUUID;
     private String lock = "3944Realms";
     public String getLock() {
@@ -68,64 +69,37 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         setChanged();
     }
 
-    public UUID getSeatEntityUUID() {
-        return this.seatEntityUUID;
-    }
-
-    public void setSeatEntityId(UUID entityId) {
-        this.seatEntityUUID = entityId;
-        setChanged();
-    }
 
     /**
      * 绑定玩家到座椅
      */
-    public void bindPlayerToSeat(Level level, BlockPos blockPos, @NotNull BlockState blockState, Player player) {
-        SeatType furnitureType = FurnitureHelper.getSeatType(blockState.getBlock());
-        if (furnitureType == null) {
-            return;
+    public boolean bindPlayerToSeat(Level level, BlockPos blockPos, @NotNull BlockState blockState, Player player) {
+        SeatType seatType = FurnitureHelper.getSeatType(blockState.getBlock());
+        if (seatType != null) {
+            boolean success = SeatService.bindPlayerToSeat(level, blockPos, player, seatType);
+            if (success) {
+                playAnimation(player, seatType);
+            }
+            return success;
         }
-
-        Direction direction = blockState.getValue(AbstractSeatBlock.FACING);
-        if (furnitureType.isOppositeDirection()) {
-            direction = direction.getOpposite();
-        }
-
-        // 创建座椅实体
-        SeatEntity seatEntity = new SeatEntity(level);
-        double[] seatPosition = calculateSeatPosition(blockPos, direction, furnitureType);
-
-        seatEntity.setPos(seatPosition[0], seatPosition[1], seatPosition[2]);
-
-        // 设置座椅和玩家的朝向
-        float yaw = calculateSeatYaw(direction, furnitureType);
-        seatEntity.setYRot(yaw);
-        player.setYRot(yaw);
-
-        level.addFreshEntity(seatEntity);
-        seatEntity.setLinkedBlockPos(blockPos);
-
-        // 更新方块实体数据
-        setSeatEntityId(seatEntity.getUUID());
-        setBoundPlayerUUID(player.getUUID());
-
-        // 更新方块状态
-        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.OCCUPIED, Boolean.TRUE);
-        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.FLIPPED, Boolean.FALSE);
-
-        // 让玩家乘坐座椅
-        player.startRiding(seatEntity, true);
-        setChanged();
-
-        EDGAnimation animation = furnitureType.getAnimation();
-        if (animation != null) {
-            playAnimation(player, animation);
-        }
-    }
-    protected void playAnimation(Player player, @NotNull EDGAnimation animation) {
-        animation.play(player);
+        return false;
     }
 
+    protected final void playAnimation(Player player, SeatType seatType) {
+        if(getPlayerAnimationNumber() == 1) {
+            SeatService.playBindingAnimation(player, seatType);
+        } else SeatService.playBindingAnimation(player, seatType, getPlayerAnimationNumber());
+    }
+
+    public void passengerRot(@NotNull Entity passenger, @NotNull SeatEntity seat) {
+        passenger.setYBodyRot(seat.getYRot());
+        passenger.setYRot(seat.getYRot());
+        passenger.yRotO = seat.getYRot();
+    }
+
+    public int getPlayerAnimationNumber() {
+        return 1;
+    }
 
     /**
      * 翻转座椅方向
@@ -139,106 +113,66 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         }
 
         float yaw = calculateSeatYaw(isFlipped ? direction : direction.getOpposite(), furnitureType);
-
+        Player playerByUUID = level.getPlayerByUUID(boundPlayerUUID);
         // 更新实体朝向
-        FurnitureHelper.getEntityByUUID(level, getSeatEntityUUID())
-                .filter(e -> e instanceof SeatEntity)
-                .ifPresent(seat -> seat.setYRot(yaw));
-
-        // 翻转方块状态
-        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.FLIPPED, !isFlipped);
+        if (playerByUUID != null) {
+            playerByUUID.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).ifPresent(cap -> {
+                BlockPos deviceMainBlockPos = cap.getDeviceMainBlockPos();
+                if (playerByUUID.isPassenger() || deviceMainBlockPos != null) {
+                    Entity vehicle = playerByUUID.getVehicle();
+                    if (vehicle instanceof SeatEntity seat) {
+                        boolean flag = Objects.equals(seat.getLinkedBlockPos(), deviceMainBlockPos);
+                        if (flag) {
+                            seat.setYRot(yaw);
+                            // 翻转方块状态
+                            updateBlockState(level, blockPos, blockState, AbstractSeatBlock.FLIPPED, !isFlipped);
+                        }
+                    }
+                }
+            });
+        }
     }
 
     /**
      * 释放玩家
      */
     public void releasePlayer(@NotNull Level level, BlockPos blockPos) {
+        releasePlayerInternal(level, blockPos);
+    }
+
+    private void releasePlayerInternal(@NotNull Level level, BlockPos blockPos) {
         BlockState blockState = level.getBlockState(blockPos);
-        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.OCCUPIED, Boolean.FALSE);
-        updateBlockState(level, blockPos, blockState, AbstractSeatBlock.FLIPPED, Boolean.FALSE);
-        if(level instanceof ServerLevel serverLevel) {
+
+        // 1. 更新方块状态
+        FurnitureHelper.setSeatOccupied(level, blockPos, false);
+
+        // 2. 处理实体（只在服务端）
+        if (level instanceof ServerLevel serverLevel) {
             Entity entity = null;
-            Player playerByUUID = null;
-            if (seatEntityUUID != null && boundPlayerUUID != null) {
-                entity = serverLevel.getEntity(seatEntityUUID);
+            Player playerByUUID;
+
+            if (boundPlayerUUID != null) {
                 playerByUUID = level.getPlayerByUUID(boundPlayerUUID);
+                if (playerByUUID != null) {
+                    playerByUUID.unRide();
+                    playerByUUID.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP)
+                            .ifPresent(i -> i.clearDungeonData(playerByUUID));
+                }
+            } else {
+                playerByUUID = null;
             }
-            if(playerByUUID != null) {
+
+            // 停止动画
+            if (playerByUUID != null) {
                 EDGAnimation.stop(playerByUUID);
             }
-            if(entity instanceof SeatEntity seatEntity) {
-                seatEntity.discard();
-            }
         }
-        // 清理数据
-        this.seatEntityUUID = null;
+
+        // 3. 清理数据
         this.boundPlayerUUID = null;
         setChanged();
     }
 
-
-    /**
-     * 计算座椅位置
-     */
-    @Contract("_, _, _ -> new")
-    private double @NotNull [] calculateSeatPosition(@NotNull BlockPos blockPos, @NotNull Direction direction, @NotNull SeatType furnitureType) {
-        double baseX = blockPos.getX();
-        double baseY = blockPos.getY() + 0.5;
-        double baseZ = blockPos.getZ();
-
-        double offsetX = furnitureType.getOffsetX();
-        double offsetY = furnitureType.getOffsetY() ;
-        double offsetZ = furnitureType.getOffsetZ();
-
-        // 如果isOppositeDirection为true，则取反x和z偏移量
-        if (furnitureType.isOppositeDirection()) {
-            offsetX = -offsetX;
-            offsetZ = -offsetZ;
-        }
-
-        // 计算方向向量
-        double frontX = direction.getStepX();
-        double frontZ = direction.getStepZ();
-        double rightX = frontZ;
-        double rightZ = -frontX;
-
-        // 计算左边前边角位置
-        double leftFrontCornerX;
-        double leftFrontCornerZ;
-
-        // 左边前边角 = 没有向右偏移 + 向前1个单位
-        // 更准确地说：左边 = 右方向的相反方向，前边 = 前方向
-
-        if (frontX != 0) { // EAST或WEST方向
-            // 对于东西方向，左边是右方向的z分量的相反方向
-            leftFrontCornerX = frontX > 0 ? 0 : 1; // 东：x=0，西：x=1
-
-            // 右边方向z>0表示南，我们要左边（北）
-            // 右边方向z<0表示北，我们要左边（南）
-            if (rightZ > 0) { // 右边是南
-                leftFrontCornerZ = 1; // 左边是北（z=1）
-            } else { // 右边是北
-                leftFrontCornerZ = 0; // 左边是南（z=0）
-            }
-        } else { // NORTH或SOUTH方向
-            // 对于南北方向，左边是右方向的x分量的相反方向
-            leftFrontCornerZ = frontZ > 0 ? 0 : 1; // 南：z=0，北：z=1
-
-            //右边方向x>0表示东，我们要左边（西）
-            // 右边方向x<0表示西，我们要左边（东）
-            if (rightX > 0) { // 右边是东
-                leftFrontCornerX = 1; // 左边是西（x=1）
-            } else { // 右边是西
-                leftFrontCornerX = 0; // 左边是东（x=0）
-            }
-        }
-
-        // 计算最终位置
-        double finalX = baseX + leftFrontCornerX + rightX * offsetX + frontX * offsetZ;
-        double finalZ = baseZ + leftFrontCornerZ + rightZ * offsetX + frontZ * offsetZ;
-
-        return new double[]{finalX, baseY + offsetY, finalZ};
-    }
 
     /**
      * 计算座椅朝向
@@ -246,10 +180,6 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
     @Contract(pure = true)
     private float calculateSeatYaw(@NotNull Direction direction, SeatType furnitureType) {
         float yaw = switch (direction) {
-//            case NORTH -> furnitureType.isOppositeDirection() ? 180.0f : 0.0f;
-//            case WEST -> furnitureType.isOppositeDirection() ? 90.0f : 270.0f;
-//            case EAST -> furnitureType.isOppositeDirection() ? 270.0f : 90.0f;
-//            default -> furnitureType.isOppositeDirection() ? 0.0f : 180.0f;
             case NORTH -> 0.0f;
             case WEST -> 270.0f;
             case EAST -> 90.0f;
@@ -274,8 +204,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         boolean hasBoundPlayer = this.boundPlayerUUID != null;
         NBTWriter.of(compoundTag)
                         .string("Lock", lock)
-                        .uuidValueIf("SeatEntityUUID",() -> this.seatEntityUUID, hasBoundPlayer)
-                        .uuidValueIf("PlayerUUID", () -> this.boundPlayerUUID, hasBoundPlayer);
+                        .uuidValueIf("PlayerUUID", hasBoundPlayer, () -> this.boundPlayerUUID);
     }
 
     @Override
@@ -283,7 +212,6 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         super.load(compoundTag);
         NBTReader.of(compoundTag)
                 .string("Lock",this::setLock)
-                .uuid("SeatEntityUUID", this::setSeatEntityId)
                 .uuid("PlayerUUID", this::setBoundPlayerUUID);
     }
 

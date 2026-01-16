@@ -1,4 +1,10 @@
 {
+  "camPosOffset": {
+    "relative": true,
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
   "heightModifier": 1.0,
   "key": "eroticdungeongame:wall_rack_pose_01",
   "name": "wall_rack",

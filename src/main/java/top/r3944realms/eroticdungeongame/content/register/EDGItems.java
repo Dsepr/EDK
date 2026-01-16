@@ -14,7 +14,6 @@ package top.r3944realms.eroticdungeongame.content.register;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -53,7 +52,7 @@ public class EDGItems {
     public static final RegistryObject<Item> DUNGEON_CRAFTING_TABLE = ITEMS.register("dungeon_crafting_table", () ->
             new BlockItem(EDGBlocks.DUNGEON_CRAFTING_TABLE.get(), new Item.Properties())
     );
-    public static final RegistryObject<Item> WHIP = ITEMS.register("whip", () -> new WhipItem(new Item.Properties().stacksTo(1), 5));
+    public static final RegistryObject<Item> WHIP = ITEMS.register("whip", () -> new WhipItem(new Item.Properties().durability(512), 5));
     // 床物品注册
     public static final RegistryObject<Item> WHITE_CUFF_BED = registerCuffBedItem(ColorContent.WHITE);
     public static final RegistryObject<Item> ORANGE_CUFF_BED = registerCuffBedItem(ColorContent.ORANGE);

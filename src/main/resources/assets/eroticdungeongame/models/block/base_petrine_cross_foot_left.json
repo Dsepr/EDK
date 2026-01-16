@@ -1,6 +1,7 @@
 {
 	"format_version": "1.9.0",
 	"credit": "3D Model © 2025 LeisureTimeDock",
+	"render_type": "cutout_mipped",
 	"textures": {
 		"0": "#wood",
 		"3": "minecraft:block/chain",
@@ -8,7 +9,6 @@
 		"6": "eroticdungeongame:block/crux_cuff",
 		"particle": "#wood"
 	},
-	"render_type": "translucent",
 	"elements": [
 		{
 			"from": [0, 8, 14],
@@ -116,7 +116,7 @@
 			"to": [-2, 28, 16.4],
 			"rotation": {"angle": 22.5, "axis": "z", "origin": [-2, 20, 14.9]},
 			"faces": {
-				"east": {"uv": [3, 0, 6, 16], "texture": "#3"},
+				"east": {"uv": [0, 0, 3, 16], "texture": "#3"},
 				"west": {"uv": [0, 0, 3, 16], "texture": "#3"}
 			}
 		},
@@ -126,7 +126,7 @@
 			"rotation": {"angle": 22.5, "axis": "z", "origin": [-2, 20, 14.9]},
 			"faces": {
 				"north": {"uv": [3, 0, 6, 16], "texture": "#3"},
-				"south": {"uv": [0, 0, 3, 16], "texture": "#3"}
+				"south": {"uv": [3, 0, 6, 16], "texture": "#3"}
 			}
 		}
 	],

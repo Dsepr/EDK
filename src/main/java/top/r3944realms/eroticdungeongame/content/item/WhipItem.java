@@ -40,6 +40,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.client.model.EDGArmPose;
 import top.r3944realms.eroticdungeongame.content.register.EDGParticleTypes;
+import top.r3944realms.eroticdungeongame.content.register.EDGSoundEvents;
 
 @SuppressWarnings("deprecation")
 public class WhipItem extends Item {
@@ -67,11 +68,6 @@ public class WhipItem extends Item {
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand usedHand) {
         ItemStack itemStack = player.getItemInHand(usedHand);
 
-        // 播放挥舞声音
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS,
-                0.8F, 1.0F);
-
         // 开始使用动画
         player.startUsingItem(usedHand);
         return InteractionResultHolder.consume(itemStack);
@@ -94,7 +90,11 @@ public class WhipItem extends Item {
 
         // 在10tick时应用伤害（服务端）
         if (elapsedTime == 10 && !level.isClientSide) {
-            applyVerticalSweepDamage(level, livingEntity);
+            if (livingEntity instanceof Player player && !player.isCreative()) {
+                damageItem(stack, 1, livingEntity, e -> {
+                });
+            }
+            applyVerticalSweepDamage(level, livingEntity, stack);
         }
     }
     private Vec3 calculateHandFrontPositionSimple(Player player, boolean isRightHand, float progress) {
@@ -115,7 +115,6 @@ public class WhipItem extends Item {
         double verticalOffset = -armXRot * 0.4; // 负号转换坐标系
 
         // 玩家朝向
-        float playerYaw = player.getYRot();
         Vec3 lookVec = player.getLookAngle();
 
         // 基础前方位置
@@ -228,12 +227,12 @@ public class WhipItem extends Item {
     /**
      * 应用竖向横扫伤害并生成鞭痕
      */
-    private void applyVerticalSweepDamage(@NotNull Level level, @NotNull LivingEntity entity) {
+    private void applyVerticalSweepDamage(@NotNull Level level, @NotNull LivingEntity entity, ItemStack stack) {
         Vec3 playerPos = entity.position();
 
         // 横扫参数
         float maxDistance = 5.0f; // 最大距离
-        float minDistance = 0.5f; // 最小距离
+        float minDistance = 0.0f; // 最小距离
         float height = 3.0f; // 竖向高度
 
         // 获取使用的手
@@ -252,6 +251,9 @@ public class WhipItem extends Item {
         );
 
         java.util.List<Entity> entitiesInArea = level.getEntities(entity, searchArea);
+        entity.level().playSound(null, playerPos.x, playerPos.y, playerPos.z,
+                EDGSoundEvents.WHIP.get(), SoundSource.PLAYERS,
+                0.8F, 1.0F + entity.level().random.nextFloat() * 0.2F);
 
         // 对每个实体检查是否在前方扇形区域内
         for (Entity target : entitiesInArea) {
@@ -259,6 +261,7 @@ public class WhipItem extends Item {
                 if (isInFrontSector(entity, livingTarget, isRightHand, maxDistance, minDistance, height)) {
                     // 应用伤害
                     applyVerticalDamageToEntity(entity, livingTarget);
+                    damageItem(stack, 4, entity, i -> {});
                 }
             }
         }
@@ -363,10 +366,6 @@ public class WhipItem extends Item {
             Vec3 finalKnockback = knockbackDir.add(sideDir).normalize();
             target.knockback(0.5f, finalKnockback.x, finalKnockback.z);
 
-            // 播放击中音效
-            entity.level().playSound(null, target.getX(), target.getY(), target.getZ(),
-                    SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS,
-                    0.8F, 1.0F + entity.level().random.nextFloat() * 0.2F);
 
             // 只生成鞭痕粒子（击中时）
             spawnWhipScarParticles(entity.level(), target);
@@ -416,10 +415,7 @@ public class WhipItem extends Item {
     @Override
     public void releaseUsing(@NotNull ItemStack stack, @NotNull Level level,
                              @NotNull LivingEntity livingEntity, int timeLeft) {
-        // 播放收回声音
-        level.playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(),
-                SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS,
-                0.5F, 1.2F);
+        //noop
     }
 
     @Override

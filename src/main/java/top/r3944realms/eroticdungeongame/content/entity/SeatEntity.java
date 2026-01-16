@@ -13,40 +13,37 @@
 package top.r3944realms.eroticdungeongame.content.entity;
 
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.ChatScreen;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.util.Mth;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
-import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
-import top.r3944realms.eroticdungeongame.content.block.blockentity.DefaultSeatBlockEntity;
-import top.r3944realms.eroticdungeongame.content.device.SeatType;
-import top.r3944realms.eroticdungeongame.content.register.EDGEntities;
-import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
-
-import java.util.List;
-import java.util.UUID;
+import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
+import top.r3944realms.eroticdungeongame.content.service.SeatService;
+import top.r3944realms.lib39.util.nbt.NBTReader;
+import top.r3944realms.lib39.util.nbt.NBTWriter;
 
 /**
  * 座椅实体 - 用于处理玩家坐在束缚设备上的逻辑
  */
 public class SeatEntity extends Entity {
-
+    public static final String LINKED_BLOCKED_POS = "linkedBlockedPos";
+    private static final EntityDataAccessor<BlockPos> DATA_BE = SynchedEntityData.defineId(SeatEntity.class, EntityDataSerializers.BLOCK_POS);
     private BlockPos linkedBlockPos;
+    private BaseSeatBlockEntity be;
     private boolean isRemoving;
 
     public SeatEntity(EntityType<? extends SeatEntity> entityType, Level level) {
@@ -54,40 +51,47 @@ public class SeatEntity extends Entity {
         this.noPhysics = true;
         this.isRemoving = false;
     }
-    public SeatEntity(Level level) {
-        super(EDGEntities.SEAT.get(), level);
-        this.noPhysics = true;
-    }
 
     @Override
     public void tick() {
         super.tick();
-        List<Entity> passengers = getPassengers();
-        if(!this.level().isClientSide) {
-            if(passengers.isEmpty() || this.level().isEmptyBlock(linkedBlockPos)) {
-                this.remove(RemovalReason.DISCARDED);
-                if(this.level().getBlockEntity(linkedBlockPos) != null) {
-                    this.level().updateNeighbourForOutputSignal(linkedBlockPos, this.level().getBlockState(linkedBlockPos).getBlock());
-                }
+
+        if (!this.level().isClientSide) {
+            // 简化的检查逻辑
+            if (shouldRemove()) {
+                SeatService.releasePlayerFromBlock(this.level(), this.linkedBlockPos);
+                this.discard();
             }
         } else {
-            if(!passengers.isEmpty()){
-                Entity passenger = passengers.get(0);
-                if (passenger instanceof LivingEntity) {
-                    float vehicleYaw = this.getYRot();
-                    passenger.setYBodyRot(vehicleYaw);
-                    passenger.setYRot(vehicleYaw);
-                    passenger.yRotO = vehicleYaw;
+            if (be == null) {
+                BlockPos blockPos = entityData.get(DATA_BE);
+                if (linkedBlockPos == null) {
+                    if (!blockPos.equals(BlockPos.ZERO)) {
+                        linkedBlockPos = blockPos;
+                        updateLinkedBlock();
+                    }
                 }
             }
+            // 客户端只处理乘客的朝向同步
+            syncPassengerRotation();
         }
     }
 
-    @Override
-    public void positionRider(@NotNull Entity passenger, @NotNull MoveFunction callback) {
-        // 客户端不需要处理
-       super.positionRider(passenger, callback);
-       updateLinkedBlock();
+    private boolean shouldRemove() {
+        return this.getPassengers().isEmpty() ||
+                this.level().isEmptyBlock(this.linkedBlockPos) ||
+                this.isRemoving;
+    }
+
+    private void syncPassengerRotation() {
+        Entity passenger = getFirstPassenger();
+        if (passenger instanceof LivingEntity living) {
+            if (be == null) {
+                passengerRot(living);
+            } else {
+                be.passengerRot(living, this);
+            }
+        }
     }
 
     @Override
@@ -102,26 +106,13 @@ public class SeatEntity extends Entity {
         updateLinkedBlock();
     }
 
-    @Override
-    public void onPassengerTurned(@NotNull Entity passenger) {
-        super.onPassengerTurned(passenger);
-        if(passenger instanceof LivingEntity livingEntity){
-            limitPassengerRotation(livingEntity);
-        }
-//        // 如果不是笼子类型的座椅，限制乘客的旋转 (未做)
-//        if (!SeatType.CAGE.equals(FurnitureHelper.get(this)) &&
-//                passenger instanceof LivingEntity livingEntity) {
-//
-//            limitPassengerRotation(livingEntity);
-//        }
+
+    public void passengerRot(@NotNull Entity passenger) {
+        passenger.setYBodyRot(this.getYRot());
+        passenger.setYRot(this.getYRot());
+        passenger.yRotO = this.getYRot();
     }
 
-    /**
-     * 限制乘客的旋转角度
-     */
-    private void limitPassengerRotation(LivingEntity passenger) {
-
-    }
 
     @Override
     protected boolean canRide(@NotNull Entity vehicle) {
@@ -145,6 +136,10 @@ public class SeatEntity extends Entity {
         if (this.linkedBlockPos != null) {
             this.level().blockUpdated(this.linkedBlockPos,
                     this.level().getBlockState(this.linkedBlockPos).getBlock());
+            BlockEntity blockEntity = this.level().getBlockEntity(this.linkedBlockPos);
+            if (blockEntity instanceof BaseSeatBlockEntity baseSeatBlockEntity){
+                be = baseSeatBlockEntity;
+            }
         }
     }
 
@@ -153,11 +148,9 @@ public class SeatEntity extends Entity {
     public Vec3 getDismountLocationForPassenger(@NotNull LivingEntity passenger) {
         Direction original = this.getDirection();
         Direction[] offsets = {original, original.getClockWise(), original.getCounterClockWise(), original.getOpposite()};
-        for(Direction dir : offsets)
-        {
+        for (Direction dir : offsets) {
             Vec3 safeVec = DismountHelper.findSafeDismountLocation(passenger.getType(), this.level(), this.blockPosition().relative(dir), false);
-            if(safeVec != null)
-            {
+            if (safeVec != null) {
                 return safeVec.add(0, 0.25, 0);
             }
         }
@@ -177,25 +170,19 @@ public class SeatEntity extends Entity {
 
     @Override
     protected void defineSynchedData() {
-        // 座椅实体不需要同步数据
+        this.entityData.define(DATA_BE, BlockPos.ZERO);
     }
 
     @Override
     public void addAdditionalSaveData(@NotNull CompoundTag compound) {
-        if (this.linkedBlockPos != null) {
-            compound.putInt("LinkedBlockX", this.linkedBlockPos.getX());
-            compound.putInt("LinkedBlockY", this.linkedBlockPos.getY());
-            compound.putInt("LinkedBlockZ", this.linkedBlockPos.getZ());
-        }
+        NBTWriter.of(compound)
+                .compoundIf(LINKED_BLOCKED_POS, linkedBlockPos != null, () -> NbtUtils.writeBlockPos(linkedBlockPos));
     }
 
     @Override
     public void readAdditionalSaveData(@NotNull CompoundTag compound) {
-        this.linkedBlockPos = new BlockPos(
-                compound.getInt("LinkedBlockX"),
-                compound.getInt("LinkedBlockY"),
-                compound.getInt("LinkedBlockZ")
-        );
+        NBTReader.of(compound)
+                .compound(LINKED_BLOCKED_POS, i -> setLinkedBlockPos(NbtUtils.readBlockPos(i)));
     }
 
     // Getter 和 Setter 方法
@@ -206,6 +193,7 @@ public class SeatEntity extends Entity {
 
     public void setLinkedBlockPos(BlockPos blockPos) {
         this.linkedBlockPos = blockPos;
+        entityData.set(DATA_BE, blockPos);
     }
 
     public boolean isActive() {
@@ -218,24 +206,11 @@ public class SeatEntity extends Entity {
 
     @Override
     public void remove(@NotNull RemovalReason reason) {
-        super.remove(reason);
-        if(!level().isClientSide) {
-            BlockPos linkedBlockPos1 = getLinkedBlockPos();
-            BlockState blockState = level().getBlockState(linkedBlockPos1);
-            SeatType seatType = FurnitureHelper.getSeatType(blockState.getBlock());
-            if (seatType != null) {
-                FurnitureHelper.setBlockStates(level(), ISeatBlock.OCCUPIED, Boolean.FALSE, seatType.getFurnitureShapeType().getAllPositions(level(), blockState, linkedBlockPos1));
-                if (level().getBlockEntity(linkedBlockPos) instanceof DefaultSeatBlockEntity entity) {
-                    UUID boundPlayerUUID = entity.getBoundPlayerUUID();
-                    if (boundPlayerUUID != null) {
-                        EDGAnimation.stop((level().getPlayerByUUID(boundPlayerUUID)));
-                        entity.setBoundPlayerUUID(null);
-                    }
-                    entity.setSeatEntityId(null);
-                    entity.setChanged();
-
-                }
-            }
+        if (!level().isClientSide && this.linkedBlockPos != null) {
+            SeatService.releasePlayerFromBlock(level(), this.linkedBlockPos);
         }
+
+        super.remove(reason);
     }
+
 }

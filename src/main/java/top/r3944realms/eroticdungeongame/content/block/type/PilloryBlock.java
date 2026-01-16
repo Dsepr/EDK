@@ -90,7 +90,7 @@ public class PilloryBlock extends VerticalDoubleSeatBlock implements IWoodTypeBl
                             if (Objects.equals(player.getUUID(), entity.getBoundPlayerUUID())) {
                                 return InteractionResult.FAIL;
                             }
-                            entity.bindPlayerToSeat(level, blockPos.below(), blockState, player1);
+                            if (!entity.bindPlayerToSeat(level, blockPos.below(), blockState, player1)) return InteractionResult.FAIL;
                         }
                     }
                 }

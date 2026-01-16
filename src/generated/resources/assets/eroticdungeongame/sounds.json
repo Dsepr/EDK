@@ -10,5 +10,11 @@
       "eroticdungeongame:lock/unlock"
     ],
     "subtitle": "sound.eroticdungeongame.subtitle.unlock"
+  },
+  "whip": {
+    "sounds": [
+      "eroticdungeongame:whip"
+    ],
+    "subtitle": "sound.eroticdungeongame.subtitle.whip"
   }
 }

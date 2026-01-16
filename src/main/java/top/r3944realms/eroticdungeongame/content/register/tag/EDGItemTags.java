@@ -19,7 +19,7 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 
 public class EDGItemTags {
-    public static final TagKey<Item> SEAT =            tag("seat");
+    public static final TagKey<Item> SEAT =             tag("seat");
     public static final TagKey<Item>  CUFF_BED =        tag("cuff_bed");
     public static final TagKey<Item>  RACK =            tag("rack");
     public static final TagKey<Item>  X_CROSS =         tag("x_cross");
@@ -32,6 +32,6 @@ public class EDGItemTags {
     public static final TagKey<Item>  PRONE_BENCH =     tag("prone_bench");
     public static final TagKey<Item>  HANGING_POST =    tag("hanging_post");
     private static @NotNull TagKey<Item> tag(String name) {
-        return TagKey.create(Registries.ITEM, EroticDungeon.rl(EroticDungeon.MOD_ID, name));
+        return TagKey.create(Registries.ITEM, EroticDungeon.rl(EroticDungeon.MOD_ID, "item/" + name));
     }
 }

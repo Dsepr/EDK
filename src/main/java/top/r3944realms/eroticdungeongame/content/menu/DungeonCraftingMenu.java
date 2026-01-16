@@ -240,6 +240,12 @@ public class DungeonCraftingMenu extends RecipeBookMenu<CraftingContainer> {
     }
 
     @Override
+    public void removed(Player player) {
+        super.removed(player);
+        this.access.execute((level, serverPlayer) -> this.clearContainer(player, this.craftSlots));
+    }
+
+    @Override
     public boolean stillValid(@NotNull Player player) {
         return stillValid(this.access, player, EDGBlocks.DUNGEON_CRAFTING_TABLE.get());
     }

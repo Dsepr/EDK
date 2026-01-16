@@ -24,9 +24,11 @@ public class EDGSoundEvents {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, EroticDungeon.MOD_ID);
     public static final ResourceLocation RL_LOCKING = EroticDungeon.rl("lock/lock");
     public static final ResourceLocation RL_UNLOCKING = EroticDungeon.rl("lock/unlock");
+    public static final ResourceLocation RL_WHIP = EroticDungeon.rl("whip");
 
     public static final RegistryObject<SoundEvent> LOCKING = registerSound("lock");
     public static final RegistryObject<SoundEvent> UNLOCKING = registerSound("unlock");
+    public static final RegistryObject<SoundEvent> WHIP = registerSound("whip");
 
     private static RegistryObject<SoundEvent> registerSound(String name) {
         ResourceLocation location = EroticDungeon.rl(name);

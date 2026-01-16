@@ -15,7 +15,6 @@ package top.r3944realms.eroticdungeongame.datagen.provider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
@@ -26,9 +25,7 @@ import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
-import top.r3944realms.eroticdungeongame.content.register.EDGItems;
 import top.r3944realms.eroticdungeongame.content.register.tag.EDGBlockTags;
-import top.r3944realms.eroticdungeongame.content.register.tag.EDGItemTags;
 
 import java.util.concurrent.CompletableFuture;
 

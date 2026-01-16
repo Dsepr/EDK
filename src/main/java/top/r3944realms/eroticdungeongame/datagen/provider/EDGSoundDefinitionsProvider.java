@@ -40,5 +40,11 @@ public class EDGSoundDefinitionsProvider extends SoundDefinitionsProvider {
                 getSoundDefinition(EDGSoundEvents.getSubTitleTranslateKey("unlock"),
                         sound(EDGSoundEvents.RL_UNLOCKING, SoundDefinition.SoundType.SOUND))
         );
+        add(
+                EDGSoundEvents.WHIP,
+                getSoundDefinition(EDGSoundEvents.getSubTitleTranslateKey("whip"),
+                        sound(EDGSoundEvents.RL_WHIP, SoundDefinition.SoundType.SOUND)
+                )
+        );
     }
 }

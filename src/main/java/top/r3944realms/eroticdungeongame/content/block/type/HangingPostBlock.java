@@ -18,7 +18,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalTripleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.AdvanceSeatPart;
-import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
 
 import java.util.EnumMap;

@@ -59,7 +59,7 @@ public class DungeonJeiPlugin implements IModPlugin {
     @Override
     public void registerGuiHandlers(@NotNull IGuiHandlerRegistration registration) {
         // 注册GUI交互器
-        registration.addRecipeClickArea(DungeonCraftingScreen.class, 67, 36, 34, 13,
+        registration.addRecipeClickArea(DungeonCraftingScreen.class, 88, 32, 28, 23,
                 DungeonCraftingJeiCategory.DUNGEON_RECIPE_TYPE);
     }
 

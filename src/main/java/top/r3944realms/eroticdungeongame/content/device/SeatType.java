@@ -13,8 +13,10 @@
 package top.r3944realms.eroticdungeongame.content.device;
 
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.FurnitureShapeType;
 import top.r3944realms.eroticdungeongame.content.block.type.*;
@@ -26,18 +28,18 @@ import java.util.WeakHashMap;
 
 @SuppressWarnings("unused")
 public enum SeatType {
-    CUFF_BED(FurnitureShapeType.HORIZONTAL_DOUBLE, "cuff_bed", CuffBedBlock.class,  -0.5d, -0.2d, 0.75d, false),
+    CUFF_BED(FurnitureShapeType.HORIZONTAL_DOUBLE, "cuff_bed", CuffBedBlock.class,  -0.5d, -0.2d, 0.75d, false, 0.25f),
     IRON_CAGE(FurnitureShapeType.VERTICAL_DOUBLE, "iron_cage", IronCageBlock.class, -0.5d, -0.1d, 0.5d, false),
-    RACK(FurnitureShapeType.HORIZONTAL_TRIPLE, "rack", RackBlock.class,-0.5d, 0.0d, 0.0d, false),
-    CRUX(FurnitureShapeType.CRUX, "crux", CruxBlock.class,0.5d, 0.0d, -0.5d, true),
-    PETRINE_CROSS(FurnitureShapeType.PETRINE_CROSS, "petrine_cross", PetrineCrossBlock.class,0.5d, 0.0d, -0.5d, true),
-    X_CROSS(FurnitureShapeType.VERTICAL_DOUBLE, "x_cross", XCrossBlock.class,0.5d, -0.15d, -0.5d, true),
-    SPANISH_DONKEY(FurnitureShapeType.NORMAL, "spanish_donkey", SpanishDonkeyBlock.class, -0.5d, 0.0d, 0.0d, 90.0f, false),
-    PILLORY(FurnitureShapeType.VERTICAL_DOUBLE, "pillory", PilloryBlock.class, -0.5d, 0.0d, 0.75d, false),
-    WALL_RACK(FurnitureShapeType.OVERRIDE_VERTICAL_TRIPLE, "wall_rack", WallRackBlock.class, 0.5d, -1.0d, -0.5d, true),
-    CUFF_POLE(FurnitureShapeType.VERTICAL_DOUBLE, "cuff_pole", CuffPoleBlock.class, 0.5d, 0.0d, -0.5d, true),
+    RACK(FurnitureShapeType.HORIZONTAL_TRIPLE, "rack", RackBlock.class,-0.5d, 0.0d, 1.4d, false, 0.25f),
+    CRUX(FurnitureShapeType.CRUX, "crux", CruxBlock.class,0.5d, -0.15d, -0.8d, true),
+    PETRINE_CROSS(FurnitureShapeType.PETRINE_CROSS, "petrine_cross", PetrineCrossBlock.class,0.5d, -0.2d, -0.8d, true),
+    X_CROSS(FurnitureShapeType.VERTICAL_DOUBLE, "x_cross", XCrossBlock.class,0.5d, -0.15d, -0.8d, true),
+    SPANISH_DONKEY(FurnitureShapeType.NORMAL, "spanish_donkey", SpanishDonkeyBlock.class, -0.5d, 0.1d, 0.5d, 90.0f, false, 0.75f),
+    PILLORY(FurnitureShapeType.VERTICAL_DOUBLE, "pillory", PilloryBlock.class, -0.5d, -0.2d, 1.05d, false, 0.65f),
+    WALL_RACK(FurnitureShapeType.OVERRIDE_VERTICAL_TRIPLE, "wall_rack", WallRackBlock.class, 0.5d, -1.5d, -0.8d, true),
+    CUFF_POLE(FurnitureShapeType.VERTICAL_DOUBLE, "cuff_pole", CuffPoleBlock.class, 0.5d, -0.1d, -0.3d, true),
     PRONE_BENCH(FurnitureShapeType.NORMAL, "prone_bench", ProneBenchBlock.class, 0.5d, 0.10d, -0.7d, true),
-    HANGING_POST(FurnitureShapeType.VERTICAL_TRIPLE, "hanging_post", HangingPostBlock.class, 0.5d, 0.0d, -0.5d, true),
+    HANGING_POST(FurnitureShapeType.VERTICAL_TRIPLE, "hanging_post", HangingPostBlock.class, 0.5d, 0.0d, -0.2d, true),
     ;
     private final String name;
     private final Class<?> blockClass;
@@ -46,6 +48,9 @@ public enum SeatType {
     private final double offsetZ;
 
     private final float yawOffset;
+    private final AABB playerBB;
+    private final float eyeHeight;
+
     public final Map<SeatType, EDGAnimation> cache = new WeakHashMap<>();
 
     private static final SeatTypeRegistry REGISTRY = new SeatTypeRegistry();
@@ -92,7 +97,15 @@ public enum SeatType {
         return yawOffset;
     }
 
-    public EDGAnimation getAnimation() {
+    public float getEyeHeight() {
+        return eyeHeight;
+    }
+
+    public AABB getPlayerBB() {
+        return playerBB;
+    }
+
+    public @Nullable EDGAnimation getAnimation() {
         EDGAnimation edgAnimation = cache.get(this);
         if (edgAnimation == null) {
             EDGAnimation animation = EDGAnimation.getAnimation(blockClass);
@@ -121,17 +134,35 @@ public enum SeatType {
     private final FurnitureShapeType furnitureShapeType;
 
     SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, boolean isOppositeDirection) {
-        this.name = name;
-        this.blockClass = blockClass;
-        this.offsetX = offsetX;
-        this.offsetY = offsetY;
-        this.offsetZ = offsetZ;
-        this.yawOffset = 0;
-        this.isOppositeDirection = isOppositeDirection;
-        this.furnitureShapeType = furnitureType;
+        this(furnitureType, name, blockClass, offsetX, offsetY, offsetZ, 0, isOppositeDirection, null, -1);
     }
 
     SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, float yawOffset, boolean isOppositeDirection) {
+        this(furnitureType, name, blockClass, offsetX, offsetY, offsetZ, yawOffset, isOppositeDirection, null, -1);
+    }
+
+    SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, boolean isOppositeDirection, AABB playerBB, float eyeHeight) {
+        this(furnitureType, name, blockClass, offsetX, offsetY, offsetZ,0, isOppositeDirection, null, -1);
+    }
+
+    SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, float yawOffset, boolean isOppositeDirection, AABB playerBB) {
+        this(furnitureType, name, blockClass, offsetX, offsetY, offsetZ, yawOffset, isOppositeDirection, playerBB, -1);
+    }
+
+    SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, boolean isOppositeDirection, AABB playerBB) {
+        this(furnitureType, name, blockClass, offsetX, offsetY, offsetZ, 0, isOppositeDirection, null, -1);
+    }
+
+    SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, float yawOffset, boolean isOppositeDirection, float eyeHeight) {
+        this(furnitureType, name, blockClass, offsetX, offsetY, offsetZ, yawOffset, isOppositeDirection, null, eyeHeight);
+    }
+
+    SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, boolean isOppositeDirection, float eyeHeight) {
+        this(furnitureType, name, blockClass, offsetX, offsetY, offsetZ, 0, isOppositeDirection, null, eyeHeight);
+    }
+
+
+    SeatType(FurnitureShapeType furnitureType, String name, Class<?> blockClass, double offsetX, double offsetY, double offsetZ, float yawOffset, boolean isOppositeDirection, AABB playerBB, float eyeHeight) {
         this.name = name;
         this.blockClass = blockClass;
         this.offsetX = offsetX;
@@ -140,5 +171,7 @@ public enum SeatType {
         this.yawOffset = yawOffset;
         this.isOppositeDirection = isOppositeDirection;
         this.furnitureShapeType = furnitureType;
+        this.playerBB = playerBB;
+        this.eyeHeight = eyeHeight;
     }
 }

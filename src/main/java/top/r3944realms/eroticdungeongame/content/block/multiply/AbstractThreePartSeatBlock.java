@@ -33,9 +33,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
+import top.r3944realms.eroticdungeongame.content.block.multiply.horizontal.HorizontalTriplePlankSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.AdvanceSeatPart;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock implements IHasPrimaryPart<AdvanceSeatPart> {
@@ -82,6 +86,20 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
      */
     protected abstract void placeOtherParts(Level level, BlockPos primaryPos, BlockState primaryState,
                                             LivingEntity placer, ItemStack stack);
+
+    @Override
+    public BlockPos[] getAllPartPos(@NotNull Level level, @NotNull BlockPos pos) {
+        List<BlockPos> result = new ArrayList<>();
+        BlockState blockState = level.getBlockState(pos);
+        List<BlockPos> list;
+        if (blockState.getBlock() instanceof HorizontalTriplePlankSeatBlock plankSeatBlock) { // 特殊情况
+            list = Arrays.asList(plankSeatBlock.getOtherPartPositions(pos, blockState.getValue(PART), blockState.getValue(FACING)));
+        } else list = Arrays.asList(getOtherPartPositions(pos, blockState));
+        BlockPos primaryPartPos = getPrimaryPartPos(blockState, pos);
+        result.add(primaryPartPos);
+        result.addAll(list);
+        return result.toArray(new BlockPos[0]);
+    }
 
     protected void handleOtherPartsRemoval(Level level, BlockPos blockPos, BlockState blockState) {
         BlockPos[] otherPartPositions = getOtherPartPositions(blockPos, blockState);

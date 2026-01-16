@@ -26,8 +26,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.ShapedRecipe;
-import net.minecraft.world.item.crafting.ShapelessRecipe;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
@@ -41,11 +39,9 @@ import java.util.Arrays;
 public class DungeonCraftingJeiCategory implements IRecipeCategory<DungeonRecipe> {
     public static final ResourceLocation UID = EroticDungeon.rl("dungeon_crafting_table");
     private static final MutableComponent TITLE = Component.translatable("container.eroticdungeongame.crafting_table");
-    private static final ResourceLocation SLOT = EroticDungeon.rl("textures/gui/container/dungeon_slot.png");
     private static final ResourceLocation CRAFTING_TABLE_LOCATION = EroticDungeon.rl("textures/gui/container/dungeon_crafting_table.png");
 
     private final IDrawable bgDraw;
-    private final IDrawable slotDraw;
     private final IDrawable icon;
     public static final RecipeType<DungeonRecipe> DUNGEON_RECIPE_TYPE =
             new RecipeType<>(UID, DungeonRecipe.class);
@@ -53,7 +49,6 @@ public class DungeonCraftingJeiCategory implements IRecipeCategory<DungeonRecipe
     public DungeonCraftingJeiCategory(IGuiHelper helper) {
         this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(EDGItems.DUNGEON_CRAFTING_TABLE.get()));
         this.bgDraw = helper.createDrawable(CRAFTING_TABLE_LOCATION,29, 16, 116, 54);
-        this.slotDraw = helper.createDrawable(SLOT, 0, 0, 25,25);
     }
     @Override
     public @NotNull RecipeType<DungeonRecipe> getRecipeType() {
@@ -82,7 +77,7 @@ public class DungeonCraftingJeiCategory implements IRecipeCategory<DungeonRecipe
         ItemStack resultStack = recipe.getOutput();
         if(recipe instanceof DungeonShapedRecipe || recipe instanceof DungeonShapelessRecipe){
             int borderSlotSize = 18;
-            for (int row = 0; row <= 2; ++row) {//0 1
+            for (int row = 0; row <= 2; ++row) {
                 for (int column = 0; column <= 2; ++column) {
                     int inputIndex = row * 3 + column;
                     if (inputIndex < ingredients.size()) {

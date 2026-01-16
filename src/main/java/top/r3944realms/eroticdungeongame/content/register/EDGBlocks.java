@@ -27,7 +27,10 @@ import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
 import top.r3944realms.lib39.util.block.BlockRegistryBuilder;
 import top.r3944realms.lib39.util.lang.Pair;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 public class EDGBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, EroticDungeon.MOD_ID);

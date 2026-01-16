@@ -12,82 +12,127 @@
 
 package top.r3944realms.eroticdungeongame.content.capability;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
-import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
-import top.r3944realms.lib39.core.network.NetworkHandler;
-import top.r3944realms.lib39.core.network.toClient.SyncNBTCapDataEntityS2CPack;
+import top.r3944realms.eroticdungeongame.core.event.CommonHandler;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
 
-import java.util.UUID;
+import java.util.function.Consumer;
 
 public final class PlayerDungeonData extends AbstractPlayerDungeonData {
-    public final String SEAT_ANIMATION_ID = "seat_animation_id";
-    public final String SEAT_ENTITY_ID = "seat_entity_id";
-    public final Player player;
-    public String seatAnimationId;
-    public UUID seatEntityId;
+    public static final String SEAT_POS = "seat_pos";
+    public static final String SEAT_ANIMATION = "seat_animation";
+    public static final String CURRENT_BB = "current_bb";
+    public static final String CURRENT_EYE_HEIGHT = "current_eye_height";
+
+    public Player player;
+    public BlockPos pos;
+    public ResourceLocation anim;
+    public AABB currentBB;
+    public float currentEyeHeight;
+
     public PlayerDungeonData(Player player) {
-        super(EroticDungeon.rl(EDGCapabilities.DUNGEON_DATA));
+        super(CommonHandler.Game.DUNGEON_SYNC);
         this.player = player;
     }
 
     @Override
     public CompoundTag serializeNBT() {
         return NBTWriter.builder()
-                    .string(SEAT_ANIMATION_ID, seatAnimationId)
-                    .uuid(SEAT_ENTITY_ID, seatEntityId)
+                    .compoundIf(SEAT_POS, pos != null, () -> NbtUtils.writeBlockPos(pos))
+                    .stringIf(SEAT_ANIMATION, anim != null, () -> anim.toString())
+                    .compoundIf(CURRENT_BB, currentBB != null, () -> writeBB(currentBB))
+                    .floatValue(CURRENT_EYE_HEIGHT, currentEyeHeight, -1)
                     .build();
+    }
+
+    private void readBB(@NotNull CompoundTag aabbTag, @NotNull Consumer<AABB> consumer) {
+        double minX = aabbTag.getDouble("minX");
+        double minY = aabbTag.getDouble("minY");
+        double minZ = aabbTag.getDouble("minZ");
+        double maxX = aabbTag.getDouble("maxX");
+        double maxY = aabbTag.getDouble("maxY");
+        double maxZ = aabbTag.getDouble("maxZ");
+        consumer.accept(new AABB(minX, minY, minZ, maxX, maxY, maxZ));
+    }
+
+    private @NotNull CompoundTag writeBB(@NotNull AABB aabb) {
+        CompoundTag aabbTag = new CompoundTag();
+        aabbTag.putDouble("minX", aabb.minX);
+        aabbTag.putDouble("minY", aabb.minY);
+        aabbTag.putDouble("minZ", aabb.minZ);
+        aabbTag.putDouble("maxX", aabb.minX);
+        aabbTag.putDouble("maxY", aabb.minY);
+        aabbTag.putDouble("maxZ", aabb.minZ);
+        return aabbTag;
     }
 
     @Override
     public void deserializeNBT(CompoundTag compoundTag) {
         NBTReader.of(compoundTag)
-                .string(SEAT_ANIMATION_ID, this::setSeatAnimId)
-                .uuid(SEAT_ENTITY_ID, this::setSeatEntityId);
+                .compound(SEAT_POS, i -> setDeviceMainBlockPos(i == null ? null : NbtUtils.readBlockPos(i)), null)
+                .string(SEAT_ANIMATION, i -> setAnimationResourceLocation(i == null ? null : ResourceLocation.read(i).getOrThrow(false, e->{})), null)
+                .compound(CURRENT_BB, i -> {
+                    if (i == null) {
+                        setPlayerBoundingBox(null);
+                    } else readBB(i, this::setPlayerBoundingBox);
+                }, null)
+                .floatValue(CURRENT_EYE_HEIGHT, this::setEyeHeight, -1.0f);
     }
 
-    @Override
-    public void checkIfDirtyThenUpdate() {
-        if (isDirty() && player instanceof ServerPlayer serverPlayer) {
-            NetworkHandler.sendToPlayer(new SyncNBTCapDataEntityS2CPack(player.getId(), id(), this), serverPlayer);
-        }
-    }
-
-    @Override
-    public @NotNull UUID getPlayerUUID() {
-        return player.getUUID();
-    }
-
-    @Override
-    public String getSeatAnimId() {
-        return seatAnimationId;
-    }
-
-    @Override
-    public void setSeatAnimId(String seatAnimId) {
-        this.seatAnimationId = seatAnimationId;
-        markDirty();
-    }
-
-    @Override
-    public UUID getSeatEntityId() {
-        return seatEntityId;
-    }
-
-    @Override
-    public void setSeatEntityId(UUID seatEntityId) {
-        this.seatEntityId = seatEntityId;
-        markDirty();
-    }
 
     @Override
     public int entityId() {
         return player.getId();
+    }
+
+    @Override
+    public void setDeviceMainBlockPos(BlockPos pos) {
+        this.pos = pos;
+        markDirty();
+    }
+
+    @Override
+    public BlockPos getDeviceMainBlockPos() {
+        return pos;
+    }
+
+    @Override
+    public void setAnimationResourceLocation(ResourceLocation location) {
+        this.anim = location;
+        markDirty();
+    }
+
+    @Override
+    public ResourceLocation getAnimationResourceLocation() {
+        return anim;
+    }
+
+    @Override
+    public AABB getPlayerBoundingBox() {
+        return currentBB;
+    }
+
+    @Override
+    public void setPlayerBoundingBox(AABB boundingBox) {
+        this.currentBB = boundingBox;
+        markDirty();
+    }
+
+    @Override
+    public float getEyeHeight() {
+        return currentEyeHeight;
+    }
+
+    @Override
+    public void setEyeHeight(float eyeHeight) {
+        this.currentEyeHeight = eyeHeight;
+        markDirty();
     }
 }

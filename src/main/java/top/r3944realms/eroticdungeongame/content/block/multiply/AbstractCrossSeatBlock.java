@@ -37,6 +37,9 @@ import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.CrossSeatPart;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 public abstract class AbstractCrossSeatBlock extends AbstractSeatBlock implements IHasPrimaryPart<CrossSeatPart> {
@@ -73,12 +76,22 @@ public abstract class AbstractCrossSeatBlock extends AbstractSeatBlock implement
     /**
      * 抽象方法：根据当前部分获取其他部分位置
      */
-    public abstract BlockPos[] getOtherPartPositions(BlockPos currentPos,CrossSeatPart part , Direction facing);
+    public abstract BlockPos[] getOtherPartPositions(BlockPos currentPos, CrossSeatPart part , Direction facing);
     /**
      * 抽象方法：放置其他部件
      */
     protected abstract void placeOtherParts(Level level, BlockPos primaryPos, BlockState primaryState,
                                             LivingEntity placer, ItemStack stack);
+
+    @Override
+    public BlockPos[] getAllPartPos(@NotNull Level level, @NotNull BlockPos pos) {
+        List<BlockPos> result = new ArrayList<>();
+        BlockState blockState = level.getBlockState(pos);
+        BlockPos primaryPartPos = getPrimaryPartPos(blockState, pos);
+        result.add(primaryPartPos);
+        result.addAll(Arrays.asList(getOtherPartPositions(pos, blockState)));
+        return result.toArray(new BlockPos[0]);
+    }
 
     protected void handleOtherPartsRemoval(Level level, BlockPos blockPos, BlockState blockState) {
         BlockPos[] otherPartPositions = getOtherPartPositions(blockPos, blockState);

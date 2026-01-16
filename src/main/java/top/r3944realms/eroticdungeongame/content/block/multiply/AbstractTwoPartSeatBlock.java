@@ -36,6 +36,8 @@ import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @SuppressWarnings("unused")
@@ -60,6 +62,18 @@ public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock impleme
             return createPrimaryBlockEntity(blockPos, blockState);
         }
         return null;
+    }
+
+    @Override
+    public BlockPos[] getAllPartPos(@NotNull Level level, @NotNull BlockPos pos) {
+        List<BlockPos> result = new ArrayList<>();
+        BlockState blockState = level.getBlockState(pos);
+        Direction direction = blockState.getValue(FACING);
+        SeatPart part = blockState.getValue(PART);
+        BlockPos primaryPartPos = getPrimaryPartPos(blockState, pos);
+        result.add(primaryPartPos);
+        result.add(getSecondaryPartPos(primaryPartPos, direction, part));
+        return result.toArray(new BlockPos[0]);
     }
 
     @Override

@@ -15,8 +15,6 @@ package top.r3944realms.eroticdungeongame.core.event;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.client.RecipeBookCategories;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.client.event.RegisterRecipeBookCategoriesEvent;
@@ -24,12 +22,13 @@ import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.EDGVillagerTrades;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.capability.DungeonDataSyncManager;
+import top.r3944realms.eroticdungeongame.content.compat.CarryOnCompat;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCategory;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
@@ -37,6 +36,7 @@ import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
 import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
 import top.r3944realms.eroticdungeongame.content.register.EDGRecipeTypes;
 import top.r3944realms.eroticdungeongame.datagen.EDGDataGenEvent;
+import top.r3944realms.lib39.api.event.RegisterCompatEvent;
 import top.r3944realms.lib39.api.event.SyncManagerRegisterEvent;
 
 import java.util.List;
@@ -60,21 +60,30 @@ public class CommonHandler {
         @SubscribeEvent
         public static void onPlayerTick (TickEvent.PlayerTickEvent event) {
             Player player = event.player;
-            if (player.level().isClientSide()) return;
             ticks++;
-            if (ticks % 20 == 0) {
-                player.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP)
-                        .resolve()
-                        .ifPresent(i -> {
-                            if(i.getSeatEntityId() != null) {
-                                Entity entity = ((ServerLevel) player.level()).getEntity(i.getSeatEntityId());
-                                if (entity == null || !entity.isAlive()) {
-                                    EDGAnimation.stop(player);
-                                    i.removeSeatEntityId();
-                                }
-                            }
-                        });
+
+            if (ticks % 2 == 0) {
+                DungeonDataSyncManager.tick(player);
             }
+        }
+
+        @SubscribeEvent
+        public static void onRegisterCompat(RegisterCompatEvent event) {
+            event.registerCompat(CarryOnCompat.ID, CarryOnCompat.INSTANCE);
+        }
+
+        @SubscribeEvent
+        public static void onPlayerLogin (PlayerEvent.PlayerLoggedInEvent event) {
+            Player player = event.getEntity();
+            if (player == null || player.level().isClientSide()) return;
+            DungeonDataSyncManager.login(player);
+        }
+
+        @SubscribeEvent
+        public static void onPlayerLogout (PlayerEvent.PlayerLoggedOutEvent event) {
+            Player player = event.getEntity();
+            if (player == null || player.level().isClientSide()) return;
+            DungeonDataSyncManager.logout(player);
         }
     }
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)

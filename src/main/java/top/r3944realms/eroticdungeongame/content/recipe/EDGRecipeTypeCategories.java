@@ -16,7 +16,6 @@ import net.minecraft.client.RecipeBookCategories;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.registries.RegistryObject;
 import top.r3944realms.eroticdungeongame.content.register.EDGItems;
 

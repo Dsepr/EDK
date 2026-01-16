@@ -34,7 +34,7 @@ public abstract class HorizontalTriplePlankSeatBlock extends HorizontalTripleSea
     /**
      * 根据当前部分获取其他部分位置
      */
-    public BlockPos[] getOtherPartPositions(BlockPos currentPos, AdvanceSeatPart currentPart , Direction facing) {
+    public BlockPos[] getOtherPartPositions(BlockPos currentPos, @NotNull AdvanceSeatPart currentPart, Direction facing) {
         BlockPos[] positions = new BlockPos[2];
 
         switch (currentPart) {

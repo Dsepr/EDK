@@ -25,7 +25,6 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.type.SpanishDonkeyBlock;
@@ -165,10 +164,8 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
     }
 
     @Override
-    protected void playAnimation(Player player, @NotNull EDGAnimation animation) {
-        if (isRoute()) {
-            animation.play(player, 2);
-        } else animation.play(player);
+    public int getPlayerAnimationNumber() {
+        return isRoute ? 2 : 1;
     }
 
     @Override

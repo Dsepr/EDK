@@ -33,6 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
+import top.r3944realms.eroticdungeongame.content.service.SeatService;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 
 import javax.annotation.Nullable;
@@ -94,7 +95,7 @@ public interface ISeatBlock extends EntityBlock, IShapeCache<Map<Direction, Voxe
                     Player boundPlayer = level.getPlayerByUUID(deviceEntity.getBoundPlayerUUID());
                     if (boundPlayer != null) {
                         return InteractionResult.SUCCESS;
-                    }
+                    } else FurnitureHelper.setSeatOccupied(level, blockPos, false);
 
                 }
             } else {
@@ -119,8 +120,7 @@ public interface ISeatBlock extends EntityBlock, IShapeCache<Map<Direction, Voxe
     default boolean bindPlayerToSeat(Level level, BlockPos blockPos, BlockState blockState, Player player) {
         BaseSeatBlockEntity deviceEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
         if (deviceEntity != null) {
-            deviceEntity.bindPlayerToSeat(level, blockPos, blockState, player);
-            return true;
+            return deviceEntity.bindPlayerToSeat(level, blockPos, blockState, player);
         }
         return false;
     }
@@ -137,7 +137,7 @@ public interface ISeatBlock extends EntityBlock, IShapeCache<Map<Direction, Voxe
         if (deviceEntity != null && blockState.getValue(OCCUPIED) && deviceEntity.getBoundPlayerUUID() != null) {
             Player boundPlayer = level.getPlayerByUUID(deviceEntity.getBoundPlayerUUID());
             if (boundPlayer != null) {
-                FurnitureHelper.releasePlayerFromDevice(boundPlayer);
+                SeatService.releasePlayerFromBlock(level, blockPos);
                 return true;
             }
         }
@@ -227,7 +227,9 @@ public interface ISeatBlock extends EntityBlock, IShapeCache<Map<Direction, Voxe
     default void onSeatRemoved(BlockState blockState, @NotNull Level level, BlockPos blockPos,
                                BlockState newState, boolean moved) {
         if (!level.isClientSide && blockState.getBlock() != newState.getBlock()) {
-            releasePlayerFromSeat(level, blockPos, blockState);
+            if (!releasePlayerFromSeat(level, blockPos, blockState)) {
+//                EroticDungeon.getLogger().warn("Failed to release seat from {} to {}", blockPos, blockState);
+            }
         }
     }
     @Nullable

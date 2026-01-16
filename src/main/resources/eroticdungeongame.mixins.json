@@ -2,10 +2,13 @@
   "required": true,
   "minVersion": "0.8",
   "package": "top.r3944realms.eroticdungeongame.mixin",
+  "plugin": "top.r3944realms.eroticdungeongame.mixin.EDGMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "eroticdungeongame.refmap.json",
   "mixins": [
-
+    "MixinLivingEntity",
+    "MixinPlayer",
+    "bendylib.MixinBendableCuboidBuilder"
   ],
   "client": [
     "MixinMinecraft"

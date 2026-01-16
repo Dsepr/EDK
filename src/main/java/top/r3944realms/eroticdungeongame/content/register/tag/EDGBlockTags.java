@@ -32,6 +32,6 @@ public class EDGBlockTags {
     public static final TagKey<Block>  PRONE_BENCH =     tag("prone_bench");
     public static final TagKey<Block>  HANGING_POST =    tag("hanging_post");
     private static @NotNull TagKey<Block> tag(String name) {
-        return TagKey.create(Registries.BLOCK, EroticDungeon.rl(EroticDungeon.MOD_ID, name));
+        return TagKey.create(Registries.BLOCK, EroticDungeon.rl(EroticDungeon.MOD_ID, "block/" + name));
     }
 }

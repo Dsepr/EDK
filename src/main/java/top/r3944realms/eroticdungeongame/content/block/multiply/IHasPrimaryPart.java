@@ -51,6 +51,7 @@ public interface IHasPrimaryPart<T extends Enum<T> & StringRepresentable> {
             level.removeBlock(pos, false);
         }
     }
+    BlockPos[] getAllPartPos(@NotNull Level level, @NotNull BlockPos pos);
 
     BlockPos getPrimaryPartPos(BlockState blockState, BlockPos blockPos);
 

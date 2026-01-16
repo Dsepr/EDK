@@ -293,11 +293,13 @@
   "block.eroticdungeongame.yellow_spruce_prone_bench": "黃雲杉刑凳",
   "block.eroticdungeongame.yellow_warped_prone_bench": "黃詭譎刑凳",
   "container.eroticdungeongame.crafting_table": "牢戯製物案",
+  "emi.category.eroticdungeongame.dungeon_crafting_table": "牢戯製物案",
   "entity.eroticdungeongame.seat": "座",
   "entity.minecraft.villager.eroticdungeongame.dungeon_craftsman": "牢戯匠",
   "eroticdungeongame.name": "牢戯",
   "item.eroticdungeongame.whip": "鞭",
   "sound.eroticdungeongame.subtitle.lock": "鎖",
   "sound.eroticdungeongame.subtitle.unlock": "解",
+  "sound.eroticdungeongame.subtitle.whip": "鞭擊",
   "stat.eroticdungeongame.interact_with_dungeon_crafting_table": "操持地牢造物案"
 }

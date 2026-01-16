@@ -13,8 +13,6 @@
 package top.r3944realms.eroticdungeongame.content.block.type;
 
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;

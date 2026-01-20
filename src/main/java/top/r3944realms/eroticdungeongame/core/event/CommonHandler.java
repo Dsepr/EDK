@@ -107,13 +107,13 @@ public class CommonHandler {
             EDGRecipeTypeCategories.reload();
             event.registerBookCategories(EDGRecipeBookTypes.DUNGEON_CRAFTING, List.of(
                     EDGRecipeTypeCategories.EDG_CRAFTING_SEARCH ,EDGRecipeTypeCategories.WOODEN_DEVICE,
-                    EDGRecipeTypeCategories.METAL_DEVICE, EDGRecipeTypeCategories.MISC_THING,
-                    EDGRecipeTypeCategories.OTHER_DEVICE, EDGRecipeTypeCategories.EQUIPMENT
+                    EDGRecipeTypeCategories.METAL_DEVICE, EDGRecipeTypeCategories.MISC_THING, EDGRecipeTypeCategories.EQUIPMENT
             ));
             event.registerAggregateCategory(EDGRecipeTypeCategories.EDG_CRAFTING_SEARCH,
                     ImmutableList.of(
-                            EDGRecipeTypeCategories.WOODEN_DEVICE, EDGRecipeTypeCategories.METAL_DEVICE,
-                            EDGRecipeTypeCategories.OTHER_DEVICE, EDGRecipeTypeCategories.EQUIPMENT,
+                            EDGRecipeTypeCategories.WOODEN_DEVICE,
+                            EDGRecipeTypeCategories.METAL_DEVICE,
+                            EDGRecipeTypeCategories.EQUIPMENT,
                             EDGRecipeTypeCategories.MISC_THING
                     )
             );

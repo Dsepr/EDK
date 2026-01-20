@@ -18,7 +18,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -28,7 +27,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.device.SeatType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
@@ -132,47 +130,6 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
             });
         }
     }
-
-    /**
-     * 释放玩家
-     */
-    public void releasePlayer(@NotNull Level level, BlockPos blockPos) {
-        releasePlayerInternal(level, blockPos);
-    }
-
-    private void releasePlayerInternal(@NotNull Level level, BlockPos blockPos) {
-        BlockState blockState = level.getBlockState(blockPos);
-
-        // 1. 更新方块状态
-        FurnitureHelper.setSeatOccupied(level, blockPos, false);
-
-        // 2. 处理实体（只在服务端）
-        if (level instanceof ServerLevel serverLevel) {
-            Entity entity = null;
-            Player playerByUUID;
-
-            if (boundPlayerUUID != null) {
-                playerByUUID = level.getPlayerByUUID(boundPlayerUUID);
-                if (playerByUUID != null) {
-                    playerByUUID.unRide();
-                    playerByUUID.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP)
-                            .ifPresent(i -> i.clearDungeonData(playerByUUID));
-                }
-            } else {
-                playerByUUID = null;
-            }
-
-            // 停止动画
-            if (playerByUUID != null) {
-                EDGAnimation.stop(playerByUUID);
-            }
-        }
-
-        // 3. 清理数据
-        this.boundPlayerUUID = null;
-        setChanged();
-    }
-
 
     /**
      * 计算座椅朝向

@@ -34,6 +34,7 @@ import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.DefaultSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalDoubleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
+import top.r3944realms.eroticdungeongame.content.service.SeatService;
 import top.r3944realms.lib39.util.lang.Pair;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
 
@@ -100,7 +101,7 @@ public class PilloryBlock extends VerticalDoubleSeatBlock implements IWoodTypeBl
                     if (Objects.equals(player.getUUID(), entity.getBoundPlayerUUID())) {
                         return InteractionResult.FAIL;
                     }
-                    entity.releasePlayer(level, blockPos);
+                    SeatService.releasePlayer(level, blockPos);
                 }
             }
             //TODO: 声音

@@ -72,6 +72,11 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                         "Whip Hit", "鞭子击打", "鞭子擊打", "鞭擊"
                 )
         );
+        addLang(
+                LangKeyValue.ofKey(ModPartEnum.ENCHANTMENT.getFullKey(EroticDungeon.MOD_ID, "carrot_and_stick"), ModPartEnum.ENCHANTMENT,
+                        "Carrot And Stick", "恩威并施", "恩威並施", "恩威並施"
+                )
+        );
         LangKeyValue dungeonTable = LangKeyValue.ofSupplier(EDGBlocks.DUNGEON_CRAFTING_TABLE, ModPartEnum.BLOCK,
                 "Dungeon Crafting Table", "地牢工作台", "地牢工作台", "牢戯製物案"
         );

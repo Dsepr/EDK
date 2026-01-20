@@ -13,15 +13,23 @@
 package top.r3944realms.eroticdungeongame.core.event;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraftforge.client.event.RenderPlayerEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.jetbrains.annotations.NotNull;
@@ -33,6 +41,7 @@ import top.r3944realms.eroticdungeongame.client.renderer.block.SpanishDonkeyBloc
 import top.r3944realms.eroticdungeongame.client.renderer.entity.EmptySeatRenderer;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.SpanishDonkeyBlockEntity;
 import top.r3944realms.eroticdungeongame.content.block.type.SpanishDonkeyBlock;
+import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.particle.VerticalWhipSweepParticle;
 import top.r3944realms.eroticdungeongame.content.particle.WhipScarParticle;
 import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
@@ -45,7 +54,79 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ClientHandler {
-    public static class Game extends ClientHandler { }
+    @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+    public static class Game extends ClientHandler {
+
+        @SubscribeEvent
+        public static void onSpanishDonkeyTremble(RenderPlayerEvent event) {
+            Player player = event.getEntity();
+            if(player.isFullyFrozen()) return;
+            if(player.isPassenger() && player.getVehicle() instanceof SeatEntity seat && seat.getLinkedBlockPos() != null) {
+                BlockEntity blockEntity = player.level().getBlockEntity(seat.getLinkedBlockPos());
+                if (blockEntity instanceof SpanishDonkeyBlockEntity spanishDonkeyBlock) {
+                    if (spanishDonkeyBlock.isShock()) {
+                        float time = player.tickCount * 0.5f;
+                        float intensity = 0.3f + 0.2f * (float)Math.sin(time);
+
+                        // 第三人称模型晃动
+                        tremble(player, event.getPoseStack(), intensity);
+                    }
+                }
+            }
+        }
+
+        /**
+         * 处理视角变换事件 - 应用屏幕晃动
+         */
+        @SubscribeEvent
+        public static void onCameraSetup(ViewportEvent.ComputeCameraAngles event) {
+            Minecraft mc = Minecraft.getInstance();
+            float shakeIntensity;
+            if(mc.level != null && mc.player != null && mc.player.isPassenger() && mc.player.getVehicle() instanceof SeatEntity seat && seat.getLinkedBlockPos() != null) {
+                BlockEntity blockEntity = mc.level.getBlockEntity(seat.getLinkedBlockPos());
+                if (blockEntity instanceof SpanishDonkeyBlockEntity spanishDonkeyBlock) {
+                    if (spanishDonkeyBlock.isShock()) {
+                        float time = mc.player.tickCount * 0.5f;
+                        shakeIntensity = 0.3f + 0.2f * (float)Math.sin(time);
+                    } else return;
+                } else return;
+            } else return;
+            if (shakeIntensity < 0.01f) {
+                return;
+            }
+
+            float time = (float) (mc.player.tickCount + event.getPartialTick());
+
+            // 简单的正弦波震动
+            float shakeX = (float)Math.sin(time * 0.35) * shakeIntensity * 2.5f;
+            float shakeY = (float)Math.cos(time * 0.3) * shakeIntensity * 2.0f;
+
+            // 应用到相机角度
+            event.setYaw(event.getYaw() + shakeX);
+            event.setPitch(event.getPitch() + shakeY);
+
+            // 轻微的屏幕偏移（更真实的震动感）
+            if (shakeIntensity > 0.2f) {
+                float offsetX = (float)Math.sin(time * 0.5) * shakeIntensity * 0.015f;
+                float offsetY = (float)Math.cos(time * 0.45) * shakeIntensity * 0.01f;
+
+                Camera camera = event.getCamera();
+                Vec3 pos = camera.getPosition();
+                camera.setPosition(
+                        new Vec3(
+                                pos.x + offsetX,
+                                pos.y + offsetY,
+                                pos.z
+                        )
+                );
+            }
+        }
+
+        private static void tremble(Player player, PoseStack poseStack, float percent){
+            float pRotationYaw = (float)(Math.cos((double)player.tickCount * 3.25) * Math.PI * percent);
+            poseStack.mulPose(Axis.YP.rotationDegrees(pRotationYaw));
+        }
+    }
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class Mod extends ClientHandler {
         @SubscribeEvent
@@ -56,6 +137,7 @@ public class ClientHandler {
                 EDGArmPose.init();
             });
         }
+
         private static final Map<WoodType, SpanishDonkeyBlockRenderer> SPANISH_DONKEY_RENDERERS = new HashMap<>();
         @SubscribeEvent
         public static void onRegisterRenderer (EntityRenderersEvent.RegisterRenderers event) {

@@ -23,6 +23,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.register.EDGItems;
 import top.r3944realms.eroticdungeongame.content.register.EDGVillagers;
@@ -32,7 +33,7 @@ import top.r3944realms.lib39.util.villager.TradeBuilder;
 import java.util.Map;
 
 public class EDGVillagerTrades {
-    public static void init(Map<VillagerProfession, Int2ObjectMap<VillagerTrades.ItemListing[]>> trades) {
+    public static void init(@NotNull Map<VillagerProfession, Int2ObjectMap<VillagerTrades.ItemListing[]>> trades) {
         trades.put(EDGVillagers.DUNGEON_CRAFTSMAN.get(),
                 toIntMap(
                         ImmutableMap.of(
@@ -44,7 +45,8 @@ public class EDGVillagerTrades {
                 )
         );
     }
-    private static Int2ObjectMap<VillagerTrades.ItemListing[]> toIntMap(ImmutableMap<Integer, VillagerTrades.ItemListing[]> map) {
+    @Contract("_ -> new")
+    private static @NotNull Int2ObjectMap<VillagerTrades.ItemListing[]> toIntMap(ImmutableMap<Integer, VillagerTrades.ItemListing[]> map) {
         return new Int2ObjectOpenHashMap<>(map);
     }
 

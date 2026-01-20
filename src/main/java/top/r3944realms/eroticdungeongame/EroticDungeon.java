@@ -29,9 +29,9 @@ import top.r3944realms.eroticdungeongame.content.register.*;
 public class EroticDungeon {
     public static final String MOD_ID = "eroticdungeongame";//Erotic Dungeon Game
     public static final Logger LOGGER = LoggerFactory.getLogger(EroticDungeon.class);
+    public static final IEventBus EVENT_BUS = FMLJavaModLoadingContext.get().getModEventBus();
     public EroticDungeon() {
-        IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
-        initialize(eventBus);
+        initialize(EVENT_BUS);
     }
     public static void initialize(IEventBus eventBus) {
         GeckoLib.initialize();
@@ -48,6 +48,7 @@ public class EroticDungeon {
         EDGCustomStats.register(eventBus);
         EDGRecipeSerializers.register(eventBus);
         EDGParticleTypes.register(eventBus);
+        EDGEnchantments.register(eventBus);
         EDGRecipeBookTypes.init();
         EDGRecipeTypeCategories.init();
     }

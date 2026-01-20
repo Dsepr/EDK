@@ -18,6 +18,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.core.event.CommonHandler;
 import top.r3944realms.lib39.util.nbt.NBTReader;
@@ -30,7 +31,7 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     public static final String SEAT_ANIMATION = "seat_animation";
     public static final String CURRENT_BB = "current_bb";
     public static final String CURRENT_EYE_HEIGHT = "current_eye_height";
-
+    public static final AABB ZERO = AABB.ofSize(Vec3.ZERO, 0, 0, 0);
     public Player player;
     public BlockPos pos;
     public ResourceLocation anim;
@@ -67,9 +68,9 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
         aabbTag.putDouble("minX", aabb.minX);
         aabbTag.putDouble("minY", aabb.minY);
         aabbTag.putDouble("minZ", aabb.minZ);
-        aabbTag.putDouble("maxX", aabb.minX);
-        aabbTag.putDouble("maxY", aabb.minY);
-        aabbTag.putDouble("maxZ", aabb.minZ);
+        aabbTag.putDouble("maxX", aabb.maxX);
+        aabbTag.putDouble("maxY", aabb.maxY);
+        aabbTag.putDouble("maxZ", aabb.maxZ);
         return aabbTag;
     }
 
@@ -81,7 +82,11 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
                 .compound(CURRENT_BB, i -> {
                     if (i == null) {
                         setPlayerBoundingBox(null);
-                    } else readBB(i, this::setPlayerBoundingBox);
+                    } else readBB(i, j-> {
+                        if (!j.equals(ZERO)) {
+                            setPlayerBoundingBox(j);
+                        }
+                    });
                 }, null)
                 .floatValue(CURRENT_EYE_HEIGHT, this::setEyeHeight, -1.0f);
     }

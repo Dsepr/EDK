@@ -52,9 +52,7 @@ public class DungeonDataSyncManager extends CachedSyncManager<UUID, AbstractPlay
                       EntityDimensions dimensions = player.getDimensions(player.getPose());
                       player.eyeHeight = cap.getEyeHeight() * dimensions.height;
                   }
-                  if (cap.getPlayerBoundingBox() != null) {
-                      player.setBoundingBox(cap.getPlayerBoundingBox());
-                  }
+
               }
           }
         );
@@ -62,10 +60,7 @@ public class DungeonDataSyncManager extends CachedSyncManager<UUID, AbstractPlay
 
     @OnlyIn(Dist.CLIENT)
     public static void clientTick(@NotNull Player player) {
-        Minecraft mc = Minecraft.getInstance();
-        if (player == mc.player) {
-            player.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).ifPresent(cap -> mc.gameRenderer.setRenderHand(cap.getDeviceMainBlockPos() == null));
-        }
+
     }
 
     public static void login(@NotNull Player player) {
@@ -88,7 +83,7 @@ public class DungeonDataSyncManager extends CachedSyncManager<UUID, AbstractPlay
         player.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).ifPresent(
                 cap -> {
                     if (cap.getDeviceMainBlockPos() != null) {
-                        player.unRide();
+                        player.stopRiding();
                         FurnitureHelper.setSeatOccupied(player.level(), cap.getDeviceMainBlockPos(), false);
                     }
                 }

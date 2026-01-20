@@ -17,12 +17,15 @@ package top.r3944realms.eroticdungeongame.content.service;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
+import top.r3944realms.eroticdungeongame.api.event.RideDeviceEvent;
+import top.r3944realms.eroticdungeongame.api.event.UnRideDeviceEvent;
 import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
@@ -42,15 +45,15 @@ public class SeatService {
 
     public static boolean bindPlayerToSeat(@NotNull Level level, @NotNull BlockPos blockPos,
                                            @NotNull Player player, @NotNull SeatType seatType) {
-        return !bingPlayerToSeat_(level, blockPos, player, seatType);
+        return bindPlayerToSeatInternal(level, blockPos, player, seatType);
     }
     public static boolean bindPlayerToSeat(@NotNull Player player, @NotNull BlockPos blockPos) throws NullPointerException {
-        return !bingPlayerToSeat_(player.level(), blockPos, player, Objects.requireNonNull(FurnitureHelper.getSeatType(player.level().getBlockState(blockPos).getBlock()), "Block is not EDG Seat Block"));
+        return bindPlayerToSeatInternal(player.level(), blockPos, player, Objects.requireNonNull(FurnitureHelper.getSeatType(player.level().getBlockState(blockPos).getBlock()), "Block is not EDG Seat Block"));
     }
 
-    private static boolean bingPlayerToSeat_(@NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull SeatType seatType) {
+    private static boolean bindPlayerToSeatInternal(@NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull SeatType seatType) {
         if (level.isClientSide || player.isPassenger()) {
-            return true;
+            return false;
         }
 
         // 1. 获取方块状态和方块实体
@@ -58,12 +61,15 @@ public class SeatService {
         BaseSeatBlockEntity blockEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
 
         if (blockEntity == null || !(blockState.getBlock() instanceof AbstractSeatBlock)) {
-            return true;
+            return false;
         } else if (blockState.getBlock() instanceof IHasPrimaryPart<?> primaryPart) {
             blockPos = primaryPart.getPrimaryPartPos(blockState, blockPos);
             blockState = level.getBlockState(blockPos);
         }
-
+        boolean isCancelled = EroticDungeon.EVENT_BUS.post(new RideDeviceEvent.Pre(player, blockPos, blockState, blockEntity));
+        if (isCancelled) {
+            return false;
+        }
         // 2. 计算座椅位置和朝向
         Direction direction = calculateFinalDirection(blockState, seatType);
         SeatPositionResult positionResult = calculateSeatPosition(blockPos, direction, seatType);
@@ -71,20 +77,20 @@ public class SeatService {
         // 3. 创建座椅实体
         Optional<SeatEntity> seatEntityOpt = createSeatEntity(level, positionResult);
         if (seatEntityOpt.isEmpty()) {
-            return true;
+            return false;
         }
 
         SeatEntity seatEntity = seatEntityOpt.get();
-
+        EroticDungeon.EVENT_BUS.post(new RideDeviceEvent.Post(player, blockPos, blockState, blockEntity, seatEntity));
         // 4. 设置关联并更新状态
         setupSeatRelationships(seatEntity, blockEntity, player, blockPos, seatType, blockEntity.getPlayerAnimationNumber());
 
         // 5. 绑定玩家
         if (!player.startRiding(seatEntity, true)) {
             seatEntity.discard();
-            return true;
+            return false;
         }
-        return false;
+        return true;
     }
 
     /**
@@ -93,7 +99,7 @@ public class SeatService {
     public static void releasePlayerFromBlock(@NotNull Level level, @NotNull BlockPos blockPos) {
         BaseSeatBlockEntity blockEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
         if (blockEntity != null) {
-            blockEntity.releasePlayer(level, blockPos);
+            releasePlayer(level, blockPos);
         }
     }
 
@@ -125,7 +131,7 @@ public class SeatService {
                     }
                 }
             } else if (deviceMainBlockPos != null) {
-                player.unRide();
+                player.stopRiding();
                 try {
                     if (bindPlayerToSeat(player, deviceMainBlockPos)) {
                         return player.getVehicle();
@@ -206,6 +212,51 @@ public class SeatService {
         if (animation != null) {
             animation.play(player, varNumber);
         }
+    }
+
+    /**
+     * 释放玩家
+     */
+    public static void releasePlayer(@NotNull Level level, BlockPos blockPos) {
+        BaseSeatBlockEntity seatBlockEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
+        releasePlayerInternal(seatBlockEntity, level, blockPos);
+    }
+
+    private static void releasePlayerInternal(BaseSeatBlockEntity be, @NotNull Level level, BlockPos blockPos) {
+        BlockState blockState = level.getBlockState(blockPos);
+        // 1. 更新方块状态
+        FurnitureHelper.setSeatOccupied(level, blockPos, false);
+
+        // 2. 处理实体（只在服务端）
+        if (level instanceof ServerLevel) {
+            Player playerByUUID;
+            boolean isCancelled = false;
+            if (be.getBoundPlayerUUID() != null) {
+                playerByUUID = level.getPlayerByUUID(be.getBoundPlayerUUID());
+                if (playerByUUID != null) {
+                    if (playerByUUID.isPassenger() && playerByUUID.getVehicle() instanceof SeatEntity seatEntity) {
+                        isCancelled = EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Pre(playerByUUID, blockPos, blockState, be, seatEntity));
+                        if (isCancelled) {
+                            playerByUUID.stopRiding();
+                            playerByUUID.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP)
+                                    .ifPresent(i -> i.clearDungeonData(playerByUUID));
+                        }
+                    }
+                }
+            } else {
+                playerByUUID = null;
+            }
+
+            // 停止动画
+            if (playerByUUID != null && !isCancelled) {
+                EDGAnimation.stop(playerByUUID);
+                EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Post(playerByUUID, blockPos, blockState, be));
+            }
+        }
+
+        // 3. 清理数据
+        be.setBoundPlayerUUID(null);
+        be.setChanged();
     }
 
     // ================= 辅助类 =================

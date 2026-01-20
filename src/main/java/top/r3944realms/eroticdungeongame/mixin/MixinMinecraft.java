@@ -34,16 +34,16 @@ public class MixinMinecraft {
             method = "startAttack"
     )
     private boolean forbiddenAttack(Operation<Boolean> original){
-        if (this.player == null) return false;
-        if (player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
-            try {
-                AbstractPlayerDungeonData playerDungeonData = player.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).resolve()
-                        .orElseThrow();
-                if (playerDungeonData.getDeviceMainBlockPos() != null) {
-                    return false;
-                }
-            } catch (Exception ignored) {}
-        }
+        if (this.player != null)
+            if (player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
+                try {
+                    AbstractPlayerDungeonData playerDungeonData = player.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).resolve()
+                            .orElseThrow();
+                    if (playerDungeonData.getDeviceMainBlockPos() != null) {
+                        return false;
+                    }
+                } catch (Exception ignored) {}
+            }
         return original.call();
     }
 
@@ -51,16 +51,16 @@ public class MixinMinecraft {
             method = "startUseItem"
     )
     private void forbiddenUseItem(Operation<Void> original){
-        if (this.player == null) return;
-        if (player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
-            try {
-                AbstractPlayerDungeonData playerDungeonData = player.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).resolve()
-                        .orElseThrow();
-                if (playerDungeonData.getDeviceMainBlockPos() != null) {
-                    return;
-                }
-            } catch (Exception ignored) {}
-        }
+        if (this.player != null)
+            if (player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
+                try {
+                    AbstractPlayerDungeonData playerDungeonData = player.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).resolve()
+                            .orElseThrow();
+                    if (playerDungeonData.getDeviceMainBlockPos() != null) {
+                        return;
+                    }
+                } catch (Exception ignored) {}
+            }
         original.call();
     }
 
@@ -68,16 +68,16 @@ public class MixinMinecraft {
             method = "continueAttack"
     )
     private void forbiddenContinueAttack(boolean leftClick, Operation<Void> original){
-        if(this.player == null) return;
-        if (player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
-            try {
-                AbstractPlayerDungeonData playerDungeonData = player.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).resolve()
-                        .orElseThrow();
-                if (playerDungeonData.getDeviceMainBlockPos() != null) {
-                    return;
-                }
-            } catch (Exception ignored) {}
-        }
+        if(this.player != null)
+            if (player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
+                try {
+                    AbstractPlayerDungeonData playerDungeonData = player.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).resolve()
+                            .orElseThrow();
+                    if (playerDungeonData.getDeviceMainBlockPos() != null) {
+                        return;
+                    }
+                } catch (Exception ignored) {}
+            }
         original.call(leftClick);
     }
 }

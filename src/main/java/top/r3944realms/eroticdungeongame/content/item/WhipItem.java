@@ -29,35 +29,35 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.client.model.EDGArmPose;
+import top.r3944realms.eroticdungeongame.content.EDGToolTier;
+import top.r3944realms.eroticdungeongame.content.enchantment.CarrotAndStickEnchantment;
+import top.r3944realms.eroticdungeongame.content.register.EDGEnchantments;
 import top.r3944realms.eroticdungeongame.content.register.EDGParticleTypes;
 import top.r3944realms.eroticdungeongame.content.register.EDGSoundEvents;
 
+import java.util.Map;
+
 @SuppressWarnings("deprecation")
-public class WhipItem extends Item {
+public class WhipItem extends TieredItem {
     private final float attackDamage;
     private final Multimap<Attribute, AttributeModifier> defaultModifiers;
 
-
-    static IClientItemExtensions extensions = new IClientItemExtensions() {
-        @Nullable
-        @Override
-        public HumanoidModel.ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
-            return EDGArmPose.WHIP;
-        }
-    };
-
-    public WhipItem(Properties properties, int attackDamageModifier) {
-        super(properties);
+    public WhipItem(int attackDamageModifier) {
+        super(EDGToolTier.LEATHER, new Properties().durability(512).setNoRepair());
         this.attackDamage = attackDamageModifier;
         ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", this.attackDamage, AttributeModifier.Operation.ADDITION));
@@ -91,10 +91,10 @@ public class WhipItem extends Item {
         // 在10tick时应用伤害（服务端）
         if (elapsedTime == 10 && !level.isClientSide) {
             if (livingEntity instanceof Player player && !player.isCreative()) {
-                damageItem(stack, 1, livingEntity, e -> {
-                });
+                InteractionHand useHand = livingEntity.getUsedItemHand();
+                stack.hurtAndBreak(1, livingEntity, e -> e.broadcastBreakEvent(useHand));
             }
-            applyVerticalSweepDamage(level, livingEntity, stack);
+            applyVerticalSweepDamage(level, livingEntity, livingEntity instanceof Player p && p.isCreative(), stack);
         }
     }
     private Vec3 calculateHandFrontPositionSimple(Player player, boolean isRightHand, float progress) {
@@ -227,7 +227,7 @@ public class WhipItem extends Item {
     /**
      * 应用竖向横扫伤害并生成鞭痕
      */
-    private void applyVerticalSweepDamage(@NotNull Level level, @NotNull LivingEntity entity, ItemStack stack) {
+    private void applyVerticalSweepDamage(@NotNull Level level, @NotNull LivingEntity entity, boolean isCreative, ItemStack stack) {
         Vec3 playerPos = entity.position();
 
         // 横扫参数
@@ -260,8 +260,18 @@ public class WhipItem extends Item {
             if (target instanceof LivingEntity livingTarget && livingTarget != entity) {
                 if (isInFrontSector(entity, livingTarget, isRightHand, maxDistance, minDistance, height)) {
                     // 应用伤害
+                    if (target instanceof LivingEntity living) {
+                        Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments(stack);
+                        if (!enchantments.isEmpty()) {
+                            Integer enLp = enchantments.get(EDGEnchantments.CARROT_AND_STICK.get());
+                            if (enLp != null && enLp > 0) {
+                                    CarrotAndStickEnchantment.hurt(living, entity , enLp);
+                            }
+
+                        }
+                    }
                     applyVerticalDamageToEntity(entity, livingTarget);
-                    damageItem(stack, 4, entity, i -> {});
+                    if(!isCreative) stack.hurtAndBreak(2, livingTarget, living -> living.broadcastBreakEvent(useHand));
                 }
             }
         }
@@ -407,9 +417,16 @@ public class WhipItem extends Item {
         return 40; // 2秒的动画
     }
 
+    @OnlyIn(Dist.CLIENT)
     @Override
     public @NotNull Object getRenderPropertiesInternal() {
-        return extensions;
+        return new IClientItemExtensions() {
+            @Nullable
+            @Override
+            public HumanoidModel.ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
+                return EDGArmPose.WHIP;
+            }
+        };
     }
 
     @Override

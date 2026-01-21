@@ -1,13 +1,17 @@
 /*
- * *
- *  * Copyright (c) 2025 R3944Realms. All rights reserved.
- *  *
- *  * This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
- *  * To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
- *  * or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
- *  *
- *  * 本作品采用知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议进行许可。
+ *  Copyright 2025-2026 R3944Realms
  *
+ *    Licensed under the Apache License, Version 2.0 (the "License");
+ *    you may not use this file except in compliance with the License.
+ *    You may obtain a copy of the License at
+ *
+ *        http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *    Unless required by applicable law or agreed to in writing, software
+ *    distributed under the License is distributed on an "AS IS" BASIS,
+ *    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *    See the License for the specific language governing permissions and
+ *    limitations under the License.
  */
 
 package top.r3944realms.eroticdungeongame.content.block.blockentity;
@@ -27,6 +31,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.device.SeatType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
@@ -114,7 +119,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         Player playerByUUID = level.getPlayerByUUID(boundPlayerUUID);
         // 更新实体朝向
         if (playerByUUID != null) {
-            playerByUUID.getCapability(EDGCapabilities.PLAYER_DUNGEON_DATA_CAP).ifPresent(cap -> {
+            playerByUUID.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP).ifPresent(cap -> {
                 BlockPos deviceMainBlockPos = cap.getDeviceMainBlockPos();
                 if (playerByUUID.isPassenger() || deviceMainBlockPos != null) {
                     Entity vehicle = playerByUUID.getVehicle();

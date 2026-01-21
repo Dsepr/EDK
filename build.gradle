@@ -264,6 +264,126 @@ processResources {
     into "build/generated/sources/modMetadata"
 }
 
+// ===================== 修复 Javadoc 任务 =====================
+tasks.named('javadoc', Javadoc).configure {
+    group = 'documentation'
+    description = 'Generates full Javadoc for the mod.'
+    destinationDir = file("$buildDir/docs/javadoc")
+
+    // 明确指定源与类路径
+    source = sourceSets.main.allJava
+    classpath = sourceSets.main.compileClasspath
+
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.links("https://docs.oracle.com/en/java/javase/17/docs/api/")
+    options.memberLevel = JavadocMemberLevel.PUBLIC
+    options.addBooleanOption('Xdoclint:none', true)
+    options.addStringOption('doctitle', "${mod_id} ${minecraft_version} ${mod_version} Javadoc")
+}
+tasks.register('sourceJar', Jar) {
+    from(sourceSets.main.allSource) // java
+    archiveFileName = "${mod_id}-${minecraft_version}-${mod_version}-sources.jar"
+    archiveClassifier.set("sources")
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+        ])
+    }
+    dependsOn classes
+}
+// ===================== 普通 Javadoc =====================
+tasks.register('javadocJar', Jar) {
+    archiveFileName = "${mod_id}-${minecraft_version}-${mod_version}-javadoc.jar"
+    archiveClassifier.set("javadoc")
+    from tasks.javadoc
+    dependsOn tasks.javadoc
+}
+
+// ===================== API Jar（class / java） =====================
+tasks.register('apiJar', Jar) {
+    archiveFileName = "${mod_id}-${minecraft_version}-${mod_version}-api.jar"
+    archiveClassifier.set("api")
+    manifest {
+        attributes 'FMLModType': 'GAMELIBRARY'
+    }
+
+    // 打包 class 和 java
+    from(sourceSets.main.output) { // class
+        exclude 'assets/**', 'data/**'
+    }
+
+    include "top/r3944realms/eroticdungeongame/api/**/*"
+    include "top/r3944realms/eroticdungeongame/api/EroticDungeonGameApi.*"
+
+    dependsOn classes
+}
+tasks.register('apiSourceJar', Jar) {
+    archiveFileName = "${mod_id}-${minecraft_version}-${mod_version}-api-sources.jar"
+    archiveClassifier.set("api-sources")
+    manifest {
+        attributes 'FMLModType': 'GAMELIBRARY'
+    }
+
+    // 打包 class 和 java
+    from(sourceSets.main.allSource) { // java
+        exclude 'assets/**', 'data/**'
+    }
+
+    include "top/r3944realms/eroticdungeongame/api/**/*"
+    include "top/r3944realms/eroticdungeongame/api/EroticDungeonGameApi.*"
+
+    dependsOn classes
+}
+
+tasks.register('apiJavadocJar', Jar) {
+    archiveFileName = "${mod_id}-${minecraft_version}-${mod_version}-api-javadoc.jar"
+    archiveClassifier.set("api-javadoc")
+    from tasks.javadoc
+    include "top/r3944realms/superleadrope/api/**/*"
+    dependsOn tasks.javadoc
+}
+
+tasks.register('apiJavadoc', Javadoc) {
+    group = 'documentation'
+    description = 'Generates Javadoc for API package only.'
+    destinationDir = file("$buildDir/docs/api-javadoc")
+
+    source = sourceSets.main.allJava.matching {
+        include "top/r3944realms/eroticdungeongame/api/**/*"
+        include "top/r3944realms/eroticdungeongame/api/EroticDungeonGameApi.java"
+    }
+    classpath = sourceSets.main.compileClasspath
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.links("https://docs.oracle.com/en/java/javase/17/docs/api/")
+    options.memberLevel = JavadocMemberLevel.PUBLIC
+    options.addBooleanOption('Xdoclint:none', true)
+    options.addStringOption('doctitle', "${mod_name} API ${mod_version} Javadoc")
+}
+
+// ===================== 许可证配置 =====================
+def licensesDir = file("LICENSES")
+
+// 创建任务将许可证文件复制到资源目录
+tasks.register("copyLicensesToResources", Copy) {
+    from licensesDir
+    into "${buildDir}/resources/main/META-INF/licenses"
+    include "**/*.txt"
+    include "**/*.md"
+    include "**/*.html"
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+
+// 确保在processResources之前运行
+processResources.dependsOn copyLicensesToResources
 
 afterEvaluate {
     tasks.named('reobfJar') {
@@ -276,9 +396,125 @@ afterEvaluate {
         }
     }
 }
+tasks.named('publish') {
+    dependsOn build
+}
+// ===================== 发布配置 =====================
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId = mod_id
 
+            artifact reobfJar
+            artifact sourceJar
+            artifact javadocJar
+            artifact apiJar
+            artifact apiSourceJar
+            artifact apiJavadocJar
 
+            pom {
+                name = "${mod_id}"
+                description = "The API for ${mod_name}"
+                url = "https://github.com/3944Realms/EroticDungeonGame"
 
+                // 许可证配置 - 双重许可证
+                licenses {
+                    // Apache 2.0 许可证 - 代码部分
+                    license {
+                        name = 'Apache License 2.0'
+                        url = 'https://www.apache.org/licenses/LICENSE-2.0.html'
+                        distribution = 'repo'
+                        comments = '''
+                            Applies to:
+                            - All Java source code (*.java)
+                            - Kotlin source code (*.kt)
+                            - Configuration files (*.json, *.toml, *.properties)
+                            - Build scripts (build.gradle, gradle.properties)
+                            - Documentation files (*.md)
+                            
+                            You may:
+                            1. Use the software for any purpose
+                            2. Modify and distribute the software
+                            3. Sublicense the software
+                            4. Patent grant included
+                            
+                            Conditions:
+                            1. Include the original license and copyright notice
+                            2. State significant changes made
+                            3. Do not use trademarks without permission
+                        '''
+                    }
+
+                    // CC BY-NC-SA 4.0 - 美术资源部分
+                    license {
+                        name = 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International'
+                        url = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
+                        distribution = 'repo'
+                        comments = '''
+                            Applies to:
+                            - All graphical assets in /assets/ directory
+                            - Textures and images (*.png, *.jpg)
+                            - 3D models (*.obj, *.fbx)
+                            - Audio files (*.ogg, *.mp3)
+                            - Animations
+                            - UI graphics and icons
+                            
+                            You may:
+                            1. Share — copy and redistribute the material
+                            2. Adapt — remix, transform, and build upon the material
+                            
+                            Under the following terms:
+                            1. Attribution — You must give appropriate credit
+                            2. NonCommercial — You may not use the material for commercial purposes
+                            3. ShareAlike — If you remix, you must license under identical terms
+                            4. No additional restrictions — You may not apply legal terms or technological measures
+                        '''
+                    }
+                }
+
+                // 开发者信息
+                developers {
+                    developer {
+                        id = "${mod_id}"
+                        name = mod_authors
+                        email = 'f256198830@hotmail.com'
+                        organization = '3944Realms'
+                        organizationUrl = 'https://github.com/3944Realms'
+                    }
+                }
+
+                // SCM 信息
+                scm {
+                    connection = 'scm:git:git://github.com/3944Realms/EroticDungeonGame.git'
+                    developerConnection = 'scm:git:ssh://github.com/3944Realms/EroticDungeonGame.git'
+                    url = 'https://github.com/3944Realms/EroticDungeonGame'
+                    tag = 'HEAD'
+                }
+
+                // 问题追踪
+                issueManagement {
+                    system = 'GitHub Issues'
+                    url = 'https://github.com/3944Realms/EroticDungeonGame/issues'
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            name = "local"
+            url = layout.buildDirectory.dir("repo")
+        }
+        maven {
+            name = 'LTDNexus'
+            url = 'https://nexus.bot.leisuretimedock.top/repository/maven-releases/'
+            credentials {
+                username = System.getenv('LTDNexusUsername') ?: ''
+                password = System.getenv('LTDNexusPassword') ?: ''
+            }
+        }
+    }
+}
 
 tasks.named('clean') {
     delete fileTree(dir: "${project.projectDir}/mcmodsrepo")

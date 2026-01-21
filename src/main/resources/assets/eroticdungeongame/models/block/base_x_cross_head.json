@@ -1,13 +1,13 @@
 {
 	"format_version": "1.9.0",
 	"credit": "3D Model © 2025 LeisureTimeDock",
+	"render_type": "translucent",
 	"textures": {
 		"0": "#wood",
 		"1": "eroticdungeongame:block/x_cross_cuff_l",
 		"2": "eroticdungeongame:block/x_cross_cuff_r",
 		"particle": "#wood"
 	},
-	"render_type": "translucent",
 	"elements": [
 		{
 			"name": "beam_l_1",
@@ -151,7 +151,7 @@
 		},
 		{
 			"name": "cuff_u_l_f",
-			"from": [7.1621, 10.7053, 9.825],
+			"from": [8.1621, 10.7053, 9.825],
 			"to": [11.1621, 11.7053, 10.625],
 			"rotation": {"angle": -22.5, "axis": "z", "origin": [8, 0, 17.7825]},
 			"faces": {
@@ -179,8 +179,8 @@
 		},
 		{
 			"name": "cuff_u_l_r",
-			"from": [6.3621, 10.7053, 9.825],
-			"to": [7.1621, 11.7053, 14.625],
+			"from": [7.3621, 10.7053, 9.825],
+			"to": [8.1621, 11.7053, 14.625],
 			"rotation": {"angle": -22.5, "axis": "z", "origin": [8, 0, 17.7825]},
 			"faces": {
 				"north": {"uv": [6, 11, 7, 11.8], "rotation": 90, "texture": "#1"},
@@ -194,7 +194,7 @@
 		{
 			"name": "cuff_u_r_f",
 			"from": [4.8379, 10.7053, 9.825],
-			"to": [8.8379, 11.7053, 10.625],
+			"to": [7.8379, 11.7053, 10.625],
 			"rotation": {"angle": 22.5, "axis": "z", "origin": [8, 0, 17.7825]},
 			"faces": {
 				"north": {"uv": [2, 11, 6, 12], "texture": "#2"},
@@ -207,8 +207,8 @@
 		},
 		{
 			"name": "cuff_u_r_l",
-			"from": [8.8379, 10.7053, 9.825],
-			"to": [9.6379, 11.7053, 14.625],
+			"from": [7.8379, 10.7053, 9.825],
+			"to": [8.6379, 11.7053, 14.625],
 			"rotation": {"angle": 22.5, "axis": "z", "origin": [8, 0, 17.7825]},
 			"faces": {
 				"north": {"uv": [1, 11, 2, 11.8], "rotation": 90, "texture": "#2"},

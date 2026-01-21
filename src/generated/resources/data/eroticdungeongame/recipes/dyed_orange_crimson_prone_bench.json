@@ -8,28 +8,10 @@
     },
     [
       {
-        "item": "eroticdungeongame:lime_crimson_prone_bench"
+        "item": "eroticdungeongame:gray_crimson_prone_bench"
       },
       {
-        "item": "eroticdungeongame:black_crimson_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:red_crimson_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:white_crimson_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:blue_crimson_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:brown_crimson_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:magenta_crimson_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:green_crimson_prone_bench"
+        "item": "eroticdungeongame:light_blue_crimson_prone_bench"
       },
       {
         "item": "eroticdungeongame:cyan_crimson_prone_bench"
@@ -38,19 +20,37 @@
         "item": "eroticdungeongame:yellow_crimson_prone_bench"
       },
       {
-        "item": "eroticdungeongame:pink_crimson_prone_bench"
-      },
-      {
         "item": "eroticdungeongame:light_gray_crimson_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:gray_crimson_prone_bench"
       },
       {
         "item": "eroticdungeongame:purple_crimson_prone_bench"
       },
       {
-        "item": "eroticdungeongame:light_blue_crimson_prone_bench"
+        "item": "eroticdungeongame:lime_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:magenta_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:pink_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:brown_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:white_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:blue_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:red_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:green_crimson_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:black_crimson_prone_bench"
       }
     ]
   ],

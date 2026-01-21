@@ -71,6 +71,12 @@ public class SeatService {
             blockPos = primaryPart.getPrimaryPartPos(blockState, blockPos);
             blockState = level.getBlockState(blockPos);
         }
+        if (blockState.getValue(AbstractSeatBlock.OCCUPIED) && blockEntity.getBoundPlayerUUID() != null) {
+            Player playerByUUID = level.getPlayerByUUID(blockEntity.getBoundPlayerUUID());
+            if (playerByUUID != null) {
+                return false;
+            }
+        }
         boolean isCancelled = EroticDungeon.EVENT_BUS.post(new RideDeviceEvent.Pre(player, blockPos, blockState, blockEntity));
         if (isCancelled) {
             return false;
@@ -240,16 +246,18 @@ public class SeatService {
             if (be.getBoundPlayerUUID() != null) {
                 playerByUUID = level.getPlayerByUUID(be.getBoundPlayerUUID());
                 if (playerByUUID != null) {
+                    SeatEntity seat = null;
                     if (playerByUUID.isPassenger() && playerByUUID.getVehicle() instanceof SeatEntity seatEntity) {
-                        isCancelled = EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Pre(playerByUUID, blockPos, blockState, be, seatEntity));
-                        if (!isCancelled) {
-                            playerByUUID.stopRiding();
-                            playerByUUID.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP)
-                                    .ifPresent(i -> i.clearDungeonData(playerByUUID));
-                        } else {
-                            bindPlayerToSeat(playerByUUID, blockPos);
-                            return false;
-                        }
+                       seat = seatEntity;
+                    }
+                    isCancelled = EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Pre(playerByUUID, blockPos, blockState, be, seat));
+                    if (!isCancelled) {
+                        if(seat != null) playerByUUID.stopRiding();
+                        playerByUUID.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP)
+                                .ifPresent(i -> i.clearDungeonData(playerByUUID));
+                    } else {
+                        bindPlayerToSeat(playerByUUID, blockPos);
+                        return false;
                     }
                 }
             } else {

@@ -63,26 +63,26 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         GenericAnimationData spanishDonkeyUp = AnimationDataBuilder
                 .create(EDGAnimation.SPANISH_DONKEY.getDefaultRL())
                 .withName("spanish_donkey_up")
-                .addCamPosOffset(new Vec3(0, 0, 0.4))
+                .addCamPosOffset(new Vec3(0, 0, 0.3))
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();
         GenericAnimationData spanishDonkeyUpWithRoute = AnimationDataBuilder
                 .create(EDGAnimation.SPANISH_DONKEY.getVarietyRL(2))
                 .withName("spanish_donkey_up_with_route")
-                .addCamPosOffset(new Vec3(0, 0, 0.4))
+                .addCamPosOffset(new Vec3(0, 0, 0.3))
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();
 
         GenericAnimationData spanishDonkeyChangeRoute = AnimationDataBuilder
                 .create(EDGAnimation.SPANISH_DONKEY.getVarietyRL(3))
                 .withName("spanish_donkey_change_route")
-                .addCamPosOffset(new Vec3(0, 0, 0.4))
+                .addCamPosOffset(new Vec3(0, 0, 0.3))
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();
         GenericAnimationData spanishDonkeyChangeNotRoute = AnimationDataBuilder
                 .create(EDGAnimation.SPANISH_DONKEY.getVarietyRL(4))
                 .withName("spanish_donkey_change_not_route")
-                .addCamPosOffset(new Vec3(0, 0, 0.4))
+                .addCamPosOffset(new Vec3(0, 0, 0.3))
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();
 
@@ -126,7 +126,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         GenericAnimationData pillory = AnimationDataBuilder
                 .create(EDGAnimation.PILLORY.getDefaultRL())
                 .withName("pillory")
-                .addCamPosOffset(new Vec3(0, -0.25, 0.5))
+                .addCamPosOffset(new Vec3(0, -0.4, 0.7))
                 .withCamPitch(90.0f)
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();

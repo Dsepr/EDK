@@ -33,6 +33,11 @@ public abstract class MixinEntity {
     )
     private AABB redefinedBoundingBox(@NotNull Operation<AABB> original){
         Entity self = Entity.class.cast(this);
-        return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(self, data-> BoundingBoxCalculator.positionBoundingBox(data.getPlayerBoundingBox(), self.position()), original::call);
+        return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(self, data-> {
+            AABB playerBoundingBox = data.getPlayerBoundingBox();
+            if (playerBoundingBox != null) {
+                return BoundingBoxCalculator.positionBoundingBox(playerBoundingBox, self.position());
+            } else return original.call();
+        }, original::call);
     }
 }

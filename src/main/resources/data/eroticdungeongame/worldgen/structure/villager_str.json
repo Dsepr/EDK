@@ -3,7 +3,7 @@
   "biomes": "#minecraft:has_structure/village_plains",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "start_pool": "eroticdungeongame:villager_str/star_crossed_lovers",
+  "start_pool": "eroticdungeongame:villager_str/edg_village",
   "size": 7,
   "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "start_height": {

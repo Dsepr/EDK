@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.eventbus.api.Cancelable;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.fml.event.IModBusEvent;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * The type Un ride device event.
@@ -93,7 +94,9 @@ public abstract class UnRideDeviceEvent extends Event implements IModBusEvent {
         /**
          * The Seat entity.
          */
+        @Nullable
         public final Entity seatEntity;
+
 
         /**
          * Instantiates a new Pre.
@@ -104,7 +107,7 @@ public abstract class UnRideDeviceEvent extends Event implements IModBusEvent {
          * @param seatBlockEntity  the seat block entity
          * @param seatEntity       the seat entity
          */
-        public Pre(Player target, BlockPos deviceBlockPos, BlockState deviceBlockState, BlockEntity seatBlockEntity, Entity seatEntity) {
+        public Pre(Player target, BlockPos deviceBlockPos, BlockState deviceBlockState, BlockEntity seatBlockEntity, @Nullable Entity seatEntity) {
             super(target, deviceBlockPos, deviceBlockState, seatBlockEntity);
             this.seatEntity = seatEntity;
         }
@@ -114,7 +117,7 @@ public abstract class UnRideDeviceEvent extends Event implements IModBusEvent {
          *
          * @return the seat entity
          */
-        public Entity getSeatEntity() {
+        public @Nullable Entity getSeatEntity() {
             return seatEntity;
         }
     }

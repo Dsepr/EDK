@@ -1,5 +1,5 @@
 {
-  "name": "eroticdungeongame:villager_str/star_crossed_lovers",
+  "name": "eroticdungeongame:villager_str/edg_village",
   "fallback": "minecraft:empty",
   "elements": [
     {
@@ -8,6 +8,15 @@
         "projection": "rigid",
         "element_type": "minecraft:legacy_single_pool_element",
         "location": "eroticdungeongame:villager_str/star_crossed_lovers",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element",
+        "location": "eroticdungeongame:villager_str/dungeon_work_station",
         "processors": "minecraft:empty"
       }
     }

@@ -23,7 +23,7 @@ import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
+import top.r3944realms.eroticdungeongame.util.ColorContent;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
 public class EDGItemModelProvider extends ItemModelProvider {
@@ -34,16 +34,24 @@ public class EDGItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         generateWhipItemModel();
+        generateDeviceItemModel();
         generateCuffBedItemModels();
         generateIronCageItemModel();
         generateAllWoodenItemModels();
         generateSpanishDonkeyItemModels();
         generateDungeonCraftingTableItemModel();
+        generateLoveMachineItemItemModel();
     }
 
     protected void generateWhipItemModel() {
         getBuilder("whip")
                 .texture("layer0", "item/whip")
+                .parent(getExistingFile(EroticDungeon.mrl("item/handheld")));
+    }
+
+    protected void generateDeviceItemModel() {
+        getBuilder("device_key")
+                .texture("layer0", "item/device_key")
                 .parent(getExistingFile(EroticDungeon.mrl("item/handheld")));
     }
 
@@ -55,6 +63,13 @@ public class EDGItemModelProvider extends ItemModelProvider {
     protected void generateIronCageItemModel() {
         getBuilder("iron_cage")
                 .parent(getExistingFile(EroticDungeon.rl("block/iron_cage")));
+    }
+
+    protected void generateLoveMachineItemItemModel() {
+        getBuilder("end_rod_love_machine")
+                .parent(getExistingFile(EroticDungeon.rl("block/love_machine")));
+        getBuilder("lightning_rod_love_machine")
+                .parent(getExistingFile(EroticDungeon.rl("block/love_machine")));
     }
 
     protected void generateSpanishDonkeyItemModels() {

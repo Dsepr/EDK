@@ -38,7 +38,7 @@ import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.SpanishDonkeyBlockEntity;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
 
 public class SpanishDonkeyBlock extends AbstractSeatBlock implements IWoodTypeBlock {
@@ -84,11 +84,11 @@ public class SpanishDonkeyBlock extends AbstractSeatBlock implements IWoodTypeBl
 
                 if (isPowered && !wasPowered) {
                     // 红石激活：设置shock为true
-                    level.setBlock(pos, state.setValue(POWERED, true), 3);
+                    level.setBlock(pos, state.setValue(POWERED, true), UPDATE_ALL);
                     spanishDonkeyBlock.setShock(true);
                     spanishDonkeyBlock.setChanged();
 
-                    // 播放激活音效（可选）
+                    // 播放激活音效
                     level.playSound(null, pos,
                             net.minecraft.sounds.SoundEvents.LEVER_CLICK,
                             net.minecraft.sounds.SoundSource.BLOCKS,
@@ -96,11 +96,11 @@ public class SpanishDonkeyBlock extends AbstractSeatBlock implements IWoodTypeBl
 
                 } else if (!isPowered && wasPowered) {
                     // 红石失活：设置shock为false
-                    level.setBlock(pos, state.setValue(POWERED, false), 3);
+                    level.setBlock(pos, state.setValue(POWERED, false), UPDATE_ALL);
                     spanishDonkeyBlock.setShock(false);
                     spanishDonkeyBlock.setChanged();
 
-                    // 播放失活音效（可选）
+                    // 播放失活音效
                     level.playSound(null, pos,
                             net.minecraft.sounds.SoundEvents.LEVER_CLICK,
                             net.minecraft.sounds.SoundSource.BLOCKS,
@@ -109,7 +109,7 @@ public class SpanishDonkeyBlock extends AbstractSeatBlock implements IWoodTypeBl
 
                 // 如果状态有变化，通知客户端
                 if (isPowered != wasPowered) {
-                    level.sendBlockUpdated(pos, state, state.setValue(POWERED, isPowered), 3);
+                    level.sendBlockUpdated(pos, state, state.setValue(POWERED, isPowered), UPDATE_ALL);
                 }
             }
         }

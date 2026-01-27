@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.jetbrains.annotations.NotNull;
-import top.r3944realms.eroticdungeongame.content.register.EDGRecipeTypes;
+import top.r3944realms.eroticdungeongame.core.register.EDGRecipeTypes;
 
 public interface DungeonRecipe extends Recipe<CraftingContainer> {
     @Override

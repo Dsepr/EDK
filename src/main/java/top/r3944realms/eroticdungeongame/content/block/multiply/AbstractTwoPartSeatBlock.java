@@ -38,7 +38,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 
 import java.util.ArrayList;
 import java.util.List;

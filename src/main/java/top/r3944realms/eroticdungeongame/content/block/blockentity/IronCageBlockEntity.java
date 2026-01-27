@@ -32,7 +32,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractTwoPartSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 import top.r3944realms.eroticdungeongame.other.geckolib.AutoPlayingSoundKeyframeHandler;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
@@ -94,7 +94,7 @@ public class IronCageBlockEntity extends BaseSeatBlockEntity implements GeoBlock
     @Override
     public void registerControllers(AnimatableManager.@NotNull ControllerRegistrar controllerRegistrar) {
         controllerRegistrar
-                .add(new AnimationController<>(this, "main_controller", 0, state -> {
+                .add(new AnimationController<>(this, "iron_seat", 0, state -> {
             // 优先播放过渡动画
             if (shouldPlayUnlocking) {
                 shouldPlayUnlocking = false; // 清除标志
@@ -115,7 +115,7 @@ public class IronCageBlockEntity extends BaseSeatBlockEntity implements GeoBlock
                 return state.setAndContinue(LOCKING_ANIM);
             }
 
-            // 默认根据 isLocked 状态播放
+            // 默认根据 hasLockCode 状态播放
             return isLocked ?
                     state.setAndContinue(LOCKED_ANIM) :
                     state.setAndContinue(UNLOCKED_ANIM);
@@ -132,7 +132,7 @@ public class IronCageBlockEntity extends BaseSeatBlockEntity implements GeoBlock
     public void saveAdditional(@NotNull CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
         NBTWriter.of(compoundTag)
-                .booleanValue("isLocked", isLocked)
+                .booleanValue("hasLockCode", isLocked)
                 .booleanValue("shouldPlayUnlocking", shouldPlayUnlocking)
                 .booleanValue("shouldPlayLocking", shouldPlayLocking);
     }
@@ -141,7 +141,7 @@ public class IronCageBlockEntity extends BaseSeatBlockEntity implements GeoBlock
     public void load(@NotNull CompoundTag compoundTag) {
         super.load(compoundTag);
         NBTReader.of(compoundTag)
-                .booleanValue("isLocked", this::setLocked)
+                .booleanValue("hasLockCode", this::setLocked)
                 .booleanValue("shouldPlayUnlocking", this::setShouldPlayUnlocking)
                 .booleanValue("shouldPlayLocking", this::setShouldPlayLocking);
     }

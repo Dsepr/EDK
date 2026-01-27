@@ -31,9 +31,9 @@ import net.minecraftforge.common.ForgeHooks;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
-import top.r3944realms.eroticdungeongame.content.register.EDGMenuTypes;
-import top.r3944realms.eroticdungeongame.content.register.EDGRecipeTypes;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlocks;
+import top.r3944realms.eroticdungeongame.core.register.EDGMenuTypes;
+import top.r3944realms.eroticdungeongame.core.register.EDGRecipeTypes;
 
 import java.util.Objects;
 import java.util.Optional;

@@ -37,7 +37,7 @@ import top.r3944realms.eroticdungeongame.content.block.part.AdvanceSeatPart;
 import top.r3944realms.eroticdungeongame.content.block.part.CrossSeatPart;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.eroticdungeongame.content.block.type.*;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlocks;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
 public class EDGBlockStatesProvider extends BlockStateProvider {
@@ -68,6 +68,7 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
         generateProneBenchBlockStatesSimple();
         generateHandingPostBlockStates();
         generateDungeonCraftingBlockStates();
+        generateLoveMachineBlockStatesSimple();
     }
     private void generateDungeonCraftingBlockStates() {
         Block block = EDGBlocks.DUNGEON_CRAFTING_TABLE.get();
@@ -118,6 +119,34 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
                         .build();
             });
         }
+    }
+    private void generateLoveMachineBlockStatesSimple() {
+        ModelFile geckoModel = new ModelFile.ExistingModelFile(
+                EroticDungeon.rl( "block/love_machine"),
+                models().existingFileHelper
+        );
+
+        getVariantBuilder(EDGBlocks.END_ROD_LOVE_MACHINE.get()).forAllStates(state -> {
+            Direction direction = state.getValue(BlockStateProperties.FACING);
+            int rotationY = getMainNorthRotationY(direction);
+            int rotationX = getRotationX(direction);
+            return ConfiguredModel.builder()
+                    .modelFile(geckoModel)
+                    .rotationY(rotationY)
+                    .rotationX(rotationX)
+                    .build();
+        });
+        getVariantBuilder(EDGBlocks.LIGHTNING_ROD_LOVE_MACHINE.get()).forAllStates(state -> {
+            Direction direction = state.getValue(BlockStateProperties.FACING);
+            int rotationY = getMainNorthRotationY(direction);
+            int rotationX = getRotationX(direction);
+            return ConfiguredModel.builder()
+                    .modelFile(geckoModel)
+                    .rotationY(rotationY)
+                    .rotationX(rotationX)
+                    .build();
+        });
+
     }
     private void generateBedBlockStates() {
         for (@NotNull CuffBedBlock cuffBedBlock : EDGBlocks.getCuffedBlocks()) {
@@ -335,7 +364,6 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
 
                 ModelFile model = (part == AdvanceSeatPart.HEAD) ? leftModel : (part == AdvanceSeatPart.FOOT) ? rightModel : middleModel;
                 int rotationY = getMainNorthRotationY(direction);
-
                 return ConfiguredModel.builder()
                         .modelFile(model)
                         .rotationY(rotationY)
@@ -392,4 +420,13 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
             default -> 0;
         };
     }
+    @Contract(pure = true)
+    private int getRotationX(@NotNull Direction direction) {
+        return switch (direction) {
+            case UP -> 90;    // 向上需要旋转90度
+            case DOWN -> 270; // 向下需要旋转270度
+            default -> 0;     // 水平方向不需要X轴旋转
+        };
+    }
+
 }

@@ -17,7 +17,7 @@
 package top.r3944realms.eroticdungeongame.datagen.value;
 
 import top.r3944realms.eroticdungeongame.content.block.type.*;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlocks;
 import top.r3944realms.lib39.datagen.provider.subprovider.BlockLootTables;
 
 public class EDGBlockLootTables extends BlockLootTables {
@@ -58,5 +58,7 @@ public class EDGBlockLootTables extends BlockLootTables {
             dropSelf(hangingPostBlock);
         }
         dropSelf(EDGBlocks.DUNGEON_CRAFTING_TABLE);
+        dropSelf(EDGBlocks.END_ROD_LOVE_MACHINE);
+        dropSelf(EDGBlocks.LIGHTNING_ROD_LOVE_MACHINE);
     }
 }

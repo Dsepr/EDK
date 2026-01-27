@@ -16,8 +16,10 @@
 
 package top.r3944realms.eroticdungeongame.content.block.type;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -35,10 +37,13 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
-import top.r3944realms.eroticdungeongame.content.block.blockentity.DefaultSeatBlockEntity;
+import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalDoubleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
-import top.r3944realms.eroticdungeongame.content.service.SeatService;
+import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
+import top.r3944realms.eroticdungeongame.core.register.EDGItems;
+import top.r3944realms.eroticdungeongame.core.service.SeatService;
 import top.r3944realms.lib39.util.lang.Pair;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
 
@@ -82,6 +87,7 @@ public class PilloryBlock extends VerticalDoubleSeatBlock implements IWoodTypeBl
 
     @Override
     public @NotNull InteractionResult use(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        if (player.getItemInHand(InteractionHand.MAIN_HAND).is(EDGItems.DEVICE_KEY.get())) return InteractionResult.PASS;
         if (!player.isCrouching() && !level.isClientSide && blockState.getValue(PART) == SeatPart.HEAD) {
             boolean value = !getClosed(blockState);
             BlockEntity blockEntity = getBlockEntity(blockState, level, getPrimaryPartPos(blockState, blockPos));
@@ -90,22 +96,28 @@ public class PilloryBlock extends VerticalDoubleSeatBlock implements IWoodTypeBl
                     List<Player> entitiesOfClass = level.getEntitiesOfClass(Player.class, AABB.ofSize(blockPos.getCenter(), 2.0, 2.0, 2.0));
                     if (!entitiesOfClass.isEmpty()){
                         Player player1 = entitiesOfClass.get(0);
+                        if (blockEntity instanceof BaseSeatBlockEntity baseSeat) {
 
-                        if (blockEntity instanceof DefaultSeatBlockEntity entity) {
-                            if (Objects.equals(player.getUUID(), entity.getBoundPlayerUUID())) {
-                                return InteractionResult.FAIL;
-                            }
-                            if (!entity.bindPlayerToSeat(level, blockPos.below(), blockState, player1)) return InteractionResult.FAIL;
+                                if (Objects.equals(player.getUUID(), baseSeat.getBoundPlayerUUID())) {
+                                    return InteractionResult.FAIL;
+                                }
+                                if (!baseSeat.bindPlayerToSeat(level, blockPos.below(), blockState, player1))
+                                    return InteractionResult.FAIL;
                         }
                     }
                 }
             } else {
 
-                if (blockEntity instanceof DefaultSeatBlockEntity entity) {
-                    if (Objects.equals(player.getUUID(), entity.getBoundPlayerUUID())) {
+                if (blockEntity instanceof BaseSeatBlockEntity baseSeat) {
+                    if (Objects.equals(player.getUUID(), baseSeat.getBoundPlayerUUID())) {
                         return InteractionResult.FAIL;
                     }
-                    SeatService.releasePlayer(level, blockPos);
+                    if (!baseSeat.hasLockCode() || DeviceKeyItem.isMatch(player.getItemInHand(hand), baseSeat.getLockCode())) {
+                        SeatService.releasePlayer(level, blockPos);
+                    } else {
+                        player.displayClientMessage(Component.translatable("eroticdungeongame.message.quit.failed.locked").withStyle(ChatFormatting.RED), true);
+                        return InteractionResult.FAIL;
+                    }
                 }
             }
             //TODO: 声音
@@ -167,4 +179,8 @@ public class PilloryBlock extends VerticalDoubleSeatBlock implements IWoodTypeBl
         builder.add(CLOSED);
     }
 
+    @Override
+    public BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
+        return EDGBlockEntities.PILLORY_BLOCK_ENTITY.get().create(blockPos, blockState);
+    }
 }

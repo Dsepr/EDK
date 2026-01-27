@@ -39,7 +39,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.register.EDGRecipeSerializers;
+import top.r3944realms.eroticdungeongame.core.register.EDGRecipeSerializers;
 
 import java.util.Map;
 import java.util.Set;

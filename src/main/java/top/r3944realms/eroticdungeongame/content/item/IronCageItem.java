@@ -28,7 +28,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import top.r3944realms.eroticdungeongame.client.renderer.item.IronCageItemRenderer;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.IronCageBlockEntity;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlocks;
 
 import java.util.function.Consumer;
 

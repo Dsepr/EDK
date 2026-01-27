@@ -26,6 +26,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,7 +37,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
-import top.r3944realms.eroticdungeongame.content.service.SeatService;
+import top.r3944realms.eroticdungeongame.core.service.SeatService;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
 
@@ -112,9 +113,31 @@ public class SeatEntity extends Entity {
 
 
     public void passengerRot(@NotNull Entity passenger) {
+        // 固定身体旋转
         passenger.setYBodyRot(this.getYRot());
-        passenger.setYRot(this.getYRot());
-        passenger.yRotO = this.getYRot();
+
+        if (passenger instanceof LivingEntity livingEntity) {
+            // 获取当前头部旋转
+            float currentHeadYaw = livingEntity.getYRot();
+            float seatYaw = this.getYRot();
+
+            // 限制头部旋转范围（例如 ±90度）
+            float maxHeadTurn = 45.0f;
+            float diff = Mth.wrapDegrees(currentHeadYaw - seatYaw);
+
+            // 应用限制
+            if (Math.abs(diff) > maxHeadTurn) {
+                if (diff > 0) {
+                    livingEntity.setYRot(seatYaw + maxHeadTurn);
+                } else {
+                    livingEntity.setYRot(seatYaw - maxHeadTurn);
+                }
+                livingEntity.yHeadRot = livingEntity.getYRot();
+            }
+
+            // 保持身体固定
+            livingEntity.yBodyRot = seatYaw;
+        }
     }
 
 

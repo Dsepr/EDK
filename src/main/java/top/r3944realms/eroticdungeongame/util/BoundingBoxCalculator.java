@@ -19,7 +19,7 @@ package top.r3944realms.eroticdungeongame.util;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import top.r3944realms.eroticdungeongame.content.device.SeatType;
+import top.r3944realms.eroticdungeongame.core.device.SeatType;
 
 public class BoundingBoxCalculator {
 

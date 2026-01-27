@@ -28,8 +28,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
-import top.r3944realms.eroticdungeongame.content.register.tag.EDGBlockTags;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlocks;
+import top.r3944realms.eroticdungeongame.core.register.tag.EDGBlockTags;
 
 import java.util.concurrent.CompletableFuture;
 

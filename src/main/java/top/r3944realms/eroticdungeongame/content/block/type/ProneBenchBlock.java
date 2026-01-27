@@ -21,7 +21,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.IColorBlock;
 import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
-import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
+import top.r3944realms.eroticdungeongame.util.ColorContent;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
 
 public class ProneBenchBlock extends AbstractSeatBlock implements IColorBlock, IWoodTypeBlock {

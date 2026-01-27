@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.client.model.generators.BlockModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
+import top.r3944realms.eroticdungeongame.util.ColorContent;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
 public class EDGBlockModelProvider extends BlockModelProvider {

@@ -26,7 +26,6 @@ import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
-import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 import top.r3944realms.lib39.core.sync.CachedSyncManager;
 
@@ -57,7 +56,7 @@ public class DungeonDataSyncManager extends CachedSyncManager<UUID, AbstractPlay
                       player.eyeHeight = cap.getEyeHeight() * dimensions.height;
                   }
 
-              }
+              } else EDGAnimation.stop(player);
           }
         );
     }

@@ -22,6 +22,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -37,8 +38,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
-import top.r3944realms.eroticdungeongame.content.service.SeatService;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
+import top.r3944realms.eroticdungeongame.core.register.EDGItems;
+import top.r3944realms.eroticdungeongame.core.service.SeatService;
 
 import javax.annotation.Nullable;
 import java.util.Map;
@@ -89,6 +91,10 @@ public interface ISeatBlock extends EntityBlock, IShapeCache<Map<Direction, Voxe
         // 客户端或副手直接返回
         if (level.isClientSide || hand == InteractionHand.OFF_HAND) {
             return InteractionResult.SUCCESS;
+        }
+        ItemStack itemInHand = player.getItemInHand(hand);
+        if (itemInHand.is(EDGItems.DEVICE_KEY.get())) {
+            return InteractionResult.PASS;
         }
 
         BaseSeatBlockEntity deviceEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);

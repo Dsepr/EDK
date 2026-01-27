@@ -38,7 +38,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCategory;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipeCategory;
-import top.r3944realms.eroticdungeongame.content.register.EDGRecipeSerializers;
+import top.r3944realms.eroticdungeongame.core.register.EDGRecipeSerializers;
 
 import java.util.List;
 import java.util.Map;

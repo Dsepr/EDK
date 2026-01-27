@@ -16,14 +16,13 @@
 
 package top.r3944realms.eroticdungeongame.content.capability;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.api.capability.IPlayerDungeonData;
-import top.r3944realms.eroticdungeongame.content.device.SeatType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
+import top.r3944realms.eroticdungeongame.core.device.SeatType;
 import top.r3944realms.lib39.core.sync.NBTEntitySyncData;
 
 import java.util.Objects;

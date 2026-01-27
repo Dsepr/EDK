@@ -21,7 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.RegistryObject;
-import top.r3944realms.eroticdungeongame.content.register.EDGItems;
+import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 
 import java.util.function.Supplier;
 
@@ -42,7 +42,6 @@ public class EDGRecipeTypeCategories {
         EDG_CRAFTING_SEARCH = RecipeBookCategories.create("edg_crafting_search", Items.COMPASS.getDefaultInstance());
         WOODEN_DEVICE = RecipeBookCategories.create("edg_wooden_device", EDGItems.OAK_SPANISH_DONKEY.get().getDefaultInstance(), EDGItems.OAK_CUFF_POLE.get().getDefaultInstance());
         METAL_DEVICE = RecipeBookCategories.create("edg_metal_device", getOrDefault(EDGItems.IRON_CAGE_ITEM, Items.BARRIER::getDefaultInstance));
-        OTHER_DEVICE = RecipeBookCategories.create("edg_other_device", Items.STRUCTURE_VOID.getDefaultInstance());
         MISC_THING = RecipeBookCategories.create("edg_misc_thing",  getOrDefault(EDGItems.DUNGEON_CRAFTING_TABLE, Items.BARRIER::getDefaultInstance));
         EQUIPMENT = RecipeBookCategories.create("edg_equipment",  getOrDefault(EDGItems.WHIP, Items.DIAMOND_HELMET::getDefaultInstance));
     }

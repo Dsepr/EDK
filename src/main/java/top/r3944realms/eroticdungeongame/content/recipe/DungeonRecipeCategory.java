@@ -21,8 +21,6 @@ public enum DungeonRecipeCategory {
     MAIN_COLORFUL_DEVICE("main_colorful_devices"),
     MIXIN_WOODEN_AND_COLOR_DEVICES("mixin_wooden_and_color_devices"),
     METAL_DEVICES("metal_devices"),
-    OTHER_DEVICES("other_devices"),
-    COMBAT("combat"),
     TOOLS("tools"),
     MISC("misc")
     ;

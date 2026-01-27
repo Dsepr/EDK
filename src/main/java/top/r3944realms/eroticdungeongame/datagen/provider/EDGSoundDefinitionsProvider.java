@@ -21,7 +21,7 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.common.data.SoundDefinition;
 import net.minecraftforge.common.data.SoundDefinitionsProvider;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.register.EDGSoundEvents;
+import top.r3944realms.eroticdungeongame.core.register.EDGSoundEvents;
 
 public class EDGSoundDefinitionsProvider extends SoundDefinitionsProvider {
     public EDGSoundDefinitionsProvider(PackOutput output, ExistingFileHelper helper) {
@@ -49,6 +49,16 @@ public class EDGSoundDefinitionsProvider extends SoundDefinitionsProvider {
                 getSoundDefinition(EDGSoundEvents.getSubTitleTranslateKey("whip"),
                         sound(EDGSoundEvents.RL_WHIP, SoundDefinition.SoundType.SOUND)
                 )
+        );
+        add(
+                EDGSoundEvents.IN,
+                getSoundDefinition(EDGSoundEvents.getSubTitleTranslateKey("in"),
+                        sound(EDGSoundEvents.RL_IN, SoundDefinition.SoundType.SOUND))
+        );
+        add(
+                EDGSoundEvents.OUT,
+                getSoundDefinition(EDGSoundEvents.getSubTitleTranslateKey("out"),
+                        sound(EDGSoundEvents.RL_OUT, SoundDefinition.SoundType.SOUND))
         );
     }
 }

@@ -35,7 +35,7 @@ import net.minecraft.world.level.ItemLike;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCategory;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipeCategory;
-import top.r3944realms.eroticdungeongame.content.register.EDGRecipeSerializers;
+import top.r3944realms.eroticdungeongame.core.register.EDGRecipeSerializers;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -114,7 +114,7 @@ public class DungeonShapelessRecipeBuilder extends DungeonCraftingRecipeBuilder 
 
     private void ensureValid(ResourceLocation id) {
         if (this.advancement.getCriteria().isEmpty()) {
-            throw new IllegalStateException("No way of obtaining recipe " + String.valueOf(id));
+            throw new IllegalStateException("No way of obtaining recipe " + id);
         }
     }
 

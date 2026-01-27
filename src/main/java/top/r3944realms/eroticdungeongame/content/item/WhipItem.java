@@ -49,9 +49,9 @@ import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.client.model.EDGArmPose;
 import top.r3944realms.eroticdungeongame.content.EDGToolTier;
 import top.r3944realms.eroticdungeongame.content.enchantment.CarrotAndStickEnchantment;
-import top.r3944realms.eroticdungeongame.content.register.EDGEnchantments;
-import top.r3944realms.eroticdungeongame.content.register.EDGParticleTypes;
-import top.r3944realms.eroticdungeongame.content.register.EDGSoundEvents;
+import top.r3944realms.eroticdungeongame.core.register.EDGEnchantments;
+import top.r3944realms.eroticdungeongame.core.register.EDGParticleTypes;
+import top.r3944realms.eroticdungeongame.core.register.EDGSoundEvents;
 
 import java.util.Map;
 

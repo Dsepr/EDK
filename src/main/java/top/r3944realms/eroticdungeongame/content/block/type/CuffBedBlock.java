@@ -28,7 +28,7 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.block.IColorBlock;
 import top.r3944realms.eroticdungeongame.content.block.multiply.horizontal.HorizontalDoubleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
-import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
+import top.r3944realms.eroticdungeongame.util.ColorContent;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
 
 import java.util.EnumMap;

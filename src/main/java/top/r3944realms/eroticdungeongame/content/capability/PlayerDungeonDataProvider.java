@@ -25,7 +25,6 @@ import net.minecraftforge.common.util.LazyOptional;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
-import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
 
 public class PlayerDungeonDataProvider implements ICapabilitySerializable<CompoundTag> {
     private final AbstractPlayerDungeonData instance;

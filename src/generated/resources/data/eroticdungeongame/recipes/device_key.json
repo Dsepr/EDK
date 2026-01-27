@@ -1,0 +1,15 @@
+{
+  "type": "eroticdungeongame:dungeon_shapeless_recipe",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:stone"
+    }
+  ],
+  "result": {
+    "item": "eroticdungeongame:device_key"
+  }
+}

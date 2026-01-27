@@ -29,7 +29,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import top.r3944realms.eroticdungeongame.client.renderer.item.SpanishDonkeyItemRenderer;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlocks;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlocks;
 
 import java.util.function.Consumer;
 

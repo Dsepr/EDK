@@ -16,7 +16,7 @@
 
 package top.r3944realms.eroticdungeongame.content.block;
 
-import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
+import top.r3944realms.eroticdungeongame.util.ColorContent;
 
 public interface IColorBlock {
     ColorContent getColor();

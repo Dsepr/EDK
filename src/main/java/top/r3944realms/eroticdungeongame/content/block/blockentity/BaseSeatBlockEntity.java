@@ -22,7 +22,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -33,11 +35,10 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
-import top.r3944realms.eroticdungeongame.content.device.SeatType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
-import top.r3944realms.eroticdungeongame.content.register.EDGCapabilities;
-import top.r3944realms.eroticdungeongame.content.service.SeatService;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
+import top.r3944realms.eroticdungeongame.core.device.SeatType;
+import top.r3944realms.eroticdungeongame.core.service.SeatService;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
 
@@ -50,13 +51,17 @@ import java.util.UUID;
 @SuppressWarnings("unused")
 public abstract class BaseSeatBlockEntity extends BlockEntity {
     private UUID boundPlayerUUID;
-    private String lock = "3944Realms";
-    public String getLock() {
-        return lock;
+    private long lockCode = -1;
+    private final String LOCK_CODE = "lock_code";
+    public long getLockCode() {
+        return lockCode;
+    }
+    public boolean hasLockCode() {
+        return lockCode != -1;
     }
 
-    public void setLock(String lock) {
-        this.lock = lock;
+    public void setLockCode(long lock) {
+        this.lockCode = lock;
     }
     public BaseSeatBlockEntity(BlockEntityType<? extends BaseSeatBlockEntity> entity, BlockPos blockPos, BlockState blockState) {
         super(entity, blockPos, blockState);
@@ -95,9 +100,31 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
     }
 
     public void passengerRot(@NotNull Entity passenger, @NotNull SeatEntity seat) {
+        // 固定身体旋转
         passenger.setYBodyRot(seat.getYRot());
-        passenger.setYRot(seat.getYRot());
-        passenger.yRotO = seat.getYRot();
+
+        if (passenger instanceof LivingEntity livingEntity) {
+            // 获取当前头部旋转
+            float currentHeadYaw = livingEntity.getYRot();
+            float seatYaw = seat.getYRot();
+
+            // 限制头部旋转范围（例如 ±90度）
+            float maxHeadTurn = 45.0f;
+            float diff = Mth.wrapDegrees(currentHeadYaw - seatYaw);
+
+            // 应用限制
+            if (Math.abs(diff) > maxHeadTurn) {
+                if (diff > 0) {
+                    livingEntity.setYRot(seatYaw + maxHeadTurn);
+                } else {
+                    livingEntity.setYRot(seatYaw - maxHeadTurn);
+                }
+                livingEntity.yHeadRot = livingEntity.getYRot();
+            }
+
+            // 保持身体固定
+            livingEntity.yBodyRot = seatYaw;
+        }
     }
 
     public int getPlayerAnimationNumber() {
@@ -165,15 +192,17 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         super.saveAdditional(compoundTag);
         boolean hasBoundPlayer = this.boundPlayerUUID != null;
         NBTWriter.of(compoundTag)
-                        .string("Lock", lock)
-                        .uuidValueIf("PlayerUUID", hasBoundPlayer, () -> this.boundPlayerUUID);
+                        .string("Lock", "3944Realms")
+                        .longValue(LOCK_CODE, getLockCode())
+                        .uuidValueIf("PlayerUUID", hasBoundPlayer, this::getBoundPlayerUUID);
     }
 
     @Override
     public void load(@NotNull CompoundTag compoundTag) {
         super.load(compoundTag);
         NBTReader.of(compoundTag)
-                .string("Lock",this::setLock)
+                .string("Lock",ig -> {})
+                .longValue(LOCK_CODE, this::setLockCode)
                 .uuid("PlayerUUID", this::setBoundPlayerUUID);
     }
 

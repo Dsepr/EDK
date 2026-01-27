@@ -18,6 +18,7 @@ package top.r3944realms.eroticdungeongame;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.jetbrains.annotations.Contract;
@@ -27,7 +28,8 @@ import org.slf4j.LoggerFactory;
 import software.bernie.geckolib.GeckoLib;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
-import top.r3944realms.eroticdungeongame.content.register.*;
+import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
+import top.r3944realms.eroticdungeongame.core.register.*;
 
 @Mod(EroticDungeon.MOD_ID)
 public class EroticDungeon {
@@ -55,6 +57,7 @@ public class EroticDungeon {
         EDGEnchantments.register(eventBus);
         EDGRecipeBookTypes.init();
         EDGRecipeTypeCategories.init();
+        EDGNetworkHandler.register();
     }
     @Contract("_ -> new")
     public static @NotNull ResourceLocation rl(String path) {
@@ -71,4 +74,21 @@ public class EroticDungeon {
     public static Logger getLogger() {
         return LOGGER;
     }
+    /**
+     * The type Mod info.
+     */
+    public static class ModInfo {
+        /**
+         * The constant VERSION.
+         */
+        public static final String VERSION;
+        static {
+            // 从 ModList 获取当前 ModContainer 的元数据
+            VERSION = ModList.get()
+                    .getModContainerById(MOD_ID)
+                    .map(c -> c.getModInfo().getVersion().toString())
+                    .orElse("UNKNOWN");
+        }
+    }
+
 }

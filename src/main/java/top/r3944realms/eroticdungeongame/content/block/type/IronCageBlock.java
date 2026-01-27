@@ -40,7 +40,7 @@ import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.IronCageBlockEntity;
 import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalDoubleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 import top.r3944realms.lib39.util.shape.ShapeUtil;
 
 import java.util.EnumMap;

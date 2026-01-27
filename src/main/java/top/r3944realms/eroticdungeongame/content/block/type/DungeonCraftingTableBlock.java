@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.menu.DungeonCraftingMenu;
-import top.r3944realms.eroticdungeongame.content.register.EDGCustomStats;
+import top.r3944realms.eroticdungeongame.core.register.EDGCustomStats;
 
 public class DungeonCraftingTableBlock extends Block {
     private static final Component CONTAINER_TITLE = Component.translatable("container.eroticdungeongame.crafting_table");

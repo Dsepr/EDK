@@ -18,7 +18,7 @@ package top.r3944realms.eroticdungeongame.content.block.blockentity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 
 public class DefaultSeatBlockEntity extends BaseSeatBlockEntity {
     public DefaultSeatBlockEntity(BlockPos blockPos, BlockState blockState) {

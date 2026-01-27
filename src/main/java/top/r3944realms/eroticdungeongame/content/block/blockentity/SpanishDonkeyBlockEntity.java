@@ -32,7 +32,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.type.SpanishDonkeyBlock;
-import top.r3944realms.eroticdungeongame.content.register.EDGBlockEntities;
+import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
 
@@ -140,7 +140,7 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
         controllerRegistrar.add(
-                new AnimationController<>(this, "main_controller", 0, state -> {
+                new AnimationController<>(this, "spanish_donkey", 0, state -> {
                     if (isShock) {
                         if (isRoute) return state.setAndContinue(SHOCK_WR_ANIM);
                         else return state.setAndContinue(SHOCK_WOR_ANIM);

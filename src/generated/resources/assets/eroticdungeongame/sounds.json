@@ -1,9 +1,21 @@
 {
+  "in": {
+    "sounds": [
+      "eroticdungeongame:piston/in"
+    ],
+    "subtitle": "sound.eroticdungeongame.subtitle.in"
+  },
   "lock": {
     "sounds": [
       "eroticdungeongame:lock/lock"
     ],
     "subtitle": "sound.eroticdungeongame.subtitle.lock"
+  },
+  "out": {
+    "sounds": [
+      "eroticdungeongame:piston/out"
+    ],
+    "subtitle": "sound.eroticdungeongame.subtitle.out"
   },
   "unlock": {
     "sounds": [

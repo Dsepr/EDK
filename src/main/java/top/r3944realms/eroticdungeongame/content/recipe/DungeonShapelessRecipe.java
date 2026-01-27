@@ -35,7 +35,7 @@ import net.minecraftforge.common.util.RecipeMatcher;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.register.EDGRecipeSerializers;
+import top.r3944realms.eroticdungeongame.core.register.EDGRecipeSerializers;
 
 import java.util.ArrayList;
 import java.util.List;

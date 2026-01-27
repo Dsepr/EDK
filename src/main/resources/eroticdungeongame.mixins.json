@@ -6,12 +6,13 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "eroticdungeongame.refmap.json",
   "mixins": [
+    "bendylib.MixinBendableCuboidBuilder",
     "minecraft.MixinEntity",
     "minecraft.MixinLivingEntity",
-    "minecraft.MixinPlayer",
-    "bendylib.MixinBendableCuboidBuilder"
+    "minecraft.MixinPlayer"
   ],
   "client": [
+    "minecraft.MixinClientPacketListener",
     "minecraft.MixinGameRender",
     "minecraft.MixinMinecraft",
     "minecraft.MixinPlayerRenderer"

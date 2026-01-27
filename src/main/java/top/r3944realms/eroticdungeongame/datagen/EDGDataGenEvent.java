@@ -19,6 +19,9 @@ package top.r3944realms.eroticdungeongame.datagen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraftforge.common.data.DatapackBuiltinEntriesProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.NotNull;
@@ -31,6 +34,7 @@ import top.r3944realms.lib39.datagen.provider.SimpleLootTableProvider;
 import top.r3944realms.lib39.datagen.provider.SubProvidersWrapper;
 import top.r3944realms.lib39.datagen.value.McLocale;
 
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class EDGDataGenEvent {
@@ -54,12 +58,17 @@ public class EDGDataGenEvent {
         gen.addProvider(true, new EDGSoundDefinitionsProvider(packOutput,existingFileHelper));
         gen.addProvider(true, new SimpleLootTableProvider(packOutput,
                 new SubProvidersWrapper()
-                        .addBlockEntry(new EDGBlockLootTables()))
+                        .addBlockEntry(new EDGBlockLootTables())
+                        .addEntry(new LootTableProvider.SubProviderEntry(EDGChestLootTable::new, LootContextParamSets.CHEST))
+                )
         );
         gen.addProvider(true, new EDGRecipeProvider(packOutput));
         gen.addProvider(true, new EDGPoiTypeTagsProvider(packOutput, lookupProvider, existingFileHelper));
         gen.addProvider(true, new EDGAnimationProvider(gen));
         gen.addProvider(true, new EDGAnimationLayerProvider(gen));
+        gen.addProvider(true,
+                new DatapackBuiltinEntriesProvider(packOutput, event.getLookupProvider(), EDGRegistries.BUILDER, Set.of(EroticDungeon.MOD_ID))
+        );
     }
 
 }

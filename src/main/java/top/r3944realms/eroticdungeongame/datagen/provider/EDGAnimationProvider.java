@@ -94,7 +94,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         GenericAnimationData crux = AnimationDataBuilder
                 .create(EDGAnimation.CRUX.getDefaultRL())
                 .withName("crux")
-                .addCamPosOffset(new Vec3(0, -0.25, 0))
+                .addCamPosOffset(new Vec3(0, 0.0, 0))
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();
         consumer.accept(crux);
@@ -102,7 +102,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         GenericAnimationData cuffPole = AnimationDataBuilder
                 .create(EDGAnimation.CUFF_POLE.getDefaultRL())
                 .withName("cuff_pole")
-                .addCamPosOffset(new Vec3(0, -0.25, 0))
+                .addCamPosOffset(new Vec3(0, 0.0, 0))
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();
         consumer.accept(cuffPole);
@@ -126,7 +126,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         GenericAnimationData pillory = AnimationDataBuilder
                 .create(EDGAnimation.PILLORY.getDefaultRL())
                 .withName("pillory")
-                .addCamPosOffset(new Vec3(0, -0.4, 0.7))
+                .addCamPosOffset(new Vec3(0, -0.5, 0.7))
                 .withCamPitch(90.0f)
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();

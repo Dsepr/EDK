@@ -32,11 +32,13 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipeCategory;
-import top.r3944realms.eroticdungeongame.content.register.EDGItems;
-import top.r3944realms.eroticdungeongame.content.register.tag.EDGItemTags;
+import top.r3944realms.eroticdungeongame.core.register.EDGItems;
+import top.r3944realms.eroticdungeongame.core.register.EDGRecipeSerializers;
+import top.r3944realms.eroticdungeongame.core.register.tag.EDGItemTags;
 import top.r3944realms.eroticdungeongame.datagen.builder.DungeonShapedRecipeBuilder;
 import top.r3944realms.eroticdungeongame.datagen.builder.DungeonShapelessRecipeBuilder;
-import top.r3944realms.eroticdungeongame.datagen.value.ColorContent;
+import top.r3944realms.eroticdungeongame.datagen.builder.DungeonSpecialRecipeBuilder;
+import top.r3944realms.eroticdungeongame.util.ColorContent;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 import top.r3944realms.lib39.util.lang.Pair;
 
@@ -49,6 +51,7 @@ public class EDGRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(@NotNull Consumer<FinishedRecipe> consumer) {
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, EDGItems.DUNGEON_CRAFTING_TABLE.get())
                 .define('#', Items.DIAMOND)
                 .define('X', Items.CRAFTING_TABLE)
@@ -57,6 +60,25 @@ public class EDGRecipeProvider extends RecipeProvider {
                 .pattern("#X#")
                 .pattern("Y#Y")
                 .unlockedBy("has_diamond", has(Items.DIAMOND))
+                .save(consumer);
+        DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.TOOLS, EDGItems.DEVICE_KEY.get())
+                .requires(Items.IRON_INGOT)
+                .requires(Items.STONE)
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .save(consumer);
+        DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.TOOLS, EDGItems.DEVICE_KEY.get())
+                .requires(EDGItems.DEVICE_KEY.get())
+                .unlockedBy("has_device_key", has(EDGItems.DEVICE_KEY.get()))
+                .save(consumer, EroticDungeon.rl("device_key_reset"));
+        DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.TOOLS, EDGItems.END_ROD_LOVE_MACHINE.get())
+                .requires(Items.STICKY_PISTON)
+                .requires(Items.END_ROD)
+                .unlockedBy("has_end_rod", has(Items.END_ROD))
+                .save(consumer);
+        DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.TOOLS, EDGItems.LIGHTNING_ROD_LOVE_MACHINE.get())
+                .requires(Items.STICKY_PISTON)
+                .requires(Items.LIGHTNING_ROD)
+                .unlockedBy("has_lightning_rod", has(Items.LIGHTNING_ROD))
                 .save(consumer);
         DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.TOOLS, EDGItems.WHIP.get())
                 .define('X', Items.LEATHER)
@@ -217,5 +239,6 @@ public class EDGRecipeProvider extends RecipeProvider {
                 .group("iron_cage")
                 .unlockedBy("has_iron_bars", has(Items.IRON_BARS))
                 .save(consumer);
+        DungeonSpecialRecipeBuilder.special(EDGRecipeSerializers.DUNGEON_KEY_COPY.get()).save(consumer, "key_copy");
     }
 }

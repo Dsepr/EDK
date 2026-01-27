@@ -36,4 +36,9 @@ public abstract class MixinPlayer extends LivingEntity {
         Player player = Player.class.cast(this);
         return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(player, data -> false, original::call);
     }
+    @WrapMethod(method = "wantsToStopRiding")
+    private boolean wantToStopRide(Operation<Boolean> original) {
+        Player player = Player.class.cast(this);
+        return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(player, data -> false, original::call);
+    }
 }

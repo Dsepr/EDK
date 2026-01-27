@@ -24,7 +24,7 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.register.EDGPois;
+import top.r3944realms.eroticdungeongame.core.register.EDGPois;
 
 import java.util.concurrent.CompletableFuture;
 

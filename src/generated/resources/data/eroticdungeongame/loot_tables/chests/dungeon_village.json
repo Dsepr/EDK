@@ -1,0 +1,1757 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_bars",
+          "weight": 1200
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "quality": 5,
+          "weight": 1200
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "quality": 132
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 1100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "quality": 32,
+          "weight": 600
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:oak_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_oak_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:oak_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_oak_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:oak_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:oak_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:oak_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:oak_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:oak_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spruce_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_spruce_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spruce_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_spruce_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spruce_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spruce_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spruce_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spruce_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spruce_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:birch_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_birch_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:birch_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_birch_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:birch_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:birch_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:birch_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:birch_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:birch_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:acacia_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_acacia_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:acacia_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_acacia_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:acacia_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:acacia_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:acacia_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:acacia_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:acacia_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cherry_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_cherry_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cherry_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_cherry_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cherry_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cherry_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cherry_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cherry_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cherry_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:jungle_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_jungle_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:jungle_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_jungle_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:jungle_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:jungle_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:jungle_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:jungle_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:jungle_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dark_oak_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_dark_oak_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dark_oak_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_dark_oak_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dark_oak_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dark_oak_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dark_oak_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dark_oak_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dark_oak_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crimson_stem",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_crimson_stem",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crimson_hyphae",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_crimson_hyphae",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crimson_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crimson_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crimson_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crimson_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crimson_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:warped_stem",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_warped_stem",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:warped_hyphae",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_warped_hyphae",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:warped_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:warped_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:warped_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:warped_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:warped_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mangrove_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_mangrove_log",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mangrove_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_mangrove_wood",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mangrove_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mangrove_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mangrove_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mangrove_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mangrove_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bamboo_block",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_bamboo_block",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bamboo_block",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stripped_bamboo_block",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bamboo_planks",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bamboo_stairs",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bamboo_slab",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bamboo_fence",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bamboo_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:bamboo_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:bamboo_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cherry_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:birch_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cherry_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:bamboo_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:birch_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:mangrove_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:crimson_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:jungle_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:spruce_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:jungle_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cherry_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cherry_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:mangrove_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:spruce_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:crimson_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:bamboo_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cherry_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:dark_oak_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:acacia_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:dark_oak_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:spruce_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:acacia_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cherry_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:warped_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:jungle_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:oak_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cherry_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:spruce_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:spruce_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:acacia_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:mangrove_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:mangrove_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:jungle_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:oak_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:crimson_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:mangrove_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:spruce_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:mangrove_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:jungle_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cherry_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:oak_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:bamboo_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:birch_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:birch_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:mangrove_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:crimson_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:warped_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:spruce_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:spruce_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:crimson_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:bamboo_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:acacia_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:acacia_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:oak_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cherry_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:mangrove_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:acacia_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:jungle_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:warped_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:warped_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:mangrove_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:jungle_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:spruce_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:birch_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:crimson_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:dark_oak_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:bamboo_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:crimson_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:birch_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:oak_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:warped_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:warped_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:oak_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:dark_oak_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:birch_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:oak_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:acacia_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:dark_oak_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_cuff_bed"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:acacia_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:oak_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:warped_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:acacia_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:bamboo_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:warped_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:bamboo_spanish_donkey"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:warped_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:birch_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:crimson_crux"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:dark_oak_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_crimson_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:jungle_hanging_post"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:dark_oak_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:crimson_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:dark_oak_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:birch_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_jungle_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:jungle_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:oak_petrine_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:dark_oak_wall_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "enchantments": {
+                "eroticdungeongame:carrot_and_stick": {
+                  "type": "minecraft:uniform",
+                  "max": 5.0,
+                  "min": 1.0
+                }
+              },
+              "function": "minecraft:set_enchantments"
+            }
+          ],
+          "name": "minecraft:enchanted_book",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "enchantments": {
+                "minecraft:unbreaking": {
+                  "type": "minecraft:uniform",
+                  "max": 3.0,
+                  "min": 1.0
+                }
+              },
+              "function": "minecraft:set_enchantments"
+            }
+          ],
+          "name": "minecraft:enchanted_book",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "enchantments": {
+                "minecraft:sharpness": {
+                  "type": "minecraft:uniform",
+                  "max": 3.0,
+                  "min": 2.0
+                }
+              },
+              "function": "minecraft:set_enchantments"
+            }
+          ],
+          "name": "minecraft:enchanted_book",
+          "weight": 130
+        }
+      ],
+      "name": "dungeon_village_pool",
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 21.0,
+        "min": 15.0
+      }
+    }
+  ],
+  "random_sequence": "eroticdungeongame:chests/dungeon_village"
+}

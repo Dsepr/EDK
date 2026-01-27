@@ -27,8 +27,8 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.register.EDGItems;
-import top.r3944realms.eroticdungeongame.content.register.tag.EDGItemTags;
+import top.r3944realms.eroticdungeongame.core.register.EDGItems;
+import top.r3944realms.eroticdungeongame.core.register.tag.EDGItemTags;
 
 import java.util.Collection;
 import java.util.concurrent.CompletableFuture;

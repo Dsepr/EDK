@@ -27,8 +27,7 @@ public abstract class DungeonCraftingRecipeBuilder {
         return switch (category) {
             case MAIN_WOODEN_DEVICES, MAIN_COLORFUL_DEVICE, MIXIN_WOODEN_AND_COLOR_DEVICES -> DungeonCraftingBookCategory.WOODEN_DEVICE;
             case METAL_DEVICES -> DungeonCraftingBookCategory.METAL_DEVICE;
-            case OTHER_DEVICES -> DungeonCraftingBookCategory.OTHER_DEVICE;
-            case TOOLS, COMBAT -> DungeonCraftingBookCategory.EQUIPMENT;
+            case TOOLS -> DungeonCraftingBookCategory.EQUIPMENT;
             case MISC -> DungeonCraftingBookCategory.MISC;
         };
     }

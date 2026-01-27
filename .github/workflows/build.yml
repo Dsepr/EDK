@@ -3,7 +3,10 @@ name: Build and Release
 on:
   push:
     tags:
-      - 'v*'  # 标签推送时触发发布，如 v1.0.0
+      - 'v*'
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -11,6 +14,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # 获取完整历史用于生成日志
 
       - name: Setup JDK 21
         uses: actions/setup-java@v4
@@ -24,13 +29,23 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
 
-      - name: Upload build artifacts
+      - name: Prepare release files
+        run: |
+          # 创建发布目录
+          mkdir -p release-files
+          
+          # 复制所有 JAR 文件（或根据需要过滤）
+          cp build/libs/*.jar release-files/ 2>/dev/null || true
+          
+          # 列出复制的文件
+          echo "准备发布的文件："
+          ls -la release-files/
+
+      - name: Upload release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: build-artifacts
-          path: |
-            build/libs/*.jar
-            !build/libs/*-plain.jar
+          name: release-files
+          path: release-files/
           retention-days: 7
 
   release:
@@ -39,15 +54,141 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
 
     steps:
-      - name: Download build artifacts
+      - name: Checkout with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
-          name: build-artifacts
+          name: release-files
+          path: ./dist
+
+      - name: Generate smart changelog
+        id: generate_changelog
+        run: |
+          CURRENT_TAG="${{ github.ref_name }}"
+          PREV_TAG=$(git describe --tags --abbrev=0 $(git rev-list --tags --skip=1 --max-count=1) 2>/dev/null || echo "")
+
+          # 创建临时文件
+          TEMP_FILE=$(mktemp)
+
+          echo "# 🚀 版本 $CURRENT_TAG 发布" > $TEMP_FILE
+          echo "" >> $TEMP_FILE
+          echo "## 📋 变更摘要" >> $TEMP_FILE
+          echo "" >> $TEMP_FILE
+
+          if [ -z "$PREV_TAG" ]; then
+            echo "### 初始版本发布" >> $TEMP_FILE
+            echo "" >> $TEMP_FILE
+            echo "这是项目的第一个正式版本。" >> $TEMP_FILE
+            echo "" >> $TEMP_FILE
+            # 直接显示最近的提交
+            git log --pretty=format:"- %s" --reverse --max-count=20 >> $TEMP_FILE
+          else
+            echo "### 从 $PREV_TAG 到 $CURRENT_TAG 的变更" >> $TEMP_FILE
+            echo "" >> $TEMP_FILE
+
+            # 定义提交类型关键词
+            declare -A commit_types
+            commit_types=(
+              ["✨ 新功能"]="^(feat|add|新增|添加|feature|新功能)"
+              ["🐛 修复"]="^(fix|修复|bug|问题|bugfix|repair)"
+              ["🔧 改进"]="^(改进|优化|improve|优化|enhance|refactor|重构)"
+              ["📖 文档"]="^(文档|docs|readme|doc|说明|注释)"
+              ["🧪 测试"]="^(测试|test|单元测试)"
+              ["🚀 发布"]="^(发布|release|版本|tag)"
+              ["🔧 配置"]="^(配置|config|设置|setup|构建|build|ci|cd)"
+              ["🎨 样式"]="^(样式|style|ui|界面|美化)"
+            )
+
+            # 遍历每种类型
+            for type_name in "${!commit_types[@]}"; do
+              pattern="${commit_types[$type_name]}"
+              echo "#### $type_name" >> $TEMP_FILE
+              echo "" >> $TEMP_FILE
+
+              # 使用更灵活的正则匹配
+              matched_commits=$(git log --pretty=format:"- %s" --regexp-ignore-case --grep="$pattern" $PREV_TAG..HEAD 2>/dev/null || true)
+
+              if [ -n "$matched_commits" ]; then
+                echo "$matched_commits" | head -15 >> $TEMP_FILE
+              else
+                echo "*(无相关更改)*" >> $TEMP_FILE
+              fi
+
+              echo "" >> $TEMP_FILE
+            done
+
+            # 显示未分类的提交
+            echo "#### 📝 其他更改" >> $TEMP_FILE
+            echo "" >> $TEMP_FILE
+
+            # 获取所有提交
+            all_commits=$(git log --pretty=format:"%s" $PREV_TAG..HEAD)
+            categorized_commits=""
+
+            # 收集已分类的提交
+            for pattern in "${commit_types[@]}"; do
+              categorized=$(echo "$all_commits" | grep -E -i "$pattern" || true)
+              categorized_commits="$categorized_commits"$'\n'"$categorized"
+            done
+
+            # 获取未分类的提交
+            uncategorized=$(echo "$all_commits" | grep -v -F "$categorized_commits" || echo "$all_commits")
+
+            if [ -n "$uncategorized" ]; then
+              echo "$uncategorized" | while read -r commit; do
+                echo "- $commit" >> $TEMP_FILE
+              done
+            else
+              echo "*(无其他更改)*" >> $TEMP_FILE
+            fi
+
+            echo "" >> $TEMP_FILE
+          fi
+
+          echo "## 📊 统计信息" >> $TEMP_FILE
+          echo "" >> $TEMP_FILE
+
+          if [ -z "$PREV_TAG" ]; then
+            TOTAL_COMMITS=$(git rev-list --count HEAD)
+            echo "- 总提交数: $TOTAL_COMMITS" >> $TEMP_FILE
+            echo "- 首次发布" >> $TEMP_FILE
+          else
+            COMMITS=$(git rev-list --count $PREV_TAG..HEAD)
+            echo "- 本次发布提交数: $COMMITS" >> $TEMP_FILE
+            echo "- 上一个版本: $PREV_TAG" >> $TEMP_FILE
+          fi
+
+          echo "- 发布日期: $(date '+%Y年%m月%d日')" >> $TEMP_FILE
+          echo "- 当前版本: $CURRENT_TAG" >> $TEMP_FILE
+          echo "" >> $TEMP_FILE
+          echo "---" >> $TEMP_FILE
+          echo "" >> $TEMP_FILE
+          echo "### 📜 详细提交历史" >> $TEMP_FILE
+          echo "" >> $TEMP_FILE
+
+          # 显示所有提交的详细列表
+          if [ -z "$PREV_TAG" ]; then
+            git log --pretty=format:"- **%h** %s - %an (%ad)" --date=short --reverse | head -100 >> $TEMP_FILE
+          else
+            git log --pretty=format:"- **%h** %s - %an (%ad)" --date=short $PREV_TAG..HEAD | head -100 >> $TEMP_FILE
+          fi
+
+          # 将文件内容输出到变量
+          CHANGELOG_CONTENT=$(cat $TEMP_FILE)
+          echo "changelog<<EOF" >> $GITHUB_OUTPUT
+          echo "$CHANGELOG_CONTENT" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
 
       - name: Create Release
-        uses: softprops/action-gh-release@v1
+        uses: ncipollo/release-action@v1
         with:
-          files: |
-            *.jar
-            !*-plain.jar
-          generate_release_notes: true
+          artifacts: "dist/*.jar"
+          tag: ${{ github.ref_name }}
+          name: "版本 ${{ github.ref_name }}"
+          body: ${{ steps.generate_changelog.outputs.changelog }}
+          draft: false
+          prerelease: false

@@ -92,4 +92,6 @@ public class DungeonDataSyncManager extends CachedSyncManager<UUID, AbstractPlay
                 }
         );
     }
+
 }
+

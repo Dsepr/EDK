@@ -16,9 +16,9 @@
 
 package top.r3944realms.eroticdungeongame.core.event;
 
-public class SeverHandler {
+public class ServerHandler {
 //    @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, value = {Dist.DEDICATED_SERVER}, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.FORGE)
-    public static class Game extends SeverHandler {
+    public static class Game extends ServerHandler {
 
     }
 }

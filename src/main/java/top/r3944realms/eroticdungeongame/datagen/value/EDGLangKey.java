@@ -169,6 +169,12 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 "退出设备 / 釋放玩家",
                 "离机 / 釋人"
         ));
+        addLang(LangKeyValue.ofKey("key.eroticdungeongame.bind", ModPartEnum.MESSAGE,
+                "Bind player to device",
+                "将玩家绑定在设备上",
+                "將玩家綁定在設備上",
+                "綁至設備"
+        ));
         addLang(LangKeyValue.ofKey(
                 "mount.eroticdungeongame.seat.onboard", ModPartEnum.MESSAGE,
                 "Press %s to Exit",
@@ -582,8 +588,616 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                         "%s 與 %s 鞭下卒"
                 )
         );
+        // ============ 设备绑定命令 ============
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.bind.pos", ModPartEnum.COMMAND,
+                        "Bound %s to device at %s",
+                        "已将 %s 绑定在位于 %s 处的设备上",
+                        "已將 %s 綁定在位於 %s 處的設備上",
+                        "%s 綁定於 %s 設備"
+                )
+        );
 
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.bind.pos.self", ModPartEnum.COMMAND,
+                        "Bound yourself to device at %s",
+                        "已将自己绑定在位于 %s 处的设备上",
+                        "已將自己綁定在位於 %s 處的設備上",
+                        "自綁於 %s 設備"
+                )
+        );
 
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.bind.pos.with_code", ModPartEnum.COMMAND,
+                        "Bound %s to device at %s with code %s",
+                        "已将 %s 绑定在位于 %s 处的设备上, 并上锁(%s)",
+                        "已將 %s 綁定在位於 %s 處的設備上, 並上鎖(%s)",
+                        "%s 綁定於 %s 設備並上鎖(%s)"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.bind.pos.self.with_code", ModPartEnum.COMMAND,
+                        "Bound yourself to device at %s with code %s",
+                        "已将自己绑定在位于 %s 处的设备上, 并上锁(%s)",
+                        "已將自己綁定在位於 %s 處的設備上, 並上鎖(%s)",
+                        "自綁於 %s 設備並上鎖(%s)"
+                )
+        );
+
+        // ============ 设备解绑命令 ============
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unbind.self.success", ModPartEnum.COMMAND,
+                        "Successfully unbound yourself from all devices",
+                        "已成功解绑自己的所有设备",
+                        "已成功解綁自己的所有設備",
+                        "自解設備成功"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unbind.self.fail", ModPartEnum.COMMAND,
+                        "Failed to unbind yourself from devices",
+                        "解绑自己的设备失败",
+                        "解綁自己的設備失敗",
+                        "自解設備失敗"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unbind.pos.success", ModPartEnum.COMMAND,
+                        "Successfully unbound device at %s",
+                        "已成功解绑位于 %s 处的设备",
+                        "已成功解綁位於 %s 處的設備",
+                        "設備 %s 解綁成功"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unbind.pos.fail", ModPartEnum.COMMAND,
+                        "Failed to unbind device at %s",
+                        "解绑位于 %s 处的设备失败",
+                        "解綁位於 %s 處的設備失敗",
+                        "設備 %s 解綁失敗"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unbind.player.success", ModPartEnum.COMMAND,
+                        "Successfully unbound player %s from all devices",
+                        "已成功解绑玩家 %s 的所有设备",
+                        "已成功解綁玩家 %s 的所有設備",
+                        "玩家 %s 設備解綁成功"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unbind.player.fail", ModPartEnum.COMMAND,
+                        "Failed to unbind player %s from devices",
+                        "解绑玩家 %s 的设备失败",
+                        "解綁玩家 %s 的設備失敗",
+                        "玩家 %s 設備解綁失敗"
+                )
+        );
+
+        // ============ 设备上锁命令 ============
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.lock.self.success", ModPartEnum.COMMAND,
+                        "Successfully locked your current device with code %s",
+                        "已成功为您当前的设备上锁，密码 %s",
+                        "已成功為您當前的設備上鎖，密碼 %s",
+                        "當前設備上鎖成功 %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.lock.self.fail", ModPartEnum.COMMAND,
+                        "Failed to lock your current device",
+                        "为您当前的设备上锁失败",
+                        "為您當前的設備上鎖失敗",
+                        "當前設備上鎖失敗"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.lock.pos.success", ModPartEnum.COMMAND,
+                        "Successfully locked device at %s with code %s",
+                        "已成功为位于 %s 的设备上锁，密码 %s",
+                        "已成功為位於 %s 的設備上鎖，密碼 %s",
+                        "設備 %s 上鎖成功 %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.lock.pos.fail", ModPartEnum.COMMAND,
+                        "Failed to lock device at %s",
+                        "给位于 %s 的设备上锁失败",
+                        "給位於 %s 的設備上鎖失敗",
+                        "設備 %s 上鎖失敗"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.lock.player.success", ModPartEnum.COMMAND,
+                        "Successfully locked device for player %s with code %s",
+                        "已成功为玩家 %s 的设备上锁，密码 %s",
+                        "已成功為玩家 %s 的設備上鎖，密碼 %s",
+                        "玩家 %s 設備上鎖成功 %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.lock.player.fail", ModPartEnum.COMMAND,
+                        "Failed to lock device for player %s",
+                        "给玩家 %s 的设备上锁失败",
+                        "給玩家 %s 的設備上鎖失敗",
+                        "玩家 %s 設備上鎖失敗"
+                )
+        );
+
+        // ============ 设备解锁命令 ============
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unlock.self.success", ModPartEnum.COMMAND,
+                        "Successfully unlocked your current device",
+                        "已成功为您当前的设备解锁",
+                        "已成功為您當前的設備解鎖",
+                        "當前設備解鎖成功"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unlock.self.fail", ModPartEnum.COMMAND,
+                        "Failed to unlock your current device",
+                        "为您当前的设备解锁失败",
+                        "為您當前的設備解鎖失敗",
+                        "當前設備解鎖失敗"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unlock.pos.success", ModPartEnum.COMMAND,
+                        "Successfully unlocked device at %s",
+                        "已成功为位于 %s 的设备解锁",
+                        "已成功為位於 %s 的設備解鎖",
+                        "設備 %s 解鎖成功"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unlock.pos.fail", ModPartEnum.COMMAND,
+                        "Failed to unlock device at %s",
+                        "给位于 %s 的设备解锁失败",
+                        "給位於 %s 的設備解鎖失敗",
+                        "設備 %s 解鎖失敗"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unlock.player.success", ModPartEnum.COMMAND,
+                        "Successfully unlocked device for player %s",
+                        "已成功为玩家 %s 的设备解锁",
+                        "已成功為玩家 %s 的設備解鎖",
+                        "玩家 %s 設備解鎖成功"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.unlock.player.fail", ModPartEnum.COMMAND,
+                        "Failed to unlock device for player %s",
+                        "给玩家 %s 的设备解锁失败",
+                        "給玩家 %s 的設備解鎖失敗",
+                        "玩家 %s 設備解鎖失敗"
+                )
+        );
+
+        // ============ 钥匙命令 ============
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.key.lock.set.success", ModPartEnum.COMMAND,
+                        "Successfully set key code to %s",
+                        "已成功将钥匙密码设置为 %s",
+                        "已成功將鑰匙密碼設置為 %s",
+                        "鑰匙密碼設定成功 %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.key.lock.set.fail", ModPartEnum.COMMAND,
+                        "Failed to set key code - You must hold a key in your main hand",
+                        "设置钥匙密码失败 - 你必须在主手持有钥匙",
+                        "設置鑰匙密碼失敗 - 你必須在主手持有鑰匙",
+                        "鑰匙密碼設定失敗 - 需手持鑰匙"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.key.lock.clear.success", ModPartEnum.COMMAND,
+                        "Successfully cleared key code",
+                        "已成功清除钥匙密码",
+                        "已成功清除鑰匙密碼",
+                        "鑰匙密碼清除成功"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.key.lock.clear.fail", ModPartEnum.COMMAND,
+                        "Failed to clear key code - You must hold a key in your main hand",
+                        "清除钥匙密码失败 - 你必须在主手持有钥匙",
+                        "清除鑰匙密碼失敗 - 你必須在主手持有鑰匙",
+                        "鑰匙密碼清除失敗 - 需手持鑰匙"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.key.lock.get.success", ModPartEnum.COMMAND,
+                        "Current key code: %s",
+                        "当前钥匙密码: %s",
+                        "當前鑰匙密碼: %s",
+                        "當前鑰匙密碼: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.key.lock.get.empty", ModPartEnum.COMMAND,
+                        "This key has no code set",
+                        "这把钥匙没有设置密码",
+                        "這把鑰匙沒有設置密碼",
+                        "此鑰匙無密碼"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.key.lock.get.fail", ModPartEnum.COMMAND,
+                        "Failed to get key code - You must hold a key in your main hand",
+                        "获取钥匙密码失败 - 你必须在主手持有钥匙",
+                        "獲取鑰匙密碼失敗 - 你必須在主手持有鑰匙",
+                        "鑰匙密碼獲取失敗 - 需手持鑰匙"
+                )
+        );
+
+        // ============ 设备错误信息 ============
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.fail.not_found_device", ModPartEnum.COMMAND,
+                        "No device found at %s",
+                        "未在 %s 处找到设备",
+                        "未在 %s 處找到設備",
+                        "%s 無設備"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.fail.device_is_occupied", ModPartEnum.COMMAND,
+                        "Device at %s is already occupied",
+                        "%s 处设备已被占用",
+                        "%s 處設備已被佔用",
+                        "設備 %s 已佔用"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.fail.in_other_device", ModPartEnum.COMMAND,
+                        "Another device at %1$s is occupied device by player %2$s, please release first",
+                        "玩家 %2$s 已占用另一处位于 %1$s 的设备上，请先释放",
+                        "玩家 %2$s 已佔用另一處位於 %1$s 的設備上，請先釋放",
+                        "設備 %1$s 已為%2$s佔用之，請釋之"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.device.fail.unknown", ModPartEnum.COMMAND,
+                        "Unknown device error occurred",
+                        "设备未知错误",
+                        "設備未知錯誤",
+                        "設備未知錯誤"
+                )
+        );
+
+        // ============ 描述性文本 ============
+        addLang(
+                LangKeyValue.ofKey("description.eroticdungeongame.click_to_teleport", ModPartEnum.INFO,
+                        "Click to teleport to this location",
+                        "点击传送至此位置",
+                        "點擊傳送至至此位置",
+                        "點擊傳送"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("description.eroticdungeongame.click_to_copy", ModPartEnum.INFO,
+                        "Click to copy code to clipboard",
+                        "点击复制密码到剪贴板",
+                        "點擊複製密碼到剪貼板",
+                        "點擊複製密碼"
+                )
+        );
+
+        // ============ 命令帮助信息 ============
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.help.device", ModPartEnum.COMMAND,
+                        "Device management commands",
+                        "设备管理命令",
+                        "設備管理命令",
+                        "設備管理指令"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.help.key", ModPartEnum.COMMAND,
+                        "Key management commands",
+                        "钥匙管理命令",
+                        "鑰匙管理命令",
+                        "鑰匙管理指令"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.help.device.bind", ModPartEnum.COMMAND,
+                        "Bind a player to a device",
+                        "将玩家绑定到设备",
+                        "將玩家綁定到設備",
+                        "綁定玩家至設備"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.help.device.unbind", ModPartEnum.COMMAND,
+                        "Unbind a player or device",
+                        "解绑玩家或设备",
+                        "解綁玩家或設備",
+                        "解綁玩家或設備"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.help.device.lock", ModPartEnum.COMMAND,
+                        "Lock a device with a code",
+                        "为设备上锁",
+                        "為設備上鎖",
+                        "設備上鎖"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.help.device.unlock", ModPartEnum.COMMAND,
+                        "Unlock a device",
+                        "为设备解锁",
+                        "為設備解鎖",
+                        "設備解鎖"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.help.key.set", ModPartEnum.COMMAND,
+                        "Set a code for the held key",
+                        "为手中的钥匙设置密码",
+                        "為手中的鑰匙設置密碼",
+                        "設置鑰匙密碼"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.help.key.get", ModPartEnum.COMMAND,
+                        "Get the code of the held key",
+                        "获取手中钥匙的密码",
+                        "獲取手中鑰匙的密碼",
+                        "獲取鑰匙密碼"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.help.key.clear", ModPartEnum.COMMAND,
+                        "Clear the code of the held key",
+                        "清除手中钥匙的密码",
+                        "清除手中鑰匙的密碼",
+                        "清除鑰匙密碼"
+                )
+        );
+        // ============ 命令根节点 ============
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.root", ModPartEnum.COMMAND,
+                        "Erotic Dungeon Game Commands",
+                        "地牢游戏命令",
+                        "地牢遊戲指令",
+                        "地牢遊戲指令"
+                )
+        );
+
+        // ============ 设备命令组 ============
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device", ModPartEnum.COMMAND,
+                        "Device management commands",
+                        "设备管理命令",
+                        "設備管理指令",
+                        "設備管理指令"
+                )
+        );
+
+        // ============ Bind 命令 ============
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.bind", ModPartEnum.COMMAND,
+                        "Bind a player to a device",
+                        "将玩家绑定到设备",
+                        "將玩家綁定到設備",
+                        "綁定玩家至設備"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.bind.pos.desc", ModPartEnum.COMMAND,
+                        "Position of the device",
+                        "设备的位置坐标",
+                        "設備的位置座標",
+                        "設備座標"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.bind.player.desc", ModPartEnum.COMMAND,
+                        "Player to bind (default: yourself)",
+                        "要绑定的玩家（默认为自己）",
+                        "要綁定的玩家（預設為自己）",
+                        "綁定玩家（預設自身）"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.bind.code.desc", ModPartEnum.COMMAND,
+                        "Lock code (optional)",
+                        "锁密码（可选）",
+                        "鎖密碼（可選）",
+                        "鎖密碼（可選）"
+                )
+        );
+
+        // ============ Unbind 命令 ============
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.unbind", ModPartEnum.COMMAND,
+                        "Unbind a player or device",
+                        "解绑玩家或设备",
+                        "解綁玩家或設備",
+                        "解綁玩家或設備"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.unbind.pos.desc", ModPartEnum.COMMAND,
+                        "Position of the device to unbind",
+                        "要解绑的设备位置",
+                        "要解綁的設備位置",
+                        "解綁設備位置"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.unbind.player.desc", ModPartEnum.COMMAND,
+                        "Player to unbind from devices",
+                        "要解绑的玩家",
+                        "要解綁的玩家",
+                        "解綁玩家"
+                )
+        );
+
+        // ============ Lock 命令 ============
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.lock", ModPartEnum.COMMAND,
+                        "Lock a device",
+                        "为设备上锁",
+                        "為設備上鎖",
+                        "設備上鎖"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.lock.pos.desc", ModPartEnum.COMMAND,
+                        "Position of the device to lock",
+                        "要上锁的设备位置",
+                        "要上鎖的設備位置",
+                        "上鎖設備位置"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.lock.player.desc", ModPartEnum.COMMAND,
+                        "Player whose device to lock",
+                        "要为其设备上锁的玩家",
+                        "要為其設備上鎖的玩家",
+                        "玩家設備上鎖"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.lock.code.desc", ModPartEnum.COMMAND,
+                        "Lock code (random if not specified)",
+                        "锁密码（不指定则随机生成）",
+                        "鎖密碼（不指定則隨機生成）",
+                        "鎖密碼（未指定則隨機）"
+                )
+        );
+
+        // ============ Unlock 命令 ============
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.unlock", ModPartEnum.COMMAND,
+                        "Unlock a device",
+                        "为设备解锁",
+                        "為設備解鎖",
+                        "設備解鎖"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.unlock.pos.desc", ModPartEnum.COMMAND,
+                        "Position of the device to unlock",
+                        "要解锁的设备位置",
+                        "要解鎖的設備位置",
+                        "解鎖設備位置"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.device.unlock.player.desc", ModPartEnum.COMMAND,
+                        "Player whose device to unlock",
+                        "要为其设备解锁的玩家",
+                        "要為其設備解鎖的玩家",
+                        "玩家設備解鎖"
+                )
+        );
+
+        // ============ Key 命令组 ============
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.key", ModPartEnum.COMMAND,
+                        "Key management commands",
+                        "钥匙管理命令",
+                        "鑰匙管理指令",
+                        "鑰匙管理指令"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.key.lock", ModPartEnum.COMMAND,
+                        "Key lock management",
+                        "钥匙密码管理",
+                        "鑰匙密碼管理",
+                        "鑰匙密碼管理"
+                )
+        );
+
+        // ============ Key Set 命令 ============
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.key.lock.set", ModPartEnum.COMMAND,
+                        "Set a code for the held key",
+                        "为手中的钥匙设置密码",
+                        "為手中的鑰匙設置密碼",
+                        "設置鑰匙密碼"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.key.lock.set.code.desc", ModPartEnum.COMMAND,
+                        "Lock code (random if not specified)",
+                        "锁密码（不指定则随机生成）",
+                        "鎖密碼（不指定則隨機生成）",
+                        "鎖密碼（未指定則隨機）"
+                )
+        );
+
+        // ============ Key Clear 命令 ============
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.key.lock.clear", ModPartEnum.COMMAND,
+                        "Clear the code from the held key",
+                        "清除手中钥匙的密码",
+                        "清除手中鑰匙的密碼",
+                        "清除鑰匙密碼"
+                )
+        );
+
+        // ============ Key Get 命令 ============
+        addLang(
+                LangKeyValue.ofKey("commands.eroticdungeongame.key.lock.get", ModPartEnum.COMMAND,
+                        "Get the code of the held key",
+                        "获取手中钥匙的密码",
+                        "獲取手中鑰匙的密碼",
+                        "獲取鑰匙密碼"
+                )
+        );
 
     }
     private void initEntityKeyValues() {

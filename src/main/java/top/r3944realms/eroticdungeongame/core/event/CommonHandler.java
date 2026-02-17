@@ -21,28 +21,40 @@ import net.minecraft.client.RecipeBookCategories;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterRecipeBookCategoriesEvent;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.content.EDGVillagerTrades;
 import top.r3944realms.eroticdungeongame.content.capability.DungeonDataSyncManager;
+import top.r3944realms.eroticdungeongame.content.command.EDGCommand;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCategory;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
 import top.r3944realms.eroticdungeongame.core.compat.CarryOnCompat;
+import top.r3944realms.eroticdungeongame.core.compat.EDGCompatManager;
+import top.r3944realms.eroticdungeongame.core.compat.FreecamCompat;
+import top.r3944realms.eroticdungeongame.core.compat.SuperLeadRopeCompat;
 import top.r3944realms.eroticdungeongame.core.register.EDGCapabilities;
 import top.r3944realms.eroticdungeongame.core.register.EDGRecipeTypes;
 import top.r3944realms.eroticdungeongame.datagen.EDGDataGenEvent;
-import top.r3944realms.lib39.api.event.RegisterCompatEvent;
 import top.r3944realms.lib39.api.event.SyncManagerRegisterEvent;
+import top.r3944realms.lib39.core.compat.CompatManager;
+import top.r3944realms.lib39.core.event.CommonEventHandler;
 
 import java.util.List;
 
@@ -73,11 +85,6 @@ public class CommonHandler {
         }
 
         @SubscribeEvent
-        public static void onRegisterCompat(RegisterCompatEvent event) {
-            event.registerCompat(CarryOnCompat.ID, CarryOnCompat.INSTANCE);
-        }
-
-        @SubscribeEvent
         public static void onPlayerLogin (PlayerEvent.PlayerLoggedInEvent event) {
             Player player = event.getEntity();
             if (player == null || player.level().isClientSide()) return;
@@ -90,15 +97,63 @@ public class CommonHandler {
             if (player == null || player.level().isClientSide()) return;
             DungeonDataSyncManager.logout(player);
         }
+        @SubscribeEvent
+        public static void onCommandRegister(RegisterCommandsEvent event) {
+            EDGCommand command = new EDGCommand(event);
+        }
     }
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)
     public static class Mod extends CommonHandler {
+        public static final IEventBus EVENT_BUS = FMLJavaModLoadingContext.get().getModEventBus();
+        /**
+         * Gets compat manager.
+         *
+         * @return the compat manager
+         */
+        public static CompatManager getOrCreateCompatManager() {
+            if (compatManager == null) {
+                synchronized (CommonEventHandler.Mod.class) {
+                    if (compatManager == null) {
+                        compatManager = new EDGCompatManager("compat", EVENT_BUS, MinecraftForge.EVENT_BUS);
+                    }
+                }
+            }
+            return compatManager;
+        }
+
+        /**
+         * The Compat manager.
+         */
+        static volatile CompatManager compatManager;
+
+
+        /**
+         * On construct mod.
+         *
+         * @param event the event
+         */
+        @SubscribeEvent
+        public static void onConstructMod(FMLConstructModEvent event) {
+            event.enqueueWork(() -> {
+                CompatManager orCreateCompatManager = Mod.getOrCreateCompatManager();
+                orCreateCompatManager
+                        .registerCompat(CarryOnCompat.ID, CarryOnCompat.INSTANCE);
+                orCreateCompatManager
+                        .registerCompat(SuperLeadRopeCompat.ID, SuperLeadRopeCompat.INSTANCE);
+               DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> orCreateCompatManager
+                       .registerCompat(FreecamCompat.ID, FreecamCompat.INSTANCE)
+               );
+               orCreateCompatManager.initialize();
+            });
+        }
         @SubscribeEvent
         public static void onSetUp (FMLCommonSetupEvent event) {
             event.enqueueWork(() -> {
                 EDGVillagerTrades.init(VillagerTrades.TRADES);
+
             });
         }
+
         @SubscribeEvent
         public static void registerCapability(RegisterCapabilitiesEvent event) {
             EDGCapabilities.registerCapability(event);

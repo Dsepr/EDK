@@ -144,7 +144,6 @@ public class ClientHandler {
             float pRotationYaw = (float)(Math.cos((double)player.tickCount * 3.25) * Math.PI * percent);
             poseStack.mulPose(Axis.YP.rotationDegrees(pRotationYaw));
         }
-
         @SubscribeEvent
         public static void onKetBoardInput(InputEvent.Key event) {
             Minecraft minecraft = Minecraft.getInstance();

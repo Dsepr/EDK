@@ -34,7 +34,6 @@ public class EDGItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         generateWhipItemModel();
-        generateDeviceItemModel();
         generateCuffBedItemModels();
         generateIronCageItemModel();
         generateAllWoodenItemModels();
@@ -46,12 +45,6 @@ public class EDGItemModelProvider extends ItemModelProvider {
     protected void generateWhipItemModel() {
         getBuilder("whip")
                 .texture("layer0", "item/whip")
-                .parent(getExistingFile(EroticDungeon.mrl("item/handheld")));
-    }
-
-    protected void generateDeviceItemModel() {
-        getBuilder("device_key")
-                .texture("layer0", "item/device_key")
                 .parent(getExistingFile(EroticDungeon.mrl("item/handheld")));
     }
 

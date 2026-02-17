@@ -31,6 +31,12 @@ public class EDGKeyBindings {
             GLFW.GLFW_KEY_C,
             "key.categories.eroticdungeongame"
     );
-
-
+    public static final KeyMapping KEY_BIND = new KeyMapping(
+            "key.eroticdungeongame.bind",
+            KeyConflictContext.IN_GAME,
+            KeyModifier.ALT,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_X,
+            "key.categories.eroticdungeongame"
+    );
 }

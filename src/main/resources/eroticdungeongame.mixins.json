@@ -12,7 +12,9 @@
     "minecraft.MixinPlayer"
   ],
   "client": [
+    "minecraft.MixinCamera",
     "minecraft.MixinClientPacketListener",
+    "minecraft.MixinEntityRenderer",
     "minecraft.MixinGameRender",
     "minecraft.MixinMinecraft",
     "minecraft.MixinPlayerRenderer"

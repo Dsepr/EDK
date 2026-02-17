@@ -43,6 +43,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.event.LoveMachineTickEvent;
+import top.r3944realms.eroticdungeongame.client.util.RendererUtil;
 import top.r3944realms.eroticdungeongame.content.EDGDamageTypes;
 import top.r3944realms.eroticdungeongame.content.block.type.LoveMachineBlock;
 import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
@@ -143,7 +144,7 @@ public class LoveMachineBlockEntity extends BlockEntity implements GeoBlockEntit
         int offsetZ = (int) Math.round(offsetVec.z);
 
         // 根据方块朝向旋转偏移
-        Vec3 rotatedOffset = rotateVectorByFacing(new Vec3(offsetX, offsetY, offsetZ), facing);
+        Vec3 rotatedOffset = RendererUtil.rotateVectorByFacing(new Vec3(offsetX, offsetY, offsetZ), facing);
 
         // 计算偏移后的位置
         return originalPos.offset(
@@ -151,20 +152,6 @@ public class LoveMachineBlockEntity extends BlockEntity implements GeoBlockEntit
                 (int) Math.round(rotatedOffset.y),
                 (int) (facing.get3DDataValue() <= 1 ? -Math.round(rotatedOffset.z) : Math.round(rotatedOffset.z))
         );
-    }
-
-    /**
-     * 根据方块朝向旋转向量
-     */
-    private static Vec3 rotateVectorByFacing(Vec3 vector, @NotNull Direction facing) {
-        return switch (facing) {
-            case SOUTH -> new Vec3(-vector.x, vector.y, -vector.z);
-            case WEST -> new Vec3(-vector.z, vector.y, vector.x);
-            case EAST -> new Vec3(vector.z, vector.y, -vector.x);
-            case UP -> new Vec3(vector.x, vector.z, -vector.y);
-            case DOWN -> new Vec3(vector.x, -vector.z, vector.y);
-            default -> vector; // NORTH
-        };
     }
 
     @Override

@@ -43,6 +43,17 @@ import tschipp.carryon.events.EntityPickupEvent;
 public class CarryOnCompat implements ICompat {
     public static CarryOnCompat INSTANCE = new CarryOnCompat();
     public static ResourceLocation ID = EroticDungeon.rl("carryon");
+    public boolean initialize = false;
+    @Override
+    public void setInitialize(boolean initialize) {
+        this.initialize = initialize;
+    }
+
+    @Override
+    public boolean isInitialized() {
+        return initialize;
+    }
+
     @Override
     public ResourceLocation id() {
         return ID;

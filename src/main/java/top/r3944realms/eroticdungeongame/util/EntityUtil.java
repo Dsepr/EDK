@@ -61,7 +61,7 @@ public class EntityUtil {
     }
 
     @Contract("_, _, _ -> new")
-    private static @NotNull BlockHitResult manualRayTrace(Level level, @NotNull ClipContext context,
+    public static @NotNull BlockHitResult manualRayTrace(Level level, @NotNull ClipContext context,
                                                           @Nullable Predicate<BlockState> ignorePredicate) {
         Vec3 from = context.getFrom();
         Vec3 to = context.getTo();
@@ -125,9 +125,9 @@ public class EntityUtil {
                 if (hitResult instanceof EntityHitResult entityHitResult)
                     return entityHitResult.getEntity();
                 else return null;
-            } return null;
+            }
         }
-        else return null;
+        return null;
     }
 
 }

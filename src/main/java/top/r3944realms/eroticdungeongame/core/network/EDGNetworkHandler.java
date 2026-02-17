@@ -23,6 +23,8 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.network.toServer.OffsetConfigPacket;
 import top.r3944realms.eroticdungeongame.core.network.toServer.RequestQuitDevicePacket;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class EDGNetworkHandler {
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
                     EroticDungeon.rl("main"),
@@ -30,18 +32,20 @@ public class EDGNetworkHandler {
             EroticDungeon.ModInfo.VERSION::equals,
             EroticDungeon.ModInfo.VERSION::equals
     );
-
+   static AtomicInteger cid = new AtomicInteger(0);
     public static void register() {
-        int cid = 0;
-        CHANNEL.messageBuilder(OffsetConfigPacket.class, cid++, NetworkDirection.PLAY_TO_SERVER)
+        CHANNEL.messageBuilder(OffsetConfigPacket.class, getIndex(), NetworkDirection.PLAY_TO_SERVER)
                 .encoder(OffsetConfigPacket::encode)
                 .decoder(OffsetConfigPacket::new)
                 .consumerMainThread(OffsetConfigPacket::handle)
                 .add();
-        CHANNEL.messageBuilder(RequestQuitDevicePacket.class, cid++, NetworkDirection.PLAY_TO_SERVER)
+        CHANNEL.messageBuilder(RequestQuitDevicePacket.class, getIndex(), NetworkDirection.PLAY_TO_SERVER)
                 .encoder(RequestQuitDevicePacket::encode)
                 .decoder(RequestQuitDevicePacket::new)
                 .consumerMainThread(RequestQuitDevicePacket::handle)
                 .add();
+    }
+    public static int getIndex() {
+        return cid.getAndIncrement();
     }
 }

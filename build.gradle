@@ -161,19 +161,47 @@ configurations {
         extendsFrom modCompileOnly
     }
 }
+// 定义区分客户端、服务器和运行数据的辅助方法
+void onlyInClient(Runnable action) {
+    // 检查是否是客户端运行
+    if (!gradle.startParameter.taskNames.any { it.contains("runServer") || it.contains("runGameTestServer") || it.contains("runData") }) {
+        action.run()
+    }
+}
+
+void onlyInServer(Runnable action) {
+    // 检查是否是服务器运行
+    if (gradle.startParameter.taskNames.any { it.contains("runServer") || it.contains("runGameTestServer")}) {
+        action.run()
+    }
+}
+
+void onlyInData(Runnable action) {
+    // 检查是否是数据生成运行
+    if (gradle.startParameter.taskNames.any { it.contains("runData")}) {
+        action.run()
+    }
+}
 
 dependencies {
     implementation(jarJar("io.github.llamalad7:mixinextras-forge:[0.4.1,)"))
+    modImplementation("blank:freecam-1.20.1:1.2.1")
+    onlyInClient {
+        modRuntimeOnly ("blank:firstperson-1.20.1:2.6.2")
+    }
+    onlyInServer {
+        modRuntimeOnly("curse.maven:spark-361579:4738952")
+    }
+    modImplementation("blank:curtain-1.20.1:1.3.2")
     modRuntimeOnly("curse.maven:debug-utils-forge-783008:5337491")
     modRuntimeOnly("curse.maven:powerful-dummy-1276893:6956104")
-    modImplementation("blank:curtain-1.20.1:1.3.2")
-    modImplementation("blank:freecam-1.20.1:1.2.1")
     modImplementation("blank:carryon-1.20.1:2.1.2.7")
     modCompileOnly("dev.emi:emi-forge:${emi_version}:api")
     modImplementation("dev.emi:emi-forge:${emi_version}")
     modCompileOnly("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
     modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
     modRuntimeOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+    modImplementation("top.r3944realms.superleadrope:superleadrope:${super_lead_version}")
     modImplementation("dev.kosmx.player-anim:player-animation-lib-forge:${player_anim_version}")
     modImplementation("curse.maven:bendy-lib-623373:4550371")
     modImplementation("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
@@ -182,7 +210,6 @@ dependencies {
     modImplementation("top.theillusivec4.curios:curios-forge:${curios_version}")
     implementation(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
     modImplementation(jarJar("io.github.llamalad7:mixinextras-forge:0.4.1"))
-    modRuntimeOnly("curse.maven:spark-361579:4738952")
     compileOnly ('me.lucko:spark-api:0.1-SNAPSHOT')
     modImplementation("top.r3944realms.lib39:lib39:1.20.1-${lib39_version}")
     modImplementation(jarJar("top.leisuiretimedock.animationcore:animcore:${accore_version}"))

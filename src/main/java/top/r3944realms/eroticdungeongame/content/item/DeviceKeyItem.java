@@ -158,8 +158,58 @@ public class DeviceKeyItem extends Item {
         }
         return null;
     }
+    /**
+     * 为ItemStack设置指定密码
+     */
+    public static void setCode(ItemStack stack, long code) {
+        if (!(stack.getItem() instanceof DeviceKeyItem)) {
+            throw new IllegalArgumentException("Item must be a DeviceKeyItem");
+        }
+        stack.getOrCreateTag().putLong(LOCK_CODE, code);
+    }
 
-    public static boolean isMatch(ItemStack stack, long code) {
+    /**
+     * 获取ItemStack的密码
+     */
+    public static long getCode(ItemStack stack) {
+        if (!(stack.getItem() instanceof DeviceKeyItem)) {
+            return 0L;
+        }
+        CompoundTag tag = stack.getTag();
+        return tag != null && tag.contains(LOCK_CODE) ? tag.getLong(LOCK_CODE) : 0L;
+    }
+
+    /**
+     * 清除ItemStack的密码
+     */
+    public static void clearCode(@NotNull ItemStack stack) {
+        if (!(stack.getItem() instanceof DeviceKeyItem)) {
+            return;
+        }
+        CompoundTag tag = stack.getTag();
+        if (tag != null && tag.contains(LOCK_CODE)) {
+            tag.remove(LOCK_CODE);
+            if (tag.isEmpty()) {
+                stack.setTag(null);
+            }
+        }
+    }
+
+    /**
+     * 检查是否有密码
+     */
+    public static boolean hasCode(@NotNull ItemStack stack) {
+        if (!(stack.getItem() instanceof DeviceKeyItem)) {
+            return false;
+        }
+        CompoundTag tag = stack.getTag();
+        return tag != null && tag.contains(LOCK_CODE) && tag.getLong(LOCK_CODE) != 0L;
+    }
+
+    /**
+     * 匹配密码
+     */
+    public static boolean isMatch(@NotNull ItemStack stack, long code) {
         return stack.getItem() instanceof DeviceKeyItem && stack.getOrCreateTag().contains(LOCK_CODE) && Objects.equals(stack.getOrCreateTag().getLong(LOCK_CODE), code);
     }
 

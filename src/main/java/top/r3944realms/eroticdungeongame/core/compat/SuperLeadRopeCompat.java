@@ -132,7 +132,7 @@ public class SuperLeadRopeCompat implements ICompat {
             ServerPlayer sender = context1.getSender();
             Services.WORK_SPACE.tryToDoIfInDevice(
                     sender,
-                    data -> context1.setPacketHandled(true),
+                    data -> {},
                     () -> {
                         if (sender != null) {
                             BaseSeatBlockEntity seatBlockEntity = FurnitureHelper.getSeatBlockEntity(sender.serverLevel(), packet.lookPos);

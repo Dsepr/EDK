@@ -9,7 +9,8 @@
     "bendylib.MixinBendableCuboidBuilder",
     "minecraft.MixinEntity",
     "minecraft.MixinLivingEntity",
-    "minecraft.MixinPlayer"
+    "minecraft.MixinPlayer",
+    "minecraft.MixinServerPlayer"
   ],
   "client": [
     "minecraft.MixinCamera",

@@ -25,6 +25,7 @@ import net.minecraftforge.network.NetworkEvent;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
+import top.r3944realms.eroticdungeongame.util.IEDGEntity;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -63,14 +64,14 @@ public record RequestQuitDevicePacket(Optional<Long> code, Optional<UUID> otherP
                 if (isSelf) {
                     Player finalPlayer = player;
                     if (player.isCreative()) {
-                        Services.WORK_SPACE.tryToDoIfInDevice(player, i -> finalPlayer.unRide());
+                        Services.WORK_SPACE.tryToDoIfInDevice(player, i -> ((IEDGEntity)finalPlayer).releaseEntityFromEDGDevice());
                     } else {
                         Services.WORK_SPACE.tryToDoIfInDevice(player, i -> {
                             if(sender.level().getBlockEntity(i.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seat) {
                                 if (!seat.hasLockCode()) {
-                                    finalPlayer.unRide();
+                                    ((IEDGEntity)finalPlayer).releaseEntityFromEDGDevice();
                                 } else if (code.isPresent() && Objects.equals(seat.getLockCode(), code.get())) {
-                                    finalPlayer.unRide();
+                                    ((IEDGEntity)finalPlayer).releaseEntityFromEDGDevice(code.get());
                                 } else {
                                     finalPlayer.displayClientMessage(Component.translatable("eroticdungeongame.message.quit.failed.locked").withStyle(ChatFormatting.RED), true);
                                 }
@@ -84,9 +85,9 @@ public record RequestQuitDevicePacket(Optional<Long> code, Optional<UUID> otherP
                         Services.WORK_SPACE.tryToDoIfInDevice(player, i -> {
                             if(sender.level().getBlockEntity(i.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seat) {
                                 if (!seat.hasLockCode()) {
-                                    finalPlayer.unRide();
+                                    ((IEDGEntity)finalPlayer).releaseEntityFromEDGDevice();
                                 } else if (code.isPresent() && Objects.equals(seat.getLockCode(), code.get())) {
-                                    finalPlayer.unRide();
+                                    ((IEDGEntity)finalPlayer).releaseEntityFromEDGDevice(code.get());
                                 } else {
                                     sender.displayClientMessage(Component.translatable("eroticdungeongame.message.quit.failed.locked").withStyle(ChatFormatting.RED), true);
                                 }

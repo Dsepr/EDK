@@ -45,10 +45,7 @@ import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCateg
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
-import top.r3944realms.eroticdungeongame.core.compat.CarryOnCompat;
-import top.r3944realms.eroticdungeongame.core.compat.EDGCompatManager;
-import top.r3944realms.eroticdungeongame.core.compat.FreecamCompat;
-import top.r3944realms.eroticdungeongame.core.compat.SuperLeadRopeCompat;
+import top.r3944realms.eroticdungeongame.core.compat.*;
 import top.r3944realms.eroticdungeongame.core.register.EDGCapabilities;
 import top.r3944realms.eroticdungeongame.core.register.EDGRecipeTypes;
 import top.r3944realms.eroticdungeongame.datagen.EDGDataGenEvent;
@@ -140,6 +137,8 @@ public class CommonHandler {
                         .registerCompat(CarryOnCompat.ID, CarryOnCompat.INSTANCE);
                 orCreateCompatManager
                         .registerCompat(SuperLeadRopeCompat.ID, SuperLeadRopeCompat.INSTANCE);
+                orCreateCompatManager
+                        .registerCompat(EmoteCraftCompat.ID, EmoteCraftCompat.INSTANCE);
                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> orCreateCompatManager
                        .registerCompat(FreecamCompat.ID, FreecamCompat.INSTANCE)
                );

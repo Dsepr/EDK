@@ -188,7 +188,7 @@ dependencies {
     modCompileOnly("blank:freecam-1.20.1:1.2.1")
     onlyInClient {
         modRuntimeOnly ("blank:firstperson-1.20.1:2.6.2")
-        modRuntimeOnly("blank:freecam-1.20.1:1.2.1")
+//        modRuntimeOnly("blank:freecam-1.20.1:1.2.1")
     }
     onlyInServer {
         modRuntimeOnly("curse.maven:spark-361579:4738952")

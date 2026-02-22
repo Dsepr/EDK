@@ -35,7 +35,7 @@ import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 import top.r3944realms.eroticdungeongame.core.device.SeatType;
 
 public class RendererUtil {
-    public static boolean enabled = false;
+    public static boolean enabled = true;
     public static <T extends LivingEntity> boolean warpRenderer(BlockPos seatPos, PlayerRenderer instance, @NotNull T entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight, Operation<Void> original) {
         if (enabled) {
             BlockState blockState = entity.level().getBlockState(seatPos);

@@ -53,7 +53,7 @@ public class MixinCamera {
            return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(
                    Minecraft.getInstance().player,
                    data -> {
-                       if (Minecraft.getInstance().cameraEntity != null && Objects.equals(Minecraft.getInstance().cameraEntity, Minecraft.getInstance().player)  && RendererUtil.enabled) {
+                       if (Minecraft.getInstance().cameraEntity != null && Objects.equals(Minecraft.getInstance().cameraEntity, Minecraft.getInstance().player) && RendererUtil.enabled) {
                            // 先执行原始的clip方法获取碰撞结果
                            BlockHitResult hitResult = original.call(instance, context);
 

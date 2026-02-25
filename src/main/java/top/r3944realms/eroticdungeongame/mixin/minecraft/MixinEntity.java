@@ -71,7 +71,7 @@ public abstract class MixinEntity implements IEDGEntity {
         Entity entity = Entity.class.cast(this);
         return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(entity,
                 data -> {
-                    if (data.getDeviceMainBlockPos() == null || !(level.getBlockEntity(data.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seatBe) || !seatBe.hasLockCode()) {
+                    if (data.getDeviceMainBlockPos() != null && level.getBlockEntity(data.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seatBe && seatBe.hasLockCode()) {
                         if (entity instanceof Player player && SeatService.getPlayerSeat(player).isPresent()) {
                             return false;
                         }

@@ -37,7 +37,7 @@ import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
-import top.r3944realms.eroticdungeongame.core.device.SeatType;
+import top.r3944realms.eroticdungeongame.core.device.ISeatType;
 import top.r3944realms.eroticdungeongame.core.service.SeatService;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
@@ -82,21 +82,21 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
      * 绑定玩家到座椅
      */
     public boolean bindPlayerToSeat(Level level, BlockPos blockPos, @NotNull BlockState blockState, Player player) {
-        SeatType seatType = FurnitureHelper.getSeatType(blockState.getBlock());
-        if (seatType != null) {
-            boolean success = SeatService.bindPlayerToSeat(level, blockPos, player, seatType);
+        ISeatType ISeatType = FurnitureHelper.getSeatType(blockState.getBlock());
+        if (ISeatType != null) {
+            boolean success = SeatService.bindPlayerToSeat(level, blockPos, player, ISeatType);
             if (success) {
-                playAnimation(player, seatType);
+                playAnimation(player, ISeatType);
             }
             return success;
         }
         return false;
     }
 
-    protected final void playAnimation(Player player, SeatType seatType) {
+    protected final void playAnimation(Player player, ISeatType ISeatType) {
         if(getPlayerAnimationNumber() == 1) {
-            SeatService.playBindingAnimation(player, seatType);
-        } else SeatService.playBindingAnimation(player, seatType, getPlayerAnimationNumber());
+            SeatService.playBindingAnimation(player, ISeatType);
+        } else SeatService.playBindingAnimation(player, ISeatType, getPlayerAnimationNumber());
     }
 
     public void passengerRot(@NotNull Entity passenger, @NotNull SeatEntity seat) {
@@ -137,7 +137,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
     public void flipSeatDirection(Level level, BlockPos blockPos, @NotNull BlockState blockState) {
         Direction direction = blockState.getValue(AbstractSeatBlock.FACING);
         boolean isFlipped = blockState.getValue(AbstractSeatBlock.FLIPPED);
-        SeatType furnitureType = FurnitureHelper.getSeatType(blockState.getBlock());
+        ISeatType furnitureType = FurnitureHelper.getSeatType(blockState.getBlock());
         if (furnitureType == null) {
             return;
         }
@@ -167,7 +167,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
      * 计算座椅朝向
      */
     @Contract(pure = true)
-    private float calculateSeatYaw(@NotNull Direction direction, SeatType furnitureType) {
+    private float calculateSeatYaw(@NotNull Direction direction, ISeatType furnitureType) {
         float yaw = switch (direction) {
             case NORTH -> 0.0f;
             case WEST -> 270.0f;
@@ -182,9 +182,9 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
      */
     private void updateBlockState(Level level, BlockPos blockPos, @NotNull BlockState blockState,
                                   BooleanProperty property, boolean value) {
-        SeatType seatType = FurnitureHelper.getSeatType(blockState.getBlock());
-        if (seatType == null) return;
-        FurnitureHelper.setBlockStates(level, property, value, seatType.getFurnitureShapeType().getAllPositions(level, blockState, blockPos));
+        ISeatType ISeatType = FurnitureHelper.getSeatType(blockState.getBlock());
+        if (ISeatType == null) return;
+        FurnitureHelper.setBlockStates(level, property, value, ISeatType.getFurnitureShapeType().getAllPositions(level, blockState, blockPos));
     }
 
     @Override

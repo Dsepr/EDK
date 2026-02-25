@@ -17,12 +17,12 @@
 package top.r3944realms.eroticdungeongame.content.animation;
 
 
+import io.zershyan.sccore.animation.AnimationApi;
+import io.zershyan.sccore.animation.helper.AnimationHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import top.leisuretimedock.animationcore.animation.AnimationApi;
-import top.leisuretimedock.animationcore.animation.helper.AnimationHelper;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.type.*;

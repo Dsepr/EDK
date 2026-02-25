@@ -18,21 +18,19 @@ package top.r3944realms.eroticdungeongame.client.util;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
-import top.r3944realms.eroticdungeongame.core.device.SeatType;
+import top.r3944realms.eroticdungeongame.core.device.ISeatType;
+
+import static top.r3944realms.eroticdungeongame.core.device.SeatType.*;
 
 public class RendererUtil {
     public static boolean enabled = true;
@@ -41,9 +39,9 @@ public class RendererUtil {
             BlockState blockState = entity.level().getBlockState(seatPos);
             Direction direction = blockState.getValue(ISeatBlock.FACING);
             if (blockState.getBlock() instanceof ISeatBlock seatBlock) {
-                SeatType seatType = FurnitureHelper.getSeatType(blockState.getBlock());
-                if (seatType != null) {
-                    translate(seatType, direction, poseStack);
+                ISeatType ISeatType = FurnitureHelper.getSeatType(blockState.getBlock());
+                if (ISeatType != null) {
+                    translate(ISeatType, direction, poseStack);
                 }
             }
             original.call(instance, entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
@@ -65,14 +63,14 @@ public class RendererUtil {
         };
     }
 
-    private static void translate(SeatType seatType, Direction direction, PoseStack poseStack) {
-        Vec3 vec3 =
-                switch (seatType) {
-                    case CRUX, PETRINE_CROSS, X_CROSS, WALL_RACK, CUFF_POLE, PRONE_BENCH -> new Vec3(0, 0, -0.2);
-                    case SPANISH_DONKEY -> new Vec3(-0.25, 0, 0);
-                    case HANGING_POST -> new Vec3(0, 0, -0.1);
-                    default -> new Vec3(0, 0, 0);
-                };
+//    switch (seatType) {
+//        case CRUX, PETRINE_CROSS, X_CROSS, WALL_RACK, CUFF_POLE, PRONE_BENCH -> new Vec3(0, 0, -0.2);
+//        case SPANISH_DONKEY -> new Vec3(-0.25, 0, 0);
+//        case HANGING_POST -> new Vec3(0, 0, -0.1);
+//        default -> new Vec3(0, 0, 0);
+//    };
+    private static void translate(ISeatType iSeatType, Direction direction, PoseStack poseStack) {
+        Vec3 vec3 = iSeatType.getFirstModelOffset();
         Vec3 translate = rotateVectorByFacing(vec3, direction);
         poseStack.translate(direction.get3DDataValue() >= 4 ? -translate.x : translate.x, translate.y, direction.get3DDataValue() >= 4 ? -translate.z : translate.z);
     }

@@ -22,26 +22,51 @@ import net.minecraftforge.eventbus.api.Cancelable;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.fml.event.IModBusEvent;
 
+/**
+ * The type Love machine tick event.
+ */
 @Cancelable
 public class LoveMachineTickEvent extends Event implements IModBusEvent {
     private final Entity entity;
     private final BlockEntity loveMachineBlockEntity;
     private final long tick;
 
+    /**
+     * Instantiates a new Love machine tick event.
+     *
+     * @param entity                 the entity
+     * @param loveMachineBlockEntity the love machine block entity
+     * @param tick                   the tick
+     */
     public LoveMachineTickEvent(Entity entity, BlockEntity loveMachineBlockEntity, long tick) {
         this.entity = entity;
         this.loveMachineBlockEntity = loveMachineBlockEntity;
         this.tick = tick;
     }
 
+    /**
+     * Gets entity.
+     *
+     * @return the entity
+     */
     public Entity getEntity() {
         return entity;
     }
 
+    /**
+     * Gets tick.
+     *
+     * @return the tick
+     */
     public long getTick() {
         return tick;
     }
 
+    /**
+     * Gets love machine block entity.
+     *
+     * @return the love machine block entity
+     */
     public BlockEntity getLoveMachineBlockEntity() {
         return loveMachineBlockEntity;
     }

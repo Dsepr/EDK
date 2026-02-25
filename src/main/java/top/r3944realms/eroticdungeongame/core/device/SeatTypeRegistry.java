@@ -20,38 +20,38 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
+import top.r3944realms.eroticdungeongame.core.register.EDGEntities;
 
-import java.util.EnumMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 座位类型映射管理器
  */
 @SuppressWarnings("unused")
 public class SeatTypeRegistry {
-    private final Map<SeatType, RegistryObject<EntityType<SeatEntity>>> entityTypeMap = new EnumMap<>(SeatType.class);
-    private final Map<SeatType, EntityType<SeatEntity>> cachedEntityTypes = new EnumMap<>(SeatType.class);
+    private final Map<ISeatType, RegistryObject<EntityType<SeatEntity>>> entityTypeMap = new LinkedHashMap<>();
+    private final Map<ISeatType, EntityType<SeatEntity>> cachedEntityTypes = new LinkedHashMap<>();
 
     /**
      * 注册座位类型与实体类型的映射
      */
-    public void register(@NotNull SeatType seatType, @NotNull RegistryObject<EntityType<SeatEntity>> entityType) {
-        entityTypeMap.put(seatType, entityType);
+    public void register(@NotNull ISeatType ISeatType, @NotNull RegistryObject<EntityType<SeatEntity>> entityType) {
+        entityTypeMap.put(ISeatType, entityType);
     }
 
     /**
      * 获取座位类型对应的实体类型
      */
     @NotNull
-    public EntityType<SeatEntity> getEntityType(@NotNull SeatType seatType) {
+    public EntityType<SeatEntity> getEntityType(@NotNull ISeatType ISeatType) {
         // 使用缓存避免重复获取
-        return cachedEntityTypes.computeIfAbsent(seatType, st -> {
+        return cachedEntityTypes.computeIfAbsent(ISeatType, st -> {
             RegistryObject<EntityType<SeatEntity>> registryObject = entityTypeMap.get(st);
             if (registryObject == null) {
-                throw new IllegalStateException("No entity type registered for seat type: " + st.name());
+                throw new IllegalStateException("No entity type registered for seat type: " + st.getName());
             }
             if (!registryObject.isPresent()) {
-                throw new IllegalStateException("Entity type not yet registered for seat type: " + st.name());
+                throw new IllegalStateException("Entity type not yet registered for seat type: " + st.getName());
             }
             return registryObject.get();
         });
@@ -60,14 +60,14 @@ public class SeatTypeRegistry {
     /**
      * 检查座位类型是否已注册实体类型
      */
-    public boolean isRegistered(@NotNull SeatType seatType) {
-        return entityTypeMap.containsKey(seatType) && entityTypeMap.get(seatType).isPresent();
+    public boolean isRegistered(@NotNull ISeatType ISeatType) {
+        return entityTypeMap.containsKey(ISeatType) && entityTypeMap.get(ISeatType).isPresent();
     }
 
     /**
      * 获取所有已注册的座位类型
      */
-    public @NotNull Iterable<SeatType> getRegisteredSeatTypes() {
+    public @NotNull Iterable<ISeatType> getRegisteredSeatTypes() {
         return entityTypeMap.keySet();
     }
 

@@ -1,14 +1,14 @@
-// 1.20.1	2026-02-17T14:10:33.7622229	Tags for minecraft:block mod id eroticdungeongame
+// 1.20.1	2026-02-25T11:19:35.9489433	Tags for minecraft:block mod id eroticdungeongame
 fc8597d16f1d5e2aa1929dcd7f7006082ecbdc19 data/carryon/tags/blocks/block_blacklist.json
-867c262dbc35668191c8fb1841e7e1107951fc42 data/eroticdungeongame/tags/blocks/block/crux.json
-93755384c9847bcf01d5819f93e46ada1243f908 data/eroticdungeongame/tags/blocks/block/cuff_bed.json
-37c7e5e145b43974fd2199197b598006026d4013 data/eroticdungeongame/tags/blocks/block/cuff_pole.json
-7a191dc2fa263615b242fce12721267c03420cb1 data/eroticdungeongame/tags/blocks/block/hanging_post.json
-077b20f56e92578e341b798dac6d5084eb0427dd data/eroticdungeongame/tags/blocks/block/petrine_cross.json
-5d409cd1f3d005e85471230090d19af260088888 data/eroticdungeongame/tags/blocks/block/pillory.json
-f23f2434e4cc180348143a74b0e77d2f48e4c9da data/eroticdungeongame/tags/blocks/block/prone_bench.json
-94fa402f1db54b9af143feb90b8cf03b04520572 data/eroticdungeongame/tags/blocks/block/rack.json
+e12cb0268d83c7b86fe064b2aa3eb3744f9daf98 data/eroticdungeongame/tags/blocks/block/crux.json
+3cfb391d9e79b834a1cafa734e04806e87fa75ae data/eroticdungeongame/tags/blocks/block/cuff_bed.json
+d592ea0c91b1b08690e77f8929f98b7ea0f2f127 data/eroticdungeongame/tags/blocks/block/cuff_pole.json
+379af9cdf119c2a4ccacb5548bb7964138593c74 data/eroticdungeongame/tags/blocks/block/hanging_post.json
+c85ab6bd1a3c41ba9b5b4ce90ac9a1f59102bf90 data/eroticdungeongame/tags/blocks/block/petrine_cross.json
+a064f062379b77e17a02f3f7def502399d19794c data/eroticdungeongame/tags/blocks/block/pillory.json
+77377d79e64f3a383e0eb1f83bf0ef6ddaf0233d data/eroticdungeongame/tags/blocks/block/prone_bench.json
+6d8311d305c534c36227c02d3dec883bf22dcb4c data/eroticdungeongame/tags/blocks/block/rack.json
 b477cda3e4f97d6fa55f8df5a2fa3a8f5dcb9880 data/eroticdungeongame/tags/blocks/block/seat.json
-988462cf3642fec9b2f18d86c263ec6efb059821 data/eroticdungeongame/tags/blocks/block/spanish_donkey.json
-62e6debb0e724790cb6593d054c8bd5b5fd22608 data/eroticdungeongame/tags/blocks/block/wall_rack.json
-dfc76c643f747000654e07d3aeb594fc943c2fad data/eroticdungeongame/tags/blocks/block/x_cross.json
+9a984cd960b10b756436072eb52847cbbcd811b7 data/eroticdungeongame/tags/blocks/block/spanish_donkey.json
+ad911e963e8b3d00062afbc5067f47b2917e723d data/eroticdungeongame/tags/blocks/block/wall_rack.json
+6b024459312b028309ee24bf4c8ee1b7a3dda120 data/eroticdungeongame/tags/blocks/block/x_cross.json

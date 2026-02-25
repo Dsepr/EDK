@@ -17,7 +17,8 @@
 package top.r3944realms.eroticdungeongame.datagen.provider;
 
 import net.minecraft.data.DataGenerator;
-import top.leisuretimedock.animationcore.animation.data.util.ACAnimationLayerProvider;
+
+import top.leisuretimedock.animationcore.animation.data.ACAnimationLayerProvider;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 

@@ -17,7 +17,9 @@
 package top.r3944realms.eroticdungeongame.workspace;
 
 import net.minecraft.world.entity.Entity;
+import net.minecraftforge.eventbus.api.IEventBus;
 import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.api.capability.IPlayerDungeonData;
 import top.r3944realms.eroticdungeongame.api.workspace.IWorkSpaceHelper;
@@ -73,6 +75,11 @@ public class WorkSpaceHelper implements IWorkSpaceHelper {
             return ret.get();
         }
         return fallback.get();
+    }
+
+    @Override
+    public IEventBus getModEventBus() {
+        return EroticDungeon.EVENT_BUS;
     }
 
 }

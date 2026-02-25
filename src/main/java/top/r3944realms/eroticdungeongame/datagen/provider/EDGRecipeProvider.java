@@ -61,6 +61,12 @@ public class EDGRecipeProvider extends RecipeProvider {
                 .pattern("Y#Y")
                 .unlockedBy("has_diamond", has(Items.DIAMOND))
                 .save(consumer);
+        DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.MISC, EDGItems.FILTER.get())
+                .requires(Items.REDSTONE)
+                .requires(Items.PAPER)
+                .requires(Items.EXPERIENCE_BOTTLE)
+                .unlockedBy("has_paper", has(Items.PAPER))
+                .save(consumer);
         DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.TOOLS, EDGItems.DEVICE_KEY.get())
                 .requires(Items.IRON_INGOT)
                 .requires(Items.STONE)

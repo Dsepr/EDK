@@ -139,8 +139,14 @@ public class CommonHandler {
                         .registerCompat(SuperLeadRopeCompat.ID, SuperLeadRopeCompat.INSTANCE);
                 orCreateCompatManager
                         .registerCompat(EmoteCraftCompat.ID, EmoteCraftCompat.INSTANCE);
-               DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> orCreateCompatManager
-                       .registerCompat(FreecamCompat.ID, FreecamCompat.INSTANCE)
+               DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+                           orCreateCompatManager
+                                   .registerCompat(FreecamCompat.ID, FreecamCompat.INSTANCE);
+                           orCreateCompatManager
+                                   .registerCompat(RealCameraCompat.ID, RealCameraCompat.INSTANCE);
+                           orCreateCompatManager
+                                   .registerCompat(FirstPersonModelAndRealCameraCompat.ID, FirstPersonModelAndRealCameraCompat.INSTANCE);
+                       }
                );
                orCreateCompatManager.initialize();
             });

@@ -33,7 +33,6 @@ public abstract class RideDeviceEvent extends Event implements IModBusEvent {
     private final BlockPos deviceBlockPos;
     private final BlockState deviceBlockState;
     private final BlockEntity seatBlockEntity;
-
     /**
      * Instantiates a new Ride device event.
      *

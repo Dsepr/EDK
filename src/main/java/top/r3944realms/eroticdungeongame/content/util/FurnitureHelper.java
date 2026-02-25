@@ -32,6 +32,7 @@ import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.block.multiply.IHasPrimaryPart;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
+import top.r3944realms.eroticdungeongame.core.device.ISeatType;
 import top.r3944realms.eroticdungeongame.core.device.SeatType;
 
 import java.util.Arrays;
@@ -85,7 +86,7 @@ public class FurnitureHelper {
     /**
      * 根据方块获取座椅类型
      */
-    public static @Nullable SeatType getSeatType(@NotNull Block block) {
+    public static @Nullable ISeatType getSeatType(@NotNull Block block) {
         return Arrays.stream(SeatType.values())
                 .filter(seatType -> seatType.getBlockClass().equals(block.getClass()))
                 .findFirst()

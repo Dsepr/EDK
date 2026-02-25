@@ -18,6 +18,7 @@ package top.r3944realms.eroticdungeongame.api.workspace;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.eventbus.api.IEventBus;
 import top.r3944realms.eroticdungeongame.api.capability.IPlayerDungeonData;
 
 import java.util.function.Consumer;
@@ -87,4 +88,11 @@ public interface IWorkSpaceHelper {
     default boolean checkIsPlayer(Entity entity) {
         return entity instanceof Player;
     }
+
+    /**
+     * Gets mod event bus.
+     *
+     * @return the mod event bus
+     */
+    IEventBus getModEventBus();
 }

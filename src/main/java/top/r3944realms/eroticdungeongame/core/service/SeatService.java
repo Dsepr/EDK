@@ -37,7 +37,7 @@ import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlock
 import top.r3944realms.eroticdungeongame.content.block.multiply.IHasPrimaryPart;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
-import top.r3944realms.eroticdungeongame.core.device.SeatType;
+import top.r3944realms.eroticdungeongame.core.device.ISeatType;
 import top.r3944realms.eroticdungeongame.core.register.EDGEntities;
 
 import java.util.Objects;
@@ -48,14 +48,14 @@ public class SeatService {
     private SeatService() {}
 
     public static boolean bindPlayerToSeat(@NotNull Level level, @NotNull BlockPos blockPos,
-                                           @NotNull Player player, @NotNull SeatType seatType) {
-        return bindPlayerToSeatInternal(level, blockPos, player, seatType);
+                                           @NotNull Player player, @NotNull ISeatType ISeatType) {
+        return bindPlayerToSeatInternal(level, blockPos, player, ISeatType);
     }
     public static boolean bindPlayerToSeat(@NotNull Player player, @NotNull BlockPos blockPos) throws NullPointerException {
         return bindPlayerToSeatInternal(player.level(), blockPos, player, Objects.requireNonNull(FurnitureHelper.getSeatType(player.level().getBlockState(blockPos).getBlock()), "Block is not EDG Seat Block"));
     }
 
-    private static boolean bindPlayerToSeatInternal(@NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull SeatType seatType) {
+    private static boolean bindPlayerToSeatInternal(@NotNull Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull ISeatType ISeatType) {
         if (level.isClientSide || player.isPassenger()) {
             return false;
         }
@@ -81,8 +81,8 @@ public class SeatService {
             return false;
         }
         // 2. 计算座椅位置和朝向
-        Direction direction = calculateFinalDirection(blockState, seatType);
-        SeatPositionResult positionResult = calculateSeatPosition(blockPos, direction, seatType);
+        Direction direction = calculateFinalDirection(blockState, ISeatType);
+        SeatPositionResult positionResult = calculateSeatPosition(blockPos, direction, ISeatType);
 
         // 3. 创建座椅实体
         Optional<SeatEntity> seatEntityOpt = createSeatEntity(level, positionResult);
@@ -93,7 +93,7 @@ public class SeatService {
         SeatEntity seatEntity = seatEntityOpt.get();
         EroticDungeon.EVENT_BUS.post(new RideDeviceEvent.Post(player, blockPos, blockState, blockEntity, seatEntity));
         // 4. 设置关联并更新状态
-        setupSeatRelationships(seatEntity, blockEntity, player, blockPos, seatType, blockEntity.getPlayerAnimationNumber());
+        setupSeatRelationships(seatEntity, blockEntity, player, blockPos, ISeatType, blockEntity.getPlayerAnimationNumber());
 
         // 5. 绑定玩家
         if (!player.startRiding(seatEntity, true)) {
@@ -159,9 +159,9 @@ public class SeatService {
     // ================= 私有方法 =================
 
     private static Direction calculateFinalDirection(@NotNull BlockState blockState,
-                                                     @NotNull SeatType seatType) {
+                                                     @NotNull ISeatType ISeatType) {
         Direction original = blockState.getValue(AbstractSeatBlock.FACING);
-        return seatType.isOppositeDirection() ? original.getOpposite() : original;
+        return ISeatType.isOppositeDirection() ? original.getOpposite() : original;
     }
 
     private static Optional<SeatEntity> createSeatEntity(@NotNull Level level,
@@ -182,7 +182,7 @@ public class SeatService {
     private static void setupSeatRelationships(@NotNull SeatEntity seatEntity,
                                                @NotNull BaseSeatBlockEntity blockEntity,
                                                @NotNull Player player,
-                                               @NotNull BlockPos blockPos, @NotNull SeatType seatType, int varNumber) {
+                                               @NotNull BlockPos blockPos, @NotNull ISeatType ISeatType, int varNumber) {
         // 设置座椅关联
         seatEntity.setLinkedBlockPos(blockPos);
 
@@ -198,7 +198,7 @@ public class SeatService {
 
         // 设置玩家cap
         player.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP).resolve()
-                .ifPresent(cap -> cap.setDungeonData(seatType, varNumber, seatEntity));
+                .ifPresent(cap -> cap.setDungeonData(ISeatType, varNumber, seatEntity));
     }
 
     private static void updateSeatBlockState(@NotNull Level level, @NotNull BlockPos blockPos,
@@ -212,14 +212,14 @@ public class SeatService {
         }
     }
 
-    public static void playBindingAnimation(@NotNull Player player, @NotNull SeatType seatType) {
-        EDGAnimation animation = seatType.getAnimation();
+    public static void playBindingAnimation(@NotNull Player player, @NotNull ISeatType ISeatType) {
+        EDGAnimation animation = ISeatType.getAnimation();
         if (animation != null) {
             animation.play(player);
         }
     }
-    public static void playBindingAnimation(@NotNull Player player, @NotNull SeatType seatType, int varNumber) {
-        EDGAnimation animation = seatType.getAnimation();
+    public static void playBindingAnimation(@NotNull Player player, @NotNull ISeatType ISeatType, int varNumber) {
+        EDGAnimation animation = ISeatType.getAnimation();
         if (animation != null) {
             animation.play(player, varNumber);
         }
@@ -282,26 +282,26 @@ public class SeatService {
 
     private static @NotNull SeatPositionResult calculateSeatPosition(@NotNull BlockPos blockPos,
                                                                      @NotNull Direction direction,
-                                                                     @NotNull SeatType seatType) {
-        double[] posArray = calculatePositionArray(blockPos, direction, seatType);
-        float yaw = calculateYaw(direction, seatType);
+                                                                     @NotNull ISeatType ISeatType) {
+        double[] posArray = calculatePositionArray(blockPos, direction, ISeatType);
+        float yaw = calculateYaw(direction, ISeatType);
 
         return new SeatPositionResult(posArray[0], posArray[1], posArray[2], yaw);
     }
 
     private static double @NotNull [] calculatePositionArray(@NotNull BlockPos blockPos,
                                                              @NotNull Direction direction,
-                                                             @NotNull SeatType seatType) {
+                                                             @NotNull ISeatType ISeatType) {
         double baseX = blockPos.getX();
         double baseY = blockPos.getY() + 0.5;
         double baseZ = blockPos.getZ();
 
-        double offsetX = seatType.getOffsetX();
-        double offsetY = seatType.getOffsetY();
-        double offsetZ = seatType.getOffsetZ();
+        double offsetX = ISeatType.getOffsetX();
+        double offsetY = ISeatType.getOffsetY();
+        double offsetZ = ISeatType.getOffsetZ();
 
         // 如果isOppositeDirection为true，则取反x和z偏移量
-        if (seatType.isOppositeDirection()) {
+        if (ISeatType.isOppositeDirection()) {
             offsetX = -offsetX;
             offsetZ = -offsetZ;
         }
@@ -350,7 +350,7 @@ public class SeatService {
         return new double[]{finalX, baseY + offsetY, finalZ};
     }
 
-    private static float calculateYaw(@NotNull Direction direction, SeatType seatType) {
+    private static float calculateYaw(@NotNull Direction direction, ISeatType ISeatType) {
         float baseYaw = switch (direction) {
             case NORTH -> 0.0f;
             case WEST -> 270.0f;
@@ -358,8 +358,8 @@ public class SeatService {
             default -> 180.0f;
         };
 
-        float offset = seatType.isOppositeDirection() ?
-                -seatType.getYawOffset() : seatType.getYawOffset();
+        float offset = ISeatType.isOppositeDirection() ?
+                -ISeatType.getYawOffset() : ISeatType.getYawOffset();
 
         return baseYaw + offset;
     }

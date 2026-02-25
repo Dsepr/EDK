@@ -22,7 +22,7 @@ import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.api.capability.IPlayerDungeonData;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
-import top.r3944realms.eroticdungeongame.core.device.SeatType;
+import top.r3944realms.eroticdungeongame.core.device.ISeatType;
 import top.r3944realms.lib39.core.sync.NBTEntitySyncData;
 
 import java.util.Objects;
@@ -33,14 +33,14 @@ public sealed abstract class AbstractPlayerDungeonData extends NBTEntitySyncData
         super(id);
     }
 
-    public void setDungeonData(@NotNull SeatType seatType, SeatEntity seat) {
-        setAnimationResourceLocation(Objects.requireNonNull(seatType.getAnimation(), "Seat Type has no animation.").getDefaultRL());
-        setDungeonData_(seat, seatType);
+    public void setDungeonData(@NotNull ISeatType ISeatType, SeatEntity seat) {
+        setAnimationResourceLocation(Objects.requireNonNull(ISeatType.getAnimation(), "Seat Type has no animation.").getDefaultRL());
+        setDungeonData_(seat, ISeatType);
     }
 
-    public void setDungeonData(@NotNull SeatType seatType, int varNumber, SeatEntity seat) {
-        setAnimationResourceLocation(Objects.requireNonNull(seatType.getAnimation(), "Seat Type has no animation.").getVarietyRL(varNumber));
-        setDungeonData_(seat, seatType);
+    public void setDungeonData(@NotNull ISeatType ISeatType, int varNumber, SeatEntity seat) {
+        setAnimationResourceLocation(Objects.requireNonNull(ISeatType.getAnimation(), "Seat Type has no animation.").getVarietyRL(varNumber));
+        setDungeonData_(seat, ISeatType);
     }
 
     public void clearDungeonData(@NotNull Player player) {
@@ -52,7 +52,7 @@ public sealed abstract class AbstractPlayerDungeonData extends NBTEntitySyncData
         player.setBoundingBox(aabb);
     }
 
-    private void setDungeonData_(@NotNull SeatEntity seat, @NotNull SeatType type) {
+    private void setDungeonData_(@NotNull SeatEntity seat, @NotNull ISeatType type) {
         setEyeHeight(type.getEyeHeight());
         setPlayerBoundingBox(type.getPlayerBB());
         setDeviceMainBlockPos(seat.getLinkedBlockPos());

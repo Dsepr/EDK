@@ -19,7 +19,7 @@ package top.r3944realms.eroticdungeongame.util;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import top.r3944realms.eroticdungeongame.core.device.SeatType;
+import top.r3944realms.eroticdungeongame.core.device.ISeatType;
 
 public class BoundingBoxCalculator {
 
@@ -75,12 +75,12 @@ public class BoundingBoxCalculator {
     public static @NotNull AABB adjustBoundingBoxForPosition(
             @NotNull AABB presetBB,
             @NotNull Vec3 playerPos,
-            SeatType seatType) {
+            ISeatType ISeatType) {
 
         AABB positionedBB = positionBoundingBox(presetBB, playerPos);
 
         // 对于某些座位类型，可能需要根据朝向微调
-        if (seatType.isOppositeDirection()) {
+        if (ISeatType.isOppositeDirection()) {
             // 如果需要反向，调整Z轴
             positionedBB = positionedBB.move(0, 0, 0.2); // 微调
         }
@@ -93,9 +93,9 @@ public class BoundingBoxCalculator {
      */
     public static @NotNull AABB getPlayerBoundingBoxForSeat(
             @NotNull Vec3 playerPos,
-            @NotNull SeatType seatType) {
+            @NotNull ISeatType ISeatType) {
 
-        AABB presetBB = seatType.getPlayerBB();
+        AABB presetBB = ISeatType.getPlayerBB();
         if (presetBB == null) {
             // 返回默认站立碰撞箱
             return new AABB(

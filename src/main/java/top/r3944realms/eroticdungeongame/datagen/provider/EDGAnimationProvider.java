@@ -17,11 +17,11 @@
 package top.r3944realms.eroticdungeongame.datagen.provider;
 
 
+import io.zershyan.sccore.animation.data.GenericAnimationData;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.world.phys.Vec3;
-import top.leisuretimedock.animationcore.animation.data.AnimationDataBuilder;
-import top.leisuretimedock.animationcore.animation.data.GenericAnimationData;
-import top.leisuretimedock.animationcore.animation.data.util.ACAnimationProvider;
+import top.leisuretimedock.animationcore.animation.AnimationDataBuilder;
+import top.leisuretimedock.animationcore.animation.data.ACAnimationProvider;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 

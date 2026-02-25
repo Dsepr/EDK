@@ -61,6 +61,9 @@ public class EDGItems {
     public static final RegistryObject<Item> LIGHTNING_ROD_LOVE_MACHINE = ITEMS.register(
             "lightning_rod_love_machine", () -> new LoveMachineItem(new Item.Properties(), "lightning_rod")
     );
+    public static final RegistryObject<Item> FILTER = ITEMS.register(
+            "filter", () -> new FilterItem(new Item.Properties().stacksTo(1))
+    );
     public static final RegistryObject<Item> DEVICE_KEY = ITEMS.register("device_key", () -> new DeviceKeyItem(new Item.Properties()));
     public static final RegistryObject<Item> WHIP = ITEMS.register("whip", () -> new WhipItem(5));
     // 床物品注册

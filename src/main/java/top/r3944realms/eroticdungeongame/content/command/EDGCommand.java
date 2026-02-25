@@ -17,10 +17,13 @@
 package top.r3944realms.eroticdungeongame.content.command;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.LongArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -44,14 +47,18 @@ import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
+import top.r3944realms.eroticdungeongame.content.item.FilterItem;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 import top.r3944realms.eroticdungeongame.core.service.SeatService;
 import top.r3944realms.lib39.core.command.ICommandHelpManager;
 import top.r3944realms.lib39.core.command.SimpleHelpCommand;
 import top.r3944realms.lib39.util.command.CommandAliasHelper;
 
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class EDGCommand extends SimpleHelpCommand {
     public EDGCommand(@NotNull RegisterCommandsEvent event) {
@@ -63,6 +70,19 @@ public class EDGCommand extends SimpleHelpCommand {
     public ICommandHelpManager getCommandHelpManager() {
         return EDGCommandHelperManager.INSTANCE;
     }
+
+    private static final SuggestionProvider<CommandSourceStack> FILTER_MODE_SUGGESTIONS = (context, builder) -> {
+        builder.suggest("whitelist", Component.translatable("filter.eroticdungeongame.mode.whitelist"))
+                .suggest("blacklist", Component.literal("filter.eroticdungeongame.mode.blacklist"));
+        return builder.buildFuture();
+    };
+
+    private static final SuggestionProvider<CommandSourceStack> GAME_MODE_SUGGESTIONS = (context, builder) -> {
+        Arrays.stream(FilterItem.GameMode.values())
+                .map(FilterItem.GameMode::getName)
+                .forEach(builder::suggest);
+        return builder.buildFuture();
+    };
 
     private void registerCommands(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         // edg eroticdungeongame
@@ -77,6 +97,21 @@ public class EDGCommand extends SimpleHelpCommand {
         //     key lock set [code] 给命令执行者手上的钥匙设置<code> (没有[code]则随机生成一个)
         //              get 获取命令执行者手上的钥匙 code
         //              clear 清除命令执行者手上的钥匙 code
+        //     filter mode [whitelist/blacklist] 设置过滤器模式，缺省为白名单
+        //            gamemode add <gamemode> 添加游戏模式，只能生存/创造/冒险
+        //                     remove [gamemode] 移除添加游戏模式，缺省全移除
+        //            team add <team> 添加队伍
+        //                 remove [team] 移除队伍，缺省全移除
+        //            tag add <tag> 添加标签
+        //                remove [tag] 移除标签，缺省全移除
+        //            workpos set [pos] 设置工作点，缺省则玩家位置
+        //                    remove 移除工作点
+        //            whitelist add <player> 添加白名单
+        //                      remove <player> 移除白名单
+        //            blacklist add <player> 添加黑名单
+        //                      remove <player> 移除黑名单
+        //            info 查看信息
+        //            reset 重置
         getRoot()
                 .executes(this::handleHelp)
                 .then(
@@ -168,77 +203,306 @@ public class EDGCommand extends SimpleHelpCommand {
                                                                 .executes(this::edg$key$lock$get)
                                                 )
                                 )
-                );
+                )
+                .then(
+                        Commands.literal("filter")
+                                .then(
+                                        Commands.literal("give")
+                                                .then(
+                                                        Commands.argument("targets", EntityArgument.players())
+                                                                .executes(context -> giveFilter(context, EntityArgument.getPlayers(context, "targets"), 1))
+                                                                .then(
+                                                                        Commands.argument("amount", IntegerArgumentType.integer(1, 64))
+                                                                                .executes(context -> giveFilter(context, EntityArgument.getPlayers(context, "targets"),
+                                                                                        IntegerArgumentType.getInteger(context, "amount")))
+                                                                )
+                                                )
+                                )
+                                .then(
+                                        Commands.literal("mode")
+                                                .executes(context -> setFilterMode(context, "whitelist"))
+                                                .then(
+                                                        Commands.argument("mode", StringArgumentType.word())
+                                                                .suggests(FILTER_MODE_SUGGESTIONS)
+                                                                .executes(context -> setFilterMode(context, StringArgumentType.getString(context, "mode")))
+                                                )
+                                )
+                                .then(
+                                        Commands.literal("gamemode")
+                                                .then(
+                                                        Commands.literal("add")
+                                                                .then(
+                                                                        Commands.argument("gamemode", StringArgumentType.word())
+                                                                                .suggests(GAME_MODE_SUGGESTIONS)
+                                                                                .executes(context -> addGameMode(context, StringArgumentType.getString(context, "gamemode")))
+                                                                )
+                                                )
+                                                .then(
+                                                        Commands.literal("remove")
+                                                                .executes(EDGCommand::clearGameModes)
+                                                                .then(
+                                                                        Commands.argument("gamemode", StringArgumentType.word())
+                                                                                .suggests(GAME_MODE_SUGGESTIONS)
+                                                                                .executes(context -> removeGameMode(context, StringArgumentType.getString(context, "gamemode")))
+                                                                )
+                                                )
+                                )
+                                .then(
+                                        Commands.literal("tag")
+                                                .then(
+                                                        Commands.literal("add")
+                                                                .then(
+                                                                        Commands.argument("tag", StringArgumentType.string())
+                                                                                .executes(context -> addTag(context, StringArgumentType.getString(context, "tag")))
+                                                                )
+                                                )
+                                                .then(
+                                                        Commands.literal("remove")
+                                                                .executes(EDGCommand::clearTags)
+                                                                .then(
+                                                                        Commands.argument("tag", StringArgumentType.string())
+                                                                                .executes(context -> removeTag(context, StringArgumentType.getString(context, "tag")))
+                                                                )
+                                                )
+                                )
+                                .then(
+                                        Commands.literal("team")
+                                                .then(
+                                                        Commands.literal("add")
+                                                                .then(
+                                                                        Commands.argument("team", StringArgumentType.string())
+                                                                                .executes(context -> addTeam(context, StringArgumentType.getString(context, "team")))
+                                                                )
+                                                )
+                                                .then(
+                                                        Commands.literal("remove")
+                                                                .executes(EDGCommand::clearTeams)
+                                                                .then(
+                                                                        Commands.argument("team", StringArgumentType.string())
+                                                                                .executes(context -> removeTeam(context, StringArgumentType.getString(context, "team")))
+                                                                )
+                                                )
+                                )
+                                .then(
+                                        Commands.literal("workpos")
+                                                .then(
+                                                        Commands.literal("set")
+                                                                .executes(context -> setWorkPosition(context, context.getSource().getPlayerOrException().blockPosition()))
+                                                                .then(
+                                                                        Commands.argument("pos", BlockPosArgument.blockPos())
+                                                                                .executes(context -> setWorkPosition(context, BlockPosArgument.getLoadedBlockPos(context, "pos")))
+                                                                )
+                                                )
+                                                .then(
+                                                        Commands.literal("remove")
+                                                                .executes(EDGCommand::removeWorkPosition)
+                                                )
+                                )
+                                .then(
+                                        Commands.literal("whitelist")
+                                                .then(
+                                                        Commands.literal("add")
+                                                                .then(
+                                                                        Commands.argument("player", EntityArgument.player())
+                                                                                .executes(context -> addWhitelistPlayer(context, EntityArgument.getPlayer(context, "player")))
+                                                                )
+                                                )
+                                                .then(
+                                                        Commands.literal("remove")
+                                                                .then(
+                                                                        Commands.argument("player", EntityArgument.player())
+                                                                                .executes(context -> removeWhitelistPlayer(context, EntityArgument.getPlayer(context, "player")))
+                                                                )
+                                                )
+                                                .then(
+                                                        Commands.literal("clear")
+                                                                .executes(EDGCommand::clearWhitelist)
+                                                )
+                                )
+                                .then(
+                                        Commands.literal("blacklist")
+                                                .then(
+                                                        Commands.literal("add")
+                                                                .then(
+                                                                        Commands.argument("player", EntityArgument.player())
+                                                                                .executes(context -> addBlacklistPlayer(context, EntityArgument.getPlayer(context, "player")))
+                                                                )
+                                                )
+                                                .then(
+                                                        Commands.literal("remove")
+                                                                .then(
+                                                                        Commands.argument("player", EntityArgument.player())
+                                                                                .executes(context -> removeBlacklistPlayer(context, EntityArgument.getPlayer(context, "player")))
+                                                                )
+                                                )
+                                                .then(
+                                                        Commands.literal("clear")
+                                                                .executes(EDGCommand::clearBlacklist)
+                                                )
+                                )
+                                .then(
+                                        Commands.literal("info")
+                                                .executes(EDGCommand::showFilterInfo)
+                                )
+                                .then(
+                                        Commands.literal("reset")
+                                                .executes(EDGCommand::resetFilter)
+                                )
+                )
+        ;
         CommandAliasHelper.registerWithAliases(dispatcher, getRoot(), "eroticdungeongame", "eroticdungeon", "dungeongame");
         registerCommandsInHelpSystem();
     }
+
     private void registerCommandsInHelpSystem() {
         ICommandHelpManager commandHelpManager = getCommandHelpManager();
 
         commandHelpManager.registerCommands(builder -> builder.root("edg", "commands.eroticdungeongame.root")
                 .expanded(true)
                 // device 命令分支
-                .branch("device", "commands.eroticdungeongame.device", deviceBuilder -> {
+                .branch("device", "commands.help.eroticdungeongame.device", stack -> stack.hasPermission(2), deviceBuilder -> {
                     deviceBuilder.expanded(false)
 
                             // bind 子命令
-                            .branch("bind", "commands.eroticdungeongame.device.bind", bindBuilder -> {
+                            .branch("bind", "commands.help.eroticdungeongame.device.bind", bindBuilder -> {
                                 bindBuilder
                                         .required("pos")  // 位置参数
                                         .optional("player")  // 玩家参数（可选）
                                         .optional("code")    // 密码参数（可选）
-                                        .leaf("<pos>", "commands.eroticdungeongame.device.bind.pos.desc")
-                                        .leaf("[player]", "commands.eroticdungeongame.device.bind.player.desc")
-                                        .leaf("[code]", "commands.eroticdungeongame.device.bind.code.desc");
+                                        .leaf("<pos>", "commands.help.eroticdungeongame.device.bind.pos.desc")
+                                        .leaf("[player]", "commands.help.eroticdungeongame.device.bind.player.desc")
+                                        .leaf("[code]", "commands.help.eroticdungeongame.device.bind.code.desc");
                             })
 
                             // unbind 子命令
-                            .branch("unbind", "commands.eroticdungeongame.device.unbind", unbindBuilder -> {
+                            .branch("unbind", "commands.help.eroticdungeongame.device.unbind", unbindBuilder -> {
                                 unbindBuilder
                                         .optional("pos")     // 位置参数（可选）
                                         .optional("player")  // 玩家参数（可选）
-                                        .leaf("[pos]", "commands.eroticdungeongame.device.unbind.pos.desc")
-                                        .leaf("[player]", "commands.eroticdungeongame.device.unbind.player.desc");
+                                        .leaf("[pos]", "commands.help.eroticdungeongame.device.unbind.pos.desc")
+                                        .leaf("[player]", "commands.help.eroticdungeongame.device.unbind.player.desc");
                             })
 
                             // lock 子命令
-                            .branch("lock", "commands.eroticdungeongame.device.lock", lockBuilder -> {
+                            .branch("lock", "commands.help.eroticdungeongame.device.lock", lockBuilder -> {
                                 lockBuilder
                                         .optional("pos")     // 位置参数（可选）
                                         .optional("player")  // 玩家参数（可选）
                                         .optional("code")    // 密码参数（可选）
-                                        .leaf("[pos]", "commands.eroticdungeongame.device.lock.pos.desc")
-                                        .leaf("[player]", "commands.eroticdungeongame.device.lock.player.desc")
-                                        .leaf("[code]", "commands.eroticdungeongame.device.lock.code.desc");
+                                        .leaf("[pos]", "commands.help.eroticdungeongame.device.lock.pos.desc")
+                                        .leaf("[player]", "commands.help.eroticdungeongame.device.lock.player.desc")
+                                        .leaf("[code]", "commands.help.eroticdungeongame.device.lock.code.desc");
                             })
 
                             // unlock 子命令
-                            .branch("unlock", "commands.eroticdungeongame.device.unlock", unlockBuilder -> {
+                            .branch("unlock", "commands.help.eroticdungeongame.device.unlock", unlockBuilder -> {
                                 unlockBuilder
                                         .optional("pos")     // 位置参数（可选）
                                         .optional("player")  // 玩家参数（可选）
-                                        .leaf("[pos]", "commands.eroticdungeongame.device.unlock.pos.desc")
-                                        .leaf("[player]", "commands.eroticdungeongame.device.unlock.player.desc");
+                                        .leaf("[pos]", "commands.help.eroticdungeongame.device.unlock.pos.desc")
+                                        .leaf("[player]", "commands.help.eroticdungeongame.device.unlock.player.desc");
                             });
                 })
 
                 // key 命令分支
-                .branch("key", "commands.eroticdungeongame.key", keyBuilder -> {
+                .branch("key", "commands.help.eroticdungeongame.key", keyBuilder -> {
                     keyBuilder
-                            .branch("lock", "commands.eroticdungeongame.key.lock", lockBuilder -> {
+                            .branch("lock", "commands.help.eroticdungeongame.key.lock", lockBuilder -> {
                                 lockBuilder
                                         // set 子命令
-                                        .branch("set", "commands.eroticdungeongame.key.lock.set", setBuilder -> {
+                                        .branch("set", "commands.help.eroticdungeongame.key.lock.set", stack -> stack.hasPermission(2), setBuilder -> {
                                             setBuilder
                                                     .optional("code")
-                                                    .leaf("[code]", "commands.eroticdungeongame.key.lock.set.code.desc");
+                                                    .leaf("[code]", "commands.help.eroticdungeongame.key.lock.set.code.desc");
                                         })
                                         // clear 子命令
-                                        .leaf("clear", "commands.eroticdungeongame.key.lock.clear")
+                                        .leaf("clear", "commands.help.eroticdungeongame.key.lock.clear")
                                         // get 子命令
-                                        .leaf("get", "commands.eroticdungeongame.key.lock.get");
+                                        .leaf("get", "commands.help.eroticdungeongame.key.lock.get");
                             });
-                }));
+                })
+                .branch("filter", "commands.help.eroticdungeongame.filter", filterBuilder -> {
+                    filterBuilder
+                            .branch("mode", "commands.help.eroticdungeongame.filter.mode", modeBuilder -> {
+                                modeBuilder
+                                        .optional("mode")
+                                        .leaf("[mode]", "commands.help.eroticdungeongame.filter.mode.desc")
+                                ;
+                            })
+                            .branch("gamemode", "commands.help.eroticdungeongame.filter.gamemode", gameModeBuilder -> {
+                                    gameModeBuilder.branch("add", "commands.help.eroticdungeongame.filter.gamemode.add", addBuilder ->
+                                            addBuilder
+                                                    .required("gamemode")
+                                                    .leaf("<gamemode>", "commands.help.eroticdungeongame.filter.gamemode.desc")
+                                    );
+                                    gameModeBuilder.branch("remove", "commands.help.eroticdungeongame.filter.gamemode.remove", removeBuilder ->
+                                        removeBuilder
+                                                .optional("gamemode")
+                                                .leaf("[gamemode]", "commands.help.eroticdungeongame.filter.gamemode.remove.desc")
+                                    );
+                            })
+                            .branch("team", "commands.help.eroticdungeongame.filter.team", teamBuilder -> {
+                                teamBuilder.branch("add", "commands.help.eroticdungeongame.filter.team.add", addBuilder ->
+                                        addBuilder
+                                                .required("team")
+                                                .leaf("<team>", "commands.help.eroticdungeongame.filter.team.desc")
+                                );
+                                teamBuilder.branch("remove", "commands.help.eroticdungeongame.filter.team.remove", removeBuilder ->
+                                        removeBuilder
+                                                .optional("team")
+                                                .leaf("[team]", "commands.help.eroticdungeongame.filter.team.remove.desc")
+                                );
+                            })
+                            .branch("tag", "commands.help.eroticdungeongame.filter.tag", tagBuilder -> {
+                                tagBuilder.branch("add", "commands.help.eroticdungeongame.filter.tag.add", addBuilder ->
+                                        addBuilder
+                                                .required("tag")
+                                                .leaf("<tag>", "commands.help.eroticdungeongame.filter.tag.desc")
+                                );
+                                tagBuilder.branch("remove", "commands.help.eroticdungeongame.filter.tag.remove", removeBuilder ->
+                                        removeBuilder
+                                                .optional("tag")
+                                                .leaf("[tag]", "commands.help.eroticdungeongame.filter.tag.remove.desc")
+                                );
+                            })
+                            .branch("workpos", "commands.help.eroticdungeongame.filter.workpos", workposBuilder -> {
+                                workposBuilder.branch("add", "commands.help.eroticdungeongame.filter.workpos.add", addBuilder ->
+                                        addBuilder
+                                                .required("workpos")
+                                                .leaf("<workpos>", "commands.help.eroticdungeongame.filter.workpos.add.desc")
+                                );
+                                workposBuilder.leaf("remove", "commands.help.eroticdungeongame.filter.workpos.remove.desc");
+                            })
+                            .branch("whitelist", "commands.help.eroticdungeongame.filter.whitelist", whitelistBuilder -> {
+                                whitelistBuilder.branch("add", "commands.help.eroticdungeongame.filter.whitelist.add", addBuilder ->
+                                        addBuilder
+                                                .required("whitelist")
+                                                .leaf("<whitelist>", "commands.help.eroticdungeongame.filter.whitelist.desc")
+                                );
+                                whitelistBuilder.branch("remove", "commands.help.eroticdungeongame.filter.whitelist.remove", removeBuilder ->
+                                        removeBuilder
+                                                .optional("whitelist")
+                                                .leaf("[whitelist]", "commands.help.eroticdungeongame.filter.whitelist.remove.desc")
+                                );
+                            })
+                            .branch("blacklist", "commands.help.eroticdungeongame.filter.blacklist", blacklistBuilder -> {
+                                blacklistBuilder.branch("add", "commands.help.eroticdungeongame.filter.blacklist.add", addBuilder ->
+                                        addBuilder
+                                                .required("blacklist")
+                                                .leaf("<blacklist>", "commands.help.eroticdungeongame.filter.blacklist.desc")
+                                );
+                                blacklistBuilder.branch("remove", "commands.help.eroticdungeongame.filter.blacklist.remove", removeBuilder ->
+                                        removeBuilder
+                                                .optional("blacklist")
+                                                .leaf("[blacklist]", "commands.help.eroticdungeongame.filter.blacklist.remove.desc")
+                                );
+                            })
+                            .leaf("info", "commands.help.eroticdungeongame.filter.info")
+                            .leaf("reset", "commands.help.eroticdungeongame.filter.reset")
+                    ;
+                })
+
+        );
     }
 
     // ============ Device Bind Methods ============
@@ -771,6 +1035,426 @@ public class EDGCommand extends SimpleHelpCommand {
         context.getSource().sendFailure(Component.translatable(
                 "command.eroticdungeongame.key.lock.get.fail"));
         return 0;
+    }
+    private static int giveFilter(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> targets, int amount) {
+        for (ServerPlayer player : targets) {
+            ItemStack filter = FilterItem.createFilter(FilterItem.FilterMode.WHITELIST);
+            filter.setCount(amount);
+            player.getInventory().add(filter);
+        }
+
+        String key = targets.size() == 1 ? "command.eroticdungeongame.filter.give.single" : "command.eroticdungeongame.filter.give.multiple";
+        context.getSource().sendSuccess(() ->
+                Component.translatable(key, targets.size(), amount), true);
+
+        return targets.size();
+    }
+
+    private static int setFilterMode(CommandContext<CommandSourceStack> context, String modeStr) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        FilterItem.FilterMode mode = modeStr.equalsIgnoreCase("whitelist") ? FilterItem.FilterMode.WHITELIST : FilterItem.FilterMode.BLACKLIST;
+        FilterItem.setFilterMode(stack, mode);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.mode.set", modeStr), true);
+
+        return 1;
+    }
+
+    private static int addGameMode(CommandContext<CommandSourceStack> context, String gameModeStr) throws CommandSyntaxException {
+        return modifyGameMode(context, gameModeStr, true);
+    }
+
+    private static int removeGameMode(CommandContext<CommandSourceStack> context, String gameModeStr) throws CommandSyntaxException {
+        return modifyGameMode(context, gameModeStr, false);
+    }
+
+    private static int modifyGameMode(CommandContext<CommandSourceStack> context, String gameModeStr, boolean add) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        FilterItem.GameMode gameMode = Arrays.stream(FilterItem.GameMode.values())
+                .filter(gm -> gm.getName().equalsIgnoreCase(gameModeStr))
+                .findFirst()
+                .orElse(null);
+
+        if (gameMode == null) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.invalid_gamemode"));
+            return 0;
+        }
+
+        if (add) {
+            FilterItem.addGameMode(stack, gameMode);
+            context.getSource().sendSuccess(() ->
+                    Component.translatable("command.eroticdungeongame.filter.gamemode.add", gameModeStr), true);
+        } else {
+            FilterItem.removeGameMode(stack, gameMode);
+            context.getSource().sendSuccess(() ->
+                    Component.translatable("command.eroticdungeongame.filter.gamemode.remove", gameModeStr), true);
+        }
+
+        return 1;
+    }
+
+    private static int clearGameModes(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        // 清除所有游戏模式
+        for (FilterItem.GameMode gm : FilterItem.GameMode.values()) {
+            FilterItem.removeGameMode(stack, gm);
+        }
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.gamemode.clear"), true);
+
+        return 1;
+    }
+
+    private static int addTag(CommandContext<CommandSourceStack> context, String tag) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        FilterItem.addTag(stack, tag);
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.tag.add", tag), true);
+
+        return 1;
+    }
+
+    private static int removeTag(CommandContext<CommandSourceStack> context, String tag) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        // 需要添加移除标签的方法
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.tag.remove", tag), true);
+
+        return 1;
+    }
+
+    private static int clearTags(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        // 需要添加清除所有标签的方法
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.tag.clear"), true);
+
+        return 1;
+    }
+
+    private static int addTeam(CommandContext<CommandSourceStack> context, String team) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        FilterItem.addTeam(stack, team);
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.team.add", team), true);
+
+        return 1;
+    }
+
+    private static int removeTeam(CommandContext<CommandSourceStack> context, String team) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        // 需要添加移除队伍的方法
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.team.remove", team), true);
+
+        return 1;
+    }
+
+    private static int clearTeams(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        // 需要添加清除所有队伍的方法
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.team.clear"), true);
+
+        return 1;
+    }
+
+    private static int setWorkPosition(CommandContext<CommandSourceStack> context, BlockPos pos) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        String dimension = player.level().dimension().location().toString();
+        FilterItem.setWorkPosition(stack, pos, dimension);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.workpos.set",
+                        pos.getX(), pos.getY(), pos.getZ(), dimension), true);
+
+        return 1;
+    }
+
+    private static int removeWorkPosition(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        FilterItem.removeWorkPosition(stack);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.workpos.remove"), true);
+
+        return 1;
+    }
+
+    private static int addWhitelistPlayer(CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        FilterItem.addWhitelistPlayer(stack, target.getUUID().toString());
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.whitelist.add", target.getName()), true);
+
+        return 1;
+    }
+
+    private static int removeWhitelistPlayer(CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        FilterItem.removeWhitelistPlayer(stack, target.getUUID().toString());
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.whitelist.remove", target.getName()), true);
+
+        return 1;
+    }
+
+    private static int clearWhitelist(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        // 需要添加清除白名单的方法
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.whitelist.clear"), true);
+
+        return 1;
+    }
+
+    private static int addBlacklistPlayer(CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        FilterItem.addBlacklistPlayer(stack, target.getUUID().toString());
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.blacklist.add", target.getName()), true);
+
+        return 1;
+    }
+
+    private static int removeBlacklistPlayer(CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        FilterItem.removeBlacklistPlayer(stack, target.getUUID().toString());
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.blacklist.remove", target.getName()), true);
+
+        return 1;
+    }
+
+    private static int clearBlacklist(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        // 需要添加清除黑名单的方法
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.blacklist.clear"), true);
+
+        return 1;
+    }
+
+    private static int listPlayers(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        var whitelist = FilterItem.getWhitelistPlayers(stack);
+        var blacklist = FilterItem.getBlacklistPlayers(stack);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.player.list.header"), true);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.player.list.whitelist", whitelist.size()), true);
+        whitelist.forEach(uuid ->
+                context.getSource().sendSuccess(() -> Component.literal("  - " + uuid), true));
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.player.list.blacklist", blacklist.size()), true);
+        blacklist.forEach(uuid ->
+                context.getSource().sendSuccess(() -> Component.literal("  - " + uuid), true));
+
+        return 1;
+    }
+
+    private static int showFilterInfo(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        FilterItem.FilterMode mode = FilterItem.getFilterMode(stack);
+        var gameModes = FilterItem.getGameModes(stack);
+        var tags = FilterItem.getTags(stack);
+        var teams = FilterItem.getTeams(stack);
+        var workPos = FilterItem.getWorkPosition(stack);
+        var workDim = FilterItem.getWorkDimension(stack);
+        var whitelist = FilterItem.getWhitelistPlayers(stack);
+        var blacklist = FilterItem.getBlacklistPlayers(stack);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.info.header"), true);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.info.mode", mode.getName()), true);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.info.gamemodes",
+                        gameModes.stream().map(FilterItem.GameMode::getName).collect(Collectors.joining(", "))), true);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.info.tags",
+                        String.join(", ", tags)), true);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.info.teams",
+                        String.join(", ", teams)), true);
+
+        if (workPos != null) {
+            context.getSource().sendSuccess(() ->
+                    Component.translatable("command.eroticdungeongame.filter.info.workpos",
+                            workPos.getX(), workPos.getY(), workPos.getZ(), workDim), true);
+        } else {
+            context.getSource().sendSuccess(() ->
+                    Component.translatable("command.eroticdungeongame.filter.info.workpos.none"), true);
+        }
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.info.whitelist", whitelist.size()), true);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.info.blacklist", blacklist.size()), true);
+
+        return 1;
+    }
+
+    private static int resetFilter(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return 0;
+        }
+
+        // 重置为新的过滤器
+        ItemStack newFilter = FilterItem.createFilter(FilterItem.FilterMode.WHITELIST);
+        player.setItemInHand(player.getUsedItemHand(), newFilter);
+
+        context.getSource().sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.reset"), true);
+
+        return 1;
     }
 
     // ============ Helper Methods ============

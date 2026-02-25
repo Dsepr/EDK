@@ -912,7 +912,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         // ============ 命令帮助信息 ============
         addLang(
-                LangKeyValue.ofKey("command.eroticdungeongame.help.device", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device", ModPartEnum.COMMAND,
                         "Device management commands",
                         "设备管理命令",
                         "設備管理命令",
@@ -921,7 +921,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("command.eroticdungeongame.help.key", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.key", ModPartEnum.COMMAND,
                         "Key management commands",
                         "钥匙管理命令",
                         "鑰匙管理命令",
@@ -930,7 +930,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("command.eroticdungeongame.help.device.bind", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.bind", ModPartEnum.COMMAND,
                         "Bind a player to a device",
                         "将玩家绑定到设备",
                         "將玩家綁定到設備",
@@ -939,7 +939,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("command.eroticdungeongame.help.device.unbind", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.unbind", ModPartEnum.COMMAND,
                         "Unbind a player or device",
                         "解绑玩家或设备",
                         "解綁玩家或設備",
@@ -948,7 +948,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("command.eroticdungeongame.help.device.lock", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.lock", ModPartEnum.COMMAND,
                         "Lock a device with a code",
                         "为设备上锁",
                         "為設備上鎖",
@@ -957,7 +957,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("command.eroticdungeongame.help.device.unlock", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.unlock", ModPartEnum.COMMAND,
                         "Unlock a device",
                         "为设备解锁",
                         "為設備解鎖",
@@ -966,7 +966,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("command.eroticdungeongame.help.key.set", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.help.key.set", ModPartEnum.COMMAND,
                         "Set a code for the held key",
                         "为手中的钥匙设置密码",
                         "為手中的鑰匙設置密碼",
@@ -975,7 +975,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("command.eroticdungeongame.help.key.get", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.help.key.get", ModPartEnum.COMMAND,
                         "Get the code of the held key",
                         "获取手中钥匙的密码",
                         "獲取手中鑰匙的密碼",
@@ -984,7 +984,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("command.eroticdungeongame.help.key.clear", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.help.key.clear", ModPartEnum.COMMAND,
                         "Clear the code of the held key",
                         "清除手中钥匙的密码",
                         "清除手中鑰匙的密碼",
@@ -993,7 +993,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
         // ============ 命令根节点 ============
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.root", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.root", ModPartEnum.COMMAND,
                         "Erotic Dungeon Game Commands",
                         "地牢游戏命令",
                         "地牢遊戲指令",
@@ -1003,7 +1003,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         // ============ 设备命令组 ============
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device", ModPartEnum.COMMAND,
                         "Device management commands",
                         "设备管理命令",
                         "設備管理指令",
@@ -1013,7 +1013,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         // ============ Bind 命令 ============
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.bind", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.bind", ModPartEnum.COMMAND,
                         "Bind a player to a device",
                         "将玩家绑定到设备",
                         "將玩家綁定到設備",
@@ -1022,7 +1022,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.bind.pos.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.bind.pos.desc", ModPartEnum.COMMAND,
                         "Position of the device",
                         "设备的位置坐标",
                         "設備的位置座標",
@@ -1031,7 +1031,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.bind.player.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.bind.player.desc", ModPartEnum.COMMAND,
                         "Player to bind (default: yourself)",
                         "要绑定的玩家（默认为自己）",
                         "要綁定的玩家（預設為自己）",
@@ -1040,7 +1040,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.bind.code.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.bind.code.desc", ModPartEnum.COMMAND,
                         "Lock code (optional)",
                         "锁密码（可选）",
                         "鎖密碼（可選）",
@@ -1050,7 +1050,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         // ============ Unbind 命令 ============
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.unbind", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.unbind", ModPartEnum.COMMAND,
                         "Unbind a player or device",
                         "解绑玩家或设备",
                         "解綁玩家或設備",
@@ -1059,7 +1059,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.unbind.pos.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.unbind.pos.desc", ModPartEnum.COMMAND,
                         "Position of the device to unbind",
                         "要解绑的设备位置",
                         "要解綁的設備位置",
@@ -1068,7 +1068,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.unbind.player.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.unbind.player.desc", ModPartEnum.COMMAND,
                         "Player to unbind from devices",
                         "要解绑的玩家",
                         "要解綁的玩家",
@@ -1078,7 +1078,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         // ============ Lock 命令 ============
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.lock", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.lock", ModPartEnum.COMMAND,
                         "Lock a device",
                         "为设备上锁",
                         "為設備上鎖",
@@ -1087,7 +1087,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.lock.pos.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.lock.pos.desc", ModPartEnum.COMMAND,
                         "Position of the device to lock",
                         "要上锁的设备位置",
                         "要上鎖的設備位置",
@@ -1096,7 +1096,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.lock.player.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.lock.player.desc", ModPartEnum.COMMAND,
                         "Player whose device to lock",
                         "要为其设备上锁的玩家",
                         "要為其設備上鎖的玩家",
@@ -1105,7 +1105,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.lock.code.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.lock.code.desc", ModPartEnum.COMMAND,
                         "Lock code (random if not specified)",
                         "锁密码（不指定则随机生成）",
                         "鎖密碼（不指定則隨機生成）",
@@ -1115,7 +1115,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         // ============ Unlock 命令 ============
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.unlock", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.unlock", ModPartEnum.COMMAND,
                         "Unlock a device",
                         "为设备解锁",
                         "為設備解鎖",
@@ -1124,7 +1124,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.unlock.pos.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.unlock.pos.desc", ModPartEnum.COMMAND,
                         "Position of the device to unlock",
                         "要解锁的设备位置",
                         "要解鎖的設備位置",
@@ -1133,7 +1133,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.device.unlock.player.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.device.unlock.player.desc", ModPartEnum.COMMAND,
                         "Player whose device to unlock",
                         "要为其设备解锁的玩家",
                         "要為其設備解鎖的玩家",
@@ -1143,8 +1143,8 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         // ============ Key 命令组 ============
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.key", ModPartEnum.COMMAND,
-                        "Key management commands",
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.key", ModPartEnum.COMMAND,
+                        "Key management commands.help",
                         "钥匙管理命令",
                         "鑰匙管理指令",
                         "鑰匙管理指令"
@@ -1152,7 +1152,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.key.lock", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.key.lock", ModPartEnum.COMMAND,
                         "Key lock management",
                         "钥匙密码管理",
                         "鑰匙密碼管理",
@@ -1162,7 +1162,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         // ============ Key Set 命令 ============
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.key.lock.set", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.key.lock.set", ModPartEnum.COMMAND,
                         "Set a code for the held key",
                         "为手中的钥匙设置密码",
                         "為手中的鑰匙設置密碼",
@@ -1171,7 +1171,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.key.lock.set.code.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.key.lock.set.code.desc", ModPartEnum.COMMAND,
                         "Lock code (random if not specified)",
                         "锁密码（不指定则随机生成）",
                         "鎖密碼（不指定則隨機生成）",
@@ -1181,7 +1181,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         // ============ Key Clear 命令 ============
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.key.lock.clear", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.key.lock.clear", ModPartEnum.COMMAND,
                         "Clear the code from the held key",
                         "清除手中钥匙的密码",
                         "清除手中鑰匙的密碼",
@@ -1191,11 +1191,781 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         // ============ Key Get 命令 ============
         addLang(
-                LangKeyValue.ofKey("commands.eroticdungeongame.key.lock.get", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.key.lock.get", ModPartEnum.COMMAND,
                         "Get the code of the held key",
                         "获取手中钥匙的密码",
                         "獲取手中鑰匙的密碼",
                         "獲取鑰匙密碼"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("task.eroticdungeongame.bind_player_to_device", ModPartEnum.DESCRIPTION,
+                        "Bind Player to device",
+                        "将玩家绑在设备上",
+                        "將玩家綁在設備上",
+                        "困於設備"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("task.eroticdungeongame.bind_player_to_device.desc", ModPartEnum.DESCRIPTION,
+                        "Bind Player to device by Filter",
+                        "通过过滤器设置将玩家绑在设备上",
+                        "通過過濾器設置將玩家綁在設備上",
+                        "据過濾器所置困於設備"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("filter.eroticdungeongame.mode.whitelist", ModPartEnum.DESCRIPTION,
+                        "Whitelist Mode",
+                        "白名单模式",
+                        "白名單模式",
+                        "白名册模式"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("filter.eroticdungeongame.mode.blacklist", ModPartEnum.DESCRIPTION,
+                        "Blacklist Mode",
+                        "黑名单模式",
+                        "黑名單模式",
+                        "黑名册模式"
+                )
+        );
+        addLang(
+                LangKeyValue.ofSupplier(EDGItems.FILTER, ModPartEnum.ITEM,
+                    "Filter",
+                    "过滤器",
+                    "過濾器",
+                    "過濾器"
+                )
+        );
+
+        // 物品提示
+        addLang(
+                LangKeyValue.ofKey("tooltip.eroticdungeongame.filter.mode", ModPartEnum.MESSAGE,
+                        "Mode: %s",
+                        "模式: %s",
+                        "模式: %s",
+                        "模式: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("tooltip.eroticdungeongame.filter.gamemodes", ModPartEnum.MESSAGE,
+                        "Game Modes: %s",
+                        "游戏模式: %s",
+                        "遊戲模式: %s",
+                        "遊戲模式: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("tooltip.eroticdungeongame.filter.tags", ModPartEnum.MESSAGE,
+                        "Tags: %s",
+                        "标签: %s",
+                        "標籤: %s",
+                        "標籤: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("tooltip.eroticdungeongame.filter.teams", ModPartEnum.MESSAGE,
+                        "Teams: %s",
+                        "队伍: %s",
+                        "隊伍: %s",
+                        "隊伍: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("tooltip.eroticdungeongame.filter.workpos", ModPartEnum.MESSAGE,
+                        "Work Position: %d, %d, %d [%s]",
+                        "工作坐标: %d, %d, %d [%s]",
+                        "工作座標: %d, %d, %d [%s]",
+                        "工作座標: %d, %d, %d [%s]"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("tooltip.eroticdungeongame.filter.whitelist", ModPartEnum.MESSAGE,
+                        "Whitelist: %d players",
+                        "白名单: %d 名玩家",
+                        "白名單: %d 名玩家",
+                        "白名册: %d 人"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("tooltip.eroticdungeongame.filter.blacklist", ModPartEnum.MESSAGE,
+                        "Blacklist: %d players",
+                        "黑名单: %d 名玩家",
+                        "黑名單: %d 名玩家",
+                        "黑名册: %d 人"
+                )
+        );
+
+        // 维度名称
+        addLang(
+                LangKeyValue.ofKey("dimension.minecraft.overworld", ModPartEnum.MESSAGE,
+                        "Overworld",
+                        "主世界",
+                        "主世界",
+                        "凡界"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("dimension.minecraft.nether", ModPartEnum.MESSAGE,
+                        "Nether",
+                        "地狱",
+                        "地獄",
+                        "幽冥"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("dimension.minecraft.end", ModPartEnum.MESSAGE,
+                        "The End",
+                        "末地",
+                        "終界",
+                        "終末"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("dimension.unknown", ModPartEnum.MESSAGE,
+                        "Unknown Dimension",
+                        "未知维度",
+                        "未知維度",
+                        "未知之境"
+                )
+        );
+        // ==================== 命令反馈 ====================
+
+
+        // 错误信息
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.error.not_filter", ModPartEnum.MESSAGE,
+                        "The item you are holding is not a filter!",
+                        "你手持的物品不是过滤器！",
+                        "你手持的物品不是過濾器！",
+                        "手中之物非過濾器！"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.error.invalid_gamemode", ModPartEnum.MESSAGE,
+                        "Invalid game mode!",
+                        "无效的游戏模式！",
+                        "無效的遊戲模式！",
+                        "遊戲模式無效！"
+                )
+        );
+
+        // 模式设置
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.mode.set", ModPartEnum.COMMAND,
+                        "Filter mode set to: %s",
+                        "已将过滤器模式设置为: %s",
+                        "已將過濾器模式設置為: %s",
+                        "過濾器模式已設為: %s"
+                )
+        );
+
+        // 游戏模式操作
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.gamemode.add", ModPartEnum.COMMAND,
+                        "Added game mode: %s",
+                        "已添加游戏模式: %s",
+                        "已添加遊戲模式: %s",
+                        "已增遊戲模式: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.gamemode.remove", ModPartEnum.COMMAND,
+                        "Removed game mode: %s",
+                        "已移除游戏模式: %s",
+                        "已移除遊戲模式: %s",
+                        "已除遊戲模式: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.gamemode.clear", ModPartEnum.COMMAND,
+                        "Cleared all game modes",
+                        "已清除所有游戏模式",
+                        "已清除所有遊戲模式",
+                        "已清所有遊戲模式"
+                )
+        );
+
+        // 标签操作
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.tag.add", ModPartEnum.COMMAND,
+                        "Added tag: %s",
+                        "已添加标签: %s",
+                        "已添加標籤: %s",
+                        "已增標籤: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.tag.remove", ModPartEnum.COMMAND,
+                        "Removed tag: %s",
+                        "已移除标签: %s",
+                        "已移除標籤: %s",
+                        "已除標籤: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.tag.clear", ModPartEnum.COMMAND,
+                        "Cleared all tags",
+                        "已清除所有标签",
+                        "已清除所有標籤",
+                        "已清所有標籤"
+                )
+        );
+
+        // 队伍操作
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.team.add", ModPartEnum.COMMAND,
+                        "Added team: %s",
+                        "已添加队伍: %s",
+                        "已添加隊伍: %s",
+                        "已增隊伍: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.team.remove", ModPartEnum.COMMAND,
+                        "Removed team: %s",
+                        "已移除队伍: %s",
+                        "已移除隊伍: %s",
+                        "已除隊伍: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.team.clear", ModPartEnum.COMMAND,
+                        "Cleared all teams",
+                        "已清除所有队伍",
+                        "已清除所有隊伍",
+                        "已清所有隊伍"
+                )
+        );
+
+        // 工作坐标操作
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.workpos.set", ModPartEnum.COMMAND,
+                        "Work position set to: %d, %d, %d [%s]",
+                        "已设置工作坐标: %d, %d, %d [%s]",
+                        "已設置工作座標: %d, %d, %d [%s]",
+                        "已設工作座標: %d, %d, %d [%s]"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.workpos.remove", ModPartEnum.COMMAND,
+                        "Work position removed",
+                        "已移除工作坐标",
+                        "已移除工作座標",
+                        "已除工作座標"
+                )
+        );
+
+        // 白名单操作
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.whitelist.add", ModPartEnum.COMMAND,
+                        "Added %s to whitelist",
+                        "已将 %s 加入白名单",
+                        "已將 %s 加入白名單",
+                        "已增 %s 入白名册"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.whitelist.remove", ModPartEnum.COMMAND,
+                        "Removed %s from whitelist",
+                        "已将 %s 移出白名单",
+                        "已將 %s 移出白名單",
+                        "已除 %s 出白名册"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.whitelist.clear", ModPartEnum.COMMAND,
+                        "Cleared whitelist",
+                        "已清空白名单",
+                        "已清空白名單",
+                        "已清白名册"
+                )
+        );
+
+        // 黑名单操作
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.blacklist.add", ModPartEnum.COMMAND,
+                        "Added %s to blacklist",
+                        "已将 %s 加入黑名单",
+                        "已將 %s 加入黑名單",
+                        "已增 %s 入黑名册"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.blacklist.remove", ModPartEnum.COMMAND,
+                        "Removed %s from blacklist",
+                        "已将 %s 移出黑名单",
+                        "已將 %s 移出黑名單",
+                        "已除 %s 出黑名册"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.blacklist.clear", ModPartEnum.COMMAND,
+                        "Cleared blacklist",
+                        "已清空黑名单",
+                        "已清空黑名單",
+                        "已清黑名册"
+                )
+        );
+
+        // 玩家列表显示
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.player.list.header", ModPartEnum.COMMAND,
+                        "=== Filter Player List ===",
+                        "=== 过滤器玩家名单 ===",
+                        "=== 過濾器玩家名單 ===",
+                        "=== 過濾器玩家名册 ==="
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.player.list.whitelist", ModPartEnum.COMMAND,
+                        "Whitelist (%s players):",
+                        "白名单 (%s 人):",
+                        "白名單 (%s 人):",
+                        "白名册 (%s 人):"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.player.list.blacklist", ModPartEnum.COMMAND,
+                        "Blacklist (%s players):",
+                        "黑名单 (%s 人):",
+                        "黑名單 (%s 人):",
+                        "黑名册 (%s 人):"
+                )
+        );
+
+        // 过滤器信息显示
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.info.header", ModPartEnum.COMMAND,
+                        "=== Filter Information ===",
+                        "=== 过滤器信息 ===",
+                        "=== 過濾器信息 ===",
+                        "=== 過濾器資訊 ==="
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.info.mode", ModPartEnum.COMMAND,
+                        "Mode: %s",
+                        "模式: %s",
+                        "模式: %s",
+                        "模式: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.info.gamemodes", ModPartEnum.COMMAND,
+                        "Game Modes: %s",
+                        "游戏模式: %s",
+                        "遊戲模式: %s",
+                        "遊戲模式: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.info.tags", ModPartEnum.COMMAND,
+                        "Tags: %s",
+                        "标签: %s",
+                        "標籤: %s",
+                        "標籤: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.info.teams", ModPartEnum.COMMAND,
+                        "Teams: %s",
+                        "队伍: %s",
+                        "隊伍: %s",
+                        "隊伍: %s"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.info.workpos", ModPartEnum.COMMAND,
+                        "Work Position: %d, %d, %d [%s]",
+                        "工作坐标: %d, %d, %d [%s]",
+                        "工作座標: %d, %d, %d [%s]",
+                        "工作座標: %d, %d, %d [%s]"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.info.workpos.none", ModPartEnum.COMMAND,
+                        "Work Position: Not set",
+                        "工作坐标: 未设置",
+                        "工作座標: 未設置",
+                        "工作座標: 未設"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.info.whitelist", ModPartEnum.COMMAND,
+                        "Whitelist: %s players",
+                        "白名单: %s 人",
+                        "白名單: %s 人",
+                        "白名册: %s 人"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.info.blacklist", ModPartEnum.COMMAND,
+                        "Blacklist: %s players",
+                        "黑名单: %s 人",
+                        "黑名單: %s 人",
+                        "黑名册: %s 人"
+                )
+        );
+
+        // 重置过滤器
+        addLang(
+                LangKeyValue.ofKey("command.eroticdungeongame.filter.reset", ModPartEnum.COMMAND,
+                        "Filter has been reset",
+                        "过滤器已重置",
+                        "過濾器已重置",
+                        "過濾器已復原"
+                )
+        );
+
+        // 主命令
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter", ModPartEnum.COMMAND,
+                        "Filter Command",
+                        "过滤器命令",
+                        "過濾器指令",
+                        "過濾器命令"
+                )
+        );
+
+// mode 分支
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.mode", ModPartEnum.COMMAND,
+                        "Filter Mode",
+                        "过滤器模式",
+                        "過濾器模式",
+                        "過濾器模式"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.mode.desc", ModPartEnum.COMMAND,
+                        "Set filter mode, default is whitelist",
+                        "设置过滤器模式，缺省为白名单",
+                        "設定過濾器模式，預設為白名單",
+                        "設定過濾器模式，預設為白名單"
+                )
+        );
+
+// gamemode 分支
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.gamemode", ModPartEnum.COMMAND,
+                        "Game Mode",
+                        "游戏模式",
+                        "遊戲模式",
+                        "遊戲模式"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.gamemode.add", ModPartEnum.COMMAND,
+                        "Add Game Mode",
+                        "添加游戏模式",
+                        "添加遊戲模式",
+                        "添加遊戲模式"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.gamemode.desc", ModPartEnum.COMMAND,
+                        "Game mode parameter, only survival/creative/adventure",
+                        "游戏模式参数，只能生存/创造/冒险",
+                        "遊戲模式參數，只能生存/創造/冒險",
+                        "遊戲模式參數，僅限生存/創造/冒險"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.gamemode.remove", ModPartEnum.COMMAND,
+                        "Remove Game Mode",
+                        "移除游戏模式",
+                        "移除遊戲模式",
+                        "移除遊戲模式"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.gamemode.remove.desc", ModPartEnum.COMMAND,
+                        "Remove game mode, remove all if not specified",
+                        "移除游戏模式，缺省全移除",
+                        "移除遊戲模式，預設全部移除",
+                        "移除遊戲模式，預設全數移除"
+                )
+        );
+
+// team 分支
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.team", ModPartEnum.COMMAND,
+                        "Team",
+                        "队伍",
+                        "隊伍",
+                        "隊伍"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.team.add", ModPartEnum.COMMAND,
+                        "Add Team",
+                        "添加队伍",
+                        "添加隊伍",
+                        "添加隊伍"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.team.desc", ModPartEnum.COMMAND,
+                        "Team parameter",
+                        "队伍参数",
+                        "隊伍參數",
+                        "隊伍參數"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.team.remove", ModPartEnum.COMMAND,
+                        "Remove Team",
+                        "移除队伍",
+                        "移除隊伍",
+                        "移除隊伍"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.team.remove.desc", ModPartEnum.COMMAND,
+                        "Remove team, remove all if not specified",
+                        "移除队伍，缺省全移除",
+                        "移除隊伍，預設全部移除",
+                        "移除隊伍，預設全數移除"
+                )
+        );
+
+// tag 分支
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.tag", ModPartEnum.COMMAND,
+                        "Tag",
+                        "标签",
+                        "標籤",
+                        "標籤"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.tag.add", ModPartEnum.COMMAND,
+                        "Add Tag",
+                        "添加标签",
+                        "添加標籤",
+                        "添加標籤"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.tag.desc", ModPartEnum.COMMAND,
+                        "Tag parameter",
+                        "标签参数",
+                        "標籤參數",
+                        "標籤參數"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.tag.remove", ModPartEnum.COMMAND,
+                        "Remove Tag",
+                        "移除标签",
+                        "移除標籤",
+                        "移除標籤"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.tag.remove.desc", ModPartEnum.COMMAND,
+                        "Remove tag, remove all if not specified",
+                        "移除标签，缺省全移除",
+                        "移除標籤，預設全部移除",
+                        "移除標籤，預設全數移除"
+                )
+        );
+
+// workpos 分支
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.workpos", ModPartEnum.COMMAND,
+                        "Work Position",
+                        "工作点",
+                        "工作點",
+                        "工作點"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.workpos.add", ModPartEnum.COMMAND,
+                        "Set Work Position",
+                        "设置工作点",
+                        "設置工作點",
+                        "設置工作點"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.workpos.add.desc", ModPartEnum.COMMAND,
+                        "Set work position, uses player's position if not specified",
+                        "设置工作点，缺省则玩家位置",
+                        "設定工作點，預設為玩家位置",
+                        "設定工作點，預設為玩家所在之處"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.workpos.remove.desc", ModPartEnum.COMMAND,
+                        "Remove work position",
+                        "移除工作点",
+                        "移除工作點",
+                        "移除工作點"
+                )
+        );
+
+// whitelist 分支
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.whitelist", ModPartEnum.COMMAND,
+                        "Whitelist",
+                        "白名单",
+                        "白名單",
+                        "白名單"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.whitelist.add", ModPartEnum.COMMAND,
+                        "Add to Whitelist",
+                        "添加白名单",
+                        "添加白名單",
+                        "添加白名單"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.whitelist.desc", ModPartEnum.COMMAND,
+                        "Add player to whitelist",
+                        "添加玩家到白名单",
+                        "添加玩家到白名單",
+                        "添加玩家至白名單"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.whitelist.remove", ModPartEnum.COMMAND,
+                        "Remove from Whitelist",
+                        "移除白名单",
+                        "移除白名單",
+                        "移除白名單"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.whitelist.remove.desc", ModPartEnum.COMMAND,
+                        "Remove player from whitelist",
+                        "从白名单移除玩家",
+                        "從白名單移除玩家",
+                        "自白名單移除玩家"
+                )
+        );
+
+// blacklist 分支
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.blacklist", ModPartEnum.COMMAND,
+                        "Blacklist",
+                        "黑名单",
+                        "黑名單",
+                        "黑名單"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.blacklist.add", ModPartEnum.COMMAND,
+                        "Add to Blacklist",
+                        "添加黑名单",
+                        "添加黑名單",
+                        "添加黑名單"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.blacklist.desc", ModPartEnum.COMMAND,
+                        "Add player to blacklist",
+                        "添加玩家到黑名单",
+                        "添加玩家到黑名單",
+                        "添加玩家至黑名單"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.blacklist.remove", ModPartEnum.COMMAND,
+                        "Remove from Blacklist",
+                        "移除黑名单",
+                        "移除黑名單",
+                        "移除黑名單"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.blacklist.remove.desc", ModPartEnum.COMMAND,
+                        "Remove player from blacklist",
+                        "从黑名单移除玩家",
+                        "從黑名單移除玩家",
+                        "自黑名單移除玩家"
+                )
+        );
+
+// info 分支
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.info", ModPartEnum.COMMAND,
+                        "Filter Info",
+                        "过滤器信息",
+                        "過濾器信息",
+                        "過濾器資訊"
+                )
+        );
+
+// reset 分支
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.reset", ModPartEnum.COMMAND,
+                        "Filter has been reset",
+                        "重置过滤器",
+                        "重置過濾器",
+                        "復原過濾器"
                 )
         );
 

@@ -1,0 +1,18 @@
+{
+  "type": "eroticdungeongame:dungeon_shapeless_recipe",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:experience_bottle"
+    }
+  ],
+  "result": {
+    "item": "eroticdungeongame:filter"
+  }
+}

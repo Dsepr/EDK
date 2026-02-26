@@ -36,6 +36,7 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 import top.r3944realms.eroticdungeongame.core.compat.maid.bauble.DungeonFilterBauble;
+import top.r3944realms.eroticdungeongame.core.compat.maid.extra.ChatBabbles;
 import top.r3944realms.lib39.util.IUniPosOwner;
 import top.r3944realms.superleadrope.api.SuperLeadRopeApi;
 import top.r3944realms.superleadrope.api.type.util.ILeashHelper;
@@ -46,10 +47,9 @@ import java.util.Optional;
 
 public class LeadTargetPlayerToDevice extends MaidCheckRateTask implements IUniPosOwner {
     private static final int MAX_DELAY_TIME = 10;
-    private static final int LEAD_DISTANCE = 3; // 引导距离
-    private static final int SEARCH_RADIUS = 6;
-    private static final int DEVICE_RADIUS = 5; // 设备半径
-
+    private static final int SEARCH_RADIUS = 10;
+    private static final int BIND_RADIUS = 2;
+    private int costToFinishUseDevice = 0;
     private List<Player> players = Lists.newArrayList();
     private DungeonFilterBauble currentBauble = null;
     private BlockPos devicePos = null;
@@ -105,6 +105,7 @@ public class LeadTargetPlayerToDevice extends MaidCheckRateTask implements IUniP
                 devicePos = null;
             }
             releaseAllLeashPlayer(holderHelper);
+            maid.getChatBubbleManager().addChatBubble(ChatBabbles.createTextChatBubbleData(100, ChatBabbles.getRandomBabbleComponent("no_vaild_device", maid)));
             return false;
         }
         if (devicePos != posOpt.get() && !posOpt.get().equals(devicePos)) {
@@ -115,6 +116,7 @@ public class LeadTargetPlayerToDevice extends MaidCheckRateTask implements IUniP
             if(!tryLock(level, devicePos)) {
                 devicePos = null;
                 releaseAllLeashPlayer(holderHelper);
+                maid.getChatBubbleManager().addChatBubble(ChatBabbles.createTextChatBubbleData(100, ChatBabbles.getRandomBabbleComponent("no_vaild_device", maid)));
                 return false;
             }
         }
@@ -128,7 +130,7 @@ public class LeadTargetPlayerToDevice extends MaidCheckRateTask implements IUniP
     }
 
     protected boolean timedOut(long gameTime) {
-        return false;
+        return costToFinishUseDevice <= 0;
     }
 
     @Override
@@ -141,10 +143,11 @@ public class LeadTargetPlayerToDevice extends MaidCheckRateTask implements IUniP
         if (currentBauble == null || currentBauble.workPos == null) {
             return;
         }
-
+        maid.getChatBubbleManager().addChatBubble(ChatBabbles.createTextChatBubbleData(100, ChatBabbles.getRandomBabbleComponent("capture", maid)));
         maid.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
         BehaviorUtils.setWalkAndLookTargetMemories(maid,
-                new BlockPosTracker(devicePos), 1.0f, 2);
+                new BlockPosTracker(devicePos), 0.4f, 1);
+        costToFinishUseDevice = 400;
 
     }
     private @NotNull Optional<BlockPos> findNearestVaildSeatBlockEntity(ServerLevel level, EntityMaid maid) {
@@ -172,13 +175,9 @@ public class LeadTargetPlayerToDevice extends MaidCheckRateTask implements IUniP
         if (be == null) return false;
 
        if (be instanceof BaseSeatBlockEntity seatBe) {
-           if (seatBe.getBoundPlayerUUID() != null) {
-               return true;
-           }
+           return seatBe.getBoundPlayerUUID() == null;
        }
-
-        // 如果没有指定类型，则接受所有方块实体
-        return true;
+        return false;
     }
 
     @Override
@@ -189,30 +188,32 @@ public class LeadTargetPlayerToDevice extends MaidCheckRateTask implements IUniP
         if (players.isEmpty() || currentBauble == null) {
             return;
         }
-        if (maid.tickCount % 20 == 0) {
-            if (isValidSeatBlockEntity(level.getBlockEntity(devicePos))) {
-                devicePos = null;
-                return;
+        if (costToFinishUseDevice > 0) {
+            if (maid.tickCount % 20 == 0) {
+                if (!isValidSeatBlockEntity(level.getBlockEntity(devicePos))) {
+                    devicePos = null;
+                    return;
+                }
             }
-        }
-        if (maid.distanceToSqr(devicePos.getX(), devicePos.getY(), devicePos.getZ()) < 2 * 2) {
-            BaseSeatBlockEntity seatBlockEntity = FurnitureHelper.getSeatBlockEntity(level, devicePos);
-            if (seatBlockEntity != null) {
-                ILeashHelper.IHolder holderHelper = SuperLeadRopeApi.getLeashHelper().getHolderHelper(maid);
-                for (Entity leashedEntity : holderHelper.getAllLeashedEntities()) {
-                    if (leashedEntity instanceof Player player) {
-                        if (holderHelper.unleashEntity(leashedEntity)) {
+            if (maid.distanceToSqr(devicePos.getCenter()) < BIND_RADIUS * BIND_RADIUS) {
+                BaseSeatBlockEntity seatBlockEntity = FurnitureHelper.getSeatBlockEntity(level, devicePos);
+                if (seatBlockEntity != null) {
+                    ILeashHelper.IHolder holderHelper = SuperLeadRopeApi.getLeashHelper().getHolderHelper(maid);
+                    for (Player player: players) {
+                        if (holderHelper.unleashEntity(player)) {
                             seatBlockEntity.bindPlayerToSeat(level, devicePos, level.getBlockState(devicePos), player);
+                            players.remove(player);
                             unLock(level, devicePos);
+                            maid.getChatBubbleManager().addChatBubble(ChatBabbles.createTextChatBubbleData(100, ChatBabbles.getRandomBabbleComponent("bind", maid)));
                             maid.swing(InteractionHand.MAIN_HAND);
                             break;
                         }
-
                     }
+
                 }
             }
+            costToFinishUseDevice--;
         }
-
     }
 
     @Override

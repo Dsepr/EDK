@@ -34,7 +34,10 @@ import top.r3944realms.eroticdungeongame.api.event.UnRideDeviceEvent;
 import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
+import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractTwoPartSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.multiply.IHasPrimaryPart;
+import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
+import top.r3944realms.eroticdungeongame.content.block.type.PilloryBlock;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 import top.r3944realms.eroticdungeongame.core.device.ISeatType;
@@ -88,6 +91,12 @@ public class SeatService {
         Optional<SeatEntity> seatEntityOpt = createSeatEntity(level, positionResult);
         if (seatEntityOpt.isEmpty()) {
             return false;
+        }
+        if (blockState.getBlock() instanceof PilloryBlock ) {
+            if (blockState.getValue(AbstractTwoPartSeatBlock.PART) == SeatPart.HEAD) {
+                FurnitureHelper.setBlockState(level, blockPos, PilloryBlock.CLOSED,true);
+            } else FurnitureHelper.setBlockState(level, blockPos.above(), PilloryBlock.CLOSED,true);
+
         }
 
         SeatEntity seatEntity = seatEntityOpt.get();

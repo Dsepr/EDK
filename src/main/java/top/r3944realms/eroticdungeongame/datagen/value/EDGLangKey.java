@@ -1201,10 +1201,10 @@ public enum EDGLangKey implements ILangKeyValueCollection {
 
         addLang(
                 LangKeyValue.ofKey("task.eroticdungeongame.bind_player_to_device", ModPartEnum.DESCRIPTION,
-                        "Bind Player to device",
-                        "将玩家绑在设备上",
-                        "將玩家綁在設備上",
-                        "困於設備"
+                        "Dungeon Task",
+                        "地牢任务",
+                        "地牢任務",
+                        "地牢事務"
                 )
         );
 
@@ -1216,6 +1216,25 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                         "据過濾器所置困於設備"
                 )
         );
+
+        addLang(
+                LangKeyValue.ofKey("task.eroticdungeongame.bind_player_to_device.condition.no_vaild_filter", ModPartEnum.DESCRIPTION,
+                        "Require a filter which has workPos",
+                        "需要有设置工作坐标的过滤器",
+                        "需要有設置過濾器工作坐標的過濾器",
+                        "据所置工作點之過濾器"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("task.eroticdungeongame.bind_player_to_device.enable_condition.need_a_super_lead", ModPartEnum.DESCRIPTION,
+                        "Require a Super Lead",
+                        "需要超级拴绳",
+                        "需要超級拴繩",
+                        "需神駒繩"
+                )
+        );
+
         addLang(
                 LangKeyValue.ofKey("filter.eroticdungeongame.mode.whitelist", ModPartEnum.DESCRIPTION,
                         "Whitelist Mode",
@@ -1949,7 +1968,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 )
         );
 
-// info 分支
+        // info 分支
         addLang(
                 LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.info", ModPartEnum.COMMAND,
                         "Filter Info",
@@ -1959,13 +1978,119 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 )
         );
 
-// reset 分支
+        // reset 分支
         addLang(
                 LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.reset", ModPartEnum.COMMAND,
                         "Filter has been reset",
                         "重置过滤器",
                         "重置過濾器",
                         "復原過濾器"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.capture.1", ModPartEnum.MESSAGE,
+                        "Hehe, gotcha",
+                        "嘿嘿，抓到你了",
+                        "嘿嘿，抓到你了",
+                        "嘿嘿，擒獲汝矣"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.capture.2", ModPartEnum.MESSAGE,
+                        "No place to run now",
+                        "没地方跑了吧",
+                        "沒地方跑了吧",
+                        "無處可逃矣"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.capture.3", ModPartEnum.MESSAGE,
+                        "Taking you to a nice place",
+                        "带你去个好地方",
+                        "帶你去個好地方",
+                        "攜汝往佳境"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.capture.master.1", ModPartEnum.MESSAGE,
+                        "Executing %s's orders...",
+                        "执行 %s 的指令中...",
+                        "執行 %s 的指令中...",
+                        "遵 %s 之令中..."
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.find.1", ModPartEnum.MESSAGE,
+                        "Target acquired",
+                        "发现目标",
+                        "發現目標",
+                        "已覓得目標"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.toward.1", ModPartEnum.MESSAGE,
+                        "Approaching target",
+                        "抓捕目标中",
+                        "抓捕目標中",
+                        "正趨近目標"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.device_not_found.1", ModPartEnum.MESSAGE,
+                        "No device found",
+                        "未发现空余设备",
+                        "未發現空餘設備",
+                        "未尋得空設備"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.bind.1", ModPartEnum.MESSAGE,
+                        "Trapped +1",
+                        "困住加一",
+                        "困住加一",
+                        "困縛一人"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.idle.1", ModPartEnum.MESSAGE,
+                        "Capturing intruders is a form of cultivation",
+                        "抓入侵者是一种修行",
+                        "抓入侵者是一種修行",
+                        "擒賊乃修行也"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.idle.master.1", ModPartEnum.MESSAGE,
+                        "It is my honor to catch intruders for %s",
+                        "为 %s 抓入侵者是我的荣幸",
+                        "為 %s 抓入侵者是我的榮幸",
+                        "為 %s 擒賊乃吾之榮幸"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.idle.master.2", ModPartEnum.MESSAGE,
+                        "For the %s Empire, I must work harder",
+                        "为了 %s 帝国，我要更具努力工作",
+                        "為了 %s 帝國，我要更努力工作",
+                        "為 %s 帝國，當倍加勤勉"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.empty", ModPartEnum.MESSAGE,
+                        "",
+                        "",
+                        "",
+                        ""
                 )
         );
 

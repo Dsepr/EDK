@@ -20,6 +20,7 @@ import com.github.tartaricacid.touhoulittlemaid.api.ILittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.api.LittleMaidExtension;
 import com.github.tartaricacid.touhoulittlemaid.entity.task.TaskManager;
 import com.github.tartaricacid.touhoulittlemaid.item.bauble.BaubleManager;
+import net.minecraftforge.fml.ModList;
 import top.r3944realms.eroticdungeongame.core.compat.maid.bauble.DungeonFilterBauble;
 import top.r3944realms.eroticdungeongame.core.compat.maid.task.BindPlayerToDeviceTask;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
@@ -28,7 +29,10 @@ import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 public class LittleMaid implements ILittleMaid {
     @Override
     public void addMaidTask(TaskManager manager) {
-        manager.add(new BindPlayerToDeviceTask());
+        if (ModList.get().isLoaded("superleadrope")) {
+            manager.add(new BindPlayerToDeviceTask());
+        }
+
     }
 
     @Override

@@ -18,12 +18,14 @@ package top.r3944realms.eroticdungeongame.core.compat.maid.task;
 
 import com.github.tartaricacid.touhoulittlemaid.api.task.IMaidTask;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import com.github.tartaricacid.touhoulittlemaid.util.ItemsUtil;
 import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.ai.behavior.BehaviorControl;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.items.wrapper.CombinedInvWrapper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
@@ -31,8 +33,10 @@ import top.r3944realms.eroticdungeongame.core.compat.maid.barin.FindPlayerNearWo
 import top.r3944realms.eroticdungeongame.core.compat.maid.barin.LeadTargetPlayerToDevice;
 import top.r3944realms.eroticdungeongame.core.compat.maid.bauble.DungeonFilterBauble;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
+import top.r3944realms.superleadrope.core.register.SLPItems;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 public class BindPlayerToDeviceTask implements IMaidTask {
 
@@ -64,18 +68,16 @@ public class BindPlayerToDeviceTask implements IMaidTask {
 
     @Override
     public @NotNull List<Pair<Integer, BehaviorControl<? super EntityMaid>>> createBrainTasks(@NotNull EntityMaid maid) {
-        DungeonFilterBauble firstFilterBauble = DungeonFilterBauble.getFirstFilterBauble(maid);
-        if (firstFilterBauble != null) {
-            FindPlayerNearWorkPos findPlayerNearWorkPos = new FindPlayerNearWorkPos();
-            LeadTargetPlayerToDevice leadTargetPlayerToDevice = new LeadTargetPlayerToDevice();
-            return Lists.newArrayList(Pair.of(0, findPlayerNearWorkPos), Pair.of(1, leadTargetPlayerToDevice));
-        } else return Lists.newArrayList();
+        FindPlayerNearWorkPos findPlayerNearWorkPos = new FindPlayerNearWorkPos();
+        LeadTargetPlayerToDevice leadTargetPlayerToDevice = new LeadTargetPlayerToDevice();
+        return Lists.newArrayList(Pair.of(0, findPlayerNearWorkPos), Pair.of(1, leadTargetPlayerToDevice));
     }
 
     @Override
     public boolean workPointTask(@NotNull EntityMaid maid) {
         return true;
     }
+
     @Override
     public boolean enableLookAndRandomWalk(@NotNull EntityMaid maid) {
         return false;
@@ -85,4 +87,30 @@ public class BindPlayerToDeviceTask implements IMaidTask {
     public boolean enablePanic(@NotNull EntityMaid maid) {
         return false;
     }
+
+    @Override
+    public @NotNull List<Pair<String, Predicate<EntityMaid>>> getConditionDescription(@NotNull EntityMaid maid) {
+        return Lists.newArrayList(
+                Pair.of("no_vaild_filter", DungeonFilterBauble::hasVaildFilterBauble)
+        );
+    }
+
+    @Override
+    public @NotNull List<Pair<String, Predicate<EntityMaid>>> getEnableConditionDesc(@NotNull EntityMaid maid) {
+        return Lists.newArrayList(
+                Pair.of("need_a_super_lead", this::checkHasSuperLead)
+        );
+    }
+
+    private boolean checkHasSuperLead(EntityMaid maid) {
+        return !getSuperLeadItem(maid).isEmpty();
+    }
+
+    public static ItemStack getSuperLeadItem(EntityMaid entityMaid) {
+        CombinedInvWrapper itemHandler = entityMaid.getAvailableInv(false);
+        return ItemsUtil.getStack(itemHandler, stack -> stack.getItem() == SLPItems.SUPER_LEAD_ROPE.get());
+    }
+
+
+
 }

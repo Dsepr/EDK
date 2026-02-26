@@ -62,6 +62,11 @@ public class DungeonFilterBauble implements IMaidBauble {
         return null;
     }
 
+    public static boolean hasVaildFilterBauble(@NotNull EntityMaid maid) {
+        DungeonFilterBauble firstFilterBauble = getFirstFilterBauble(maid);
+        return (firstFilterBauble != null ? firstFilterBauble.workPos : null) != null;
+    }
+
     public static Optional<DungeonFilterBauble> getFirstFilterBaubleOpt(@NotNull EntityMaid maid) {
         int slots = maid.getMaidBauble().getSlots();
         for (int slot = 0; slot < slots; slot++) {

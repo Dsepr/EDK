@@ -1850,7 +1850,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.workpos.add", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.workpos.set", ModPartEnum.COMMAND,
                         "Set Work Position",
                         "设置工作点",
                         "設置工作點",
@@ -1859,7 +1859,7 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.workpos.add.desc", ModPartEnum.COMMAND,
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.filter.workpos.set.desc", ModPartEnum.COMMAND,
                         "Set work position, uses player's position if not specified",
                         "设置工作点，缺省则玩家位置",
                         "設定工作點，預設為玩家位置",

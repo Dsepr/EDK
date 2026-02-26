@@ -20,9 +20,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
-import top.r3944realms.eroticdungeongame.core.register.EDGEntities;
 
-import java.util.*;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * 座位类型映射管理器

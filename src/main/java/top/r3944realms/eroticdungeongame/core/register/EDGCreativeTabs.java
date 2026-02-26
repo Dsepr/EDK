@@ -29,7 +29,7 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 public class EDGCreativeTabs {
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, EroticDungeon.MOD_ID);
 
-    private static final RegistryObject<CreativeModeTab> MAIN = CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
+    public static final RegistryObject<CreativeModeTab> MAIN = CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable(EroticDungeon.MOD_ID + ".name"))
             .icon(() -> EDGItems.DUNGEON_CRAFTING_TABLE.get().getDefaultInstance())
             .displayItems((itemDisplayParameters, output) -> {

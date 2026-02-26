@@ -95,11 +95,11 @@ jobs:
             commit_types=(
               ["✨ 新功能"]="^(feat|add|新增|添加|feature|新功能)"
               ["🐛 修复"]="^(fix|修复|bug|问题|bugfix|repair)"
-              ["🔧 改进"]="^(改进|优化|improve|优化|enhance|refactor|重构)"
+              ["🔧 改进"]="^(改进|优化|improve|优化|enhance|refactor|重构|revert|perf)"
               ["📖 文档"]="^(文档|docs|readme|doc|说明|注释)"
               ["🧪 测试"]="^(测试|test|单元测试)"
               ["🚀 发布"]="^(发布|release|版本|tag)"
-              ["🔧 配置"]="^(配置|config|设置|setup|构建|build|ci|cd)"
+              ["🔧 配置"]="^(配置|config|设置|setup|构建|build|ci|cd|chore)"
               ["🎨 样式"]="^(样式|style|ui|界面|美化)"
             )
 

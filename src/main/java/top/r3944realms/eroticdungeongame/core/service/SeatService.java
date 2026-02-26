@@ -25,6 +25,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
@@ -42,6 +43,7 @@ import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 import top.r3944realms.eroticdungeongame.core.device.ISeatType;
 import top.r3944realms.eroticdungeongame.core.register.EDGEntities;
+import top.r3944realms.eroticdungeongame.util.IEDGEntity;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -216,7 +218,7 @@ public class SeatService {
         if (blockState.hasProperty(AbstractSeatBlock.OCCUPIED)) {
             level.setBlock(blockPos,
                     blockState.setValue(AbstractSeatBlock.OCCUPIED, occupied),
-                    3
+                    Block.UPDATE_ALL
             );
         }
     }
@@ -250,7 +252,7 @@ public class SeatService {
         // 2. 处理实体（只在服务端）
         if (level instanceof ServerLevel) {
             Player playerByUUID;
-            boolean isCancelled = false;
+            boolean isCancelled;
             if (be.getBoundPlayerUUID() != null) {
                 playerByUUID = level.getPlayerByUUID(be.getBoundPlayerUUID());
                 if (playerByUUID != null) {
@@ -260,7 +262,7 @@ public class SeatService {
                     }
                     isCancelled = EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Pre(playerByUUID, blockPos, blockState, be, seat));
                     if (!isCancelled) {
-                        if(seat != null) playerByUUID.stopRiding();
+                        if(seat != null) ((IEDGEntity)(playerByUUID)).releaseEntityFromEDGDevice(be.getLockCode());
                         playerByUUID.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP)
                                 .ifPresent(i -> i.clearDungeonData(playerByUUID));
                     } else {

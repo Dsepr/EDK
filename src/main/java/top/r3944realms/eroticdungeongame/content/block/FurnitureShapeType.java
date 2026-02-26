@@ -56,7 +56,7 @@ public enum FurnitureShapeType {
         @Override
         public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
             List<BlockPos> positions = new ArrayList<>();
-            Block currentBlock = pBlockState.getBlock();
+            Block currentBlock;
             Direction facing = pBlockState.getValue(AbstractSeatBlock.FACING);
 
             // 总是添加主部件位置（FOOT）

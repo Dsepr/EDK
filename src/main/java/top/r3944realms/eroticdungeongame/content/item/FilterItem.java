@@ -16,7 +16,6 @@
 
 package top.r3944realms.eroticdungeongame.content.item;
 
-import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;

@@ -139,6 +139,8 @@ public class CommonHandler {
                         .registerCompat(SuperLeadRopeCompat.ID, SuperLeadRopeCompat.INSTANCE);
                 orCreateCompatManager
                         .registerCompat(EmoteCraftCompat.ID, EmoteCraftCompat.INSTANCE);
+                orCreateCompatManager
+                        .registerCompat(TouhouLittleMaidCompat.ID, TouhouLittleMaidCompat.INSTANCE);
                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
                            orCreateCompatManager
                                    .registerCompat(FreecamCompat.ID, FreecamCompat.INSTANCE);
@@ -153,10 +155,7 @@ public class CommonHandler {
         }
         @SubscribeEvent
         public static void onSetUp (FMLCommonSetupEvent event) {
-            event.enqueueWork(() -> {
-                EDGVillagerTrades.init(VillagerTrades.TRADES);
-
-            });
+            event.enqueueWork(() -> EDGVillagerTrades.init(VillagerTrades.TRADES));
         }
 
         @SubscribeEvent

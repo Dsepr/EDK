@@ -17,7 +17,6 @@
 package top.r3944realms.eroticdungeongame.content.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -207,18 +206,6 @@ public class EDGCommand extends SimpleHelpCommand {
                 .then(
                         Commands.literal("filter")
                                 .then(
-                                        Commands.literal("give")
-                                                .then(
-                                                        Commands.argument("targets", EntityArgument.players())
-                                                                .executes(context -> giveFilter(context, EntityArgument.getPlayers(context, "targets"), 1))
-                                                                .then(
-                                                                        Commands.argument("amount", IntegerArgumentType.integer(1, 64))
-                                                                                .executes(context -> giveFilter(context, EntityArgument.getPlayers(context, "targets"),
-                                                                                        IntegerArgumentType.getInteger(context, "amount")))
-                                                                )
-                                                )
-                                )
-                                .then(
                                         Commands.literal("mode")
                                                 .executes(context -> setFilterMode(context, "whitelist"))
                                                 .then(
@@ -309,14 +296,11 @@ public class EDGCommand extends SimpleHelpCommand {
                                                 )
                                                 .then(
                                                         Commands.literal("remove")
+                                                                .executes(EDGCommand::clearWhitelist)
                                                                 .then(
                                                                         Commands.argument("player", EntityArgument.player())
                                                                                 .executes(context -> removeWhitelistPlayer(context, EntityArgument.getPlayer(context, "player")))
                                                                 )
-                                                )
-                                                .then(
-                                                        Commands.literal("clear")
-                                                                .executes(EDGCommand::clearWhitelist)
                                                 )
                                 )
                                 .then(
@@ -330,14 +314,11 @@ public class EDGCommand extends SimpleHelpCommand {
                                                 )
                                                 .then(
                                                         Commands.literal("remove")
+                                                                .executes(EDGCommand::clearBlacklist)
                                                                 .then(
                                                                         Commands.argument("player", EntityArgument.player())
                                                                                 .executes(context -> removeBlacklistPlayer(context, EntityArgument.getPlayer(context, "player")))
                                                                 )
-                                                )
-                                                .then(
-                                                        Commands.literal("clear")
-                                                                .executes(EDGCommand::clearBlacklist)
                                                 )
                                 )
                                 .then(
@@ -466,10 +447,10 @@ public class EDGCommand extends SimpleHelpCommand {
                                 );
                             })
                             .branch("workpos", "commands.help.eroticdungeongame.filter.workpos", workposBuilder -> {
-                                workposBuilder.branch("add", "commands.help.eroticdungeongame.filter.workpos.add", addBuilder ->
+                                workposBuilder.branch("set", "commands.help.eroticdungeongame.filter.workpos.set", addBuilder ->
                                         addBuilder
                                                 .required("workpos")
-                                                .leaf("<workpos>", "commands.help.eroticdungeongame.filter.workpos.add.desc")
+                                                .leaf("<workpos>", "commands.help.eroticdungeongame.filter.workpos.set.desc")
                                 );
                                 workposBuilder.leaf("remove", "commands.help.eroticdungeongame.filter.workpos.remove.desc");
                             })

@@ -24,7 +24,8 @@ import net.minecraft.network.chat.Component;
 import org.apache.commons.compress.utils.Lists;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 
 public class ChatBabbles {
     public static final Map<String, List<ChatBabble>> babbles = Maps.newHashMap(

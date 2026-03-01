@@ -1,4 +1,33 @@
-# 地牢游戏 - 许可证说明
+# 地牢游戏
+![GitHub Release](https://img.shields.io/github/v/release/3944Realms/EroticDungeonGame) [![License](https://img.shields.io/badge/license-Apache%20License%202.0%20|%20CC%20BY--NC--SA%204.0-green)]()
+
+[![CurseForge Download](https://img.shields.io/curseforge/dt/1445908?logo=curseforge&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/dungeon-game)
+[![Modrinth Download](https://img.shields.io/modrinth/dt/oaqKSBPT?logo=modrinth&label=Modrinth)](https://modrinth.com/mod/dungeongame)
+
+
+
+# 对于开发者
+
+**导入仓库:**
+
+```groovy
+repositories {
+	maven {
+		name = "LTD Maven"
+		url = "https://maven.sighs.cc/repository/maven-public/"
+    }
+}
+```
+
+**导入依赖**
+
+请自行寻找相关前置依赖
+```groovy
+dependencies {
+	implementation("top.r3944realms.eroticdungeongame:eroticdungeongame:1.20.1-26H8")
+}
+```
+# 许可证说明
 
 ## 重要声明
 

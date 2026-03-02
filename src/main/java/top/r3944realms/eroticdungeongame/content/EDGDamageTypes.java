@@ -40,7 +40,7 @@ public class EDGDamageTypes {
     public static @NotNull DamageSource causeFuckedDamage(@NotNull RegistryAccess registryAccess) {
         return new DamageSourceRandomMessages(registryAccess.registry(Registries.DAMAGE_TYPE).get().getHolderOrThrow(FUCKED), 2);
     }
-    @Contract("_, _ ->  new")
+    @Contract("_, _ -> new")
     public static @NotNull DamageSource causeFuckedDamage(@NotNull RegistryAccess registryAccess, Entity source) {
         return new DamageSourceRandomMessages(registryAccess.registry(Registries.DAMAGE_TYPE).get().getHolderOrThrow(FUCKED), source, 2);
     }

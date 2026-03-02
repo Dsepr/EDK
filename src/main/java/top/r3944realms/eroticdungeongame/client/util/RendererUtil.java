@@ -35,8 +35,8 @@ public class RendererUtil {
     public static <T extends LivingEntity> boolean warpRenderer(BlockPos seatPos, PlayerRenderer instance, @NotNull T entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight, Operation<Void> original) {
         if (enabled) {
             BlockState blockState = entity.level().getBlockState(seatPos);
-            Direction direction = blockState.getValue(ISeatBlock.FACING);
             if (blockState.getBlock() instanceof ISeatBlock seatBlock) {
+                Direction direction = blockState.getValue(ISeatBlock.FACING);
                 ISeatType ISeatType = FurnitureHelper.getSeatType(blockState.getBlock());
                 if (ISeatType != null) {
                     translate(ISeatType, direction, poseStack);

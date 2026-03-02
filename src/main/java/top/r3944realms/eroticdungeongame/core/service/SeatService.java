@@ -152,8 +152,8 @@ public class SeatService {
                         return seat;
                     }
                 }
-            } else if (deviceMainBlockPos != null) {
-                player.stopRiding();
+            } else if (deviceMainBlockPos != null && player.level().getBlockEntity(cap.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seat) {
+                ((IEDGEntity)player).releaseEntityFromEDGDevice(seat.getLockCode());
                 try {
                     if (bindPlayerToSeat(player, deviceMainBlockPos)) {
                         return player.getVehicle();

@@ -27,16 +27,17 @@ import top.r3944realms.eroticdungeongame.content.block.blockentity.LoveMachineBl
 
 import java.util.function.Supplier;
 
-public record OffsetConfigPacket(
-        BlockPos blockPos , float speed, float offsetX, float offsetY, float offsetZ, boolean offsetEnabled
+public record LoveMachineConfigPacket(
+        BlockPos blockPos , float speed, float offsetX, float offsetY, float offsetZ, boolean offsetEnabled, boolean lubricantEnabled
 ) {
-    public OffsetConfigPacket(@NotNull FriendlyByteBuf buf) {
+    public LoveMachineConfigPacket(@NotNull FriendlyByteBuf buf) {
         this(
                 buf.readBlockPos(),
                 buf.readFloat(),
                 buf.readFloat(),
                 buf.readFloat(),
                 buf.readFloat(),
+                buf.readBoolean(),
                 buf.readBoolean()
         );
     }
@@ -47,6 +48,7 @@ public record OffsetConfigPacket(
         buf.writeFloat(offsetY);
         buf.writeFloat(offsetZ);
         buf.writeBoolean(offsetEnabled);
+        buf.writeBoolean(lubricantEnabled);
     }
 
     public void handle(@NotNull Supplier<NetworkEvent.Context> context) {
@@ -62,6 +64,7 @@ public record OffsetConfigPacket(
                             loveMachine.setSpeed(speed);
                             loveMachine.setOffset(offsetX, offsetY, offsetZ);
                             loveMachine.setOffsetEnabled(offsetEnabled);
+                            loveMachine.setHasLubricant(lubricantEnabled);
                             loveMachine.setChanged();
 
                             // 同步到客户端

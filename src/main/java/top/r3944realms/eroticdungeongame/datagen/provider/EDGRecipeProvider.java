@@ -152,7 +152,7 @@ public class EDGRecipeProvider extends RecipeProvider {
                     .group("dyed_display_rack")
                     .save(consumer, EroticDungeon.rl("dyed_"+ displayRackObj.getId().getPath()));
             DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, glassDisplayRackObj.get())
-                    .requires(ColorContent.COLOR_GLASS_BLOCK_MAP.get(color))
+                    .requires(ColorContent.COLOR_DYE_ITEM_MAP.get(color))
                     .requires(Ingredient.of(otherGlassDisplayRack))
                     .unlockedBy("has_glass_display_rack", has(EDGItemTags.GLASS_DISPLAY_RACK))
                     .group("dyed_glass_display_rack")

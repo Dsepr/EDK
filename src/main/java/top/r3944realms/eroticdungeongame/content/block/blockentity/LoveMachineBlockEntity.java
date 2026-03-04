@@ -25,9 +25,12 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -90,6 +93,15 @@ public class LoveMachineBlockEntity extends BlockEntity implements GeoBlockEntit
     private final float MAX_OFFSET = 1.0f;
     private boolean offsetEnabled = true;
 
+    public boolean hasLubricant() {
+        return hasLubricant;
+    }
+
+    public void setHasLubricant(boolean hasLubricant) {
+        this.hasLubricant = hasLubricant;
+    }
+
+    private boolean hasLubricant = false;
     private float speed = 0.05f;
     private boolean movingForward = true;
 
@@ -119,9 +131,21 @@ public class LoveMachineBlockEntity extends BlockEntity implements GeoBlockEntit
                             ACTION.getOrDefault(loveMachineBlock.type, SpecialAction.EMPTY).doTick(pLevel, pBlockEntity, entity, pPos, pState, pLevel.getGameTime());
                             if (pBlockEntity.speed < 0.05f) {
                                 if (pLevel.getGameTime() % 100 == 0) {
-                                    entity.hurt(EDGDamageTypes.causeFuckedDamage(pLevel.registryAccess()), calcAnimSpeed(pBlockEntity.speed) * 10f);
+                                    if (pBlockEntity.hasLubricant()) {
+                                        if (entity instanceof LivingEntity livingEntity) {
+                                            livingEntity.addEffect(new MobEffectInstance(MobEffects.HEAL, 20, 1, true, true, true));
+                                            livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20, 1, true, true, true));
+                                        }
+                                    } else entity.hurt(EDGDamageTypes.causeFuckedDamage(pLevel.registryAccess()), calcAnimSpeed(pBlockEntity.speed) * 10f);
                                 }
-                            } else entity.hurt(EDGDamageTypes.causeFuckedDamage(pLevel.registryAccess()), calcAnimSpeed(pBlockEntity.speed));
+                            } else {
+                                if (pBlockEntity.hasLubricant()) {
+                                    if (entity instanceof LivingEntity livingEntity) {
+                                        livingEntity.addEffect(new MobEffectInstance(MobEffects.HEAL, 20, 1, true, true, true));
+                                        livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20, 1, true, true, true));
+                                    }
+                                } else entity.hurt(EDGDamageTypes.causeFuckedDamage(pLevel.registryAccess()), calcAnimSpeed(pBlockEntity.speed));
+                            }
                         }
 
                     }
@@ -278,7 +302,8 @@ public class LoveMachineBlockEntity extends BlockEntity implements GeoBlockEntit
                 .floatValue("offsetZ", offsetZ)
                 .floatValue("speed", speed)
                 .booleanValue("movingForward", movingForward)
-                .booleanValue("offsetEnabled", offsetEnabled);
+                .booleanValue("offsetEnabled", offsetEnabled)
+                .booleanValue("hasLubricant", hasLubricant);
     }
 
     @Override
@@ -292,7 +317,8 @@ public class LoveMachineBlockEntity extends BlockEntity implements GeoBlockEntit
                 .floatValue("offsetZ", v -> offsetZ = v)
                 .floatValue("speed", this::setSpeed)
                 .booleanValue("movingForward", v -> movingForward = v)
-                .booleanValue("offsetEnabled", this::setOffsetEnabled);
+                .booleanValue("offsetEnabled", this::setOffsetEnabled)
+                .booleanValue("hasLubricant", this::setHasLubricant);
     }
 
     @Override

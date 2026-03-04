@@ -258,6 +258,11 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 )
         );
         addLang(
+                LangKeyValue.ofKey("gui.eroticdungeon.offset_config.enable_lubricant", ModPartEnum.GUI,
+                        "Enable Lubricant", "启用润滑", "啟用潤滑", "啟用潤滑"
+                )
+        );
+        addLang(
                 LangKeyValue.ofKey("gui.eroticdungeon.offset_config.apply", ModPartEnum.GUI,
                         "Apply", "应用", "應用", "應用"
                 )
@@ -2358,22 +2363,31 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                         colorNameTranslation.get(2) + "染色玻璃展示架",
                         colorNameTranslation.get(3) + "琉璃展示架"
                 );
-            } else keyValue = LangKeyValue.ofSupplier(
-                    () -> displayRackBlock, ModPartEnum.BLOCK,
-                    "Glass Display Rack",
-                    "玻璃展示架",
-                    "玻璃展示架",
-                    "琉璃展示架"
-            );
-            addLang(
-                    keyValue
-            );
-            addLang(
-                    LangKeyValue.copyOf(
-                            EDGItems.GLASS_DISPLAY_RACK, ModPartEnum.ITEM,
-                            keyValue
-                    )
-            );
+                addLang(
+                        keyValue
+                );
+                addLang(
+                        LangKeyValue.copyOf(
+                                EDGItems.STAINED_GLASS_DISPLAY_RACK_ITEMS.get(displayRackBlock.color), ModPartEnum.ITEM,
+                                keyValue
+                        )
+                );
+            } else {
+                keyValue = LangKeyValue.ofSupplier(
+                        () -> displayRackBlock, ModPartEnum.BLOCK,
+                        "Glass Display Rack",
+                        "玻璃展示架",
+                        "玻璃展示架",
+                        "琉璃展示架"
+                );
+
+                addLang(
+                        LangKeyValue.copyOf(
+                                EDGItems.GLASS_DISPLAY_RACK, ModPartEnum.ITEM,
+                                keyValue
+                        )
+                );
+            }
         }
     }
 

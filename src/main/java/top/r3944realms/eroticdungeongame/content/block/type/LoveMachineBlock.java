@@ -54,7 +54,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import top.r3944realms.eroticdungeongame.client.gui.screens.OffsetConfigScreen;
+import top.r3944realms.eroticdungeongame.client.gui.screens.LoveMachineConfigScreen;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.LoveMachineBlockEntity;
 import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
@@ -143,7 +143,7 @@ public class LoveMachineBlock extends DirectionalBlock implements SimpleWaterlog
     @OnlyIn(Dist.CLIENT)
     public InteractionResult useInClient(BlockPos pos) {
         // 在客户端打开配置屏幕
-        Minecraft.getInstance().setScreen(new OffsetConfigScreen(pos));
+        Minecraft.getInstance().setScreen(new LoveMachineConfigScreen(pos));
         return InteractionResult.SUCCESS;
     }
 

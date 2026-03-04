@@ -37,11 +37,11 @@ import top.r3944realms.eroticdungeongame.client.gui.components.PreviewControlBut
 import top.r3944realms.eroticdungeongame.client.gui.components.PreviewToolbar;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.LoveMachineBlockEntity;
 import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
-import top.r3944realms.eroticdungeongame.core.network.toServer.OffsetConfigPacket;
+import top.r3944realms.eroticdungeongame.core.network.toServer.LoveMachineConfigPacket;
 
 import java.text.DecimalFormat;
 
-public class OffsetConfigScreen extends Screen {
+public class LoveMachineConfigScreen extends Screen {
     private static final int GUI_WIDTH = 400;
     private static final int GUI_HEIGHT = 220;
 
@@ -69,6 +69,7 @@ public class OffsetConfigScreen extends Screen {
     private DungeonSliderButton offsetXSlider;
     private DungeonSliderButton offsetYSlider;
     private DungeonSliderButton offsetZSlider;
+    private DungeonCheckBox enableLubricantCheckbox;
     private DungeonCheckBox enableOffsetCheckbox;
     private Button applyButton;
     private Button resetButton;
@@ -79,6 +80,7 @@ public class OffsetConfigScreen extends Screen {
     private float currentOffsetX = 0.5f;
     private float currentOffsetY = 0.0f;
     private float currentOffsetZ = 0.5f;
+    private boolean currentLubricantEnabled = false;
     private boolean currentOffsetEnabled = true;
 
     // 标签
@@ -87,6 +89,7 @@ public class OffsetConfigScreen extends Screen {
     private final Component offsetXLabel = Component.translatable("gui.eroticdungeon.offset_config.offset_x");
     private final Component offsetYLabel = Component.translatable("gui.eroticdungeon.offset_config.offset_y");
     private final Component offsetZLabel = Component.translatable("gui.eroticdungeon.offset_config.offset_z");
+    private final Component enableLubricantLabel =Component.translatable("gui.eroticdungeon.offset_config.enable_lubricant");
     private final Component enableOffsetLabel = Component.translatable("gui.eroticdungeon.offset_config.enable_offset");
     private final Component applyLabel = Component.translatable("gui.eroticdungeon.offset_config.apply");
     private final Component resetLabel = Component.translatable("gui.eroticdungeon.offset_config.reset");
@@ -94,7 +97,7 @@ public class OffsetConfigScreen extends Screen {
 
     private final DecimalFormat decimalFormat = new DecimalFormat("0.00");
 
-    public OffsetConfigScreen(BlockPos blockPos) {
+    public LoveMachineConfigScreen(BlockPos blockPos) {
         super(Component.empty());
         this.blockPos = blockPos;
     }
@@ -193,6 +196,9 @@ public class OffsetConfigScreen extends Screen {
         this.enableOffsetCheckbox = new DungeonCheckBox(guiLeft + 10, guiTop + 160, 150, 20,
                 enableOffsetLabel, currentOffsetEnabled);
 
+        this.enableLubricantCheckbox = new DungeonCheckBox(guiLeft + 80, guiTop + 160, 150, 20,
+                enableLubricantLabel, currentLubricantEnabled);
+
         // 应用按钮
         this.applyButton = Button.builder(applyLabel, button -> applyChanges())
                 .bounds(guiLeft + 10, guiTop + 185, 50, 20)
@@ -213,6 +219,7 @@ public class OffsetConfigScreen extends Screen {
         addRenderableWidget(offsetXSlider);
         addRenderableWidget(offsetYSlider);
         addRenderableWidget(offsetZSlider);
+        addRenderableWidget(enableLubricantCheckbox);
         addRenderableWidget(enableOffsetCheckbox);
         addRenderableWidget(applyButton);
         addRenderableWidget(resetButton);
@@ -227,6 +234,7 @@ public class OffsetConfigScreen extends Screen {
                 currentOffsetX = machineBlock.getOffsetX();
                 currentOffsetY = machineBlock.getOffsetY();
                 currentOffsetZ = machineBlock.getOffsetZ();
+                currentLubricantEnabled = machineBlock.hasLubricant();
                 currentOffsetEnabled = machineBlock.isOffsetEnabled();
 
                 // 更新UI组件
@@ -234,6 +242,7 @@ public class OffsetConfigScreen extends Screen {
                 offsetXSlider.setValue(currentOffsetX);
                 offsetYSlider.setValue(currentOffsetY);
                 offsetZSlider.setValue(currentOffsetZ);
+                enableLubricantCheckbox.setSelected(currentLubricantEnabled);
                 enableOffsetCheckbox.setSelected(currentOffsetEnabled);
             }
         }
@@ -294,13 +303,14 @@ public class OffsetConfigScreen extends Screen {
 
     private void applyChanges() {
         // 发送网络包到服务端
-        OffsetConfigPacket packet = new OffsetConfigPacket(
+        LoveMachineConfigPacket packet = new LoveMachineConfigPacket(
                 blockPos,
                 currentSpeed,
                 currentOffsetX,
                 currentOffsetY,
                 currentOffsetZ,
-                enableOffsetCheckbox.selected()
+                enableOffsetCheckbox.selected(),
+                enableLubricantCheckbox.selected()
         );
 
         // 发送网络包
@@ -321,6 +331,7 @@ public class OffsetConfigScreen extends Screen {
         offsetYSlider.setValue(currentOffsetY);
         offsetZSlider.setValue(currentOffsetZ);
         enableOffsetCheckbox.setSelected(true);
+        enableLubricantCheckbox.setSelected(false);
 
         speedSlider.updateMessage();
         offsetXSlider.updateMessage();

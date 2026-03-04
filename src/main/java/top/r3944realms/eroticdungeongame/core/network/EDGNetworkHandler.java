@@ -20,7 +20,7 @@ import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.core.network.toServer.OffsetConfigPacket;
+import top.r3944realms.eroticdungeongame.core.network.toServer.LoveMachineConfigPacket;
 import top.r3944realms.eroticdungeongame.core.network.toServer.RequestQuitDevicePacket;
 
 import java.util.concurrent.atomic.AtomicInteger;
@@ -34,10 +34,10 @@ public class EDGNetworkHandler {
     );
    static AtomicInteger cid = new AtomicInteger(0);
     public static void register() {
-        CHANNEL.messageBuilder(OffsetConfigPacket.class, getIndex(), NetworkDirection.PLAY_TO_SERVER)
-                .encoder(OffsetConfigPacket::encode)
-                .decoder(OffsetConfigPacket::new)
-                .consumerMainThread(OffsetConfigPacket::handle)
+        CHANNEL.messageBuilder(LoveMachineConfigPacket.class, getIndex(), NetworkDirection.PLAY_TO_SERVER)
+                .encoder(LoveMachineConfigPacket::encode)
+                .decoder(LoveMachineConfigPacket::new)
+                .consumerMainThread(LoveMachineConfigPacket::handle)
                 .add();
         CHANNEL.messageBuilder(RequestQuitDevicePacket.class, getIndex(), NetworkDirection.PLAY_TO_SERVER)
                 .encoder(RequestQuitDevicePacket::encode)

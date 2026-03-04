@@ -1,11 +1,11 @@
 {
 	"format_version": "1.9.0",
 	"credit": "3D Model © 2025 LeisureTimeDock",
-	"textures": {
-		"0": "#glass",
-		"particle": "eroticdungeongame:block/glass_display_rack_board"
-	},
 	"render_type": "cutout",
+	"textures": {
+		"2": "#glass",
+		"particle": "#glass"
+	},
 	"elements": [
 		{
 			"name": "glass",
@@ -13,11 +13,24 @@
 			"to": [16, 16, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, 16, 0]},
 			"faces": {
-				"north": {"uv": [0, 0, 16, 15], "texture": "#0"},
-				"east": {"uv": [0, 0, 16, 15], "texture": "#0"},
-				"south": {"uv": [0, 0, 16, 15], "texture": "#0"},
-				"west": {"uv": [0, 0, 16, 15], "texture": "#0"},
-				"up": {"uv": [0, 0, 16, 16], "texture": "#0"}
+				"north": {"uv": [0, 0, 16, 15], "texture": "#2"},
+				"east": {"uv": [0, 0, 16, 15], "texture": "#2"},
+				"south": {"uv": [0, 0, 16, 15], "texture": "#2"},
+				"west": {"uv": [0, 0, 16, 15], "texture": "#2"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#2"}
+			}
+		},
+		{
+			"name": "inner_glass",
+			"from": [16, 16, 16],
+			"to": [0, 0, 0],
+			"rotation": {"angle": 0, "axis": "y", "origin": [16, 16, 16]},
+			"faces": {
+				"north": {"uv": [0, 1, 16, 16], "texture": "#2", "cullface": "south"},
+				"east": {"uv": [0, 1, 16, 16], "texture": "#2", "cullface": "west"},
+				"south": {"uv": [0, 1, 16, 16], "texture": "#2", "cullface": "north"},
+				"west": {"uv": [0, 1, 16, 16], "texture": "#2", "cullface": "east"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#2"}
 			}
 		}
 	],
@@ -68,7 +81,7 @@
 			"name": "head",
 			"origin": [0, 0, 0],
 			"color": 0,
-			"children": [0]
+			"children": [0, 1]
 		}
 	]
 }

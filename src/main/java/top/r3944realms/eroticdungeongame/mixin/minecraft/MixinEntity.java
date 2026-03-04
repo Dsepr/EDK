@@ -105,11 +105,11 @@ public abstract class MixinEntity implements IEDGEntity {
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public void releaseEntityFromEDGDevice(long lock) {
+    public void releaseEntityFromEDGDevice(long lock, boolean forced) {
         Services.WORK_SPACE.tryToDoIfInDevice(Entity.class.cast(this),
                 data -> {
                     if (data.getDeviceMainBlockPos() != null && level.getBlockEntity(data.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seatBe) {
-                        if ((Entity.class.cast(this) instanceof Player player && player.isCreative()) || (seatBe.hasLockCode() && Objects.equals(seatBe.getLockCode(), lock)) || !seatBe.hasLockCode()) {
+                        if ((Entity.class.cast(this) instanceof Player player && player.isCreative()) || forced || (seatBe.hasLockCode() && Objects.equals(seatBe.getLockCode(), lock)) || !seatBe.hasLockCode()) {
                             removeVehicle();
                         }
                     }

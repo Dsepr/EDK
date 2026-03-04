@@ -17,9 +17,16 @@
 package top.r3944realms.eroticdungeongame.util;
 
 public interface IEDGEntity {
-    void releaseEntityFromEDGDevice(long lock);
+    default void releaseEntityFromEDGDevice(long lock) {
+        releaseEntityFromEDGDevice(lock, false);
+    }
+    default void releaseEntityFromEDGDevice(boolean force) {
+        releaseEntityFromEDGDevice(-1, force);
+    }
+    void releaseEntityFromEDGDevice(long lock, boolean force);
+
     default void releaseEntityFromEDGDevice() {
-        releaseEntityFromEDGDevice(-1);
+        releaseEntityFromEDGDevice(false);
     }
 
 }

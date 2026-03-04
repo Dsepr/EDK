@@ -153,7 +153,7 @@ public class SeatService {
                     }
                 }
             } else if (deviceMainBlockPos != null && player.level().getBlockEntity(cap.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seat) {
-                ((IEDGEntity)player).releaseEntityFromEDGDevice(seat.getLockCode());
+                ((IEDGEntity)player).releaseEntityFromEDGDevice(true);
                 try {
                     if (bindPlayerToSeat(player, deviceMainBlockPos)) {
                         return player.getVehicle();
@@ -262,7 +262,7 @@ public class SeatService {
                     }
                     isCancelled = EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Pre(playerByUUID, blockPos, blockState, be, seat));
                     if (!isCancelled) {
-                        if(seat != null) ((IEDGEntity)(playerByUUID)).releaseEntityFromEDGDevice(be.getLockCode());
+                        if(seat != null) ((IEDGEntity)(playerByUUID)).releaseEntityFromEDGDevice(true);
                         playerByUUID.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP)
                                 .ifPresent(i -> i.clearDungeonData(playerByUUID));
                     } else {

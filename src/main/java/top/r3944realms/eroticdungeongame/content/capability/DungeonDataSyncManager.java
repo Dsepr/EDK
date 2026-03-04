@@ -88,7 +88,7 @@ public class DungeonDataSyncManager extends CachedSyncManager<UUID, AbstractPlay
         player.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP).ifPresent(
                 cap -> {
                     if (cap.getDeviceMainBlockPos() != null && player.level().getBlockEntity(cap.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seat) {
-                        ((IEDGEntity)player).releaseEntityFromEDGDevice(seat.getLockCode());
+                        ((IEDGEntity)player).releaseEntityFromEDGDevice(true);
                         FurnitureHelper.setSeatOccupied(player.level(), cap.getDeviceMainBlockPos(), false);
                     }
                 }

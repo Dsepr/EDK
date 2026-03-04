@@ -76,12 +76,12 @@ public abstract class MixinServerPlayer extends Player implements IEDGEntity {
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public void releaseEntityFromEDGDevice(long lock) {
+    public void releaseEntityFromEDGDevice(long lock, boolean forced) {
         ServerPlayer player = ServerPlayer.class.cast(this);
         Services.WORK_SPACE.tryToDoIfInDevice(player,
                 data -> {
                     if (data.getDeviceMainBlockPos() != null && level().getBlockEntity(data.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seatBe) {
-                        if (isCreative() || (seatBe.hasLockCode() && Objects.equals(seatBe.getLockCode(), lock)) || !seatBe.hasLockCode()) {
+                        if (isCreative() || forced || (seatBe.hasLockCode() && Objects.equals(seatBe.getLockCode(), lock)) || !seatBe.hasLockCode()) {
                             Entity entity = this.getVehicle();
                             this.removeVehicle();
                             if (entity != null && entity != this.getVehicle() && !this.level().isClientSide) {

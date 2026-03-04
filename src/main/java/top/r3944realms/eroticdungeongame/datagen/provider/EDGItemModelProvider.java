@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.util.ColorContent;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
@@ -34,7 +35,7 @@ public class EDGItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         generateWhipItemModel();
-        generateCuffBedItemModels();
+        generateColorModels();
         generateIronCageItemModel();
         generateAllWoodenItemModels();
         generateSpanishDonkeyItemModels();
@@ -72,11 +73,14 @@ public class EDGItemModelProvider extends ItemModelProvider {
         }
     }
 
-    protected void generateCuffBedItemModels() {
+    protected void generateColorModels() {
         for (String color : ColorContent.COLORS) {
             // 为每种颜色的床物品创建模型
             createCuffBedItemModel(color);
+            createDisplayRackItemModel(color);
+            createGlassDisplayRackItemModel(color);
         }
+        createGlassDisplayRackItemModel();
     }
 
     protected void generateAllWoodenItemModels() {
@@ -125,6 +129,32 @@ public class EDGItemModelProvider extends ItemModelProvider {
         getBuilder(itemName)
                 .parent(getExistingFile(EroticDungeon.rl("item/base_cuff_bed")))
                 .texture("bed", EroticDungeon.rl("block/bed/" + color));
+    }
+
+    private void createDisplayRackItemModel(String color) {
+        String itemName = color + "_display_rack";
+        ResourceLocation woolRl = EroticDungeon.mrl("block/" + color + "_wool");
+        getBuilder(itemName)
+                .parent(getExistingFile(EroticDungeon.rl("item/base_display_rack")))
+                .texture("wool", woolRl);
+    }
+
+    private void createGlassDisplayRackItemModel() {
+        createGlassDisplayRackItemModel(null);
+    }
+
+    private void createGlassDisplayRackItemModel(@Nullable String color) {
+        if (color != null) {
+            String itemName = color + "_stained_glass_display_rack";
+            getBuilder(itemName)
+                    .parent(getExistingFile(EroticDungeon.rl("item/base_glass_display_rack")))
+                    .renderType("translucent")
+                    .texture("glass", EroticDungeon.mrl("block/" + color + "_stained_glass"));
+        } else {
+            getBuilder("glass_display_rack")
+                    .parent(getExistingFile(EroticDungeon.rl("item/base_glass_display_rack")))
+                    .texture("glass", EroticDungeon.mrl("block/glass"));
+        }
     }
 
     private void createXCrossItemModel(@NotNull WoodType wood) {

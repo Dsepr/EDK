@@ -1,0 +1,26 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "display_rack",
+  "key": {
+    "#": {
+      "item": "minecraft:lime_wool"
+    },
+    "X": {
+      "item": "minecraft:iron_block"
+    },
+    "Y": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "YXY",
+    " X ",
+    " # "
+  ],
+  "result": {
+    "count": 2,
+    "item": "eroticdungeongame:lime_display_rack"
+  },
+  "show_notification": true
+}

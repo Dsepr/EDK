@@ -16,6 +16,7 @@
 
 package top.r3944realms.eroticdungeongame.datagen.provider;
 
+import com.google.common.collect.Lists;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -53,6 +54,10 @@ public class EDGItemTagProvider extends ItemTagsProvider {
         addTagFromCollection(EDGItemTags.CUFF_POLE, EDGItems.CUFF_POLE_ITEMS.values());
         addTagFromCollection(EDGItemTags.PRONE_BENCH, EDGItems.PRONE_BENCH_ITEMS.values());
         addTagFromCollection(EDGItemTags.HANGING_POST, EDGItems.HANGING_POST_ITEMS.values());
+        addTagFromCollection(EDGItemTags.DISPLAY_RACK, EDGItems.DISPLAY_RACK_ITEMS.values());
+        //noinspection unchecked
+        addTagFromCollection(EDGItemTags.GLASS_DISPLAY_RACK, Lists.asList(EDGItems.GLASS_DISPLAY_RACK, EDGItems.STAINED_GLASS_DISPLAY_RACK_ITEMS.values().toArray(RegistryObject[]::new)));
+
     }
     private void addTagFromStream(TagKey<Item> tag, @NotNull Stream<RegistryObject<Item>> stream) {
         tag(tag).add(stream.map(RegistryObject::get).toArray(Item[]::new));

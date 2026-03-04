@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/base_display_rack_foot",
+  "ambientocclusion": false,
+  "textures": {
+    "wool": "minecraft:block/white_wool"
+  }
+}

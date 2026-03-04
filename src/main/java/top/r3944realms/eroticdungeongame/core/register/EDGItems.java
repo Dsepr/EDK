@@ -24,6 +24,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.item.*;
 import top.r3944realms.eroticdungeongame.util.ColorContent;
@@ -51,6 +52,8 @@ public class EDGItems {
     public static final Map<WoodType, RegistryObject<Item>> CUFF_POLE_ITEMS = new HashMap<>();
     public static final Map<Pair<ColorContent, WoodType>, RegistryObject<Item>> PRONE_BENCH_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> HANGING_POST_ITEMS = new HashMap<>();
+    public static final Map<ColorContent, RegistryObject<Item>> DISPLAY_RACK_ITEMS = new HashMap<>();
+    public static final Map<ColorContent, RegistryObject<Item>> STAINED_GLASS_DISPLAY_RACK_ITEMS = new HashMap<>();
 
     public static final RegistryObject<Item> DUNGEON_CRAFTING_TABLE = ITEMS.register("dungeon_crafting_table", () ->
             new BlockItem(EDGBlocks.DUNGEON_CRAFTING_TABLE.get(), new Item.Properties())
@@ -386,6 +389,40 @@ public class EDGItems {
 
     public static final RegistryObject<Item> IRON_CAGE_ITEM = ITEMS.register("iron_cage", () -> new IronCageItem(new Item.Properties()));
 
+    public static final RegistryObject<Item> GLASS_DISPLAY_RACK = registerGlassDisplayRackItem();
+    public static final RegistryObject<Item> WHITE_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.WHITE);
+    public static final RegistryObject<Item> ORANGE_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.ORANGE);
+    public static final RegistryObject<Item> MAGENTA_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.MAGENTA);
+    public static final RegistryObject<Item> LIGHT_BLUE_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.LIGHT_BLUE);
+    public static final RegistryObject<Item> YELLOW_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.YELLOW);
+    public static final RegistryObject<Item> LIME_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.LIME);
+    public static final RegistryObject<Item> PINK_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.PINK);
+    public static final RegistryObject<Item> GRAY_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.GRAY);
+    public static final RegistryObject<Item> LIGHT_GRAY_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.LIGHT_GRAY);
+    public static final RegistryObject<Item> CYAN_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.CYAN);
+    public static final RegistryObject<Item> PURPLE_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.PURPLE);
+    public static final RegistryObject<Item> BLUE_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.BLUE);
+    public static final RegistryObject<Item> BROWN_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.BROWN);
+    public static final RegistryObject<Item> GREEN_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.GREEN);
+    public static final RegistryObject<Item> RED_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.RED);
+    public static final RegistryObject<Item> BLACK_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.BLACK);
+
+    public static final RegistryObject<Item> WHITE_DISPLAY_RACK = registerDisplayRackItem(ColorContent.WHITE);
+    public static final RegistryObject<Item> ORANGE_DISPLAY_RACK = registerDisplayRackItem(ColorContent.ORANGE);
+    public static final RegistryObject<Item> MAGENTA_DISPLAY_RACK = registerDisplayRackItem(ColorContent.MAGENTA);
+    public static final RegistryObject<Item> LIGHT_BLUE_DISPLAY_RACK = registerDisplayRackItem(ColorContent.LIGHT_BLUE);
+    public static final RegistryObject<Item> YELLOW_DISPLAY_RACK = registerDisplayRackItem(ColorContent.YELLOW);
+    public static final RegistryObject<Item> LIME_DISPLAY_RACK = registerDisplayRackItem(ColorContent.LIME);
+    public static final RegistryObject<Item> PINK_DISPLAY_RACK = registerDisplayRackItem(ColorContent.PINK);
+    public static final RegistryObject<Item> GRAY_DISPLAY_RACK = registerDisplayRackItem(ColorContent.GRAY);
+    public static final RegistryObject<Item> LIGHT_GRAY_DISPLAY_RACK = registerDisplayRackItem(ColorContent.LIGHT_GRAY);
+    public static final RegistryObject<Item> CYAN_DISPLAY_RACK = registerDisplayRackItem(ColorContent.CYAN);
+    public static final RegistryObject<Item> PURPLE_DISPLAY_RACK = registerDisplayRackItem(ColorContent.PURPLE);
+    public static final RegistryObject<Item> BLUE_DISPLAY_RACK = registerDisplayRackItem(ColorContent.BLUE);
+    public static final RegistryObject<Item> BROWN_DISPLAY_RACK = registerDisplayRackItem(ColorContent.BROWN);
+    public static final RegistryObject<Item> GREEN_DISPLAY_RACK = registerDisplayRackItem(ColorContent.GREEN);
+    public static final RegistryObject<Item> RED_DISPLAY_RACK = registerDisplayRackItem(ColorContent.RED);
+    public static final RegistryObject<Item> BLACK_DISPLAY_RACK = registerDisplayRackItem(ColorContent.BLACK);
     private static RegistryObject<Item> registerCuffBedItem(@NotNull ColorContent color) {
         String name = color.getName() + "_cuff_bed";
         RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
@@ -502,6 +539,40 @@ public class EDGItems {
                 ,new Item.Properties()
         ));
         CUFF_POLE_ITEMS.put(wood,item);
+        SEAT_ITEMS.add(item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerDisplayRackItem(@NotNull ColorContent color) {
+        String name = color.getName() + "_display_rack";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getDisplayRackBlock(color)
+                ,new Item.Properties()
+        ));
+        DISPLAY_RACK_ITEMS.put(color,item);
+        SEAT_ITEMS.add(item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerGlassDisplayRackItem() {
+        return registerGlassDisplayRackItem(null);
+    }
+
+    private static RegistryObject<Item> registerGlassDisplayRackItem(@Nullable ColorContent color) {
+        if (color != null) {
+            String name = color.getName() + "_stained_glass_display_rack";
+            RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                    EDGBlocks.getGlassDisplayRackBlock(color)
+                    , new Item.Properties()
+            ));
+            STAINED_GLASS_DISPLAY_RACK_ITEMS.put(color, item);
+            SEAT_ITEMS.add(item);
+            return item;
+        }
+        RegistryObject<Item> item = ITEMS.register("glass_display_rack", () -> new BlockItem(
+                EDGBlocks.getGlassDisplayRackBlock()
+                , new Item.Properties()
+        ));
         SEAT_ITEMS.add(item);
         return item;
     }

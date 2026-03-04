@@ -23,18 +23,20 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 
 public class EDGBlockTags {
-    public static final TagKey<Block>  SEAT =            tag("seat");
-    public static final TagKey<Block>  CUFF_BED =        tag("cuff_bed");
-    public static final TagKey<Block>  RACK =            tag("rack");
-    public static final TagKey<Block>  X_CROSS =         tag("x_cross");
-    public static final TagKey<Block>  PETRINE_CROSS =   tag("petrine_cross");
-    public static final TagKey<Block>  CRUX =            tag("crux");
-    public static final TagKey<Block>  SPANISH_DONKEY =  tag("spanish_donkey");
-    public static final TagKey<Block>  PILLORY =         tag("pillory");
-    public static final TagKey<Block>  WALL_RACK =       tag("wall_rack");
-    public static final TagKey<Block>  CUFF_POLE =       tag("cuff_pole");
-    public static final TagKey<Block>  PRONE_BENCH =     tag("prone_bench");
-    public static final TagKey<Block>  HANGING_POST =    tag("hanging_post");
+    public static final TagKey<Block>  SEAT =                    tag("seat");
+    public static final TagKey<Block>  CUFF_BED =                tag("cuff_bed");
+    public static final TagKey<Block>  RACK =                    tag("rack");
+    public static final TagKey<Block>  X_CROSS =                 tag("x_cross");
+    public static final TagKey<Block>  PETRINE_CROSS =           tag("petrine_cross");
+    public static final TagKey<Block>  CRUX =                    tag("crux");
+    public static final TagKey<Block>  SPANISH_DONKEY =          tag("spanish_donkey");
+    public static final TagKey<Block>  PILLORY =                 tag("pillory");
+    public static final TagKey<Block>  WALL_RACK =               tag("wall_rack");
+    public static final TagKey<Block>  CUFF_POLE =               tag("cuff_pole");
+    public static final TagKey<Block>  PRONE_BENCH =             tag("prone_bench");
+    public static final TagKey<Block>  HANGING_POST =            tag("hanging_post");
+    public static final TagKey<Block>  DISPLAY_RACK =            tag("display_rack");
+    public static final TagKey<Block> GLASS_DISPLAY_RACK =       tag("glass_display_rack");
     private static @NotNull TagKey<Block> tag(String name) {
         return TagKey.create(Registries.BLOCK, EroticDungeon.rl(EroticDungeon.MOD_ID, "block/" + name));
     }

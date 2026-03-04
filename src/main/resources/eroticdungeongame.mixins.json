@@ -17,6 +17,7 @@
     "minecraft.MixinClientPacketListener",
     "minecraft.MixinEntityRenderer",
     "minecraft.MixinGameRender",
+    "minecraft.MixinItemInHandRenderer",
     "minecraft.MixinMinecraft",
     "minecraft.MixinPlayerRenderer"
   ]

@@ -2328,6 +2328,53 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                     )
             );
         }
+        for (DisplayRackBlock displayRackBlock : EDGBlocks.getDisplayRackBlocks()) {
+            Tuple colorNameTranslation = ColorContent.getColorNameTranslation(displayRackBlock.getColor());
+            LangKeyValue keyValue = LangKeyValue.ofSupplier(
+                    () -> displayRackBlock, ModPartEnum.BLOCK,
+                    colorNameTranslation.get(0) + " Display Rack",
+                    colorNameTranslation.get(1) + "展示架",
+                    colorNameTranslation.get(2) + "展示架",
+                    colorNameTranslation.get(3) + "展示架"
+            );
+            addLang(
+                    keyValue
+            );
+            addLang(
+                    LangKeyValue.copyOf(
+                            EDGItems.DISPLAY_RACK_ITEMS.get(displayRackBlock.getColor()), ModPartEnum.ITEM,
+                            keyValue
+                    )
+            );
+        }
+        for (GlassDisplayRackBlock displayRackBlock : EDGBlocks.getGlassDisplayRackBlocks()) {
+            LangKeyValue keyValue;
+            if (displayRackBlock.getColor() != null) {
+                Tuple colorNameTranslation = ColorContent.getColorNameTranslation(displayRackBlock.getColor());
+                keyValue = LangKeyValue.ofSupplier(
+                        () -> displayRackBlock, ModPartEnum.BLOCK,
+                        colorNameTranslation.get(0) + "Stained Glass Display Rack",
+                        colorNameTranslation.get(1) + "染色玻璃展示架",
+                        colorNameTranslation.get(2) + "染色玻璃展示架",
+                        colorNameTranslation.get(3) + "琉璃展示架"
+                );
+            } else keyValue = LangKeyValue.ofSupplier(
+                    () -> displayRackBlock, ModPartEnum.BLOCK,
+                    "Glass Display Rack",
+                    "玻璃展示架",
+                    "玻璃展示架",
+                    "琉璃展示架"
+            );
+            addLang(
+                    keyValue
+            );
+            addLang(
+                    LangKeyValue.copyOf(
+                            EDGItems.GLASS_DISPLAY_RACK, ModPartEnum.ITEM,
+                            keyValue
+                    )
+            );
+        }
     }
 
     @Contract(pure = true)

@@ -21,6 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -198,6 +199,14 @@ public class SpanishDonkeyBlock extends AbstractSeatBlock implements IWoodTypeBl
                 .addPixelBox(13, 4.475, 3, 16, 6.449999999999999, 4)
                 .build();
         setShapeCacheMap(ShapeUtil.createUniformDirectionMap(voxelShape));
+    }
+
+    @Override
+    public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
+        return defaultBlockState()
+                .setValue(FACING, context.getHorizontalDirection().getCounterClockWise())
+                .setValue(OCCUPIED, Boolean.FALSE)
+                .setValue(FLIPPED, Boolean.FALSE);
     }
 
 }

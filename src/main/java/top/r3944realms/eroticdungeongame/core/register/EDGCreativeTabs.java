@@ -53,6 +53,9 @@ public class EDGCreativeTabs {
                 EDGItems.CUFF_POLE_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.PRONE_BENCH_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.HANGING_POST_ITEMS.values().forEach(i -> output.accept(i.get()));
+                EDGItems.DISPLAY_RACK_ITEMS.values().forEach(i -> output.accept(i.get()));
+                output.accept(EDGItems.GLASS_DISPLAY_RACK.get());
+                EDGItems.STAINED_GLASS_DISPLAY_RACK_ITEMS.values().forEach(i -> output.accept(i.get()));
             })
             .build()
     );

@@ -72,5 +72,7 @@ public class EDGBlockTagsProvider extends BlockTagsProvider {
         tag(EDGBlockTags.CUFF_POLE).add(EDGBlocks.getCuffPoleBlocks());
         tag(EDGBlockTags.PRONE_BENCH).add(EDGBlocks.getProneBenchBlocks());
         tag(EDGBlockTags.HANGING_POST).add(EDGBlocks.getHangingPostBlocks());
+        tag(EDGBlockTags.DISPLAY_RACK).add(EDGBlocks.getDisplayRackBlocks());
+        tag(EDGBlockTags.GLASS_DISPLAY_RACK).add(EDGBlocks.getGlassDisplayRackBlocks());
     }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "eroticdungeongame:item/base_glass_display_rack",
+  "textures": {
+    "glass": "minecraft:block/glass"
+  }
+}

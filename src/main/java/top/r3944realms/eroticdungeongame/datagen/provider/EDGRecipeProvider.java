@@ -107,14 +107,69 @@ public class EDGRecipeProvider extends RecipeProvider {
                     .group("cuff_bed")
                     .unlockedBy("has_chain", has(Items.CHAIN))
                     .save(consumer);
-            Item[] array = EDGItems.CUFF_BED_ITEMS.values().stream().filter(i -> !i.equals(cuffBedObj)).map(RegistryObject::get).toArray(Item[]::new);
+            RegistryObject<Item> displayRackObj = EDGItems.DISPLAY_RACK_ITEMS.get(color);
+            RegistryObject<Item> glassDisplayRackObj = EDGItems.STAINED_GLASS_DISPLAY_RACK_ITEMS.get(color);
+            DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, displayRackObj.get(), 2)
+                    .define('#', ColorContent.COLOR_WOOL_ITEM_MAP.get(color))
+                    .define('X', Items.IRON_BLOCK)
+                    .define('Y', Items.IRON_INGOT)
+                    .pattern("YXY")
+                    .pattern(" X ")
+                    .pattern(" # ")
+                    .group("display_rack")
+                    .unlockedBy("has_iron", has(Items.IRON_INGOT))
+                    .save(consumer);
+            DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, glassDisplayRackObj.get(), 2)
+                    .define('#', ColorContent.COLOR_GLASS_BLOCK_MAP.get(color))
+                    .define('X', Items.OBSIDIAN)
+                    .define('Y', Items.PINK_WOOL)
+                    .define('Z', Items.LEATHER)
+                    .pattern("#Z#")
+                    .pattern("#Y#")
+                    .pattern("#X#")
+                    .group("glass_display_rack")
+                    .unlockedBy("has_obsidian", has(Items.OBSIDIAN))
+                    .save(consumer);
+            Item[] otherCuffBed = EDGItems.CUFF_BED_ITEMS.values().stream().filter(i -> !i.equals(displayRackObj)).map(RegistryObject::get).toArray(Item[]::new);
+            Item[] otherDisplayRack = EDGItems.DISPLAY_RACK_ITEMS.values().stream().filter(i -> !i.equals(displayRackObj)).map(RegistryObject::get).toArray(Item[]::new);
+            Item[] otherGlassDisplayRack;
+            {
+                Item[] otherGlassDisplayRack0 = EDGItems.STAINED_GLASS_DISPLAY_RACK_ITEMS.values().stream().filter(i -> !i.equals(glassDisplayRackObj)).map(RegistryObject::get).toArray(Item[]::new);
+                otherGlassDisplayRack = new Item[otherGlassDisplayRack0.length + 1];
+                System.arraycopy(otherGlassDisplayRack0, 0, otherGlassDisplayRack, 0, otherCuffBed.length - 1);
+                otherGlassDisplayRack[otherCuffBed.length - 1] = EDGItems.GLASS_DISPLAY_RACK.get();
+            }
             DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, cuffBedObj.get())
                     .requires(ColorContent.COLOR_DYE_ITEM_MAP.get(color))
-                    .requires(Ingredient.of(array))
+                    .requires(Ingredient.of(otherCuffBed))
                     .unlockedBy("has_cuff_bed", has(EDGItemTags.CUFF_BED))
                     .group("dyed_cuff_bed")
                     .save(consumer, EroticDungeon.rl("dyed_"+ cuffBedObj.getId().getPath()));
+            DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, displayRackObj.get())
+                    .requires(ColorContent.COLOR_DYE_ITEM_MAP.get(color))
+                    .requires(Ingredient.of(otherDisplayRack))
+                    .unlockedBy("has_display_rack", has(EDGItemTags.DISPLAY_RACK))
+                    .group("dyed_display_rack")
+                    .save(consumer, EroticDungeon.rl("dyed_"+ displayRackObj.getId().getPath()));
+            DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, glassDisplayRackObj.get())
+                    .requires(ColorContent.COLOR_GLASS_BLOCK_MAP.get(color))
+                    .requires(Ingredient.of(otherGlassDisplayRack))
+                    .unlockedBy("has_glass_display_rack", has(EDGItemTags.GLASS_DISPLAY_RACK))
+                    .group("dyed_glass_display_rack")
+                    .save(consumer, EroticDungeon.rl("dyed_"+ glassDisplayRackObj.getId().getPath()));
         }
+        DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, EDGItems.GLASS_DISPLAY_RACK.get(), 2)
+                .define('#', Items.GLASS)
+                .define('X', Items.OBSIDIAN)
+                .define('Y', Items.PINK_WOOL)
+                .define('Z', Items.LEATHER)
+                .pattern("#Z#")
+                .pattern("#Y#")
+                .pattern("#X#")
+                .group("glass_display_rack")
+                .unlockedBy("has_obsidian", has(Items.OBSIDIAN))
+                .save(consumer);
+
         for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
             RegistryObject<Item> rackObj = EDGItems.RACK_ITEMS.get(woodType);
             DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MAIN_WOODEN_DEVICES, rackObj.get(), 3)

@@ -156,5 +156,21 @@ public class EDGAnimationProvider extends ACAnimationProvider {
                 .withCamPosOffset(new Vec3(0, 0.0, 0.1))
                 .buildGeneric();
         consumer.accept(wallRack);
+
+        GenericAnimationData displayRack = AnimationDataBuilder
+                .create(EDGAnimation.DISPLAY_RACK.getDefaultRL())
+                .withName("display_rack")
+                .withCamPosOffsetRelative(true)
+                .withCamPosOffset(new Vec3(0, 0.0, 0))
+                .buildGeneric();
+        consumer.accept(displayRack);
+
+        GenericAnimationData glassDisplayRack = AnimationDataBuilder
+                .create(EDGAnimation.GLASS_DISPLAY_RACK.getDefaultRL())
+                .withName("glass_display_rack")
+                .withCamPosOffsetRelative(true)
+                .withCamPosOffset(new Vec3(0, 0.0, 0))
+                .buildGeneric();
+        consumer.accept(glassDisplayRack);
     }
 }

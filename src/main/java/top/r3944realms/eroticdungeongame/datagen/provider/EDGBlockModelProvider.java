@@ -21,6 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.client.model.generators.BlockModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
+import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.util.ColorContent;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
@@ -45,6 +46,8 @@ public class EDGBlockModelProvider extends BlockModelProvider {
         generateProneBenchModels();
         generateHangingPostModels();
         generateDungeonCraftingTableModels();
+        generateDisplayRackModels();
+        generateGlassDisplayRackModels();
     }
 
     protected void generateDungeonCraftingTableModels() {
@@ -444,4 +447,81 @@ public class EDGBlockModelProvider extends BlockModelProvider {
     }
     //============= END
 
+    /*Display Rack*/
+    //============= BEGIN
+    protected void generateDisplayRackModels() {
+        for (String color : ColorContent.COLORS) {
+            createDisplayRackHeadModel(color);
+            createDisplayRackFootModel(color);
+        }
+    }
+
+    private void createDisplayRackHeadModel(String color) {
+        getBuilder("block/display_rack/" + color + "_head")
+                .parent(getExistingFile(EroticDungeon.rl("block/base_display_rack_head")))
+                .ao(false);
+    }
+
+    private void createDisplayRackFootModel(String color) {
+        ResourceLocation rl = EroticDungeon.mrl("block/" + color + "_wool");
+        getBuilder("block/display_rack/" + color + "_foot")
+                .parent(getExistingFile(EroticDungeon.rl("block/base_display_rack_foot")))
+                .texture("wool", rl)
+                .ao(false);
+    }
+
+    //============= END
+
+    /*Glass Display Rack*/
+    //============= BEGIN
+    protected void generateGlassDisplayRackModels() {
+        for (String color : ColorContent.COLORS) {
+            createGlassDisplayRackHeadModel(color);
+            createGlassDisplayRackFootModel(color);
+        }
+        createGlassDisplayRackHeadModel();
+        createGlassDisplayRackFootModel();
+    }
+    private void createGlassDisplayRackHeadModel() {
+        createGlassDisplayRackHeadModel(null);
+    }
+
+    private void createGlassDisplayRackFootModel() {
+        createGlassDisplayRackFootModel(null);
+
+    }
+    private void createGlassDisplayRackHeadModel(@Nullable String color) {
+        if (color != null) {
+            ResourceLocation rl = EroticDungeon.mrl("block/" + color + "_stained_glass");
+            getBuilder("block/glass_display_rack/" + color + "_head")
+                    .parent(getExistingFile(EroticDungeon.rl("block/base_glass_display_rack_head")))
+                    .renderType("translucent")
+                    .texture("glass", rl)
+                    .ao(false);
+        } else {
+            ResourceLocation rl = EroticDungeon.mrl("block/glass");
+            getBuilder("block/glass_display_rack/head")
+                    .parent(getExistingFile(EroticDungeon.rl("block/base_glass_display_rack_head")))
+                    .texture("glass", rl)
+                    .ao(false);
+        }
+    }
+
+    private void createGlassDisplayRackFootModel(@Nullable String color) {
+        if (color != null) {
+            ResourceLocation rl = EroticDungeon.mrl("block/" + color + "_stained_glass");
+            getBuilder("block/glass_display_rack/" + color + "_foot")
+                    .parent(getExistingFile(EroticDungeon.rl("block/base_glass_display_rack_foot")))
+                    .renderType("translucent")
+                    .texture("glass", rl)
+                    .ao(false);
+        } else {
+            ResourceLocation rl = EroticDungeon.mrl("block/glass");
+            getBuilder("block/glass_display_rack/foot")
+                    .parent(getExistingFile(EroticDungeon.rl("block/base_glass_display_rack_foot")))
+                    .texture("glass", rl)
+                    .ao(false);
+        }
+    }
+    //============= END
 }

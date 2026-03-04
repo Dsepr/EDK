@@ -105,6 +105,25 @@ public enum ColorContent implements StringRepresentable {
             Map.entry(BLACK,        Items.BLACK_WOOL)
     );
 
+    public final static Map<ColorContent, Item> COLOR_GLASS_BLOCK_MAP = Map.ofEntries(
+            Map.entry(WHITE,        Items.WHITE_STAINED_GLASS),
+            Map.entry(ORANGE,       Items.ORANGE_STAINED_GLASS),
+            Map.entry(MAGENTA,      Items.MAGENTA_STAINED_GLASS),
+            Map.entry(LIGHT_BLUE,   Items.LIGHT_BLUE_STAINED_GLASS),
+            Map.entry(YELLOW,       Items.YELLOW_STAINED_GLASS),
+            Map.entry(LIME,         Items.LIME_STAINED_GLASS),
+            Map.entry(PINK,         Items.PINK_STAINED_GLASS),
+            Map.entry(GRAY,         Items.GRAY_STAINED_GLASS),
+            Map.entry(LIGHT_GRAY,   Items.LIGHT_GRAY_STAINED_GLASS),
+            Map.entry(CYAN,         Items.CYAN_STAINED_GLASS),
+            Map.entry(PURPLE,       Items.PURPLE_STAINED_GLASS),
+            Map.entry(BLUE,         Items.BLUE_STAINED_GLASS),
+            Map.entry(BROWN,        Items.BROWN_STAINED_GLASS),
+            Map.entry(GREEN,        Items.GREEN_STAINED_GLASS),
+            Map.entry(RED,          Items.RED_STAINED_GLASS),
+            Map.entry(BLACK,        Items.BLACK_STAINED_GLASS)
+    );
+
     public final static BiMap<ColorContent, DyeColor> COLOR_DYE_MAP = HashBiMap.create();
 
     private final String name;

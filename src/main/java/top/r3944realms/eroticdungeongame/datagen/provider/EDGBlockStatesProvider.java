@@ -38,6 +38,7 @@ import top.r3944realms.eroticdungeongame.content.block.part.CrossSeatPart;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.eroticdungeongame.content.block.type.*;
 import top.r3944realms.eroticdungeongame.core.register.EDGBlocks;
+import top.r3944realms.eroticdungeongame.util.ColorContent;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
 public class EDGBlockStatesProvider extends BlockStateProvider {
@@ -55,7 +56,7 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        generateBedBlockStates();
+        generateCuffBedBlockStates();
         generateIronCageBlockStatesSimple();
         generateSpanishDonkeyBlockStatesSimple();
         generateRackBlockStates();
@@ -69,6 +70,8 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
         generateHandingPostBlockStates();
         generateDungeonCraftingBlockStates();
         generateLoveMachineBlockStatesSimple();
+        generateDisplayRackBlockStates();
+        generateGlassDisplayRackBlockStates();
     }
     private void generateDungeonCraftingBlockStates() {
         Block block = EDGBlocks.DUNGEON_CRAFTING_TABLE.get();
@@ -148,7 +151,7 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
         });
 
     }
-    private void generateBedBlockStates() {
+    private void generateCuffBedBlockStates() {
         for (@NotNull CuffBedBlock cuffBedBlock : EDGBlocks.getCuffedBlocks()) {
 
             // 获取颜色名称
@@ -395,6 +398,62 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
                         .rotationY(rotationY)
                         .build();
             });
+        }
+    }
+
+    private void generateDisplayRackBlockStates() {
+        for (@NotNull DisplayRackBlock displayRackBlock : EDGBlocks.getDisplayRackBlocks()) {
+
+            // 获取颜色名称
+            String colorName = displayRackBlock.color.getName();
+
+            // 获取对应的模型文件
+            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/display_rack/" + colorName + "_head"));
+            ModelFile footModel = models().getExistingFile(EroticDungeon.rl("block/display_rack/" + colorName + "_foot"));
+
+            // 使用 forAllStates 方法简化状态配置
+            getVariantBuilder(displayRackBlock).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                SeatPart part = state.getValue(AbstractTwoPartSeatBlock.PART);
+
+                ModelFile model = (part == SeatPart.HEAD) ? headModel : footModel;
+                int rotationY = getMainNorthRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(rotationY)
+                        .build();
+            });
+        }
+    }
+
+    private void generateGlassDisplayRackBlockStates() {
+        for (@NotNull GlassDisplayRackBlock glassDisplayRackBlock : EDGBlocks.getGlassDisplayRackBlocks()) {
+
+            // 获取颜色名称
+            ColorContent color = glassDisplayRackBlock.color;
+
+            boolean flag = color != null;
+            String colorName = flag ? color.getName() : "";
+
+            // 获取对应的模型文件
+            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/glass_display_rack/" + ( flag ? colorName + "_head" : "head")));
+            ModelFile footModel = models().getExistingFile(EroticDungeon.rl("block/glass_display_rack/" + ( flag ? colorName + "_foot" : "foot")));
+
+            // 使用 forAllStates 方法简化状态配置
+            getVariantBuilder(glassDisplayRackBlock).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                SeatPart part = state.getValue(AbstractTwoPartSeatBlock.PART);
+
+                ModelFile model = (part == SeatPart.HEAD) ? headModel : footModel;
+                int rotationY = getMainNorthRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(rotationY)
+                        .build();
+            });
+
         }
     }
 

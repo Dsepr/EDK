@@ -1,0 +1,6 @@
+{
+  "parent": "eroticdungeongame:item/base_display_rack",
+  "textures": {
+    "wool": "minecraft:block/light_gray_wool"
+  }
+}

@@ -560,7 +560,15 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:purple_cherry_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -581,6 +589,14 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:bamboo_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_stained_glass_display_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -669,6 +685,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:blue_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -792,11 +812,19 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:white_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:purple_cuff_bed"
         },
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:yellow_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -809,6 +837,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:cherry_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -868,6 +900,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:glass_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:spruce_crux"
         },
         {
@@ -920,6 +956,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_stained_glass_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:cyan_mangrove_prone_bench"
         },
         {
@@ -961,6 +1001,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:red_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1020,6 +1064,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_stained_glass_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:pink_dark_oak_prone_bench"
         },
         {
@@ -1064,7 +1112,15 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:warped_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1097,6 +1153,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:spruce_cuff_pole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1204,6 +1264,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:acacia_rack"
         },
         {
@@ -1212,7 +1276,15 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:red_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:blue_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1241,6 +1313,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:green_mangrove_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1284,7 +1360,15 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:lime_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1384,6 +1468,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_stained_glass_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:brown_cuff_bed"
         },
         {
@@ -1393,6 +1481,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:black_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1429,6 +1521,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:purple_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1508,11 +1604,19 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:oak_cuff_pole"
         },
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:brown_spruce_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1560,6 +1664,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:black_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:warped_hanging_post"
         },
         {
@@ -1580,11 +1688,19 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:birch_petrine_cross"
         },
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:red_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1604,6 +1720,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:green_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:magenta_warped_prone_bench"
         },
         {
@@ -1620,7 +1740,15 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_stained_glass_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:light_gray_bamboo_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_display_rack"
         },
         {
           "type": "minecraft:item",
@@ -1657,6 +1785,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:dark_oak_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_stained_glass_display_rack"
         },
         {
           "type": "minecraft:item",

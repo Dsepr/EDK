@@ -41,7 +41,9 @@ public enum EDGAnimation {
     PILLORY("pillory", PilloryBlock.class),
     RACK("rack", RackBlock.class),
     WALL_RACK("wall_rack", WallRackBlock.class),
-    X_CROSS("x_cross", XCrossBlock.class),;
+    X_CROSS("x_cross", XCrossBlock.class),
+    DISPLAY_RACK("display_rack", DisplayRackBlock.class),
+    GLASS_DISPLAY_RACK("glass_display_rack", GlassDisplayRackBlock.class),;
     private final ResourceLocation baseId;
     private final Class<?> blockClass;
     public static final ResourceLocation LAYER = EroticDungeon.rl("top_height_layer");

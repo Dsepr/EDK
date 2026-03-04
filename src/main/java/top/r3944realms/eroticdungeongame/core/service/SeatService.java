@@ -307,9 +307,9 @@ public class SeatService {
         double baseY = blockPos.getY() + 0.5;
         double baseZ = blockPos.getZ();
 
-        double offsetX = ISeatType.getOffsetX();
-        double offsetY = ISeatType.getOffsetY();
-        double offsetZ = ISeatType.getOffsetZ();
+        double offsetX = ISeatType.getOffsetX() ;
+        double offsetY = ISeatType.getOffsetY() ;
+        double offsetZ = ISeatType.getOffsetZ() ;
 
         // 如果isOppositeDirection为true，则取反x和z偏移量
         if (ISeatType.isOppositeDirection()) {

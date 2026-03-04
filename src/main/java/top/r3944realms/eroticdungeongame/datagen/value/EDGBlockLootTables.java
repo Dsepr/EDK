@@ -57,6 +57,12 @@ public class EDGBlockLootTables extends BlockLootTables {
         for (HangingPostBlock hangingPostBlock : EDGBlocks.getHangingPostBlocks()) {
             dropSelf(hangingPostBlock);
         }
+        for (DisplayRackBlock displayRackBlock : EDGBlocks.getDisplayRackBlocks()) {
+            dropSelf(displayRackBlock);
+        }
+        for (GlassDisplayRackBlock glassDisplayRackBlock : EDGBlocks.getGlassDisplayRackBlocks()) {
+            dropSelf(glassDisplayRackBlock);
+        }
         dropSelf(EDGBlocks.DUNGEON_CRAFTING_TABLE);
         dropSelf(EDGBlocks.END_ROD_LOVE_MACHINE);
         dropSelf(EDGBlocks.LIGHTNING_ROD_LOVE_MACHINE);

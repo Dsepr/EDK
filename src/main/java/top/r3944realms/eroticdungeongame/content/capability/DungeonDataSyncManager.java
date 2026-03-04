@@ -24,7 +24,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
+import top.r3944realms.eroticdungeongame.content.animation.IEDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
@@ -58,7 +58,7 @@ public class DungeonDataSyncManager extends CachedSyncManager<UUID, AbstractPlay
                       player.eyeHeight = cap.getEyeHeight() * dimensions.height;
                   }
 
-              } else EDGAnimation.stop(player);
+              } else IEDGAnimation.stop(player);
           }
         );
     }
@@ -79,7 +79,7 @@ public class DungeonDataSyncManager extends CachedSyncManager<UUID, AbstractPlay
                             } else return;
                         }
                     }
-                    EDGAnimation.stop(player);
+                    IEDGAnimation.stop(player);
                 }
         );
     }

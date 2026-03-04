@@ -22,7 +22,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
+import top.r3944realms.eroticdungeongame.content.animation.EDGAnimations;
+import top.r3944realms.eroticdungeongame.content.animation.IEDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.FurnitureShapeType;
 import top.r3944realms.eroticdungeongame.content.block.type.*;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
@@ -59,7 +60,7 @@ public enum SeatTypes implements ISeatType {
     private final AABB playerBB;
     private final float eyeHeight;
 
-    public final Map<ISeatType, EDGAnimation> cache = new WeakHashMap<>();
+    public final Map<ISeatType, IEDGAnimation> cache = new WeakHashMap<>();
 
     public static final SeatTypeRegistry REGISTRY = new SeatTypeRegistry();
 
@@ -135,10 +136,10 @@ public enum SeatTypes implements ISeatType {
     }
 
     @Override
-    public @Nullable EDGAnimation getAnimation() {
-        EDGAnimation edgAnimation = cache.get(this);
+    public @Nullable IEDGAnimation getAnimation() {
+        IEDGAnimation edgAnimation = cache.get(this);
         if (edgAnimation == null) {
-            EDGAnimation animation = EDGAnimation.getAnimation(blockClass);
+            IEDGAnimation animation = EDGAnimations.getAnimation(blockClass);
             if (animation != null) {
                 cache.put(this, animation);
                 return animation;

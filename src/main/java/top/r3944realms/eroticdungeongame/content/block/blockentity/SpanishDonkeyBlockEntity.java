@@ -30,7 +30,8 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
+import top.r3944realms.eroticdungeongame.content.animation.EDGAnimations;
+import top.r3944realms.eroticdungeongame.content.animation.IEDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.type.SpanishDonkeyBlock;
 import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 import top.r3944realms.lib39.util.nbt.NBTReader;
@@ -62,16 +63,16 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
             UUID boundPlayerUUID = pBlockEntity.getBoundPlayerUUID();
             if (boundPlayerUUID != null) {
                 Player playerByUUID = pLevel.getPlayerByUUID(boundPlayerUUID);
-                if (playerByUUID != null && !EDGAnimation.isPlayerAnimation(playerByUUID, EDGAnimation.SPANISH_DONKEY, 3)) {
-                    EDGAnimation.SPANISH_DONKEY.play(playerByUUID, 3);
+                if (playerByUUID != null && !IEDGAnimation.isPlayerAnimation(playerByUUID, EDGAnimations.SPANISH_DONKEY, 3)) {
+                    EDGAnimations.SPANISH_DONKEY.play(playerByUUID, 3);
                 }
             }
         } else if (pBlockEntity.shouldPlayUnrouting) {
             UUID boundPlayerUUID = pBlockEntity.getBoundPlayerUUID();
             if (boundPlayerUUID != null) {
                 Player playerByUUID = pLevel.getPlayerByUUID(boundPlayerUUID);
-                if (playerByUUID != null && !EDGAnimation.isPlayerAnimation(playerByUUID, EDGAnimation.SPANISH_DONKEY, 4)) {
-                    EDGAnimation.SPANISH_DONKEY.play(playerByUUID, 4);
+                if (playerByUUID != null && !IEDGAnimation.isPlayerAnimation(playerByUUID, EDGAnimations.SPANISH_DONKEY, 4)) {
+                    EDGAnimations.SPANISH_DONKEY.play(playerByUUID, 4);
                 }
             }
         }

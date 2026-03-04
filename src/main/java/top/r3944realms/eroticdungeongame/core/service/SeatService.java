@@ -32,7 +32,7 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.api.event.RideDeviceEvent;
 import top.r3944realms.eroticdungeongame.api.event.UnRideDeviceEvent;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
+import top.r3944realms.eroticdungeongame.content.animation.IEDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractTwoPartSeatBlock;
@@ -224,13 +224,13 @@ public class SeatService {
     }
 
     public static void playBindingAnimation(@NotNull Player player, @NotNull ISeatType ISeatType) {
-        EDGAnimation animation = ISeatType.getAnimation();
+        IEDGAnimation animation = ISeatType.getAnimation();
         if (animation != null) {
             animation.play(player);
         }
     }
     public static void playBindingAnimation(@NotNull Player player, @NotNull ISeatType ISeatType, int varNumber) {
-        EDGAnimation animation = ISeatType.getAnimation();
+        IEDGAnimation animation = ISeatType.getAnimation();
         if (animation != null) {
             animation.play(player, varNumber);
         }
@@ -276,7 +276,7 @@ public class SeatService {
 
             // 停止动画
             if (playerByUUID != null) {
-                EDGAnimation.stop(playerByUUID);
+                IEDGAnimation.stop(playerByUUID);
                 EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Post(playerByUUID, blockPos, blockState, be));
             }
         }

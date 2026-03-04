@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import top.leisuretimedock.animationcore.animation.AnimationDataBuilder;
 import top.leisuretimedock.animationcore.animation.data.ACAnimationProvider;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
+import top.r3944realms.eroticdungeongame.content.animation.EDGAnimations;
 
 import java.util.function.Consumer;
 
@@ -36,7 +36,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
     @Override
     protected void registerAnimations(Consumer<GenericAnimationData> consumer) {
         GenericAnimationData cuff_bed = AnimationDataBuilder
-                .create(EDGAnimation.CUFF_BED.getDefaultRL())
+                .create(EDGAnimations.CUFF_BED.getDefaultRL())
                 .withName("cuff_bed")
                 .withCamPitch(-90.0f)   // 垂直旋转（向上看90度）
                 .addCamPosOffset(new Vec3(0, -0.75, -1)) // 向后移动1格
@@ -45,7 +45,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(cuff_bed);
 
         GenericAnimationData prone_bench = AnimationDataBuilder
-                .create(EDGAnimation.PRONE_BENCH.getDefaultRL())
+                .create(EDGAnimations.PRONE_BENCH.getDefaultRL())
                 .withName("prone_bench")
                 .withCamPitch(90.0f)
                 .addCamPosOffset(new Vec3(0, -0.9, 0.8))
@@ -53,33 +53,33 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(prone_bench);
 
         GenericAnimationData iron_cage = AnimationDataBuilder
-                .create(EDGAnimation.IRON_CAGE.getDefaultRL())
+                .create(EDGAnimations.IRON_CAGE.getDefaultRL())
                 .withName("iron_cage")
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();
         consumer.accept(iron_cage);
 
         GenericAnimationData spanishDonkeyUp = AnimationDataBuilder
-                .create(EDGAnimation.SPANISH_DONKEY.getDefaultRL())
+                .create(EDGAnimations.SPANISH_DONKEY.getDefaultRL())
                 .withName("spanish_donkey_up")
                 .addCamPosOffset(new Vec3(0, 0, 0.35))
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();
         GenericAnimationData spanishDonkeyUpWithRoute = AnimationDataBuilder
-                .create(EDGAnimation.SPANISH_DONKEY.getVarietyRL(2))
+                .create(EDGAnimations.SPANISH_DONKEY.getVarietyRL(2))
                 .withName("spanish_donkey_up_with_route")
                 .addCamPosOffset(new Vec3(0, 0, 0.35))
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();
 
         GenericAnimationData spanishDonkeyChangeRoute = AnimationDataBuilder
-                .create(EDGAnimation.SPANISH_DONKEY.getVarietyRL(3))
+                .create(EDGAnimations.SPANISH_DONKEY.getVarietyRL(3))
                 .withName("spanish_donkey_change_route")
                 .addCamPosOffset(new Vec3(0, 0, 0.35))
                 .withCamPosOffsetRelative(true)
                 .buildGeneric();
         GenericAnimationData spanishDonkeyChangeNotRoute = AnimationDataBuilder
-                .create(EDGAnimation.SPANISH_DONKEY.getVarietyRL(4))
+                .create(EDGAnimations.SPANISH_DONKEY.getVarietyRL(4))
                 .withName("spanish_donkey_change_not_route")
                 .addCamPosOffset(new Vec3(0, 0, 0.35))
                 .withCamPosOffsetRelative(true)
@@ -91,7 +91,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(spanishDonkeyChangeNotRoute);
 
         GenericAnimationData crux = AnimationDataBuilder
-                .create(EDGAnimation.CRUX.getDefaultRL())
+                .create(EDGAnimations.CRUX.getDefaultRL())
                 .withName("crux")
                 .withCamPosOffsetRelative(true)
                 .withCamPosOffset(new Vec3(0, 0.0, 0.2))
@@ -99,7 +99,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(crux);
 
         GenericAnimationData cuffPole = AnimationDataBuilder
-                .create(EDGAnimation.CUFF_POLE.getDefaultRL())
+                .create(EDGAnimations.CUFF_POLE.getDefaultRL())
                 .withName("cuff_pole")
                 .withCamPosOffsetRelative(true)
                 .withCamPosOffset(new Vec3(0, 0.0, 0.2))
@@ -107,7 +107,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(cuffPole);
 
         GenericAnimationData hangingPost = AnimationDataBuilder
-                .create(EDGAnimation.HANGING_POST.getDefaultRL())
+                .create(EDGAnimations.HANGING_POST.getDefaultRL())
                 .withName("hanging_post")
                 .withCamPitch(25f)
                 .withCamPosOffset(new Vec3(0, -0.2, 0.2))
@@ -116,7 +116,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(hangingPost);
 
         GenericAnimationData petrineCross = AnimationDataBuilder
-                .create(EDGAnimation.PETRINE_CROSS.getDefaultRL())
+                .create(EDGAnimations.PETRINE_CROSS.getDefaultRL())
                 .withName("petrine_cross")
                 .withCamPosOffset(new Vec3(0, 0.0, 0.2))
                 .withCamPosOffsetRelative(true)
@@ -124,7 +124,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(petrineCross);
 
         GenericAnimationData pillory = AnimationDataBuilder
-                .create(EDGAnimation.PILLORY.getDefaultRL())
+                .create(EDGAnimations.PILLORY.getDefaultRL())
                 .withName("pillory")
                 .addCamPosOffset(new Vec3(0, -0.5, 0.7))
                 .withCamPitch(90.0f)
@@ -133,7 +133,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(pillory);
 
         GenericAnimationData rack = AnimationDataBuilder
-                .create(EDGAnimation.RACK.getDefaultRL())
+                .create(EDGAnimations.RACK.getDefaultRL())
                 .withName("rack")
                 .withCamPitch(-90.0f)
                 .addCamPosOffset(new Vec3(0, -0.75, -1)) // 向后移动1格
@@ -142,7 +142,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(rack);
 
         GenericAnimationData xCross = AnimationDataBuilder
-                .create(EDGAnimation.X_CROSS.getDefaultRL())
+                .create(EDGAnimations.X_CROSS.getDefaultRL())
                 .withName("x_cross")
                 .withCamPosOffset(new Vec3(0, 0.0, 0.2))
                 .withCamPosOffsetRelative(true)
@@ -150,7 +150,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(xCross);
 
         GenericAnimationData wallRack = AnimationDataBuilder
-                .create(EDGAnimation.WALL_RACK.getDefaultRL())
+                .create(EDGAnimations.WALL_RACK.getDefaultRL())
                 .withName("wall_rack")
                 .withCamPosOffsetRelative(true)
                 .withCamPosOffset(new Vec3(0, 0.0, 0.1))
@@ -158,7 +158,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(wallRack);
 
         GenericAnimationData displayRack = AnimationDataBuilder
-                .create(EDGAnimation.DISPLAY_RACK.getDefaultRL())
+                .create(EDGAnimations.DISPLAY_RACK.getDefaultRL())
                 .withName("display_rack")
                 .withCamPosOffsetRelative(true)
                 .withCamPosOffset(new Vec3(0, 0.0, 0))
@@ -166,7 +166,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
         consumer.accept(displayRack);
 
         GenericAnimationData glassDisplayRack = AnimationDataBuilder
-                .create(EDGAnimation.GLASS_DISPLAY_RACK.getDefaultRL())
+                .create(EDGAnimations.GLASS_DISPLAY_RACK.getDefaultRL())
                 .withName("glass_display_rack")
                 .withCamPosOffsetRelative(true)
                 .withCamPosOffset(new Vec3(0, 0.0, 0))

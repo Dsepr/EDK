@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimation;
+import top.r3944realms.eroticdungeongame.content.animation.IEDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.FurnitureShapeType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 
@@ -48,7 +48,7 @@ public interface ISeatType {
     AABB getPlayerBB();
 
     @Nullable
-    EDGAnimation getAnimation();
+    IEDGAnimation getAnimation();
 
     @Contract()
     @NotNull

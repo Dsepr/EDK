@@ -27,7 +27,6 @@ import top.r3944realms.lib39.core.sync.NBTEntitySyncData;
 
 import java.util.Objects;
 
-//todo: 使用方块坐标代替UUID（保存一致性）
 public sealed abstract class AbstractPlayerDungeonData extends NBTEntitySyncData implements IPlayerDungeonData permits PlayerDungeonData  {
     protected AbstractPlayerDungeonData(ResourceLocation id) {
         super(id);

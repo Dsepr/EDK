@@ -29,7 +29,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.api.event.RideDeviceEvent;
 import top.r3944realms.eroticdungeongame.api.event.UnRideDeviceEvent;
 import top.r3944realms.eroticdungeongame.content.animation.IEDGAnimation;
@@ -41,6 +40,7 @@ import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.eroticdungeongame.content.block.type.PilloryBlock;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
+import top.r3944realms.eroticdungeongame.core.capability.PlayerDungeonDataProvider;
 import top.r3944realms.eroticdungeongame.core.device.ISeatType;
 import top.r3944realms.eroticdungeongame.core.register.EDGEntities;
 import top.r3944realms.eroticdungeongame.util.IEDGEntity;
@@ -126,7 +126,7 @@ public class SeatService {
     }
 
     public static @NotNull Optional<SeatEntity> getPlayerSeat(@NotNull Player player) {
-        return player.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP).resolve().map(cap -> {
+        return player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP).resolve().map(cap -> {
             BlockPos deviceMainBlockPos = cap.getDeviceMainBlockPos();
             if (player.isPassenger() || deviceMainBlockPos != null) {
                 Entity vehicle = player.getVehicle();
@@ -142,7 +142,7 @@ public class SeatService {
     }
 
     public static @NotNull Optional<SeatEntity> getOrCreatePlayerSeat(@NotNull Player player) {
-        return player.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP).resolve().map(cap -> {
+        return player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP).resolve().map(cap -> {
             BlockPos deviceMainBlockPos = cap.getDeviceMainBlockPos();
             if (player.isPassenger() && deviceMainBlockPos != null) {
                 Entity vehicle = player.getVehicle();
@@ -208,7 +208,7 @@ public class SeatService {
         player.setYBodyRot(seatEntity.getYRot());
 
         // 设置玩家cap
-        player.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP).resolve()
+        player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP).resolve()
                 .ifPresent(cap -> cap.setDungeonData(ISeatType, varNumber, seatEntity));
     }
 
@@ -263,7 +263,7 @@ public class SeatService {
                     isCancelled = EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Pre(playerByUUID, blockPos, blockState, be, seat));
                     if (!isCancelled) {
                         if(seat != null) ((IEDGEntity)(playerByUUID)).releaseEntityFromEDGDevice(true);
-                        playerByUUID.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP)
+                        playerByUUID.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP)
                                 .ifPresent(i -> i.clearDungeonData(playerByUUID));
                     } else {
                         bindPlayerToSeat(playerByUUID, blockPos);

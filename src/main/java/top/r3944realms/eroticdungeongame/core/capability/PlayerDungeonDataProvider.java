@@ -14,19 +14,24 @@
  *    limitations under the License.
  */
 
-package top.r3944realms.eroticdungeongame.content.capability;
+package top.r3944realms.eroticdungeongame.core.capability;
 
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.CapabilityManager;
+import net.minecraftforge.common.capabilities.CapabilityToken;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.util.LazyOptional;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 
 public class PlayerDungeonDataProvider implements ICapabilitySerializable<CompoundTag> {
+    /**
+     * The constant PLAYER_DUNGEON_DATA_CAP.
+     */
+    public static final Capability<AbstractPlayerDungeonData> PLAYER_DUNGEON_DATA_CAP = CapabilityManager.get(new CapabilityToken<>() {});
     private final AbstractPlayerDungeonData instance;
     private final LazyOptional<AbstractPlayerDungeonData> optional;
 
@@ -37,7 +42,7 @@ public class PlayerDungeonDataProvider implements ICapabilitySerializable<Compou
 
     @Override
     public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> capability, @Nullable Direction direction) {
-        return EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP.orEmpty(capability, this.optional);
+        return PLAYER_DUNGEON_DATA_CAP.orEmpty(capability, this.optional);
     }
 
     @Override

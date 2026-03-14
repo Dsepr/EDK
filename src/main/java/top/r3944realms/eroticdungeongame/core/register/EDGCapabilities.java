@@ -21,8 +21,8 @@ import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.capability.AbstractPlayerDungeonData;
-import top.r3944realms.eroticdungeongame.content.capability.PlayerDungeonDataProvider;
+import top.r3944realms.eroticdungeongame.core.capability.AbstractPlayerDungeonData;
+import top.r3944realms.eroticdungeongame.core.capability.PlayerDungeonDataProvider;
 
 public class EDGCapabilities {
 

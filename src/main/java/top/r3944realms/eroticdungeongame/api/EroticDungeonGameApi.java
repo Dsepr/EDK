@@ -17,15 +17,11 @@
 package top.r3944realms.eroticdungeongame.api;
 
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
 import net.minecraftforge.eventbus.api.IEventBus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import top.r3944realms.eroticdungeongame.api.capability.IPlayerDungeonData;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
-import top.r3944realms.eroticdungeongame.content.capability.AbstractPlayerDungeonData;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -43,10 +39,6 @@ public class EroticDungeonGameApi {
      * The constant MOD_ID.
      */
     public static final String MOD_ID = "eroticdungeongame"; //Erotic Dungeon Game
-    /**
-     * The constant PLAYER_DUNGEON_DATA_CAP.
-     */
-    public static final Capability<AbstractPlayerDungeonData> PLAYER_DUNGEON_DATA_CAP = CapabilityManager.get(new CapabilityToken<>() {});
 
     /**
      * Gets mod event bus.

@@ -33,10 +33,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
-import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.content.block.AbstractSeatBlock;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
+import top.r3944realms.eroticdungeongame.core.capability.PlayerDungeonDataProvider;
 import top.r3944realms.eroticdungeongame.core.device.ISeatType;
 import top.r3944realms.eroticdungeongame.core.service.SeatService;
 import top.r3944realms.lib39.util.nbt.NBTReader;
@@ -146,7 +146,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         Player playerByUUID = level.getPlayerByUUID(boundPlayerUUID);
         // 更新实体朝向
         if (playerByUUID != null) {
-            playerByUUID.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP).ifPresent(cap -> {
+            playerByUUID.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP).ifPresent(cap -> {
                 BlockPos deviceMainBlockPos = cap.getDeviceMainBlockPos();
                 if (playerByUUID.isPassenger() || deviceMainBlockPos != null) {
                     Entity vehicle = playerByUUID.getVehicle();

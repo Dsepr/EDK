@@ -37,14 +37,14 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.content.EDGVillagerTrades;
-import top.r3944realms.eroticdungeongame.content.capability.DungeonDataSyncManager;
 import top.r3944realms.eroticdungeongame.content.command.EDGCommand;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCategory;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
+import top.r3944realms.eroticdungeongame.core.capability.DungeonDataSyncManager;
+import top.r3944realms.eroticdungeongame.core.capability.PlayerDungeonDataProvider;
 import top.r3944realms.eroticdungeongame.core.compat.*;
 import top.r3944realms.eroticdungeongame.core.register.EDGCapabilities;
 import top.r3944realms.eroticdungeongame.core.register.EDGRecipeTypes;
@@ -68,7 +68,7 @@ public class CommonHandler {
         @SubscribeEvent
         public static void syncCapabilities(SyncManagerRegisterEvent event) {
             dungeonDataSyncManager = new DungeonDataSyncManager();
-            event.registerSyncManager(DUNGEON_SYNC, dungeonDataSyncManager, EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP);
+            event.registerSyncManager(DUNGEON_SYNC, dungeonDataSyncManager, PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP);
         }
         private static char ticks = 0;
         @SubscribeEvent

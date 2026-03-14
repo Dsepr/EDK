@@ -184,7 +184,6 @@ void onlyInData(Runnable action) {
 }
 
 dependencies {
-    implementation(jarJar("io.github.llamalad7:mixinextras-forge:[0.4.1,)"))
     modCompileOnly("blank:freecam-1.20.1:1.2.1")
     modCompileOnly("curse.maven:real-camera-851574:7082366")
     modCompileOnly("blank:firstperson-1.20.1:2.6.2")

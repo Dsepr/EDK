@@ -14,7 +14,7 @@
  *    limitations under the License.
  */
 
-package top.r3944realms.eroticdungeongame.content.capability;
+package top.r3944realms.eroticdungeongame.core.capability;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;

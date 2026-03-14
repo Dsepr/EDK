@@ -14,7 +14,7 @@
 repositories {
 	maven {
 		name = "LTD Maven"
-		url = "https://maven.sighs.cc/repository/maven-public/"
+		url = "https://nexus.bot.leisuretimedock.top/repository/maven-public/"
     }
 }
 ```

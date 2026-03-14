@@ -20,10 +20,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraftforge.eventbus.api.IEventBus;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
 import top.r3944realms.eroticdungeongame.api.capability.IPlayerDungeonData;
 import top.r3944realms.eroticdungeongame.api.workspace.IWorkSpaceHelper;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
+import top.r3944realms.eroticdungeongame.core.capability.PlayerDungeonDataProvider;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -37,7 +37,7 @@ public class WorkSpaceHelper implements IWorkSpaceHelper {
     public boolean isInDevice(@NotNull Entity player) {
         if (checkIsPlayer(player) && player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
             AtomicBoolean hasSeat = new AtomicBoolean(false);
-            player.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP)
+            player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP)
                     .ifPresent(i->{
                         if (i.getDeviceMainBlockPos() != null) {
                             hasSeat.set(true);
@@ -51,7 +51,7 @@ public class WorkSpaceHelper implements IWorkSpaceHelper {
     @Override
     public void tryToDoIfInDevice(@NotNull Entity player, Consumer<IPlayerDungeonData> action, Runnable fallback) {
         if (checkIsPlayer(player) && player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
-            player.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP)
+            player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP)
                     .ifPresent(i->{
                         if (i.getDeviceMainBlockPos() != null) {
                             action.accept(i);
@@ -66,7 +66,7 @@ public class WorkSpaceHelper implements IWorkSpaceHelper {
     public <T> T tryToDoIfInDeviceAndRet(@NotNull Entity player, Function<IPlayerDungeonData, T> action, Supplier<T> fallback) {
         if (checkIsPlayer(player) && player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
             AtomicReference<T> ret = new AtomicReference<>();
-            player.getCapability(EroticDungeonGameApi.PLAYER_DUNGEON_DATA_CAP)
+            player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP)
                     .ifPresent(i->{
                         if (i.getDeviceMainBlockPos() != null) {
                             ret.set(action.apply(i));

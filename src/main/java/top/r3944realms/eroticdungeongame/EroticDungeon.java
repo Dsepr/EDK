@@ -19,13 +19,16 @@ package top.r3944realms.eroticdungeongame;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.bernie.geckolib.GeckoLib;
+import top.r3944realms.eroticdungeongame.config.EDGConfig;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
 import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
@@ -58,6 +61,7 @@ public class EroticDungeon {
         EDGRecipeBookTypes.init();
         EDGRecipeTypeCategories.init();
         EDGNetworkHandler.register();
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, EDGConfig.SPEC);
     }
     @Contract("_ -> new")
     public static @NotNull ResourceLocation rl(String path) {

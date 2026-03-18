@@ -23,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.intellij.lang.annotations.MagicConstant;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.core.event.CommonHandler;
 import top.r3944realms.lib39.util.nbt.NBTReader;
@@ -35,12 +36,17 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     public static final String SEAT_ANIMATION = "seat_animation";
     public static final String CURRENT_BB = "current_bb";
     public static final String CURRENT_EYE_HEIGHT = "current_eye_height";
+    public static final String NORP_STATE = "norp_state";
+    public static final String NORP_TIME = "norp_time";
     public static final AABB ZERO = AABB.ofSize(Vec3.ZERO, 0, 0, 0);
     public Player player;
     public BlockPos pos;
     public ResourceLocation anim;
     public AABB currentBB;
     public float currentEyeHeight;
+    public long norpTime;
+    @MagicConstant(intValues = {INVALID, IDLE, REQUEST})
+    public int norpState;
 
     public PlayerDungeonData(Player player) {
         super(CommonHandler.Game.DUNGEON_SYNC);
@@ -54,6 +60,8 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
                     .stringIf(SEAT_ANIMATION, anim != null, () -> anim.toString())
                     .compoundIf(CURRENT_BB, currentBB != null, () -> writeBB(currentBB))
                     .floatValue(CURRENT_EYE_HEIGHT, currentEyeHeight, -1)
+                    .longValue(NORP_TIME, norpTime, -1)
+                    .intValue(NORP_STATE, norpState, INVALID)
                     .build();
     }
 
@@ -92,7 +100,9 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
                         }
                     });
                 }, null)
-                .floatValue(CURRENT_EYE_HEIGHT, this::setEyeHeight, -1.0f);
+                .floatValue(CURRENT_EYE_HEIGHT, this::setEyeHeight, -1.0f)
+                .intValue(NORP_STATE, this::setNorpState)
+                .longValue(NORP_TIME, this::setNorpTime);
     }
 
 
@@ -143,5 +153,27 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     public void setEyeHeight(float eyeHeight) {
         this.currentEyeHeight = eyeHeight;
         markDirty();
+    }
+
+    @Override
+    public void setNorpState(int state) {
+        this.norpState = state;
+        markDirty();
+    }
+
+    @Override
+    public int getNorpState() {
+        return norpState;
+    }
+
+    @Override
+    public void setNorpTime(long norpTime) {
+        this.norpTime = norpTime;
+        markDirty();
+    }
+
+    @Override
+    public long getNorpTime() {
+        return norpTime;
     }
 }

@@ -42,12 +42,14 @@ import net.minecraftforge.common.util.FakePlayerFactory;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
+import top.r3944realms.eroticdungeongame.config.EDGConfig;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
 import top.r3944realms.eroticdungeongame.content.item.FilterItem;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
+import top.r3944realms.eroticdungeongame.core.service.NorpService;
 import top.r3944realms.eroticdungeongame.core.service.SeatService;
 import top.r3944realms.lib39.core.command.ICommandHelpManager;
 import top.r3944realms.lib39.core.command.SimpleHelpCommand;
@@ -87,6 +89,7 @@ public class EDGCommand extends SimpleHelpCommand {
     private void registerCommands(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         // edg eroticdungeongame
         // edg help toggle <hash>
+        // edg norp
         // edg device bind <pos> [player] [code] 将[player] (没有则命令执行者) 绑定在<pos>处的设备上 (如果有[code] 则顺便上锁)
         //            unbind <pos> 解绑<pos>处的设备
         //                   [player] 解绑<player> (没有则命令执行者)
@@ -114,6 +117,10 @@ public class EDGCommand extends SimpleHelpCommand {
         //            reset 重置
         getRoot()
                 .executes(this::handleHelp)
+                .then(
+                        Commands.literal("norp")
+                                .executes(this::edg$norp)
+                )
                 .then(
                         Commands.literal("device")
                                 .requires(source -> source.hasPermission(2))
@@ -341,6 +348,9 @@ public class EDGCommand extends SimpleHelpCommand {
 
         commandHelpManager.registerCommands(builder -> builder.root("edg", "commands.eroticdungeongame.root")
                 .expanded(true)
+                .branch("norp", "commands.help.eroticdungeongame.norp", norpBuilder -> {
+                    norpBuilder.leaf("norp", "commands.help.eroticdungeongame.norp.desc");
+                })
                 // device 命令分支
                 .branch("device", "commands.help.eroticdungeongame.device", stack -> stack.hasPermission(2), deviceBuilder -> {
                     deviceBuilder.expanded(false)
@@ -486,7 +496,15 @@ public class EDGCommand extends SimpleHelpCommand {
 
         );
     }
-
+    private int edg$norp(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        //todo: 完善下内容
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        if (EDGConfig.COMMON.ENABLE_NORP.get()) {
+            boolean norp = NorpService.norp(player);
+        }
+        return 1;
+    }
     // ============ Device Bind Methods ============
     private int edg$device$bind$pos$self(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         BlockPos pos = BlockPosArgument.getBlockPos(context, "pos");

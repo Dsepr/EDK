@@ -50,11 +50,13 @@ public sealed abstract class AbstractPlayerDungeonData extends NBTEntitySyncData
         setPlayerBoundingBox(null);
         AABB aabb = player.getDimensions(player.getPose()).makeBoundingBox(player.position());
         player.setBoundingBox(aabb);
+        setNorpTime(INVALID);
     }
 
     private void setDungeonData_(@NotNull SeatEntity seat, @NotNull ISeatType type) {
         setEyeHeight(type.getEyeHeight());
         setPlayerBoundingBox(type.getPlayerBB());
         setDeviceMainBlockPos(seat.getLinkedBlockPos());
+        setNorpState(IDLE);
     }
 }

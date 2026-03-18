@@ -47,6 +47,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.event.LoveMachineTickEvent;
 import top.r3944realms.eroticdungeongame.client.util.RendererUtil;
+import top.r3944realms.eroticdungeongame.config.EDGConfig;
 import top.r3944realms.eroticdungeongame.content.EDGDamageTypes;
 import top.r3944realms.eroticdungeongame.content.block.type.LoveMachineBlock;
 import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
@@ -131,20 +132,20 @@ public class LoveMachineBlockEntity extends BlockEntity implements GeoBlockEntit
                             ACTION.getOrDefault(loveMachineBlock.type, SpecialAction.EMPTY).doTick(pLevel, pBlockEntity, entity, pPos, pState, pLevel.getGameTime());
                             if (pBlockEntity.speed < 0.05f) {
                                 if (pLevel.getGameTime() % 100 == 0) {
-                                    if (pBlockEntity.hasLubricant()) {
+                                    if (pBlockEntity.hasLubricant() || !EDGConfig.COMMON.ENABLE_LOVE_MACHINE_DAMAGE.get()) {
                                         if (entity instanceof LivingEntity livingEntity) {
                                             livingEntity.addEffect(new MobEffectInstance(MobEffects.HEAL, 20, 1, true, true, true));
                                             livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20, 1, true, true, true));
                                         }
-                                    } else entity.hurt(EDGDamageTypes.causeFuckedDamage(pLevel.registryAccess()), calcAnimSpeed(pBlockEntity.speed) * 10f);
+                                    } else entity.hurt(EDGDamageTypes.causeFuckedDamage(pLevel.registryAccess()), (float) (calcAnimSpeed(pBlockEntity.speed) * EDGConfig.COMMON.LOVE_MACHINE_DAMAGE_FACTOR.get() * 10f));
                                 }
                             } else {
-                                if (pBlockEntity.hasLubricant()) {
+                                if (pBlockEntity.hasLubricant() || !EDGConfig.COMMON.ENABLE_LOVE_MACHINE_DAMAGE.get()) {
                                     if (entity instanceof LivingEntity livingEntity) {
                                         livingEntity.addEffect(new MobEffectInstance(MobEffects.HEAL, 20, 1, true, true, true));
                                         livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20, 1, true, true, true));
                                     }
-                                } else entity.hurt(EDGDamageTypes.causeFuckedDamage(pLevel.registryAccess()), calcAnimSpeed(pBlockEntity.speed));
+                                } else entity.hurt(EDGDamageTypes.causeFuckedDamage(pLevel.registryAccess()), (float) (calcAnimSpeed(pBlockEntity.speed) * EDGConfig.COMMON.LOVE_MACHINE_DAMAGE_FACTOR.get()));
                             }
                         }
 

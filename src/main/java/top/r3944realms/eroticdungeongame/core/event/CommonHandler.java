@@ -69,6 +69,7 @@ public class CommonHandler {
         public static void syncCapabilities(SyncManagerRegisterEvent event) {
             dungeonDataSyncManager = new DungeonDataSyncManager();
             event.registerSyncManager(DUNGEON_SYNC, dungeonDataSyncManager, PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP);
+            event.addAllowEntityClass(DUNGEON_SYNC, Player.class);
         }
         private static char ticks = 0;
         @SubscribeEvent
@@ -96,7 +97,7 @@ public class CommonHandler {
         }
         @SubscribeEvent
         public static void onCommandRegister(RegisterCommandsEvent event) {
-            EDGCommand command = new EDGCommand(event);
+            EDGCommand command = new EDGCommand(event.getDispatcher(), event.getBuildContext());
         }
     }
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)

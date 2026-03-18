@@ -23,11 +23,12 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.api.capability.IPlayerDungeonData;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.core.device.ISeatType;
+import top.r3944realms.lib39.core.sync.IForgeUpdate;
 import top.r3944realms.lib39.core.sync.NBTEntitySyncData;
 
 import java.util.Objects;
 
-public sealed abstract class AbstractPlayerDungeonData extends NBTEntitySyncData implements IPlayerDungeonData permits PlayerDungeonData  {
+public sealed abstract class AbstractPlayerDungeonData extends NBTEntitySyncData implements IForgeUpdate, IPlayerDungeonData permits PlayerDungeonData  {
     protected AbstractPlayerDungeonData(ResourceLocation id) {
         super(id);
     }

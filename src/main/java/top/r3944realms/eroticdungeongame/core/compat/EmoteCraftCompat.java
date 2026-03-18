@@ -29,9 +29,9 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
-import top.r3944realms.lib39.core.compat.ICompat;
+import top.r3944realms.lib39.core.compat.IForgeCompat;
 
-public class EmoteCraftCompat implements ICompat {
+public class EmoteCraftCompat implements IForgeCompat {
     public static EmoteCraftCompat INSTANCE = new EmoteCraftCompat();
     public static ResourceLocation ID = EroticDungeon.rl("emotecraft");
 

@@ -23,9 +23,9 @@ import net.minecraftforge.fml.ModList;
 import net.xolt.freecam.Freecam;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.client.util.RendererUtil;
-import top.r3944realms.lib39.core.compat.ICompat;
+import top.r3944realms.lib39.core.compat.IForgeCompat;
 
-public class FreecamCompat implements ICompat {
+public class FreecamCompat implements IForgeCompat {
     public static FreecamCompat INSTANCE = new FreecamCompat();
     public static ResourceLocation ID = EroticDungeon.rl("freecam");
     @Override

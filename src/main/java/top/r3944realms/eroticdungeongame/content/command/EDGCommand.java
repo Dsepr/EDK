@@ -23,6 +23,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -38,7 +39,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.event.RegisterCommandsEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
@@ -60,9 +60,10 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class EDGCommand extends SimpleHelpCommand {
-    public EDGCommand(@NotNull RegisterCommandsEvent event) {
-        super(event);
-        registerCommands(event.getDispatcher());
+    public EDGCommand(CommandDispatcher<CommandSourceStack> dispatcher,
+                      CommandBuildContext context) {
+        super(dispatcher, context);
+        registerCommands(dispatcher);
     }
 
     @Override

@@ -43,13 +43,13 @@ import top.r3944realms.eroticdungeongame.client.EDGKeyBindings;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
-import top.r3944realms.lib39.core.compat.ICompat;
+import top.r3944realms.lib39.core.compat.IForgeCompat;
 import top.r3944realms.superleadrope.api.SuperLeadRopeApi;
 import top.r3944realms.superleadrope.api.type.util.ILeashHelper;
 
 import java.util.function.Supplier;
 
-public class SuperLeadRopeCompat implements ICompat {
+public class SuperLeadRopeCompat implements IForgeCompat {
     public static SuperLeadRopeCompat INSTANCE = new SuperLeadRopeCompat();
     public static ResourceLocation ID = EroticDungeon.rl("superleadrope");
 

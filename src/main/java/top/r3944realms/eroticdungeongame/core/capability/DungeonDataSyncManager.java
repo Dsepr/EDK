@@ -21,8 +21,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.common.capabilities.Capability;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.content.animation.IEDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
@@ -32,18 +32,12 @@ import top.r3944realms.lib39.core.sync.CachedSyncManager;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 
-public class DungeonDataSyncManager extends CachedSyncManager<UUID, AbstractPlayerDungeonData> {
-    public static Map<UUID, AbstractPlayerDungeonData> playerDungeonData = new HashMap<>();
+public class DungeonDataSyncManager extends CachedSyncManager<Capability<AbstractPlayerDungeonData>, AbstractPlayerDungeonData> {
+    public Map<Capability<AbstractPlayerDungeonData>, AbstractPlayerDungeonData> playerDungeonData = new HashMap<>();
     @Override
-    public Map<UUID, AbstractPlayerDungeonData> getSyncMap() {
+    public Map<Capability<AbstractPlayerDungeonData>, AbstractPlayerDungeonData> getSyncMap() {
         return playerDungeonData;
-    }
-
-    @Nullable
-    public AbstractPlayerDungeonData getPlayerDungeonData(UUID uuid) {
-        return playerDungeonData.get(uuid);
     }
 
     public static void tick(@NotNull Player player) {

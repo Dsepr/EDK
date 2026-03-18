@@ -24,9 +24,9 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.register.EDGCreativeTabs;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
-import top.r3944realms.lib39.core.compat.ICompat;
+import top.r3944realms.lib39.core.compat.IForgeCompat;
 
-public class TouhouLittleMaidCompat implements ICompat {
+public class TouhouLittleMaidCompat implements IForgeCompat {
     public static TouhouLittleMaidCompat INSTANCE = new TouhouLittleMaidCompat();
     public static ResourceLocation ID = EroticDungeon.rl("touhou_little_maid");
     public boolean initialize = false;

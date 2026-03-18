@@ -35,12 +35,12 @@ import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
-import top.r3944realms.lib39.core.compat.ICompat;
+import top.r3944realms.lib39.core.compat.IForgeCompat;
 import tschipp.carryon.common.carry.CarryOnData;
 import tschipp.carryon.common.carry.CarryOnDataManager;
 import tschipp.carryon.events.EntityPickupEvent;
 
-public class CarryOnCompat implements ICompat {
+public class CarryOnCompat implements IForgeCompat {
     public static CarryOnCompat INSTANCE = new CarryOnCompat();
     public static ResourceLocation ID = EroticDungeon.rl("carryon");
     public boolean initialize = false;

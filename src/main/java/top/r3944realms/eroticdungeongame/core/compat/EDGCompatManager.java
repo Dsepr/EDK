@@ -18,9 +18,9 @@ package top.r3944realms.eroticdungeongame.core.compat;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.lib39.core.compat.CompatManager;
+import top.r3944realms.lib39.core.compat.ForgeCompatManager;
 
-public class EDGCompatManager extends CompatManager {
+public class EDGCompatManager extends ForgeCompatManager {
     public EDGCompatManager(String id, IEventBus modEventBus, IEventBus gameEventBus) {
         super(EroticDungeon.rl(id), modEventBus, gameEventBus);
     }

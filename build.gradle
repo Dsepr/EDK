@@ -217,7 +217,7 @@ dependencies {
     implementation(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
     modImplementation(jarJar("io.github.llamalad7:mixinextras-forge:0.4.1"))
     compileOnly ('me.lucko:spark-api:0.1-SNAPSHOT')
-    modImplementation("top.r3944realms.lib39:lib39:1.20.1-${lib39_version}")
+    modImplementation("top.r3944realms.lib39:lib39-forge-1.20.1:${lib39_version}")
     implementation("io.zershyan:sccore:1.20.1-1.0.0")
     modImplementation(jarJar("top.leisuiretimedock.animationcore:animcore:${accore_version}"))
 }

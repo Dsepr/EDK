@@ -52,17 +52,17 @@ public class EDGBlocks {
     public static final Map<ColorContent, RegistryObject<Block>> DISPLAY_RACKS = new HashMap<>();
     public static final Map<ColorContent, RegistryObject<Block>> STAINED_GLASS_DISPLAY_RACKS = new HashMap<>();
 
-    public static final RegistryObject<Block> DUNGEON_CRAFTING_TABLE = BlockRegistryBuilder.create()
+    public static final RegistryObject<Block> DUNGEON_CRAFTING_TABLE = (RegistryObject<Block>) BlockRegistryBuilder.create()
             .withName("dungeon_crafting_table")
-            .registerBlock(BLOCKS, () -> new DungeonCraftingTableBlock(BlockBehaviour.Properties.copy(Blocks.CRAFTING_TABLE)))
+            .registerBlock(BLOCKS::register, () -> new DungeonCraftingTableBlock(BlockBehaviour.Properties.copy(Blocks.CRAFTING_TABLE)))
             .build();
-    public static final RegistryObject<Block> END_ROD_LOVE_MACHINE = BlockRegistryBuilder.create()
+    public static final RegistryObject<Block> END_ROD_LOVE_MACHINE =  (RegistryObject<Block>) BlockRegistryBuilder.create()
             .withName("end_rod_love_machine")
-            .registerBlock(BLOCKS, () -> new LoveMachineBlock(BlockBehaviour.Properties.copy(Blocks.PISTON), "end_rod"))
+            .registerBlock(BLOCKS::register, () -> new LoveMachineBlock(BlockBehaviour.Properties.copy(Blocks.PISTON), "end_rod"))
             .build();
-    public static final RegistryObject<Block> LIGHTNING_ROD_LOVE_MACHINE = BlockRegistryBuilder.create()
+    public static final RegistryObject<Block> LIGHTNING_ROD_LOVE_MACHINE = (RegistryObject<Block>) BlockRegistryBuilder.create()
             .withName("lightning_rod_love_machine")
-            .registerBlock(BLOCKS, () -> new LoveMachineBlock(BlockBehaviour.Properties.copy(Blocks.PISTON), "lightning_rod"))
+            .registerBlock(BLOCKS::register, () -> new LoveMachineBlock(BlockBehaviour.Properties.copy(Blocks.PISTON), "lightning_rod"))
             .build();
     public static final RegistryObject<Block> WHITE_CUFF_BED = registerCuffBed(ColorContent.WHITE);
     public static final RegistryObject<Block> ORANGE_CUFF_BED = registerCuffBed(ColorContent.ORANGE);
@@ -129,10 +129,10 @@ public class EDGBlocks {
     public static final RegistryObject<Block> MANGROVE_CRUX =  registerCrux(WoodType.MANGROVE);
     public static final RegistryObject<Block> BAMBOO_CRUX =  registerCrux(WoodType.BAMBOO);
 
-    public static final RegistryObject<Block> IRON_CAGE = BlockRegistryBuilder
+    public static final RegistryObject<Block> IRON_CAGE = (RegistryObject<Block>) BlockRegistryBuilder
             .create()
             .withName("iron_cage")
-            .registerBlock(BLOCKS, IronCageBlock::new)
+            .registerBlock(BLOCKS::register, IronCageBlock::new)
             .build();
 
     public static final RegistryObject<Block> OAK_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.OAK);
@@ -425,10 +425,10 @@ public class EDGBlocks {
 
     private static RegistryObject<Block> registerProneBench (@NotNull ColorContent color, @NotNull WoodType woodType) {
         String name =  color.getName() + "_" +  woodType.name() + "_prone_bench";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new ProneBenchBlock(woodType, color))
+                .registerBlock(BLOCKS::register, () -> new ProneBenchBlock(woodType, color))
                 .build();
         PRONE_BENCH_BLOCKS.put(Pair.of(color, woodType), block);
         SEAT_BLOCKS.add(block);
@@ -445,10 +445,10 @@ public class EDGBlocks {
 
     private static RegistryObject<Block> registerCuffPole(@NotNull WoodType woodType) {
         String name = woodType.name() + "_cuff_pole";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new CuffPoleBlock(woodType))
+                .registerBlock(BLOCKS::register, () -> new CuffPoleBlock(woodType))
                 .build();
         CUFF_POLE_BLOCKS.put(woodType, block);
         SEAT_BLOCKS.add(block);
@@ -465,10 +465,10 @@ public class EDGBlocks {
     
     private static RegistryObject<Block> registerWallRack(@NotNull WoodType woodType) {
         String name = woodType.name() + "_wall_rack";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new WallRackBlock(woodType))
+                .registerBlock(BLOCKS::register, () -> new WallRackBlock(woodType))
                 .build();
         WALL_RACK_BLOCKS.put(woodType, block);
         SEAT_BLOCKS.add(block);
@@ -485,10 +485,10 @@ public class EDGBlocks {
 
     private static RegistryObject<Block> registerPillory(@NotNull WoodType woodType) {
         String name = woodType.name() + "_pillory";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new PilloryBlock(woodType))
+                .registerBlock(BLOCKS::register, () -> new PilloryBlock(woodType))
                 .build();
         PILLORY_BLOCKS.put(woodType, block);
         SEAT_BLOCKS.add(block);
@@ -505,10 +505,10 @@ public class EDGBlocks {
 
     private static RegistryObject<Block> registerSpanishDonkey(@NotNull WoodType woodType) {
         String name = woodType.name() + "_spanish_donkey";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new SpanishDonkeyBlock(woodType))
+                .registerBlock(BLOCKS::register, () -> new SpanishDonkeyBlock(woodType))
                 .build();
         SPANISH_DONKEY_BLOCKS.put(woodType, block);
         SEAT_BLOCKS.add(block);
@@ -525,10 +525,10 @@ public class EDGBlocks {
 
     private static RegistryObject<Block> registerCuffBed(@NotNull ColorContent color) {
         String name = color.getName() + "_cuff_bed";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new CuffBedBlock(color))
+                .registerBlock(BLOCKS::register, () -> new CuffBedBlock(color))
                 .build();
         CUFF_BED_BLOCKS.put(color, block);
         SEAT_BLOCKS.add(block);
@@ -545,10 +545,10 @@ public class EDGBlocks {
 
     private static RegistryObject<Block> registerRack(@NotNull WoodType woodType) {
         String name = woodType.name() + "_rack";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new RackBlock(woodType))
+                .registerBlock(BLOCKS::register, () -> new RackBlock(woodType))
                 .build();
         RACK_BLOCKS.put(woodType, block);
         SEAT_BLOCKS.add(block);
@@ -566,10 +566,10 @@ public class EDGBlocks {
 
     private static RegistryObject<Block> registerXCross(@NotNull WoodType woodType) {
         String name = woodType.name() + "_x_cross";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new XCrossBlock(woodType))
+                .registerBlock(BLOCKS::register, () -> new XCrossBlock(woodType))
                 .build();
         X_CROSS_BLOCKS.put(woodType, block);
         SEAT_BLOCKS.add(block);
@@ -582,10 +582,10 @@ public class EDGBlocks {
 
     private static RegistryObject<Block> registerPetrineCross(@NotNull WoodType woodType) {
         String name = woodType.name() + "_petrine_cross";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new PetrineCrossBlock(woodType))
+                .registerBlock(BLOCKS::register, () -> new PetrineCrossBlock(woodType))
                 .build();
         PETRINE_CROSS_BLOCKS.put(woodType, block);
         SEAT_BLOCKS.add(block);
@@ -610,10 +610,10 @@ public class EDGBlocks {
 
     private static RegistryObject<Block> registerCrux(@NotNull WoodType woodType) {
         String name = woodType.name() + "_crux";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new CruxBlock(woodType))
+                .registerBlock(BLOCKS::register, () -> new CruxBlock(woodType))
                 .build();
         CRUX_BLOCKS.put(woodType, block);
         SEAT_BLOCKS.add(block);
@@ -626,10 +626,10 @@ public class EDGBlocks {
 
     private static RegistryObject<Block> registerHangingPost(@NotNull WoodType woodType) {
         String name = woodType.name() + "_hanging_post";
-        RegistryObject<Block> block = BlockRegistryBuilder
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                 .create()
                 .withName(name)
-                .registerBlock(BLOCKS, () -> new HangingPostBlock(woodType))
+                .registerBlock(BLOCKS::register, () -> new HangingPostBlock(woodType))
                 .build();
         HANGING_POST_BLOCKS.put(woodType, block);
         SEAT_BLOCKS.add(block);
@@ -647,10 +647,10 @@ public class EDGBlocks {
     private static RegistryObject<Block> registerDisplayRack(ColorContent color) {
 
             String name = color.getName() + "display_rack";
-            RegistryObject<Block> block = BlockRegistryBuilder
+            RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                     .create()
                     .withName(name)
-                    .registerBlock(BLOCKS, () -> new DisplayRackBlock(color))
+                    .registerBlock(BLOCKS::register, () -> new DisplayRackBlock(color))
                     .build();
             DISPLAY_RACKS.put(color, block);
             SEAT_BLOCKS.add(block);
@@ -672,18 +672,18 @@ public class EDGBlocks {
     private static RegistryObject<Block> registerGlassDisplayRack(@Nullable ColorContent color) {
         if (color != null) {
             String name = color.getName() + "_stained_glass_display_rack";
-            RegistryObject<Block> block = BlockRegistryBuilder
+            RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
                     .create()
                     .withName(name)
-                    .registerBlock(BLOCKS, () -> new GlassDisplayRackBlock(color))
+                    .registerBlock(BLOCKS::register, () -> new GlassDisplayRackBlock(color))
                     .build();
             STAINED_GLASS_DISPLAY_RACKS.put(color, block);
             SEAT_BLOCKS.add(block);
             return block;
         }
-        return BlockRegistryBuilder.create()
+        return (RegistryObject<Block>)  BlockRegistryBuilder.create()
                 .withName("glass_display_rack")
-                .registerBlock(BLOCKS, GlassDisplayRackBlock::new)
+                .registerBlock(BLOCKS::register, GlassDisplayRackBlock::new)
                 .build();
 
     }

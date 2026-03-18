@@ -28,9 +28,9 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
-import top.r3944realms.lib39.core.compat.ICompat;
+import top.r3944realms.lib39.core.compat.IForgeCompat;
 
-public class FirstPersonModelAndRealCameraCompat implements ICompat {
+public class FirstPersonModelAndRealCameraCompat implements IForgeCompat {
     public static FirstPersonModelAndRealCameraCompat INSTANCE = new FirstPersonModelAndRealCameraCompat();
     public static ResourceLocation ID = EroticDungeon.rl("firstperson_realcamera");
     public boolean initialize = false;

@@ -18,7 +18,7 @@ public abstract class MixinItemInHandRenderer {
     @WrapMethod(
             method = "renderItem"
     )
-    private void removeItemInHandRender(
+    private void edg$removeItemInHandRender(
             LivingEntity entity, ItemStack itemStack, ItemDisplayContext displayContext, boolean leftHand, PoseStack poseStack, MultiBufferSource buffer, int seed, Operation<Void> original) {
         Services.WORK_SPACE.tryToDoIfInDevice(entity, data -> {
             if(data.getDeviceMainBlockPos() != null && !(entity.level().getBlockState(data.getDeviceMainBlockPos()).getBlock() instanceof DisplayRackBlock)) {

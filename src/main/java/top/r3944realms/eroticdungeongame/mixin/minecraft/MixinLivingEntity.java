@@ -46,14 +46,14 @@ public abstract class MixinLivingEntity extends Entity {
                     target= "Lnet/minecraft/world/entity/LivingEntity;isInWall()Z"
             )
     )
-    private boolean inWall$Warp(LivingEntity instance, Operation<Boolean> original) {
+    private boolean edg$inWall$Warp(LivingEntity instance, Operation<Boolean> original) {
         return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(instance, data -> false, () -> original.call(instance));
     }
 
     @WrapMethod(
             method = "stopRiding"
     )
-    private void redefineStopRiding(Operation<Void> original) {
+    private void edg$redefineStopRiding(Operation<Void> original) {
         LivingEntity livingEntity = LivingEntity.class.cast(this);
         Services.WORK_SPACE.tryToDoIfInDevice(livingEntity,
                 data -> {

@@ -19,6 +19,7 @@ package top.r3944realms.eroticdungeongame.mixin.minecraft;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -28,6 +29,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
+import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
 import top.r3944realms.eroticdungeongame.core.service.SeatService;
 import top.r3944realms.eroticdungeongame.util.BoundingBoxCalculator;
 import top.r3944realms.eroticdungeongame.util.IEDGEntity;
@@ -51,10 +53,12 @@ public abstract class MixinEntity implements IEDGEntity {
 
     @Shadow public abstract void playerTouch(Player player);
 
+    @Shadow @Nullable public abstract LivingEntity getControllingPassenger();
+
     @WrapMethod(
             method = "getBoundingBox"
     )
-    private AABB redefinedBoundingBox(@NotNull Operation<AABB> original){
+    private AABB edg$redefinedBoundingBox(@NotNull Operation<AABB> original){
         Entity self = Entity.class.cast(this);
         return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(self, data-> {
             AABB playerBoundingBox = data.getPlayerBoundingBox();
@@ -67,7 +71,7 @@ public abstract class MixinEntity implements IEDGEntity {
     @WrapMethod(
             method = "startRiding(Lnet/minecraft/world/entity/Entity;Z)Z"
     )
-    private boolean redefineStartRiding(Entity vehicle, boolean force, Operation<Boolean> original) {
+    private boolean edg$redefineStartRiding(Entity vehicle, boolean force, Operation<Boolean> original) {
         Entity entity = Entity.class.cast(this);
         return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(entity,
                 data -> {
@@ -85,7 +89,7 @@ public abstract class MixinEntity implements IEDGEntity {
     @WrapMethod(
             method = "stopRiding"
     )
-    private void redefineStopRiding(Operation<Void> original) {
+    private void edg$redefineStopRiding(Operation<Void> original) {
           Entity entity = Entity.class.cast(this);
         Services.WORK_SPACE.tryToDoIfInDevice(entity,
                 data -> {
@@ -100,6 +104,15 @@ public abstract class MixinEntity implements IEDGEntity {
                 },
                 original::call
         );
+    }
+    @WrapMethod(
+            method = {"isControlledByLocalInstance"}
+    )
+    private boolean isFakePlayer(Operation<Boolean> original) {
+        if (this.getControllingPassenger() instanceof NPCServerPlayer) {
+            return !this.level.isClientSide;
+        }
+        return original.call();
     }
 
 

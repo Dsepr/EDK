@@ -16,16 +16,31 @@
 
 package top.r3944realms.eroticdungeongame.core.network;
 
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
+import net.minecraftforge.server.ServerLifecycleHooks;
+import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
+import top.r3944realms.eroticdungeongame.core.network.toClient.NPCInfoRemovePacket;
+import top.r3944realms.eroticdungeongame.core.network.toClient.NPCInfoUpdatePacket;
 import top.r3944realms.eroticdungeongame.core.network.toServer.LoveMachineConfigPacket;
 import top.r3944realms.eroticdungeongame.core.network.toServer.RequestQuitDevicePacket;
+import top.r3944realms.eroticdungeongame.util.IEDGMinecraftServer;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class EDGNetworkHandler {
+    public static final PacketDistributor<Void> ALL_PLAYER = new PacketDistributor<>((voidPacketDistributor, supplier) ->  {
+        MinecraftServer minecraftServer = ServerLifecycleHooks.getCurrentServer();
+        if (minecraftServer instanceof IEDGMinecraftServer iedgMinecraftServer) {
+           return packet -> iedgMinecraftServer.getNPCPlayerList().broadcastAll(packet);
+        }
+        return p -> {};
+    }, NetworkDirection.PLAY_TO_CLIENT);
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
                     EroticDungeon.rl("main"),
             () -> EroticDungeon.ModInfo.VERSION,
@@ -44,8 +59,26 @@ public class EDGNetworkHandler {
                 .decoder(RequestQuitDevicePacket::new)
                 .consumerMainThread(RequestQuitDevicePacket::handle)
                 .add();
+        CHANNEL.messageBuilder(NPCInfoRemovePacket.class, getIndex(), NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(NPCInfoRemovePacket::write)
+                .decoder(NPCInfoRemovePacket::new)
+                .consumerMainThread(NPCInfoRemovePacket::handle)
+                .add();
+        CHANNEL.messageBuilder(NPCInfoUpdatePacket.class, getIndex(), NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(NPCInfoUpdatePacket::write)
+                .decoder(NPCInfoUpdatePacket::new)
+                .consumerMainThread(NPCInfoUpdatePacket::handle)
+                .add();
     }
     public static int getIndex() {
         return cid.getAndIncrement();
+    }
+
+    public static <MSG> void sendToPlayer(MSG message, ServerPlayer player){
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+    }
+
+    public static <MSG> void sendToAllPlayer(MSG message){
+        CHANNEL.send(ALL_PLAYER.noArg(), message);
     }
 }

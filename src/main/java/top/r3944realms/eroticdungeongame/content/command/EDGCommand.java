@@ -36,6 +36,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.util.FakePlayerFactory;
@@ -46,6 +47,7 @@ import top.r3944realms.eroticdungeongame.config.EDGConfig;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
+import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
 import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
 import top.r3944realms.eroticdungeongame.content.item.FilterItem;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
@@ -120,6 +122,13 @@ public class EDGCommand extends SimpleHelpCommand {
                 .then(
                         Commands.literal("norp")
                                 .executes(this::edg$norp)
+                )
+                .then(
+                        Commands.literal("npc")
+                                .then(
+                                        Commands.argument("name", StringArgumentType.word())
+                                                .executes(this::edg$npc)
+                                )
                 )
                 .then(
                         Commands.literal("device")
@@ -495,6 +504,16 @@ public class EDGCommand extends SimpleHelpCommand {
                 })
 
         );
+    }
+    private int edg$npc(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        //todo: 完善下内容
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        String name = StringArgumentType.getString(context, "name");
+        if (name.length() < 16) {
+            NPCServerPlayer.createNPC(name, source.getServer(), player.getX(), player.getY(), player.getZ(), source.getRotation().x, source.getRotation().y, source.getLevel().dimension(), GameType.SURVIVAL, false);
+        }
+        return 1;
     }
     private int edg$norp(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         //todo: 完善下内容

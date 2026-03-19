@@ -35,21 +35,21 @@ public class MixinMinecraft {
     @WrapMethod(
             method = "startAttack"
     )
-    private boolean forbiddenAttack(Operation<Boolean> original){
+    private boolean edg$forbiddenAttack(Operation<Boolean> original){
         return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(player, data -> false, original::call);
     }
 
     @WrapMethod(
             method = "startUseItem"
     )
-    private void forbiddenUseItem(Operation<Void> original){
+    private void edg$forbiddenUseItem(Operation<Void> original){
         Services.WORK_SPACE.tryToDoIfInDevice(player, data -> {}, original::call);
     }
 
     @WrapMethod(
             method = "continueAttack"
     )
-    private void forbiddenContinueAttack(boolean leftClick, Operation<Void> original){
+    private void edg$forbiddenContinueAttack(boolean leftClick, Operation<Void> original){
         Services.WORK_SPACE.tryToDoIfInDeviceAndRet(player, data -> false, () -> original.call(leftClick));
     }
 }

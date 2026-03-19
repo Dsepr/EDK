@@ -49,7 +49,7 @@ public class MixinCamera {
                         target = "Lnet/minecraft/world/level/BlockGetter;clip(Lnet/minecraft/world/level/ClipContext;)Lnet/minecraft/world/phys/BlockHitResult;"
                 )
         )
-        private BlockHitResult getMaxZoomFix(BlockGetter instance, ClipContext context, Operation<BlockHitResult> original) {
+        private BlockHitResult edg$getMaxZoomFix(BlockGetter instance, ClipContext context, Operation<BlockHitResult> original) {
            return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(
                    Minecraft.getInstance().player,
                    data -> {

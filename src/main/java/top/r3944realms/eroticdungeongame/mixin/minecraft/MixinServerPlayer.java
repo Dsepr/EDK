@@ -57,7 +57,7 @@ public abstract class MixinServerPlayer extends Player implements IEDGEntity {
     @WrapMethod(
             method = "stopRiding"
     )
-    private void redefineStopRiding(Operation<Void> original) {
+    private void edg$redefineStopRiding(Operation<Void> original) {
         ServerPlayer player = ServerPlayer.class.cast(this);
         Services.WORK_SPACE.tryToDoIfInDevice(player,
                 data -> {

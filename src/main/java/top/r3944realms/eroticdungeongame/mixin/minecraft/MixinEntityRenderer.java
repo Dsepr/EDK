@@ -28,7 +28,7 @@ import top.r3944realms.eroticdungeongame.api.workspace.Services;
 @Mixin(EntityRenderer.class)
 public abstract class MixinEntityRenderer<T extends Entity> {
     @WrapMethod(method = "getSkyLightLevel")
-    protected int getSkyLightLevel(T entity, BlockPos pos, Operation<Integer> original) {
+    protected int edg$getSkyLightLevel(T entity, BlockPos pos, Operation<Integer> original) {
         return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(
                 entity,
                 data -> {

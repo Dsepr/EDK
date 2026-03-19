@@ -7,9 +7,12 @@
   "refmap": "eroticdungeongame.refmap.json",
   "mixins": [
     "bendylib.MixinBendableCuboidBuilder",
+    "minecraft.MixinClientConnect",
     "minecraft.MixinEntity",
     "minecraft.MixinLivingEntity",
+    "minecraft.MixinMinecraftServer",
     "minecraft.MixinPlayer",
+    "minecraft.MixinServerLoginPacketListenerImpl",
     "minecraft.MixinServerPlayer"
   ],
   "client": [

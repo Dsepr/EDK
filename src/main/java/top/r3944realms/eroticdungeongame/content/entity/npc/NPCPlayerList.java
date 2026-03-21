@@ -23,21 +23,23 @@ import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Dynamic;
 import io.netty.buffer.Unpooled;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.LayeredRegistryAccess;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.RegistrySynchronization;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.Connection;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.*;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.game.*;
 import net.minecraft.network.protocol.status.ServerStatus;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.RegistryLayer;
 import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerLevel;
@@ -45,7 +47,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.players.GameProfileCache;
 import net.minecraft.server.players.PlayerList;
-import net.minecraft.stats.ServerStatsCounter;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagNetworkSerialization;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -60,23 +61,26 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.PlayerTeam;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
+import top.r3944realms.eroticdungeongame.core.network.NPCEmptyClientConnection;
 import top.r3944realms.eroticdungeongame.core.network.toClient.NPCInfoUpdatePacket;
 import top.r3944realms.eroticdungeongame.core.storage.NPCDataStorage;
+import top.r3944realms.lib39.util.nbt.NBTReader;
 
 import javax.annotation.Nullable;
-import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
 public class NPCPlayerList {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final int SEND_PLAYER_INFO_INTERVAL = 600;
-    private static final SimpleDateFormat BAN_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd 'at' HH:mm:ss z");
     private final LayeredRegistryAccess<RegistryLayer> registries;
     private final RegistryAccess.Frozen synchronizedRegistries;
     private final NPCDataStorage npcIo;
@@ -86,13 +90,13 @@ public class NPCPlayerList {
     private int sendAllNPCInfoIn;
     private final List<NPCServerPlayer> npcsView = java.util.Collections.unmodifiableList(npcs);
     public static final Component CHAT_FILTERED_FULL = Component.translatable("chat.filtered_full");
-    public NPCPlayerList(MinecraftServer server, LayeredRegistryAccess<RegistryLayer> registries, NPCDataStorage npcDataStorage, int maxPlayers) {
+    public NPCPlayerList(MinecraftServer server, LayeredRegistryAccess<RegistryLayer> registries, NPCDataStorage npcDataStorage) {
         this.server = server;
         this.registries = registries;
         this.synchronizedRegistries = (new RegistryAccess.ImmutableRegistryAccess(RegistrySynchronization.networkedRegistries(registries))).freeze();
         this.npcIo = npcDataStorage;
     }
-    public void placeNewNPC(Connection netManager, NPCServerPlayer npc) {
+    public void placeNewNPC(Connection netManager, @NotNull NPCServerPlayer npc) {
         GameProfile gameprofile = npc.getGameProfile();
         GameProfileCache gameprofilecache = this.server.getProfileCache();
         String s;
@@ -106,14 +110,7 @@ public class NPCPlayerList {
         CompoundTag compoundtag = this.load(npc);
         //noinspection deprecation
         ResourceKey<Level> resourcekey = compoundtag != null ? DimensionType.parseLegacy(new Dynamic<>(NbtOps.INSTANCE, compoundtag.get("Dimension"))).resultOrPartial(LOGGER::error).orElse(Level.OVERWORLD) : Level.OVERWORLD;
-        ServerLevel serverlevel = this.server.getLevel(resourcekey);
-        ServerLevel serverlevel1;
-        if (serverlevel == null) {
-            LOGGER.warn("Unknown respawn dimension {}, defaulting to overworld", resourcekey);
-            serverlevel1 = this.server.overworld();
-        } else {
-            serverlevel1 = serverlevel;
-        }
+        ServerLevel serverlevel1 = getServerLevel(resourcekey);
 
         npc.setServerLevel(serverlevel1);
         String s1 = "local";
@@ -135,8 +132,10 @@ public class NPCPlayerList {
         servergamepacketlistenerimpl.send(new ClientboundChangeDifficultyPacket(leveldata.getDifficulty(), leveldata.isDifficultyLocked()));
         servergamepacketlistenerimpl.send(new ClientboundPlayerAbilitiesPacket(npc.getAbilities()));
         servergamepacketlistenerimpl.send(new ClientboundSetCarriedItemPacket(npc.getInventory().selected));
-        // todo: 数据同步事件（对于NPC类） 可以搞个继承类复用这个事件
-//        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.OnDatapackSyncEvent(this, npc));
+
+        //数据同步事件（对于NPC类） 搞个继承类复用这个事件 (如果有模组用这个PlayerList搞其它事情可能会导致BUG)
+        MinecraftForge.EVENT_BUS.post(new OnDatapackSyncEvent(this.toFakePlayerList(), npc));
+
         servergamepacketlistenerimpl.send(new ClientboundUpdateRecipesPacket(this.server.getRecipeManager().getRecipes()));
         servergamepacketlistenerimpl.send(new ClientboundUpdateTagsPacket(TagNetworkSerialization.serializeTagsToNetwork(this.registries)));
         this.sendPlayerPermissionLevel(npc);
@@ -145,7 +144,7 @@ public class NPCPlayerList {
         this.updateEntireScoreboard(serverlevel1.getScoreboard(), npc);
         this.server.invalidateStatus();
         MutableComponent mutablecomponent;
-        if (npc.getGameProfile().getName().equalsIgnoreCase(s)) { //todo npc
+        if (npc.getGameProfile().getName().equalsIgnoreCase(s)) { //todo npc 语言
             mutablecomponent = Component.translatable("multiplayer.player.joined", npc.getDisplayName());
         } else {
             mutablecomponent = Component.translatable("multiplayer.player.joined.renamed", npc.getDisplayName(), s);
@@ -157,7 +156,7 @@ public class NPCPlayerList {
         if (serverstatus != null) {
             npc.sendServerStatus(serverstatus);
         }
-        //todo 实现网络传递
+        // 实现网络传递
         EDGNetworkHandler.sendToPlayer(NPCInfoUpdatePacket.createNPCPlayerInitializing(this.npcs), npc);
         this.npcs.add(npc);
         this.npcsByUUID.put(npc.getUUID(), npc);
@@ -207,6 +206,79 @@ public class NPCPlayerList {
         npc.initInventoryMenu();
         net.minecraftforge.event.ForgeEventFactory.firePlayerLoggedIn(npc);
     }
+
+    private @NotNull ServerLevel getServerLevel(ResourceKey<Level> resourcekey) {
+        ServerLevel serverlevel = this.server.getLevel(resourcekey);
+        ServerLevel serverlevel1;
+        if (serverlevel == null) {
+            LOGGER.warn("Unknown respawn dimension {}, defaulting to overworld", resourcekey);
+            serverlevel1 = this.server.overworld();
+        } else {
+            serverlevel1 = serverlevel;
+        }
+        return serverlevel1;
+    }
+
+    /**
+     * 加载所有已存在的 NPC（从磁盘）
+     */
+    public void loadAllNPCs() {
+        String[] seenNPCs = this.npcIo.getSeenNPCs();
+        LOGGER.info("Loading {} existing NPCs from disk", seenNPCs.length);
+
+        for (String uuidStr : seenNPCs) {
+            try {
+                UUID uuid = UUID.fromString(uuidStr);
+                if (loadNPC(uuid)) {
+                    LOGGER.info("Loaded NPC {} from disk", uuidStr);
+                }
+            } catch (Exception e) {
+                LOGGER.error("Failed to load NPC with UUID: {}", uuidStr, e);
+            }
+        }
+    }
+    /**
+     * 加载指定的 NPC
+     * @param uuid NPC 的 UUID
+     * @return 是否加载成功
+     */
+    public boolean loadNPC(UUID uuid) {
+        // 检查是否已经加载
+        if (this.npcsByUUID.containsKey(uuid)) {
+            LOGGER.debug("NPC {} already loaded", uuid);
+            return true;
+        }
+
+        try {
+            NPCServerPlayer placeholder = new NPCServerPlayer(server, server.overworld(), new GameProfile(Util.NIL_UUID, "placeholder"));
+            placeholder.setUUID(uuid);
+            NPCServerPlayer npcServerPlayer = this.npcIo.load(uuid, this::createNPCFromData);
+            if (npcServerPlayer != null) {
+                placeNewNPC(new NPCEmptyClientConnection(PacketFlow.SERVERBOUND), npcServerPlayer);
+                return true;
+            }
+        } catch (Exception e) {
+            LOGGER.error("Error loading NPC with UUID: {}", uuid, e);
+        }
+        return false;
+    }
+    public @NotNull NPCServerPlayer createNPCFromData(CompoundTag npcData) {
+        AtomicReference<String> npcName = new AtomicReference<>();
+        AtomicReference<GameProfile> gameProfile = new AtomicReference<>();
+        AtomicReference<ResourceKey<Level>> dimension = new AtomicReference<>(Level.OVERWORLD);
+        //noinspection deprecation
+        NBTReader.of(npcData)
+                .string("NpcName", npcName::set)
+                .compound("NpcGameProfile", data -> gameProfile.set(NbtUtils.readGameProfile(data)))
+                .compound("Dimension", data ->  dimension.set(DimensionType.parseLegacy(new Dynamic<>(NbtOps.INSTANCE, data.get("Dimension")))
+                        .resultOrPartial(LOGGER::error)
+                        .orElse(Level.OVERWORLD)));
+        ResourceKey<Level> levelResourceKey = dimension.get();
+        ServerLevel serverlevel1 = getServerLevel(levelResourceKey);
+
+        return new NPCServerPlayer(server, serverlevel1, gameProfile.get());
+    }
+
     public void sendPlayerPermissionLevel(@NotNull ServerPlayer player) {
         GameProfile gameprofile = player.getGameProfile();
         int i = this.server.getProfilePermissions(gameprofile);
@@ -265,16 +337,17 @@ public class NPCPlayerList {
      * Called during player login. Reads the player information from disk.
      */
     @Nullable
-    public CompoundTag load(@NotNull NPCServerPlayer player) {
+    public CompoundTag load(@NotNull NPCServerPlayer npc) {
         CompoundTag compoundtag = this.server.getWorldData().getLoadedPlayerTag();
         CompoundTag compoundtag1;
-        if (this.server.isSingleplayerOwner(player.getGameProfile()) && compoundtag != null) {
+        if (this.server.isSingleplayerOwner(npc.getGameProfile()) && compoundtag != null) {
             compoundtag1 = compoundtag;
-            player.load(compoundtag);
+            npc.load(compoundtag);
             LOGGER.debug("loading single npc");
-//            net.minecraftforge.event.ForgeEventFactory.firePlayerLoadingEvent(player, this.npcIo, player.getUUID().toString());
+            // 应该不会有模组干这个吧？
+            net.minecraftforge.event.ForgeEventFactory.firePlayerLoadingEvent(npc, this.npcIo.getNPCDataFolder(), npc.getUUID().toString());
         } else {
-            compoundtag1 = this.npcIo.load(player);
+            compoundtag1 = this.npcIo.load(npc);
         }
 
         return compoundtag1;
@@ -296,6 +369,11 @@ public class NPCPlayerList {
             npc.connection.disconnect(Component.translatable("multiplayer.disconnect.server_shutdown"));
         }
 
+    }
+
+    public void delete(NPCServerPlayer npc) {
+        remove(npc);
+        npcIo.deleteNPCData(npc);
     }
 
     public void remove(NPCServerPlayer npc) {
@@ -324,7 +402,6 @@ public class NPCPlayerList {
         if (serverplayer == npc) {
             this.npcsByUUID.remove(uuid);
         }
-
         this.broadcastAll(new ClientboundPlayerInfoRemovePacket(List.of(npc.getUUID())));
     }
 
@@ -347,7 +424,7 @@ public class NPCPlayerList {
     }
 
     public void tick() {
-        if (++this.sendAllNPCInfoIn > 600) {
+        if (++this.sendAllNPCInfoIn > SEND_PLAYER_INFO_INTERVAL) {
             EDGNetworkHandler.sendToAllPlayer(new NPCInfoUpdatePacket(EnumSet.of(NPCInfoUpdatePacket.Action.UPDATE_LATENCY), this.npcs));
             this.sendAllNPCInfoIn = 0;
         }
@@ -433,5 +510,9 @@ public class NPCPlayerList {
     }
     public MinecraftServer getServer() {
         return this.server;
+    }
+
+    public @NotNull FakePlayerList toFakePlayerList() {
+        return new FakePlayerList(this.server, this.registries, this.npcs, this.npcsByUUID);
     }
 }

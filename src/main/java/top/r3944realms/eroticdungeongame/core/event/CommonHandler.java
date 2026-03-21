@@ -19,6 +19,7 @@ package top.r3944realms.eroticdungeongame.core.event;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.client.RecipeBookCategories;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
@@ -30,15 +31,18 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.EDGVillagerTrades;
 import top.r3944realms.eroticdungeongame.content.command.EDGCommand;
+import top.r3944realms.eroticdungeongame.content.entity.npc.INPCPlayer;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCategory;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
@@ -46,11 +50,14 @@ import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
 import top.r3944realms.eroticdungeongame.core.capability.DungeonDataSyncManager;
 import top.r3944realms.eroticdungeongame.core.capability.PlayerDungeonDataProvider;
 import top.r3944realms.eroticdungeongame.core.compat.*;
+import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
+import top.r3944realms.eroticdungeongame.core.network.toClient.NPCInfoUpdatePacket;
 import top.r3944realms.eroticdungeongame.core.register.EDGCapabilities;
 import top.r3944realms.eroticdungeongame.core.register.EDGRecipeTypes;
 import top.r3944realms.eroticdungeongame.datagen.EDGDataGenEvent;
+import top.r3944realms.eroticdungeongame.util.IEDGMinecraftServer;
 import top.r3944realms.lib39.api.event.SyncManagerRegisterEvent;
-import top.r3944realms.lib39.core.compat.CompatManager;
+import top.r3944realms.lib39.core.compat.ForgeCompatManager;
 import top.r3944realms.lib39.core.event.CommonEventHandler;
 
 import java.util.List;
@@ -63,6 +70,13 @@ public class CommonHandler {
         @SubscribeEvent
         public static void attachCapability(AttachCapabilitiesEvent<?> event) {
             EDGCapabilities.attachCapability(event);
+        }
+
+        @SubscribeEvent
+        public static void onServerStarted(@NotNull ServerStartedEvent event) {
+            if (event.getServer() instanceof IEDGMinecraftServer iedgMinecraftServer) {
+                iedgMinecraftServer.getNPCPlayerList().loadAllNPCs();
+            }
         }
 
         @SubscribeEvent
@@ -87,6 +101,11 @@ public class CommonHandler {
             Player player = event.getEntity();
             if (player == null || player.level().isClientSide()) return;
             DungeonDataSyncManager.login(player);
+            if (player.getServer() instanceof IEDGMinecraftServer iedgMinecraftServer && player instanceof ServerPlayer serverPlayer && !(player instanceof INPCPlayer)) {
+                EDGNetworkHandler.sendToPlayer(NPCInfoUpdatePacket.createNPCPlayerInitializing(iedgMinecraftServer.getNPCPlayerList().getPlayers()), serverPlayer);
+                serverPlayer.serverLevel().getChunkSource().removeEntity();
+            }
+
         }
 
         @SubscribeEvent
@@ -108,7 +127,7 @@ public class CommonHandler {
          *
          * @return the compat manager
          */
-        public static CompatManager getOrCreateCompatManager() {
+        public static ForgeCompatManager getOrCreateCompatManager() {
             if (compatManager == null) {
                 synchronized (CommonEventHandler.Mod.class) {
                     if (compatManager == null) {
@@ -122,7 +141,7 @@ public class CommonHandler {
         /**
          * The Compat manager.
          */
-        static volatile CompatManager compatManager;
+        static volatile ForgeCompatManager compatManager;
 
 
         /**
@@ -133,7 +152,7 @@ public class CommonHandler {
         @SubscribeEvent
         public static void onConstructMod(FMLConstructModEvent event) {
             event.enqueueWork(() -> {
-                CompatManager orCreateCompatManager = Mod.getOrCreateCompatManager();
+                ForgeCompatManager orCreateCompatManager = Mod.getOrCreateCompatManager();
                 orCreateCompatManager
                         .registerCompat(CarryOnCompat.ID, CarryOnCompat.INSTANCE);
                 orCreateCompatManager
@@ -142,16 +161,16 @@ public class CommonHandler {
                         .registerCompat(EmoteCraftCompat.ID, EmoteCraftCompat.INSTANCE);
                 orCreateCompatManager
                         .registerCompat(TouhouLittleMaidCompat.ID, TouhouLittleMaidCompat.INSTANCE);
-               DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
-                           orCreateCompatManager
-                                   .registerCompat(FreecamCompat.ID, FreecamCompat.INSTANCE);
-                           orCreateCompatManager
-                                   .registerCompat(RealCameraCompat.ID, RealCameraCompat.INSTANCE);
-                           orCreateCompatManager
-                                   .registerCompat(FirstPersonModelAndRealCameraCompat.ID, FirstPersonModelAndRealCameraCompat.INSTANCE);
-                       }
-               );
-               orCreateCompatManager.initialize();
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+                       orCreateCompatManager
+                               .registerCompat(FreecamCompat.ID, FreecamCompat.INSTANCE);
+                       orCreateCompatManager
+                               .registerCompat(RealCameraCompat.ID, RealCameraCompat.INSTANCE);
+                       orCreateCompatManager
+                               .registerCompat(FirstPersonModelAndRealCameraCompat.ID, FirstPersonModelAndRealCameraCompat.INSTANCE);
+                    }
+                );
+                orCreateCompatManager.initialize();
             });
         }
         @SubscribeEvent

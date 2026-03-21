@@ -8,11 +8,14 @@
   "mixins": [
     "bendylib.MixinBendableCuboidBuilder",
     "minecraft.MixinClientConnect",
+    "minecraft.MixinDedicatedServer",
     "minecraft.MixinEntity",
+    "minecraft.MixinEntitySelector",
+    "minecraft.MixinGameTestServer",
+    "minecraft.MixinLevelStorageSource$LevelStorageAccess",
     "minecraft.MixinLivingEntity",
     "minecraft.MixinMinecraftServer",
     "minecraft.MixinPlayer",
-    "minecraft.MixinServerLoginPacketListenerImpl",
     "minecraft.MixinServerPlayer"
   ],
   "client": [
@@ -20,6 +23,7 @@
     "minecraft.MixinClientPacketListener",
     "minecraft.MixinEntityRenderer",
     "minecraft.MixinGameRender",
+    "minecraft.MixinIntegratedServer",
     "minecraft.MixinItemInHandRenderer",
     "minecraft.MixinMinecraft",
     "minecraft.MixinPlayerRenderer"

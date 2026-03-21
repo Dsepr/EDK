@@ -16,7 +16,6 @@
 
 package top.r3944realms.eroticdungeongame.core.network.toClient;
 
-import com.eliotlash.mclib.math.functions.limit.Min;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.Optionull;
 import net.minecraft.client.Minecraft;
@@ -26,7 +25,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.RemoteChatSession;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -63,7 +61,7 @@ public final class NPCInfoUpdatePacket {
     }
 
     public NPCInfoUpdatePacket(@NotNull FriendlyByteBuf buf) {
-        this.actions = EnumSet.noneOf(Action.class);
+        this.actions = buf.readEnumSet(Action.class);
         this.entries = buf.readList((read) -> {
             EntryBuilder builder = new EntryBuilder(read.readUUID());
 
@@ -77,7 +75,7 @@ public final class NPCInfoUpdatePacket {
     public void write(@NotNull FriendlyByteBuf buffer) {
         buffer.writeEnumSet(this.actions, Action.class);
         buffer.writeCollection(this.entries, (buf, entry) -> {
-            buf.writeUUID(entry.profileId());
+            buf.writeUUID(entry.uuid());
 
             for(Action action : this.actions) {
                 action.writer.write(buf, entry);
@@ -97,12 +95,12 @@ public final class NPCInfoUpdatePacket {
             if (clientPacketListener instanceof IEDGClientPacketListener iedgClientPacketListener) {
                 for (Entry entry : packet.newEntries()) {
                     PlayerInfo npcInfo = new PlayerInfo(entry.profile, false);
-                    iedgClientPacketListener.getNPCPlayerInfoMap().putIfAbsent(entry.profileId(), npcInfo);
+                    iedgClientPacketListener.getNPCPlayerInfoMap().putIfAbsent(entry.uuid(), npcInfo);
                 }
                 for (Entry entry : packet.entries) {
-                    PlayerInfo npcInfo = iedgClientPacketListener.getNPCPlayerInfoMap().get(entry.profileId);
+                    PlayerInfo npcInfo = iedgClientPacketListener.getNPCPlayerInfoMap().get(entry.uuid);
                     if (npcInfo == null) {
-                        EroticDungeon.getLogger().warn("Ignoring npc player info update for unknown npc player {}", entry.profileId());
+                        EroticDungeon.getLogger().warn("Ignoring npc player info update for unknown npc player {}", entry.uuid());
                     } else {
                         for(Action action : packet.actions()) {
                             applyPlayerInfoUpdate(action, entry, npcInfo);
@@ -121,13 +119,13 @@ public final class NPCInfoUpdatePacket {
             switch (action) {
                 case INITIALIZE_CHAT:
                     ClientboundPlayerInfoUpdatePacket.Entry copyEntry = new ClientboundPlayerInfoUpdatePacket.Entry(
-                            entry.profileId, entry.profile, entry.listed, entry.latency, entry.gameMode, entry.displayName, entry.chatSession
+                            entry.uuid, entry.profile, entry.listed, entry.latency, entry.gameMode, entry.displayName, entry.chatSession
                     );
                     clientPacketListener.initializeChatSession(copyEntry, playerInfo);
                     break;
                 case UPDATE_GAME_MODE:
 
-                    if (playerInfo.getGameMode() != entry.gameMode() && minecraft.player != null && minecraft.player.getUUID().equals(entry.profileId())) {
+                    if (playerInfo.getGameMode() != entry.gameMode() && minecraft.player != null && minecraft.player.getUUID().equals(entry.uuid())) {
                         minecraft.player.onGameModeChanged(entry.gameMode());
                     }
 
@@ -204,7 +202,7 @@ public final class NPCInfoUpdatePacket {
 
     }
 
-    public record Entry(UUID profileId, GameProfile profile, boolean listed, int latency, GameType gameMode,
+    public record Entry(UUID uuid, GameProfile profile, boolean listed, int latency, GameType gameMode,
                         @Nullable Component displayName, @Nullable RemoteChatSession.Data chatSession) {
         Entry(@NotNull NPCServerPlayer npc) {
             this(npc.getUUID(), npc.getGameProfile(), true, npc.latency, npc.gameMode.getGameModeForPlayer(), npc.getTabListDisplayName(), Optionull.map(npc.getChatSession(), RemoteChatSession::asData));

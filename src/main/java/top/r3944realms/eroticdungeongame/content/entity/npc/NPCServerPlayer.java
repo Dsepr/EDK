@@ -21,11 +21,11 @@ import dev.dubhe.curtain.utils.Messenger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
-import net.minecraft.network.protocol.game.ClientboundRotateHeadPacket;
-import net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket;
-import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
+import net.minecraft.network.protocol.game.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
@@ -46,12 +46,24 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.network.NPCEmptyClientConnection;
+import top.r3944realms.eroticdungeongame.util.IEDGMinecraftServer;
+import top.r3944realms.lib39.util.nbt.NBTWriter;
 
-import java.util.Iterator;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
+    public static final String PREFIX = "[NPC]";
+    public String npcNameWithoutPrefix;
+
+    public String getNpcNameWithoutPrefix() {
+        return npcNameWithoutPrefix;
+    }
+
+    public void setNpcNameWithoutPrefix(String npcNameWithoutPrefix) {
+        this.npcNameWithoutPrefix = npcNameWithoutPrefix;
+    }
+
     public Runnable fixStartingPosition = () -> {
     };
     public NPCServerPlayer(MinecraftServer server, ServerLevel level, GameProfile gameProfile) {
@@ -86,14 +98,14 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
                     instance.fixStartingPosition = () -> {
                         instance.moveTo(x, y, z, (float) yaw, (float) pitch);
                     };
-                    server.getPlayerList().placeNewPlayer(new NPCEmptyClientConnection(PacketFlow.SERVERBOUND), instance);
+                    ((IEDGMinecraftServer)server).getNPCPlayerList().placeNewNPC(new NPCEmptyClientConnection(PacketFlow.SERVERBOUND), instance);
                     instance.teleportTo(worldIn, x, y, z, (float) yaw, (float) pitch);
                     instance.setHealth(20.0F);
                     instance.unsetRemoved();
                     instance.setMaxUpStep(0.6F);
                     instance.gameMode.changeGameModeForPlayer(gamemode);
-                    server.getPlayerList().broadcastAll(new ClientboundRotateHeadPacket(instance, (byte)((int)(instance.yHeadRot * 256.0F / 360.0F))), dimensionId);
-                    server.getPlayerList().broadcastAll(new ClientboundTeleportEntityPacket(instance), dimensionId);
+                    ((IEDGMinecraftServer)server).getNPCPlayerList().broadcastAll(new ClientboundRotateHeadPacket(instance, (byte)((int)(instance.yHeadRot * 256.0F / 360.0F))), dimensionId);
+                    ((IEDGMinecraftServer)server).getNPCPlayerList().broadcastAll(new ClientboundTeleportEntityPacket(instance), dimensionId);
                     instance.entityData.set(DATA_PLAYER_MODE_CUSTOMISATION, (byte)127);
                     instance.getAbilities().flying = isflying;
                     return instance;
@@ -104,14 +116,15 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
             return null;
     }
 
-
-    public void onEquipItem(EquipmentSlot p_238393_, ItemStack p_238394_, ItemStack p_238395_) {
+    @Override
+    public void onEquipItem(@NotNull EquipmentSlot equipmentSlot, @NotNull ItemStack oldItem, @NotNull ItemStack newItem) {
         if (!this.isUsingItem()) {
-            super.onEquipItem(p_238393_, p_238394_, p_238395_);
+            super.onEquipItem(equipmentSlot, oldItem, newItem);
         }
 
     }
 
+    @Override
     public void kill() {
         this.kill(Messenger.s("Killed"));
     }
@@ -119,7 +132,9 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
     public void kill(Component reason) {
         this.shakeOff();
         this.server.tell(new TickTask(this.server.getTickCount(), () -> {
-            this.connection.onDisconnect(reason);
+            if (this.getServer() instanceof IEDGMinecraftServer iedgMinecraftServer) {
+                iedgMinecraftServer.getNPCPlayerList().delete(this);
+            }
         }));
     }
 
@@ -128,10 +143,7 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
             this.stopRiding();
         }
 
-        Iterator var1 = this.getIndirectPassengers().iterator();
-
-        while(var1.hasNext()) {
-            Entity passenger = (Entity)var1.next();
+        for (Entity passenger : this.getIndirectPassengers()) {
             if (passenger instanceof Player) {
                 passenger.stopRiding();
             }
@@ -139,6 +151,7 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
 
     }
 
+    @Override
     public void die(@NotNull DamageSource damageSource) {
         this.shakeOff();
         super.die(damageSource);
@@ -150,6 +163,11 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
     @Override
     public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
+        String npcName = getName().getString();
+        String npcNameWithoutPrefix = npcName.substring(PREFIX.length());
+        NBTWriter.of(compound)
+                .string("NpcName", npcNameWithoutPrefix)
+                .compound("NpcGameProfile", NbtUtils.writeGameProfile(new CompoundTag(), this.getGameProfile()));
     }
 
     @Override
@@ -164,7 +182,8 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
 
     @Override
     public @NotNull Component getName() {
-        return Component.literal("[NPC]").append(super.getName());
+
+        return Component.literal(PREFIX).append(super.getName());
     }
 
     @Override
@@ -182,10 +201,11 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
 
     }
 
+    @Override
     public Entity changeDimension(@NotNull ServerLevel level) {
         super.changeDimension(level);
         if (this.wonGame) {
-            ServerboundClientCommandPacket packet = new ServerboundClientCommandPacket(net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.PERFORM_RESPAWN);
+            ServerboundClientCommandPacket packet = new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.PERFORM_RESPAWN);
             this.connection.handleClientCommand(packet);
         }
 
@@ -196,8 +216,16 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
         return this.connection.player;
     }
 
+    @Override
     protected void checkFallDamage(double y, boolean onGround, @NotNull BlockState state, @NotNull BlockPos pos) {
         this.doCheckFallDamage(this.getX(), y, this.getZ(), onGround);
+    }
+
+    @Override
+    public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
+        ClientboundAddPlayerPacket clientboundAddPlayerPacket = new ClientboundAddPlayerPacket(this);
+        clientboundAddPlayerPacket.playerId = getUUID();
+        return clientboundAddPlayerPacket;
     }
 
 }

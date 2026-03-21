@@ -96,7 +96,7 @@ public class SuperLeadRopeCompat implements IForgeCompat {
     }
 
     @OnlyIn(Dist.CLIENT)
-    private void onRegisterKeyBind(RegisterKeyMappingsEvent event) {
+    private void onRegisterKeyBind(@NotNull RegisterKeyMappingsEvent event) {
         event.register(EDGKeyBindings.KEY_BIND);
     }
 

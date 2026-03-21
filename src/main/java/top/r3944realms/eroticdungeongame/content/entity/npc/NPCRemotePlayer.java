@@ -17,11 +17,27 @@
 package top.r3944realms.eroticdungeongame.content.entity.npc;
 
 import com.mojang.authlib.GameProfile;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.RemotePlayer;
+import org.jetbrains.annotations.Nullable;
+import top.r3944realms.eroticdungeongame.util.IEDGClientPacketListener;
 
 public class NPCRemotePlayer extends RemotePlayer implements INPCPlayer {
+    private PlayerInfo npcPlayerInfo;
     public NPCRemotePlayer(ClientLevel clientLevel, GameProfile gameProfile) {
         super(clientLevel, gameProfile);
+    }
+
+    @Nullable
+    @Override
+    protected PlayerInfo getPlayerInfo() {
+        if (this.npcPlayerInfo == null) {
+            if (Minecraft.getInstance().getConnection() instanceof IEDGClientPacketListener iedgClientPacketListener) {
+                this.npcPlayerInfo = iedgClientPacketListener.getNPCPlayerInfo(this.getUUID());
+            }
+        }
+        return this.npcPlayerInfo;
     }
 }

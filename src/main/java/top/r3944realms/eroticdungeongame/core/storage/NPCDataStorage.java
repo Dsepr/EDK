@@ -30,6 +30,9 @@ import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
 
 import javax.annotation.Nullable;
 import java.io.File;
+import java.util.*;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class NPCDataStorage {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -41,6 +44,65 @@ public class NPCDataStorage {
         this.npcDir = levelStorageAccess.getLevelPath(NPC_DATA_DIR).toFile();
         this.npcDir.mkdirs();
     }
+
+
+    /**
+     * 删除指定 NPC 的数据文件
+     * @param npcUUID 要删除的 NPC 的 UUID
+     * @return 是否删除成功
+     */
+    public boolean deleteNPCData(UUID npcUUID) {
+        if (npcUUID == null) {
+            LOGGER.warn("Cannot delete NPC data: UUID is null");
+            return false;
+        }
+
+        try {
+            File dataFile = new File(this.npcDir, npcUUID + ".dat");
+            File oldFile = new File(this.npcDir, npcUUID + ".dat_old");
+
+            boolean deleted = false;
+
+            // 删除主数据文件
+            if (dataFile.exists()) {
+                deleted = dataFile.delete();
+                if (deleted) {
+                    LOGGER.info("Deleted NPC data file: {}", dataFile.getName());
+                } else {
+                    LOGGER.warn("Failed to delete NPC data file: {}", dataFile.getName());
+                }
+            }
+
+            // 删除备份文件
+            if (oldFile.exists()) {
+                boolean oldDeleted = oldFile.delete();
+                if (oldDeleted) {
+                    LOGGER.debug("Deleted NPC backup file: {}", oldFile.getName());
+                }
+            }
+
+            return deleted;
+
+        } catch (Exception e) {
+            LOGGER.error("Failed to delete NPC data for UUID: {}", npcUUID, e);
+            return false;
+        }
+    }
+
+    /**
+     * 删除指定 NPC 的数据文件（通过 NPCServerPlayer 对象）
+     * @param npc 要删除的 NPC
+     * @return 是否删除成功
+     */
+    public boolean deleteNPCData(NPCServerPlayer npc) {
+        if (npc == null) {
+            LOGGER.warn("Cannot delete NPC data: NPC is null");
+            return false;
+        }
+
+        return deleteNPCData(npc.getUUID());
+    }
+
     public void save(NPCServerPlayer player) {
         try {
             CompoundTag compoundtag = player.saveWithoutId(new CompoundTag());
@@ -55,7 +117,27 @@ public class NPCDataStorage {
         }
 
     }
+    @Nullable
+    public NPCServerPlayer load(UUID uuid, Function<CompoundTag, NPCServerPlayer> loader) {
+        CompoundTag compoundtag = null;
 
+        try {
+            File file1 = new File(this.npcDir, uuid + ".dat");
+            if (file1.exists() && file1.isFile()) {
+                compoundtag = NbtIo.readCompressed(file1);
+            }
+        } catch (Exception exception) {
+            LOGGER.warn("Failed to load player data for {}", uuid, exception);
+        }
+        NPCServerPlayer npcServerPlayer = loader.apply(compoundtag);
+        if (compoundtag != null) {
+            int i = NbtUtils.getDataVersion(compoundtag, -1);
+            npcServerPlayer.load(DataFixTypes.PLAYER.updateToCurrentVersion(this.fixerUpper, compoundtag, i));
+        }
+
+        net.minecraftforge.event.ForgeEventFactory.firePlayerLoadingEvent(npcServerPlayer, npcDir, uuid.toString());
+        return npcServerPlayer;
+    }
     @Nullable
     public CompoundTag load(NPCServerPlayer npcServerPlayer) {
         CompoundTag compoundtag = null;
@@ -73,23 +155,24 @@ public class NPCDataStorage {
             int i = NbtUtils.getDataVersion(compoundtag, -1);
             npcServerPlayer.load(DataFixTypes.PLAYER.updateToCurrentVersion(this.fixerUpper, compoundtag, i));
         }
-//        net.minecraftforge.event.ForgeEventFactory.firePlayerLoadingEvent(npcServerPlayer, npcDir, npcServerPlayer.getStringUUID());
+        net.minecraftforge.event.ForgeEventFactory.firePlayerLoadingEvent(npcServerPlayer, npcDir, npcServerPlayer.getStringUUID());
 
         return compoundtag;
     }
 
     public String[] getSeenNPCs() {
         String[] astring = this.npcDir.list();
+        Set<String> ret = new HashSet<>();
         if (astring == null) {
             astring = new String[0];
-        }
-
-        for(int i = 0; i < astring.length; ++i) {
-            if (astring[i].endsWith(".dat")) {
-                astring[i] = astring[i].substring(0, astring[i].length() - 4);
+        } else {
+            for (String s : astring) {
+                if (s.endsWith(".dat") && !s.endsWith(".dat_old")) {
+                    ret.add(s.substring(0, s.length() - 4));
+                }
             }
+            astring = ret.toArray(new String[0]);
         }
-
         return astring;
     }
 

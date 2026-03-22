@@ -33,6 +33,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
+import top.r3944realms.eroticdungeongame.client.ClientNPCManager;
 import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
 import top.r3944realms.eroticdungeongame.util.IEDGClientPacketListener;
 
@@ -96,6 +97,7 @@ public final class NPCInfoUpdatePacket {
                 for (Entry entry : packet.newEntries()) {
                     PlayerInfo npcInfo = new PlayerInfo(entry.profile, false);
                     iedgClientPacketListener.getNPCPlayerInfoMap().putIfAbsent(entry.uuid(), npcInfo);
+                    ClientNPCManager.processPendingNPCs(npcInfo);
                 }
                 for (Entry entry : packet.entries) {
                     PlayerInfo npcInfo = iedgClientPacketListener.getNPCPlayerInfoMap().get(entry.uuid);

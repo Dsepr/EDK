@@ -64,7 +64,6 @@ public class SeatEntity extends Entity {
         if (!this.level().isClientSide) {
             // 简化的检查逻辑
             if (shouldRemove() && linkedBlockPos != null) {
-                SeatService.releasePlayerFromBlock(this.level(), this.linkedBlockPos);
                 this.discard();
             }
         } else {
@@ -234,7 +233,7 @@ public class SeatEntity extends Entity {
     @Override
     public void remove(@NotNull RemovalReason reason) {
         if (!level().isClientSide && this.linkedBlockPos != null) {
-            SeatService.releasePlayerFromBlock(level(), this.linkedBlockPos);
+            SeatService.releasePlayerFromBlock(level(), this.linkedBlockPos, this);
         }
         super.remove(reason);
     }

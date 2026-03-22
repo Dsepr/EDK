@@ -19,7 +19,9 @@ package top.r3944realms.eroticdungeongame.content.animation;
 import io.zershyan.sccore.animation.AnimationApi;
 import io.zershyan.sccore.animation.helper.AnimationHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import org.apache.logging.log4j.core.jmx.Server;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
@@ -50,14 +52,14 @@ public interface IEDGAnimation {
 
 
     default void play(Player player) {
-        if (player != null && !player.level().isClientSide) {
+        if (player != null) {
             AnimationHelper helper = AnimationApi.getHelper(player);
             helper.playAnimation(IEDGAnimation.LAYER, getBaseId().withSuffix("01"));
 
         }
     }
     default void play(Player player, int varNumber) {
-        if (player != null && !player.level().isClientSide) {
+        if (player != null) {
             AnimationHelper helper = AnimationApi.getHelper(player);
             helper.playAnimation(IEDGAnimation.LAYER, getBaseId().withSuffix(String.format("%02d", Math.max(1, Math.min(99, varNumber)))));
         }
@@ -65,7 +67,7 @@ public interface IEDGAnimation {
 
     @Nullable
     static ResourceLocation getPlayingAnimation(Player player) {
-        if (player != null && !player.level().isClientSide) {
+        if (player != null) {
             AnimationHelper helper = AnimationApi.getHelper(player);
             return helper.getAnimationPlaying(IEDGAnimation.LAYER);
         }
@@ -81,9 +83,16 @@ public interface IEDGAnimation {
     }
 
     static void stop(Player player) {
-        if (player != null && !player.level().isClientSide) {
+        if (player != null) {
             AnimationHelper helper = AnimationApi.getHelper(player);
             helper.removeAnimation(IEDGAnimation.LAYER);
+        }
+    }
+
+    static void refresh(ServerPlayer target, Player receiver) {
+        if (target != null) {
+            AnimationHelper helper = AnimationApi.getHelper(target);
+            helper.playAnimation(LAYER, helper.getAnimationPlaying(IEDGAnimation.LAYER));
         }
     }
 }

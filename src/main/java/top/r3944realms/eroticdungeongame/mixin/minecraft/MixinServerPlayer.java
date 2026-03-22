@@ -83,8 +83,7 @@ public abstract class MixinServerPlayer extends Player implements IEDGEntity {
                     if (data.getDeviceMainBlockPos() != null && level().getBlockEntity(data.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seatBe) {
                         if (isCreative() || forced || (seatBe.hasLockCode() && Objects.equals(seatBe.getLockCode(), lock)) || !seatBe.hasLockCode()) {
                             Entity entity = this.getVehicle();
-                            this.removeVehicle();
-                            if (entity != null && entity != this.getVehicle() && !this.level().isClientSide) {
+                            if (entity != null && !this.level().isClientSide) {
                                 Vec3 vec3;
                                 if (this.isRemoved()) {
                                     vec3 = this.position();

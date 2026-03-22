@@ -68,6 +68,7 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
     };
     public NPCServerPlayer(MinecraftServer server, ServerLevel level, GameProfile gameProfile) {
         super(server, level, gameProfile);
+        getAdvancements().stopListening();
     }
 
     public static @Nullable NPCServerPlayer createNPC(String username, @NotNull MinecraftServer server, double x, double y, double z, double yaw, double pitch, ResourceKey<Level> dimensionId, GameType gamemode, boolean isflying) {

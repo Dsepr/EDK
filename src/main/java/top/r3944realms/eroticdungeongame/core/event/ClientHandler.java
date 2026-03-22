@@ -41,6 +41,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
+import top.r3944realms.eroticdungeongame.client.ClientNPCManager;
 import top.r3944realms.eroticdungeongame.client.EDGKeyBindings;
 import top.r3944realms.eroticdungeongame.client.gui.screens.DungeonCraftingScreen;
 import top.r3944realms.eroticdungeongame.client.model.EDGArmPose;
@@ -58,6 +59,7 @@ import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
 import top.r3944realms.eroticdungeongame.content.particle.VerticalWhipSweepParticle;
 import top.r3944realms.eroticdungeongame.content.particle.WhipScarParticle;
 import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
+import top.r3944realms.eroticdungeongame.core.network.NPCEmptyClientConnection;
 import top.r3944realms.eroticdungeongame.core.network.toServer.RequestQuitDevicePacket;
 import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 import top.r3944realms.eroticdungeongame.core.register.EDGEntities;
@@ -74,6 +76,19 @@ import java.util.Optional;
 public class ClientHandler {
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static class Game extends ClientHandler {
+        @SubscribeEvent
+        public static void onLoginIn(ClientPlayerNetworkEvent.LoggingIn event) {
+            if (!(event.getConnection() instanceof NPCEmptyClientConnection)) {
+                ClientNPCManager.reset();
+            }
+        }
+
+        @SubscribeEvent
+        public static void onLoginOut(ClientPlayerNetworkEvent.LoggingOut event) {
+            if (!(event.getConnection() instanceof NPCEmptyClientConnection)) {
+                ClientNPCManager.reset();
+            }
+        }
 
         @SubscribeEvent
         public static void onSpanishDonkeyTremble(RenderPlayerEvent event) {

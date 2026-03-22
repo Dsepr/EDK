@@ -27,6 +27,9 @@ import top.r3944realms.eroticdungeongame.content.animation.IEDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
+import top.r3944realms.eroticdungeongame.core.device.ISeatType;
+import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
+import top.r3944realms.eroticdungeongame.core.network.toServer.RefreshPlayerAnimationPacket;
 import top.r3944realms.eroticdungeongame.util.IEDGEntity;
 import top.r3944realms.lib39.core.sync.CachedSyncManager;
 
@@ -39,12 +42,15 @@ public class DungeonDataSyncManager extends CachedSyncManager<Capability<Abstrac
     public Map<Capability<AbstractPlayerDungeonData>, AbstractPlayerDungeonData> getSyncMap() {
         return playerDungeonData;
     }
-
+    static int cooldown = 0;
     public static void tick(@NotNull Player player) {
+        if (cooldown > 0) {
+            cooldown--;
+        }
         player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP).ifPresent(
           cap -> {
               if (player.level().isClientSide) {
-                  clientTick(player);
+                  clientTick(player, cap);
               } else if (cap.getDeviceMainBlockPos() != null) {
                   if (cap.getEyeHeight() != -1.0 && cap.getEyeHeight() >= 0.0) {
                       EntityDimensions dimensions = player.getDimensions(player.getPose());
@@ -57,8 +63,16 @@ public class DungeonDataSyncManager extends CachedSyncManager<Capability<Abstrac
     }
 
     @OnlyIn(Dist.CLIENT)
-    public static void clientTick(@NotNull Player player) {
-
+    public static void clientTick(@NotNull Player player, AbstractPlayerDungeonData dungeonData) {
+        if (IEDGAnimation.getPlayingAnimation(player) == null) {
+            if (dungeonData.getDeviceMainBlockPos() != null && player.level().getBlockEntity(dungeonData.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity baseSeatBlockEntity) {
+                ISeatType seatType = FurnitureHelper.getSeatType(baseSeatBlockEntity.getBlockState().getBlock());
+                if (seatType != null && cooldown == 0) {
+                    EDGNetworkHandler.sendToServer(new RefreshPlayerAnimationPacket(player.getUUID()));
+                    cooldown = 100; //5s
+                }
+            }
+        }
     }
 
     public static void login(@NotNull Player player) {

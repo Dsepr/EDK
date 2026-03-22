@@ -93,8 +93,8 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         return false;
     }
 
-    protected final void playAnimation(Player player, ISeatType ISeatType) {
-        if(getPlayerAnimationNumber() == 1) {
+    public final void playAnimation(Player player, ISeatType ISeatType) {
+        if (getPlayerAnimationNumber() == 1) {
             SeatService.playBindingAnimation(player, ISeatType);
         } else SeatService.playBindingAnimation(player, ISeatType, getPlayerAnimationNumber());
     }

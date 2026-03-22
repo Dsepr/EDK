@@ -30,7 +30,7 @@ public abstract class MixinGameTestServer implements IEDGMinecraftServer {
     @WrapOperation(
             method = "initServer",
             at = @At(
-                    value = "HEAD",
+                    value = "INVOKE",
                     target = "Lnet/minecraft/gametest/framework/GameTestServer;setPlayerList(Lnet/minecraft/server/players/PlayerList;)V"
             )
     )

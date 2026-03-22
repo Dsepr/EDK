@@ -28,6 +28,7 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.network.toClient.NPCInfoRemovePacket;
 import top.r3944realms.eroticdungeongame.core.network.toClient.NPCInfoUpdatePacket;
 import top.r3944realms.eroticdungeongame.core.network.toServer.LoveMachineConfigPacket;
+import top.r3944realms.eroticdungeongame.core.network.toServer.RefreshPlayerAnimationPacket;
 import top.r3944realms.eroticdungeongame.core.network.toServer.RequestQuitDevicePacket;
 import top.r3944realms.eroticdungeongame.util.IEDGMinecraftServer;
 
@@ -64,10 +65,15 @@ public class EDGNetworkHandler {
                 .decoder(NPCInfoRemovePacket::new)
                 .consumerMainThread(NPCInfoRemovePacket::handle)
                 .add();
-        CHANNEL.messageBuilder(NPCInfoUpdatePacket.class, getIndex(), NetworkDirection.PLAY_TO_CLIENT)
+        CHANNEL.messageBuilder(NPCInfoUpdatePacket.class, getIndex())
                 .encoder(NPCInfoUpdatePacket::write)
                 .decoder(NPCInfoUpdatePacket::new)
                 .consumerMainThread(NPCInfoUpdatePacket::handle)
+                .add();
+        CHANNEL.messageBuilder(RefreshPlayerAnimationPacket.class, getIndex(), NetworkDirection.PLAY_TO_SERVER)
+                .encoder(RefreshPlayerAnimationPacket::encode)
+                .decoder(RefreshPlayerAnimationPacket::new)
+                .consumerMainThread(RefreshPlayerAnimationPacket::handle)
                 .add();
     }
     public static int getIndex() {
@@ -80,5 +86,8 @@ public class EDGNetworkHandler {
 
     public static <MSG> void sendToAllPlayer(MSG message){
         CHANNEL.send(ALL_PLAYER.noArg(), message);
+    }
+    public static <MSG> void sendToServer(MSG message){
+        CHANNEL.sendToServer(message);
     }
 }

@@ -28,6 +28,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.event.RideDeviceEvent;
 import top.r3944realms.eroticdungeongame.api.event.UnRideDeviceEvent;
@@ -121,6 +122,17 @@ public class SeatService {
         BaseSeatBlockEntity blockEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
         if (blockEntity != null) {
             return releasePlayer(level, blockPos);
+        }
+        return false;
+    }
+
+    /**
+     * 从方块位置释放玩家(但会检查是否为目标座椅，避免释放错座椅)
+     */
+    public static boolean releasePlayerFromBlock(@NotNull Level level, @NotNull BlockPos blockPos, SeatEntity seat) {
+        BaseSeatBlockEntity blockEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
+        if (blockEntity != null) {
+            return releasePlayer(level, blockPos, seat);
         }
         return false;
     }
@@ -241,14 +253,29 @@ public class SeatService {
      */
     public static boolean releasePlayer(@NotNull Level level, BlockPos blockPos) {
         BaseSeatBlockEntity seatBlockEntity = FurnitureHelper.getSeatBlockEntity(level, blockPos);
-        return releasePlayerInternal(seatBlockEntity, level, blockPos);
+        BlockState blockState = level.getBlockState(blockPos);
+        boolean flag = releasePlayerInternal(seatBlockEntity, level, blockState, blockPos);
+        if (flag) {
+            FurnitureHelper.setSeatOccupied(level, blockPos, false);
+        }
+        return flag;
+    }
+    public static boolean releasePlayer(@NotNull Level level, BlockPos blockPos,@NotNull SeatEntity seat) {
+        BaseSeatBlockEntity seatBe = FurnitureHelper.getSeatBlockEntity(level, blockPos);
+        BlockState blockState = level.getBlockState(blockPos);
+        boolean flag = releasePlayerInternal(seatBe, level, blockPos, blockState, seat);
+        if (flag) {
+            FurnitureHelper.setSeatOccupied(level, blockPos, false);
+        }
+        return flag;
     }
 
-    private static boolean releasePlayerInternal(BaseSeatBlockEntity be, @NotNull Level level, BlockPos blockPos) {
-        BlockState blockState = level.getBlockState(blockPos);
-        // 1. 更新方块状态
-        FurnitureHelper.setSeatOccupied(level, blockPos, false);
+    private static boolean releasePlayerInternal(BaseSeatBlockEntity be, @NotNull Level level, BlockState blockState, BlockPos blockPos) {
+        return releasePlayerInternal(be, level, blockPos, blockState, null);
+    }
 
+    //检查是否与释放预期座椅一致
+    private static boolean releasePlayerInternal(BaseSeatBlockEntity be, @NotNull Level level, BlockPos blockPos, BlockState blockState, @Nullable SeatEntity seat) {
         // 2. 处理实体（只在服务端）
         if (level instanceof ServerLevel) {
             Player playerByUUID;
@@ -256,13 +283,16 @@ public class SeatService {
             if (be.getBoundPlayerUUID() != null) {
                 playerByUUID = level.getPlayerByUUID(be.getBoundPlayerUUID());
                 if (playerByUUID != null) {
-                    SeatEntity seat = null;
+                    SeatEntity seat_ = null;
                     if (playerByUUID.isPassenger() && playerByUUID.getVehicle() instanceof SeatEntity seatEntity) {
-                       seat = seatEntity;
+                       seat_ = seatEntity;
+                        if (seat != null && seat_ != seat) {
+                            return false; //预期座椅不一致
+                        }
                     }
-                    isCancelled = EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Pre(playerByUUID, blockPos, blockState, be, seat));
+                    isCancelled = EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Pre(playerByUUID, blockPos, blockState, be, seat_));
                     if (!isCancelled) {
-                        if(seat != null) ((IEDGEntity)(playerByUUID)).releaseEntityFromEDGDevice(true);
+                        if(seat_ != null) ((IEDGEntity)(playerByUUID)).releaseEntityFromEDGDevice(true);
                         playerByUUID.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP)
                                 .ifPresent(i -> i.clearDungeonData(playerByUUID));
                     } else {

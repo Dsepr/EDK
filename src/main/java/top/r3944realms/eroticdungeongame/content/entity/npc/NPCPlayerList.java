@@ -47,7 +47,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.players.GameProfileCache;
 import net.minecraft.server.players.PlayerList;
-import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagNetworkSerialization;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -139,7 +138,6 @@ public class NPCPlayerList {
         servergamepacketlistenerimpl.send(new ClientboundUpdateRecipesPacket(this.server.getRecipeManager().getRecipes()));
         servergamepacketlistenerimpl.send(new ClientboundUpdateTagsPacket(TagNetworkSerialization.serializeTagsToNetwork(this.registries)));
         this.sendPlayerPermissionLevel(npc);
-        npc.getStats().markAllDirty();
         npc.getRecipeBook().sendInitialRecipeBook(npc);
         this.updateEntireScoreboard(serverlevel1.getScoreboard(), npc);
         this.server.invalidateStatus();
@@ -364,11 +362,11 @@ public class NPCPlayerList {
     protected void save(NPCServerPlayer npcServerPlayer) {
         this.npcIo.save(npcServerPlayer);
     }
+
     public void removeAll() {
         for (NPCServerPlayer npc : this.npcs) {
             npc.connection.disconnect(Component.translatable("multiplayer.disconnect.server_shutdown"));
         }
-
     }
 
     public void delete(NPCServerPlayer npc) {
@@ -379,15 +377,14 @@ public class NPCPlayerList {
     public void remove(NPCServerPlayer npc) {
         net.minecraftforge.event.ForgeEventFactory.firePlayerLoggedOut(npc);
         ServerLevel serverlevel = npc.serverLevel();
-        npc.awardStat(Stats.LEAVE_GAME);
         this.save(npc);
         if (npc.isPassenger()) {
             Entity entity = npc.getRootVehicle();
             if (entity.hasExactlyOnePlayerPassenger()) {
                 LOGGER.debug("Removing player mount");
                 npc.stopRiding();
-                entity.getPassengersAndSelf().forEach((p_215620_) -> {
-                    p_215620_.setRemoved(Entity.RemovalReason.UNLOADED_WITH_PLAYER);
+                entity.getPassengersAndSelf().forEach((entity1) -> {
+                    entity1.setRemoved(Entity.RemovalReason.UNLOADED_WITH_PLAYER);
                 });
             }
         }
@@ -508,6 +505,7 @@ public class NPCPlayerList {
         }
 
     }
+
     public MinecraftServer getServer() {
         return this.server;
     }

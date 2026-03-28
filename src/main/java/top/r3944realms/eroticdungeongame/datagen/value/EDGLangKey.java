@@ -156,7 +156,40 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 "主手持有鑰匙按下指定按鍵即可退出設備/或釋放玩家",
                 "主手持鑰，按定鍵，可離開機/釋人"
         ));
+        addLang(LangKeyValue.ofKey("eroticdungeongame.message.norp.request", ModPartEnum.MESSAGE,
+                "Request sent, please confirm again within %d seconds",
+                "已发送请求，请在 %d 秒后再次确认",
+                "已發送請求，請在 %d 秒后再次確認",
+                "請於 %d 息內復請"
+        ));
 
+        addLang(LangKeyValue.ofKey("eroticdungeongame.message.norp.next", ModPartEnum.MESSAGE,
+                "Next confirmation will take effect",
+                "下次确认将生效",
+                "下次確認將生效",
+                "復請乃效"
+        ));
+
+        addLang(LangKeyValue.ofKey("eroticdungeongame.message.norp.cooldown", ModPartEnum.MESSAGE,
+                "In cooldown, please wait %d seconds",
+                "冷却中，请等待 %d 秒",
+                "冷卻中，請等待 %d 秒",
+                "冷卻未畢，請待 %d 息"
+        ));
+
+        addLang(LangKeyValue.ofKey("eroticdungeongame.message.norp.wait", ModPartEnum.MESSAGE,
+                "Please wait %d seconds before confirming again",
+                "请等待 %d 秒后再次确认",
+                "請等待 %d 秒後再次確認",
+                "請候 %d 息復請"
+        ));
+
+        addLang(LangKeyValue.ofKey("eroticdungeongame.message.norp.success", ModPartEnum.MESSAGE,
+                "Successfully released from device",
+                "成功从设备中释放",
+                "成功從設備中釋放",
+                "已脫機關"
+        ));
         addLang(LangKeyValue.ofKey("eroticdungeongame.message.key.success.unlock", ModPartEnum.MESSAGE,
                 "Successfully unlocked the device",
                 "成功解锁设备",
@@ -879,6 +912,15 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
+                LangKeyValue.ofKey("eroticdungeongame.message.norp.disabled", ModPartEnum.MESSAGE,
+                        "This feature is not enabled on the server",
+                        "服务器未开启该功能",
+                        "伺服器未開啟該功能",
+                        "伺服未啟此能"
+                )
+        );
+
+        addLang(
                 LangKeyValue.ofKey("command.eroticdungeongame.device.fail.in_other_device", ModPartEnum.COMMAND,
                         "Another device at %1$s is occupied device by player %2$s, please release first",
                         "玩家 %2$s 已占用另一处位于 %1$s 的设备上，请先释放",
@@ -916,6 +958,25 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         // ============ 命令帮助信息 ============
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.norp", ModPartEnum.COMMAND,
+                        "Norp commands",
+                        "Norp 命令",
+                        "Norp 命令",
+                        "Norp 指令"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("commands.help.eroticdungeongame.norp.desc", ModPartEnum.COMMAND,
+                        "Use NORP (No Role Play) functionality. Enter twice to forcefully脱离 the device",
+                        "使用 NORP（非角色扮演）功能。输入两次即可强行脱离设备",
+                        "使用 NORP（非角色扮演）功能。輸入兩次即可強行脫離設備",
+                        "使用 NORP 功能。兩度輸入即可強脫機關"
+                )
+        );
+
         addLang(
                 LangKeyValue.ofKey("commands.help.eroticdungeongame.device", ModPartEnum.COMMAND,
                         "Device management commands",

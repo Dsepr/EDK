@@ -16,46 +16,88 @@
 
 package top.r3944realms.eroticdungeongame.core.service;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
 import top.r3944realms.eroticdungeongame.api.capability.IPlayerDungeonData;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.config.EDGConfig;
 import top.r3944realms.eroticdungeongame.core.capability.PlayerDungeonDataProvider;
 import top.r3944realms.eroticdungeongame.util.IEDGEntity;
+import top.r3944realms.eroticdungeongame.util.NorpLogger;
 
 public class NorpService {
+
     public static boolean checkCanNorp(Player player) {
         return Services.WORK_SPACE.isInDevice(player);
     }
+
     public static boolean norp(Player player) {
         if (checkCanNorp(player))
             return player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP)
-                .map(data -> {
-                    boolean flag = false;
-                    switch (data.getNorpState()) {
-                        case IPlayerDungeonData.IDLE -> {
-                            flag = System.currentTimeMillis() - data.getNorpTime() >= EDGConfig.COMMON.NORP_SUCCESSFUL_COOLDOWN.get() * 1000;
-                            if (flag) {
-                                data.setNorpState(data.REQUEST);
-                                //todo 提醒玩家下次生效
-                            } else {
-                                // todo 还在冷却中
+                    .map(data -> {
+                        boolean flag = false;
+                        long currentTime = System.currentTimeMillis();
+
+                        switch (data.getNorpState()) {
+                            case IPlayerDungeonData.IDLE -> {
+                                long cooldownSeconds = EDGConfig.COMMON.NORP_SUCCESSFUL_COOLDOWN.get();
+                                flag = currentTime - data.getNorpTime() >= cooldownSeconds * 1000;
+
+                                if (flag) {
+                                    data.setNorpState(IPlayerDungeonData.REQUEST);
+                                    data.setNorpTime(currentTime);
+                                    player.displayClientMessage(
+                                            Component.translatable("eroticdungeongame.message.norp.request",
+                                                    EDGConfig.COMMON.NORP_INTERVAL_TIME.get()),
+                                            true
+                                    );
+                                    // 提醒玩家下次生效
+                                    player.displayClientMessage(
+                                            Component.translatable("eroticdungeongame.message.norp.next",
+                                                    EDGConfig.COMMON.NORP_INTERVAL_TIME.get()),
+                                            false
+                                    );
+                                } else {
+                                    // 还在冷却中
+                                    long remainingSeconds = (cooldownSeconds * 1000 - (currentTime - data.getNorpTime())) / 1000;
+                                    player.displayClientMessage(
+                                            Component.translatable("eroticdungeongame.message.norp.cooldown", remainingSeconds),
+                                            true
+                                    );
+                                }
                             }
-                        }
-                        case IPlayerDungeonData.REQUEST -> {
-                            flag = System.currentTimeMillis() - data.getNorpTime() >= EDGConfig.COMMON.NORP_INTERVAL_TIME.get() * 1000;
-                            if (flag) {
-                                data.setNorpState(data.IDLE);
-                                ((IEDGEntity)player).releaseEntityFromEDGDevice(true);
-                                //todo 提醒玩家成功
-                            } else {
-                                // todo 提醒玩家等待间隔
+                            case IPlayerDungeonData.REQUEST -> {
+                                long intervalSeconds = EDGConfig.COMMON.NORP_INTERVAL_TIME.get();
+                                flag = currentTime - data.getNorpTime() >= intervalSeconds * 1000;
+
+                                if (flag) {
+                                    data.setNorpState(IPlayerDungeonData.IDLE);
+                                    data.setNorpTime(currentTime);
+                                    NorpLogger.logNorpSuccess(
+                                            player.getName().getString(),
+                                            String.format("Pos: %s Near Players: [%s]", player.getOnPos(), player.level().getEntitiesOfClass(Player.class, AABB.ofSize(player.getOnPos().getCenter(), 10d, 10d, 10d)).stream().map(Entity::toString).toList())
+                                    );
+                                    ((IEDGEntity) player).releaseEntityFromEDGDevice(true);
+                                    // 提醒玩家成功
+                                    player.displayClientMessage(
+                                            Component.translatable("eroticdungeongame.message.norp.success"),
+                                            true
+                                    );
+                                } else {
+                                    // 提醒玩家等待间隔
+                                    long remainingSeconds = (intervalSeconds * 1000 - (currentTime - data.getNorpTime())) / 1000;
+                                    player.displayClientMessage(
+                                            Component.translatable("eroticdungeongame.message.norp.wait", remainingSeconds),
+                                            true
+                                    );
+                                }
                             }
+                            default -> {}
                         }
-                        default -> {}
-                    }
-                    return flag;
-                }).orElse(false);
+                        return flag;
+                    }).orElse(false);
         else return false;
     }
 }

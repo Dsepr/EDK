@@ -23,6 +23,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -124,7 +125,7 @@ public class EDGCommand extends SimpleHelpCommand {
                                 .executes(this::edg$norp)
                 )
                 .then(
-                        Commands.literal("npc")
+                        Commands.literal("npc").requires(p -> p.hasPermission(3))
                                 .then(
                                         Commands.argument("name", StringArgumentType.word())
                                                 .executes(this::edg$npc)
@@ -516,12 +517,11 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
     private int edg$norp(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        //todo: 完善下内容
         CommandSourceStack source = context.getSource();
         ServerPlayer player = source.getPlayerOrException();
         if (EDGConfig.COMMON.ENABLE_NORP.get()) {
             boolean norp = NorpService.norp(player);
-        }
+        } else player.displayClientMessage(Component.translatable("eroticdungeongame.message.norp.disabled").withStyle(ChatFormatting.RED), true);
         return 1;
     }
     // ============ Device Bind Methods ============

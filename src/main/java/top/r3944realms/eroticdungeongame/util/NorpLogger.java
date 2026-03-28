@@ -16,7 +16,11 @@
 
 package top.r3944realms.eroticdungeongame.util;
 
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.fml.loading.FMLPaths;
+import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -202,22 +206,22 @@ public class NorpLogger {
     /**
      * 记录NORP事件
      */
-    public static void logNorpEvent(String playerName, String action, String result) {
-        info("NORP Event - Player: %s, Action: %s, Result: %s", playerName, action, result);
+    public static void logNorpEvent(String playerName, String info, String result) {
+        info("NORP Event - Player: %s, Info: %s, Result: %s", playerName, info, result);
+    }
+
+    public static void logNorpSuccess(@NotNull Player player) {
+        logNorpSuccess(
+                player.getName().getString(),
+                String.format("Pos: %s Near Players: [%s]", player.getOnPos(), player.level().getEntitiesOfClass(Player.class, AABB.ofSize(player.getOnPos().getCenter(), 10d, 10d, 10d)).stream().map(Entity::toString).toList())
+        );
     }
 
     /**
      * 记录NORP成功
      */
-    public static void logNorpSuccess(String playerName, String action) {
-        success("NORP Success - Player: %s, Action: %s", playerName, action);
-    }
-
-    /**
-     * 记录NORP失败
-     */
-    public static void logNorpFailure(String playerName, String action, String reason) {
-        warning("NORP Failure - Player: %s, Action: %s, Reason: %s", playerName, action, reason);
+    public static void logNorpSuccess(String playerName, String info) {
+        success("NORP Success - Player: %s, Info: %s", playerName, info);
     }
 
     /**

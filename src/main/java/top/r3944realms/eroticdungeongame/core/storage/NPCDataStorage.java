@@ -32,7 +32,6 @@ import javax.annotation.Nullable;
 import java.io.File;
 import java.util.*;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 public class NPCDataStorage {
     private static final Logger LOGGER = LogUtils.getLogger();

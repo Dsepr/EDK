@@ -35,6 +35,7 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 import java.util.concurrent.locks.ReentrantLock;
 
 /**
@@ -213,7 +214,7 @@ public class NorpLogger {
     public static void logNorpSuccess(@NotNull Player player) {
         logNorpSuccess(
                 player.getName().getString(),
-                String.format("Pos: %s Near Players: [%s]", player.getOnPos(), player.level().getEntitiesOfClass(Player.class, AABB.ofSize(player.getOnPos().getCenter(), 10d, 10d, 10d)).stream().map(Entity::toString).toList())
+                String.format("Pos: %s Near Players: [%s]", player.getOnPos(), player.level().getEntitiesOfClass(Player.class, AABB.ofSize(player.getOnPos().getCenter(), 10d, 10d, 10d), i -> Objects.equals(player.getUUID(), i.getUUID())).stream().map(Entity::toString).toList())
         );
     }
 

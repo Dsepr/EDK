@@ -223,6 +223,15 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 "按%s離開",
                 "按%s離開"
         ));
+
+        addLang(
+                LangKeyValue.ofKey("eroticdungeongame.overlay.info.device.locked", ModPartEnum.MESSAGE,
+                        "Device Locked",
+                        "设备已锁定",
+                        "設備已鎖定",
+                        "機關已鎖"
+                )
+        );
         addLang(LangKeyValue.copyOf("key.categories.eroticdungeongame", ModPartEnum.MESSAGE,
             mod
         ));
@@ -230,6 +239,15 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         addLang(
                 LangKeyValue.ofKey("stat."+ EroticDungeon.MOD_ID + ".interact_with_dungeon_crafting_table", ModPartEnum.DESCRIPTION,
                         "Interactions with Dungeon Crafting Table", "与地牢工作台交互", "與地牢工作台交互", "操持地牢造物案"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("eroticdungeongame.message.norp.warning", ModPartEnum.MESSAGE,
+                        "%s wants to stop role-playing, let him/her go",
+                        "%s 想停止角色扮演，让他/她走",
+                        "%s 想停止角色扮演，讓他/她走",
+                        "%s 欲止演戲，放其去"
                 )
         );
         addLang(

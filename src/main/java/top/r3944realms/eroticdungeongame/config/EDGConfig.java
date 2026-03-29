@@ -19,12 +19,6 @@ package top.r3944realms.eroticdungeongame.config;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 public class EDGConfig {
-    //todo: 配置
-    // 是否开启norp、
-    // norp间隔时间、
-    // norp成功后冷却时间、
-    // 爱机是否开启伤害
-    // 爱机伤害系数
     public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     /**
      * The constant SPEC.
@@ -53,6 +47,8 @@ public class EDGConfig {
         // 爱机相关配置
         public final ForgeConfigSpec.BooleanValue ENABLE_LOVE_MACHINE_DAMAGE;
         public final ForgeConfigSpec.DoubleValue LOVE_MACHINE_DAMAGE_FACTOR;
+
+        public final ForgeConfigSpec.BooleanValue SHOW_LOCK_OVERLAY;
 
         public Common(ForgeConfigSpec.Builder builder) {
 
@@ -142,7 +138,29 @@ public class EDGConfig {
 
             builder.pop(); // 退出爱机配置组
 
-            // 可选：添加更多配置组
+            // UI配置组 - 中英文说明
+            builder.comment(
+                    "UI Settings / 界面设置",
+                    "----------------------------------------",
+                    "EN: Settings related to user interface display",
+                    "CN: 与用户界面显示相关的设置"
+            ).push("ui_settings");
+
+            SHOW_LOCK_OVERLAY = builder
+                    .comment(
+                            "EN: Show lock overlay on devices",
+                            "    If set to true, shows 'Device Locked' text when looking at locked devices",
+                            "    Default: true",
+                            "",
+                            "CN: 在设备上显示锁提示",
+                            "    如果设为true，看向锁定的设备时会显示'设备已锁定'文字",
+                            "    默认值: true"
+                    )
+                    .define("showLockOverlay", true);
+
+            builder.pop(); // 退出UI配置组
+
+            // 添加更多配置组
             builder.comment(
                     "General Settings / 通用设置",
                     "----------------------------------------",

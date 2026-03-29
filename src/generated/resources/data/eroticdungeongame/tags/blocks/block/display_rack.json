@@ -1,20 +1,20 @@
 {
   "values": [
-    "eroticdungeongame:yellowdisplay_rack",
-    "eroticdungeongame:light_graydisplay_rack",
     "eroticdungeongame:reddisplay_rack",
-    "eroticdungeongame:graydisplay_rack",
-    "eroticdungeongame:magentadisplay_rack",
-    "eroticdungeongame:browndisplay_rack",
-    "eroticdungeongame:bluedisplay_rack",
-    "eroticdungeongame:blackdisplay_rack",
     "eroticdungeongame:limedisplay_rack",
-    "eroticdungeongame:whitedisplay_rack",
+    "eroticdungeongame:blackdisplay_rack",
+    "eroticdungeongame:pinkdisplay_rack",
+    "eroticdungeongame:bluedisplay_rack",
+    "eroticdungeongame:browndisplay_rack",
+    "eroticdungeongame:magentadisplay_rack",
+    "eroticdungeongame:graydisplay_rack",
+    "eroticdungeongame:light_graydisplay_rack",
     "eroticdungeongame:purpledisplay_rack",
     "eroticdungeongame:light_bluedisplay_rack",
     "eroticdungeongame:cyandisplay_rack",
     "eroticdungeongame:orangedisplay_rack",
+    "eroticdungeongame:whitedisplay_rack",
     "eroticdungeongame:greendisplay_rack",
-    "eroticdungeongame:pinkdisplay_rack"
+    "eroticdungeongame:yellowdisplay_rack"
   ]
 }

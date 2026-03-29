@@ -16,8 +16,8 @@
 
 package top.r3944realms.eroticdungeongame.core.service;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import top.r3944realms.eroticdungeongame.api.capability.IPlayerDungeonData;
@@ -53,6 +53,9 @@ public class NorpService {
                                                     EDGConfig.COMMON.NORP_INTERVAL_TIME.get()),
                                             true
                                     );
+                                    NorpLogger.logNorpEvent(player.getName().getString(), "wanna to stop RP", "waiting");
+                                    player.level().getEntitiesOfClass(Player.class, AABB.ofSize(player.getOnPos().getCenter(), 10, 10, 10))
+                                            .forEach(item -> item.displayClientMessage(Component.translatable("eroticdungeongame.message.norp.warning", player.getDisplayName()).withStyle(ChatFormatting.YELLOW), false));
                                     // 提醒玩家下次生效
                                     player.displayClientMessage(
                                             Component.translatable("eroticdungeongame.message.norp.next",
@@ -75,10 +78,7 @@ public class NorpService {
                                 if (flag) {
                                     data.setNorpState(IPlayerDungeonData.IDLE);
                                     data.setNorpTime(currentTime);
-                                    NorpLogger.logNorpSuccess(
-                                            player.getName().getString(),
-                                            String.format("Pos: %s Near Players: [%s]", player.getOnPos(), player.level().getEntitiesOfClass(Player.class, AABB.ofSize(player.getOnPos().getCenter(), 10d, 10d, 10d)).stream().map(Entity::toString).toList())
-                                    );
+                                    NorpLogger.logNorpSuccess(player);
                                     ((IEDGEntity) player).releaseEntityFromEDGDevice(true);
                                     // 提醒玩家成功
                                     player.displayClientMessage(

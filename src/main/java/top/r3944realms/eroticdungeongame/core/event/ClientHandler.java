@@ -43,6 +43,7 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.client.ClientNPCManager;
 import top.r3944realms.eroticdungeongame.client.EDGKeyBindings;
+import top.r3944realms.eroticdungeongame.client.gui.overlays.DeviceInfoOverlay;
 import top.r3944realms.eroticdungeongame.client.gui.screens.DungeonCraftingScreen;
 import top.r3944realms.eroticdungeongame.client.model.EDGArmPose;
 import top.r3944realms.eroticdungeongame.client.renderer.block.IronCageBlockRenderer;
@@ -187,6 +188,11 @@ public class ClientHandler {
                 MenuScreens.register(EDGMenuTypes.DUNGEON_CRAFTING_MENU.get(), DungeonCraftingScreen::new);
                 EDGArmPose.init();
             });
+        }
+
+        @SubscribeEvent
+        public static void onRegisterOverlay (RegisterGuiOverlaysEvent event) {
+            event.registerAboveAll("eroticdungeongame_deviceinfo", DeviceInfoOverlay.INSTANCE);
         }
 
         private static final Map<WoodType, SpanishDonkeyBlockRenderer> SPANISH_DONKEY_RENDERERS = new HashMap<>();

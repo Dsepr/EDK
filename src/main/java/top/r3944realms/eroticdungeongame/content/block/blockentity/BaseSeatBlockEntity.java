@@ -62,6 +62,11 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
 
     public void setLockCode(long lock) {
         this.lockCode = lock;
+        setChanged();
+        if (level != null && !level.isClientSide) {
+            // 强制发送更新包到客户端
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
     }
     public BaseSeatBlockEntity(BlockEntityType<? extends BaseSeatBlockEntity> entity, BlockPos blockPos, BlockState blockState) {
         super(entity, blockPos, blockState);

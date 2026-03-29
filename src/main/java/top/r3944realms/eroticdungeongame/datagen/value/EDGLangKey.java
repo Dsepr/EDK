@@ -93,6 +93,14 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                         "Carrot And Stick", "恩威并施", "恩威並施", "恩威並施"
                 )
         );
+        addLang(
+                LangKeyValue.ofKey(ModPartEnum.ENCHANTMENT.getFullKey(EroticDungeon.MOD_ID, "carrot_and_stick") + ".desc", ModPartEnum.ENCHANTMENT,
+                        "When swinging the whip, heal and grant various buffs. Higher enchantment levels provide stronger healing and more powerful effects, with increased chance to cleanse negative effects",
+                        "挥动鞭子时，治疗生命并给予增益效果。附魔等级越高，治疗效果越强，增益效果越强大，清除负面效果的概率越高",
+                        "揮動鞭子時，治療生命並給予增益效果。附魔等級越高，治療效果越強，增益效果越強大，清除負面效果的概率越高",
+                        "揮鞭之時，療傷賜益。附魔之階愈高，療效愈強，賜益愈盛，祛厄之機愈大"
+                )
+        );
         LangKeyValue dungeonTable = LangKeyValue.ofSupplier(EDGBlocks.DUNGEON_CRAFTING_TABLE, ModPartEnum.BLOCK,
                 "Dungeon Crafting Table", "地牢工作台", "地牢工作台", "牢戯製物案"
         );

@@ -474,6 +474,7 @@
   "dimension.unknown": "未知维度",
   "emi.category.eroticdungeongame.dungeon_crafting_table": "地牢工作台",
   "enchantment.eroticdungeongame.carrot_and_stick": "恩威并施",
+  "enchantment.eroticdungeongame.carrot_and_stick.desc": "挥动鞭子时，治疗生命并给予增益效果。附魔等级越高，治疗效果越强，增益效果越强大，清除负面效果的概率越高",
   "entity.eroticdungeongame.seat": "座椅",
   "entity.minecraft.villager.eroticdungeongame.dungeon_craftsman": "地牢工匠",
   "eroticdungeongame.message.key.failed.mismatch": "此钥匙与当前设备不匹配",

@@ -1,15 +1,15 @@
 {
   "values": [
+    "eroticdungeongame:acacia_pillory",
+    "eroticdungeongame:cherry_pillory",
+    "eroticdungeongame:mangrove_pillory",
+    "eroticdungeongame:oak_pillory",
     "eroticdungeongame:birch_pillory",
     "eroticdungeongame:spruce_pillory",
-    "eroticdungeongame:acacia_pillory",
-    "eroticdungeongame:oak_pillory",
-    "eroticdungeongame:mangrove_pillory",
-    "eroticdungeongame:bamboo_pillory",
-    "eroticdungeongame:warped_pillory",
-    "eroticdungeongame:cherry_pillory",
     "eroticdungeongame:jungle_pillory",
     "eroticdungeongame:dark_oak_pillory",
-    "eroticdungeongame:crimson_pillory"
+    "eroticdungeongame:warped_pillory",
+    "eroticdungeongame:crimson_pillory",
+    "eroticdungeongame:bamboo_pillory"
   ]
 }

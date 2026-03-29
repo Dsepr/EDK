@@ -474,6 +474,7 @@
   "dimension.unknown": "Unknown Dimension",
   "emi.category.eroticdungeongame.dungeon_crafting_table": "Dungeon Crafting Table",
   "enchantment.eroticdungeongame.carrot_and_stick": "Carrot And Stick",
+  "enchantment.eroticdungeongame.carrot_and_stick.desc": "When swinging the whip, heal and grant various buffs. Higher enchantment levels provide stronger healing and more powerful effects, with increased chance to cleanse negative effects",
   "entity.eroticdungeongame.seat": "Seat",
   "entity.minecraft.villager.eroticdungeongame.dungeon_craftsman": "Dungeon Craftsman",
   "eroticdungeongame.message.key.failed.mismatch": "This key is mismatched with the current device",

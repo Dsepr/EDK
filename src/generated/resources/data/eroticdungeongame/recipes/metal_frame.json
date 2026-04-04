@@ -1,0 +1,22 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "metal_device",
+  "group": "metal_frame",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "W": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "pattern": [
+    "IWI",
+    "W W",
+    "IWI"
+  ],
+  "result": {
+    "item": "eroticdungeongame:metal_frame"
+  },
+  "show_notification": true
+}

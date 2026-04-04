@@ -135,6 +135,12 @@ public class EDGBlocks {
             .registerBlock(BLOCKS::register, IronCageBlock::new)
             .build();
 
+    public static final RegistryObject<Block> METAL_FRAME = (RegistryObject<Block>) BlockRegistryBuilder
+            .create()
+            .withName("metal_frame")
+            .registerBlock(BLOCKS::register, MetalFrameBlock::new)
+            .build();
+
     public static final RegistryObject<Block> OAK_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.OAK);
     public static final RegistryObject<Block> SPRUCE_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.SPRUCE);
     public static final RegistryObject<Block> BIRCH_SPANISH_DONKEY =  registerSpanishDonkey(WoodType.BIRCH);

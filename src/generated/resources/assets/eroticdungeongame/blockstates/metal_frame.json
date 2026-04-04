@@ -1,0 +1,964 @@
+{
+  "variants": {
+    "facing=east,flipped=false,occupied=false,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=false,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 90
+    },
+    "facing=east,flipped=false,occupied=true,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=false,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 90
+    },
+    "facing=east,flipped=true,occupied=true,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 90
+    },
+    "facing=north,flipped=false,occupied=false,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1"
+    },
+    "facing=north,flipped=false,occupied=false,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1"
+    },
+    "facing=north,flipped=false,occupied=false,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2"
+    },
+    "facing=north,flipped=false,occupied=false,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2"
+    },
+    "facing=north,flipped=false,occupied=false,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3"
+    },
+    "facing=north,flipped=false,occupied=false,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3"
+    },
+    "facing=north,flipped=false,occupied=false,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1"
+    },
+    "facing=north,flipped=false,occupied=false,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1"
+    },
+    "facing=north,flipped=false,occupied=false,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2"
+    },
+    "facing=north,flipped=false,occupied=false,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2"
+    },
+    "facing=north,flipped=false,occupied=false,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3"
+    },
+    "facing=north,flipped=false,occupied=false,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3"
+    },
+    "facing=north,flipped=false,occupied=false,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1"
+    },
+    "facing=north,flipped=false,occupied=false,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1"
+    },
+    "facing=north,flipped=false,occupied=false,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3"
+    },
+    "facing=north,flipped=false,occupied=false,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3"
+    },
+    "facing=north,flipped=false,occupied=true,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1"
+    },
+    "facing=north,flipped=false,occupied=true,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1"
+    },
+    "facing=north,flipped=false,occupied=true,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2"
+    },
+    "facing=north,flipped=false,occupied=true,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2"
+    },
+    "facing=north,flipped=false,occupied=true,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3"
+    },
+    "facing=north,flipped=false,occupied=true,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3"
+    },
+    "facing=north,flipped=false,occupied=true,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1"
+    },
+    "facing=north,flipped=false,occupied=true,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1"
+    },
+    "facing=north,flipped=false,occupied=true,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2"
+    },
+    "facing=north,flipped=false,occupied=true,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2"
+    },
+    "facing=north,flipped=false,occupied=true,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3"
+    },
+    "facing=north,flipped=false,occupied=true,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3"
+    },
+    "facing=north,flipped=false,occupied=true,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1"
+    },
+    "facing=north,flipped=false,occupied=true,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1"
+    },
+    "facing=north,flipped=false,occupied=true,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3"
+    },
+    "facing=north,flipped=false,occupied=true,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3"
+    },
+    "facing=north,flipped=true,occupied=false,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1"
+    },
+    "facing=north,flipped=true,occupied=false,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1"
+    },
+    "facing=north,flipped=true,occupied=false,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2"
+    },
+    "facing=north,flipped=true,occupied=false,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2"
+    },
+    "facing=north,flipped=true,occupied=false,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3"
+    },
+    "facing=north,flipped=true,occupied=false,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3"
+    },
+    "facing=north,flipped=true,occupied=false,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1"
+    },
+    "facing=north,flipped=true,occupied=false,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1"
+    },
+    "facing=north,flipped=true,occupied=false,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2"
+    },
+    "facing=north,flipped=true,occupied=false,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2"
+    },
+    "facing=north,flipped=true,occupied=false,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3"
+    },
+    "facing=north,flipped=true,occupied=false,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3"
+    },
+    "facing=north,flipped=true,occupied=false,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1"
+    },
+    "facing=north,flipped=true,occupied=false,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1"
+    },
+    "facing=north,flipped=true,occupied=false,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3"
+    },
+    "facing=north,flipped=true,occupied=false,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3"
+    },
+    "facing=north,flipped=true,occupied=true,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1"
+    },
+    "facing=north,flipped=true,occupied=true,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1"
+    },
+    "facing=north,flipped=true,occupied=true,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2"
+    },
+    "facing=north,flipped=true,occupied=true,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2"
+    },
+    "facing=north,flipped=true,occupied=true,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3"
+    },
+    "facing=north,flipped=true,occupied=true,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3"
+    },
+    "facing=north,flipped=true,occupied=true,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1"
+    },
+    "facing=north,flipped=true,occupied=true,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1"
+    },
+    "facing=north,flipped=true,occupied=true,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2"
+    },
+    "facing=north,flipped=true,occupied=true,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2"
+    },
+    "facing=north,flipped=true,occupied=true,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3"
+    },
+    "facing=north,flipped=true,occupied=true,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3"
+    },
+    "facing=north,flipped=true,occupied=true,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1"
+    },
+    "facing=north,flipped=true,occupied=true,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1"
+    },
+    "facing=north,flipped=true,occupied=true,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3"
+    },
+    "facing=north,flipped=true,occupied=true,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3"
+    },
+    "facing=south,flipped=false,occupied=false,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=false,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 180
+    },
+    "facing=south,flipped=false,occupied=true,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=false,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 180
+    },
+    "facing=south,flipped=true,occupied=true,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 180
+    },
+    "facing=west,flipped=false,occupied=false,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=false,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 270
+    },
+    "facing=west,flipped=false,occupied=true,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=false,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=foot1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=foot1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=foot2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=foot2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f2",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=foot3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=foot3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/f3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=head1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=head1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=head2,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=head2,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h2",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=head3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=head3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/h3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=middle1,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=middle1,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c1",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=middle3,waterlogged=false": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 270
+    },
+    "facing=west,flipped=true,occupied=true,part=middle3,waterlogged=true": {
+      "model": "eroticdungeongame:block/metal_frame/c3",
+      "y": 270
+    }
+  }
+}

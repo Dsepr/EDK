@@ -35,6 +35,7 @@ import top.r3944realms.eroticdungeongame.content.block.multiply.AbstractTwoPartS
 import top.r3944realms.eroticdungeongame.content.block.multiply.vertical.VerticalTripleSeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.part.AdvanceSeatPart;
 import top.r3944realms.eroticdungeongame.content.block.part.CrossSeatPart;
+import top.r3944realms.eroticdungeongame.content.block.part.HollowFrame3x3Part;
 import top.r3944realms.eroticdungeongame.content.block.part.SeatPart;
 import top.r3944realms.eroticdungeongame.content.block.type.*;
 import top.r3944realms.eroticdungeongame.core.register.EDGBlocks;
@@ -72,6 +73,7 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
         generateLoveMachineBlockStatesSimple();
         generateDisplayRackBlockStates();
         generateGlassDisplayRackBlockStates();
+        generateMetalFrameBlockStates();
     }
     private void generateDungeonCraftingBlockStates() {
         Block block = EDGBlocks.DUNGEON_CRAFTING_TABLE.get();
@@ -455,6 +457,47 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
             });
 
         }
+    }
+
+    private void generateMetalFrameBlockStates() {
+        Block block = EDGBlocks.METAL_FRAME.get();
+        // 获取对应的模型文件
+        ModelFile h1 = models().getExistingFile(EroticDungeon.rl("block/metal_frame/h1"));
+        ModelFile h2 = models().getExistingFile(EroticDungeon.rl("block/metal_frame/h2"));
+        ModelFile h3 = models().getExistingFile(EroticDungeon.rl("block/metal_frame/h3"));
+
+        ModelFile c1 = models().getExistingFile(EroticDungeon.rl("block/metal_frame/c1"));
+        ModelFile c3 = models().getExistingFile(EroticDungeon.rl("block/metal_frame/c3"));
+
+        ModelFile f1 = models().getExistingFile(EroticDungeon.rl("block/metal_frame/f1"));
+        ModelFile f2 = models().getExistingFile(EroticDungeon.rl("block/metal_frame/f2"));
+        ModelFile f3 = models().getExistingFile(EroticDungeon.rl("block/metal_frame/f3"));
+
+
+        // 使用 forAllStates 方法简化状态配置
+        getVariantBuilder(block).forAllStates(state -> {
+            Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            HollowFrame3x3Part part = state.getValue(MetalFrameBlock.PART);
+
+            ModelFile model = switch (part) {
+                case HEAD_1 -> h1;
+                case HEAD_2 -> h2;
+                case HEAD_3 -> h3;
+                case MIDDLE_1 -> c1;
+                case MIDDLE_3 -> c3;
+                case FOOT_1 -> f1;
+                case FOOT_2 -> f2;
+                case FOOT_3 -> f3;
+            };
+            int rotationY = getMainNorthRotationY(direction);
+
+            return ConfiguredModel.builder()
+                    .modelFile(model)
+                    .rotationY(rotationY)
+                    .build();
+        });
+
+
     }
 
 

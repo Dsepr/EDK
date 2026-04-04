@@ -48,6 +48,7 @@ public enum SeatTypes implements ISeatType {
     HANGING_POST(FurnitureShapeType.VERTICAL_TRIPLE, "hanging_post", HangingPostBlock.class, 0.5d, 0.0d, -0.2d, true, new AABB(0,0,0, 1,2, 1), new Vec3(0, 0, -0.1)),
     DISPLAY_RACK(FurnitureShapeType.VERTICAL_DOUBLE, "display_rack", DisplayRackBlock.class, 0.5d, 0.0d, -0.5d, true, new Vec3(0, 0, -0.1)),
     GLASS_DISPLAY_RACK(FurnitureShapeType.VERTICAL_DOUBLE, "glass_display_rack", GlassDisplayRackBlock.class, -0.5d, -0.2d, 0.5d, false),
+    METAL_FRAME(FurnitureShapeType.HOLLOW_FRAME_3x3, "metal_frame", MetalFrameBlock.class, -0.5d, 0.2d, 0.05d, false, new Vec3(0, 0, 0.2)),
     ;
     private final String name;
     private final Class<?> blockClass;
@@ -83,6 +84,7 @@ public enum SeatTypes implements ISeatType {
         register(HANGING_POST);
         register(DISPLAY_RACK);
         register(GLASS_DISPLAY_RACK);
+        register(METAL_FRAME);
     }
 
     @Override

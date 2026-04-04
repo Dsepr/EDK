@@ -40,9 +40,6 @@ import java.util.Optional;
 
 @Mixin(Entity.class)
 public abstract class MixinEntity implements IEDGEntity {
-
-    @Shadow @Nullable public abstract Entity getVehicle();
-
     @Shadow private Level level;
 
     @Shadow public abstract void stopRiding();
@@ -50,8 +47,6 @@ public abstract class MixinEntity implements IEDGEntity {
     @Shadow @Nullable private Entity vehicle;
 
     @Shadow public abstract void removeVehicle();
-
-    @Shadow public abstract void playerTouch(Player player);
 
     @Shadow @Nullable public abstract LivingEntity getControllingPassenger();
 

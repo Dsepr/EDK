@@ -171,6 +171,14 @@ public class EDGAnimationProvider extends ACAnimationProvider {
                 .withCamPosOffsetRelative(true)
                 .withCamPosOffset(new Vec3(0, 0.0, 0))
                 .buildGeneric();
-        consumer.accept(glassDisplayRack);
+
+
+        GenericAnimationData metalFrame = AnimationDataBuilder
+                .create(EDGAnimations.METAL_FRAME.getDefaultRL())
+                .withName("metal_frame")
+                .withCamPosOffsetRelative(true)
+                .withCamPosOffset(new Vec3(0, 0.0, 0))
+                .buildGeneric();
+        consumer.accept(metalFrame);
     }
 }

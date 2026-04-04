@@ -16,6 +16,7 @@
 
 package top.r3944realms.eroticdungeongame.core.event;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
@@ -23,6 +24,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.InteractionHand;
@@ -43,6 +45,7 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.client.ClientNPCManager;
 import top.r3944realms.eroticdungeongame.client.EDGKeyBindings;
+import top.r3944realms.eroticdungeongame.client.shader.EDGShaders;
 import top.r3944realms.eroticdungeongame.client.gui.overlays.DeviceInfoOverlay;
 import top.r3944realms.eroticdungeongame.client.gui.screens.DungeonCraftingScreen;
 import top.r3944realms.eroticdungeongame.client.model.EDGArmPose;
@@ -69,6 +72,7 @@ import top.r3944realms.eroticdungeongame.core.register.EDGParticleTypes;
 import top.r3944realms.eroticdungeongame.util.EntityUtil;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -193,6 +197,11 @@ public class ClientHandler {
         @SubscribeEvent
         public static void onRegisterOverlay (RegisterGuiOverlaysEvent event) {
             event.registerAboveAll("eroticdungeongame_deviceinfo", DeviceInfoOverlay.INSTANCE);
+        }
+
+        @SubscribeEvent
+        public static void onRegisterShaders(RegisterShadersEvent event) throws IOException {
+            event.registerShader(new ShaderInstance(event.getResourceProvider(), EroticDungeon.rl("secret"), DefaultVertexFormat.POSITION), EDGShaders::setSecretShader);
         }
 
         private static final Map<WoodType, SpanishDonkeyBlockRenderer> SPANISH_DONKEY_RENDERERS = new HashMap<>();

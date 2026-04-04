@@ -121,6 +121,4 @@ public class MixinMinecraftServer implements IEDGMinecraftServer {
         original.call(instance);
         edg$npcPlayerList.tick();
     }
-
-
 }

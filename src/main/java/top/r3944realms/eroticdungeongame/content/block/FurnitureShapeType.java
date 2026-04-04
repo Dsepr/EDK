@@ -21,6 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,208 +29,120 @@ import java.util.List;
 public enum FurnitureShapeType {
     NORMAL {
         @Override
-        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
-            return new BlockPos[]{pBlockPos};
+        public BlockPos[] getAllPositions(Level level, BlockState primeBs, BlockPos primePos) {
+            return new BlockPos[]{primePos};
         }
     },
     HORIZONTAL_DOUBLE {
         @Override
-        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
+        public BlockPos[] getAllPositions(Level level, BlockState primeBs, BlockPos primePos) {
             List<BlockPos> positions = new ArrayList<>();
-
-            // 总是添加主部件位置
-            positions.add(pBlockPos);
+            positions.add(primePos);
 
             // 检查第二个部件位置
-            BlockPos secondPos = pBlockPos.relative(pBlockState.getValue(AbstractSeatBlock.FACING));
-            BlockState secondState = level.getBlockState(secondPos);
-
-            // 如果第二个位置是相同的方块类型，添加它
-            if (secondState.getBlock() == pBlockState.getBlock()) {
-                positions.add(secondPos);
-            }
+            BlockPos secondPos = primePos.relative(primeBs.getValue(AbstractSeatBlock.FACING));
+            addIfSameBlock(level, positions, primeBs.getBlock(), secondPos);
 
             return positions.toArray(new BlockPos[0]);
         }
     },
     HORIZONTAL_TRIPLE {
         @Override
-        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
+        public BlockPos[] getAllPositions(Level level, BlockState primeBs, BlockPos primePos) {
             List<BlockPos> positions = new ArrayList<>();
-            Block currentBlock;
-            Direction facing = pBlockState.getValue(AbstractSeatBlock.FACING);
+            Direction facing = primeBs.getValue(AbstractSeatBlock.FACING);
+            Block targetBlock = primeBs.getBlock();
 
-            // 总是添加主部件位置（FOOT）
-            positions.add(pBlockPos);
-            currentBlock = level.getBlockState(pBlockPos.relative(facing)).getBlock();
-            // 检查中间部件位置（MIDDLE）
-            BlockPos middlePos = pBlockPos.relative(facing);
-            BlockState middleState = level.getBlockState(middlePos);
-
-            if (middleState.getBlock() == currentBlock) {
-                positions.add(middlePos);
-            }
-
-            // 检查顶部部件位置（HEAD）
-            BlockPos headPos = pBlockPos.relative(facing, 2);
-            BlockState headState = level.getBlockState(headPos);
-
-            if (headState.getBlock() == currentBlock) {
-                positions.add(headPos);
-            }
+            positions.add(primePos);
+            addIfSameBlock(level, positions, targetBlock, primePos.relative(facing));      // MIDDLE
+            addIfSameBlock(level, positions, targetBlock, primePos.relative(facing, 2));    // HEAD
 
             return positions.toArray(new BlockPos[0]);
         }
     },
     VERTICAL_DOUBLE {
         @Override
-        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
+        public BlockPos[] getAllPositions(Level level, BlockState primeBs, BlockPos primePos) {
             List<BlockPos> positions = new ArrayList<>();
-
-            // 总是添加主部件位置（FOOT）
-            positions.add(pBlockPos);
-
-            // 检查上方部件位置（HEAD）
-            BlockPos abovePos = pBlockPos.above();
-            BlockState aboveState = level.getBlockState(abovePos);
-
-            if (aboveState.getBlock() == pBlockState.getBlock()) {
-                positions.add(abovePos);
-            }
-
+            positions.add(primePos);
+            addIfSameBlock(level, positions, primeBs.getBlock(), primePos.above());
             return positions.toArray(new BlockPos[0]);
         }
     },
     VERTICAL_TRIPLE {
         @Override
-        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
+        public BlockPos[] getAllPositions(Level level, BlockState primeBs, BlockPos primePos) {
             List<BlockPos> positions = new ArrayList<>();
-            Block currentBlock = pBlockState.getBlock();
+            Block targetBlock = primeBs.getBlock();
 
-            // 总是添加主部件位置（FOOT）
-            positions.add(pBlockPos);
-
-            // 检查中间部件位置（MIDDLE）
-            BlockPos middlePos = pBlockPos.above();
-            BlockState middleState = level.getBlockState(middlePos);
-
-            if (middleState.getBlock() == currentBlock) {
-                positions.add(middlePos);
-            }
-
-            // 检查顶部部件位置（HEAD）
-            BlockPos headPos = pBlockPos.above(2);
-            BlockState headState = level.getBlockState(headPos);
-
-            if (headState.getBlock() == currentBlock) {
-                positions.add(headPos);
-            }
+            positions.add(primePos);
+            addIfSameBlock(level, positions, targetBlock, primePos.above());      // MIDDLE
+            addIfSameBlock(level, positions, targetBlock, primePos.above(2));     // HEAD
 
             return positions.toArray(new BlockPos[0]);
         }
     },
     OVERRIDE_VERTICAL_TRIPLE {
         @Override
-        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
+        public BlockPos[] getAllPositions(Level level, BlockState primeBs, BlockPos primePos) {
             List<BlockPos> positions = new ArrayList<>();
-            Block currentBlock = pBlockState.getBlock();
-            Direction facing = pBlockState.getValue(AbstractSeatBlock.FACING);
+            Direction facing = primeBs.getValue(AbstractSeatBlock.FACING);
+            Block targetBlock = primeBs.getBlock();
 
-            // 总是添加主部件位置（MIDDLE）
-            positions.add(pBlockPos);
-
-            BlockPos right = pBlockPos.relative(facing.getClockWise()); // 右边
-            BlockState rightBS = level.getBlockState(right);
-
-            if (rightBS.getBlock() == currentBlock) {
-                positions.add(right);
-            }
-
-            BlockPos left = pBlockPos.relative(facing.getCounterClockWise()); // 左边
-            BlockState leftBS = level.getBlockState(left);
-
-            if (leftBS.getBlock() == currentBlock) {
-                positions.add(left);
-            }
-            positions.add(left);
+            positions.add(primePos);
+            addIfSameBlock(level, positions, targetBlock, primePos.relative(facing.getClockWise()));         // 右边
+            addIfSameBlock(level, positions, targetBlock, primePos.relative(facing.getCounterClockWise()));  // 左边
 
             return positions.toArray(new BlockPos[0]);
         }
     },
     CRUX {
         @Override
-        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
+        public BlockPos[] getAllPositions(Level level, BlockState primeBs, BlockPos primePos) {
             List<BlockPos> positions = new ArrayList<>();
-            Block currentBlock = pBlockState.getBlock();
-            Direction facing = pBlockState.getValue(AbstractSeatBlock.FACING);
+            Direction facing = primeBs.getValue(AbstractSeatBlock.FACING);
+            Block targetBlock = primeBs.getBlock();
 
-            // 总是添加主部件位置
-            positions.add(pBlockPos);
+            positions.add(primePos);
 
-            BlockPos above = pBlockPos.above(); // 上面
-            BlockState aboveBS = level.getBlockState(above);
-            
-            if (aboveBS.getBlock() == currentBlock) {
-                positions.add(above);
-            }
+            BlockPos above = primePos.above();
+            addIfSameBlock(level, positions, targetBlock, above);                    // 上面
+            addIfSameBlock(level, positions, targetBlock, above.relative(facing.getClockWise()));         // 右上
+            addIfSameBlock(level, positions, targetBlock, above.relative(facing.getCounterClockWise()));  // 左上
 
-            BlockPos right = above.relative(facing.getClockWise()); // 右边
-            BlockState rightBS = level.getBlockState(right);
-
-            if (rightBS.getBlock() == currentBlock) { 
-                positions.add(right);
-            }
-            
-            BlockPos left = above.relative(facing.getCounterClockWise()); // 左边
-            BlockState leftBS = level.getBlockState(left);
-
-            if (leftBS.getBlock() == currentBlock) {
-                positions.add(left);
-            }
-            positions.add(left);  
-            
-            if (leftBS.getBlock() == currentBlock) { 
-                positions.add(above);
-            }
             return positions.toArray(new BlockPos[0]);
         }
     },
     PETRINE_CROSS {
         @Override
-        public BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos) {
+        public BlockPos[] getAllPositions(Level level, BlockState primeBs, BlockPos primePos) {
             List<BlockPos> positions = new ArrayList<>();
-            Block currentBlock = pBlockState.getBlock();
-            Direction facing = pBlockState.getValue(AbstractSeatBlock.FACING);
+            Direction facing = primeBs.getValue(AbstractSeatBlock.FACING);
+            Block targetBlock = primeBs.getBlock();
 
-            // 总是添加主部件位置
-            positions.add(pBlockPos);
+            positions.add(primePos);
+            addIfSameBlock(level, positions, targetBlock, primePos.above());                              // 上面
+            addIfSameBlock(level, positions, targetBlock, primePos.relative(facing.getClockWise()));     // 右边
+            addIfSameBlock(level, positions, targetBlock, primePos.relative(facing.getCounterClockWise())); // 左边
 
-            BlockPos above = pBlockPos.above(); // 上面
-            BlockState aboveBS = level.getBlockState(above);
-
-            if (aboveBS.getBlock() == currentBlock) {
-                positions.add(above);
-            }
-
-            BlockPos right = pBlockPos.relative(facing.getClockWise()); // 右边
-            BlockState rightBS = level.getBlockState(right);
-            positions.add(right);
-
-            if (rightBS.getBlock() == currentBlock) {
-                positions.add(above);
-            }
-
-            BlockPos left = pBlockPos.relative(facing.getCounterClockWise()); // 左边
-            BlockState leftBS = level.getBlockState(left);
-            positions.add(left);
-
-            if (leftBS.getBlock() == currentBlock) {
-                positions.add(above);
-            }
             return positions.toArray(new BlockPos[0]);
         }
-    }
-    ;
+    },
+        HOLLOW_FRAME_3x3 {
+            @Override
+            public BlockPos[] getAllPositions(Level level, BlockState primeBs, BlockPos primePos) {
+                List<BlockPos> positions = new ArrayList<>();
+                Block targetBlock = primeBs.getBlock();
+
+                positions.add(primePos);
+
+                // 获取所有理论位置并批量检查
+                BlockPos[] theoreticalPositions = getTheoreticalPositions(primeBs, primePos);
+                addAllIfSameBlock(level, positions, targetBlock, theoreticalPositions);
+
+                return positions.toArray(new BlockPos[0]);
+            }
+        };
 
     /**
      * 获取从主部件开始的所有相连部件位置
@@ -237,57 +150,73 @@ public enum FurnitureShapeType {
      * 如果某个部件不是相同的方块类型，则停止查找并返回已找到的位置
      *
      * @param level 世界
-     * @param pBlockState 主部件的方块状态
-     * @param pBlockPos 主部件的位置
+     * @param primeBs 主部件的方块状态
+     * @param primePos 主部件的位置
      * @return 所有相连的部件位置数组
      */
-    public abstract BlockPos[] getAllPositions(Level level, BlockState pBlockState, BlockPos pBlockPos);
+    public abstract BlockPos[] getAllPositions(Level level, BlockState primeBs, BlockPos primePos);
 
     /**
      * 获取理论上的所有位置（不考虑实际是否存在对应方块）
      */
-    public BlockPos[] getTheoreticalPositions(BlockState pBlockState, BlockPos pBlockPos) {
-        final Direction direction = pBlockState.getValue(AbstractSeatBlock.FACING);
+    public BlockPos[] getTheoreticalPositions(BlockState primeBs, BlockPos primePos) {
+        final Direction direction = primeBs.getValue(AbstractSeatBlock.FACING);
+        final Direction counterClockWise = direction.getCounterClockWise();
         return switch (this) {
-            case NORMAL -> new BlockPos[]{pBlockPos};
+            case NORMAL -> new BlockPos[]{primePos};
             case HORIZONTAL_DOUBLE -> new BlockPos[]{
-                    pBlockPos,
-                    pBlockPos.relative(direction)
+                    primePos,
+                    primePos.relative(direction)
             };
             case HORIZONTAL_TRIPLE -> new BlockPos[]{
-                    pBlockPos,
-                    pBlockPos.relative(direction),
-                    pBlockPos.relative(direction, 2)
+                    primePos,
+                    primePos.relative(direction),
+                    primePos.relative(direction, 2)
             };
             case VERTICAL_DOUBLE -> new BlockPos[]{
-                    pBlockPos,
-                    pBlockPos.above()
+                    primePos,
+                    primePos.above()
             };
             case VERTICAL_TRIPLE -> new BlockPos[]{
-                    pBlockPos,
-                    pBlockPos.above(),
-                    pBlockPos.above(2)
+                    primePos,
+                    primePos.above(),
+                    primePos.above(2)
             };
             case OVERRIDE_VERTICAL_TRIPLE -> new BlockPos[]{
-                    pBlockPos,
-                    pBlockPos.relative(direction.getClockWise()),
-                    pBlockPos.relative(direction.getCounterClockWise())
+                    primePos,
+                    primePos.relative(direction.getClockWise()),
+                    primePos.relative(counterClockWise)
             };
             case CRUX -> {
-                BlockPos above = pBlockPos.above();
+                BlockPos above = primePos.above();
                 yield new BlockPos[]{
-                        pBlockPos,
+                        primePos,
                         above,
                         above.relative(direction.getClockWise()),
-                        above.relative(direction.getCounterClockWise())
+                        above.relative(counterClockWise)
                 };
             }
             case PETRINE_CROSS -> new BlockPos[] {
-                    pBlockPos,
-                    pBlockPos.above(),
-                    pBlockPos.relative(direction.getClockWise()),
-                    pBlockPos.relative(direction.getCounterClockWise())
+                    primePos,
+                    primePos.above(),
+                    primePos.relative(direction.getClockWise()),
+                    primePos.relative(counterClockWise)
             };
+            case HOLLOW_FRAME_3x3 -> {
+                BlockPos below2 = primePos.below(2);
+                BlockPos below = primePos.below();
+                Direction opposite = counterClockWise.getOpposite();
+                yield new BlockPos[] {
+                        below2.relative(opposite),
+                        below2,
+                        below2.relative(counterClockWise),
+                        below.relative(opposite),
+                        below.relative(counterClockWise),
+                        primePos.relative(opposite),
+                        primePos.relative(counterClockWise),
+                        primePos
+                };
+            }
         };
     }
 
@@ -312,5 +241,18 @@ public enum FurnitureShapeType {
     public int getExistingPartCount(Level level, BlockState pBlockState, BlockPos pBlockPos) {
         BlockPos[] positions = getAllPositions(level, pBlockState, pBlockPos);
         return positions.length;
+    }
+
+    private static void addIfSameBlock(@NotNull Level level, List<BlockPos> positions, Block targetBlock, BlockPos pos) {
+        if (level.getBlockState(pos).getBlock() == targetBlock) {
+            positions.add(pos);
+        }
+    }
+    private static void addAllIfSameBlock(Level level, List<BlockPos> positions, Block targetBlock, BlockPos @NotNull ... posArray) {
+        for (BlockPos pos : posArray) {
+            if (level.getBlockState(pos).getBlock() == targetBlock) {
+                positions.add(pos);
+            }
+        }
     }
 }

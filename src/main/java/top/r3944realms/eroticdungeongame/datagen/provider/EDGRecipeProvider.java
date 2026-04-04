@@ -301,5 +301,14 @@ public class EDGRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron_bars", has(Items.IRON_BARS))
                 .save(consumer);
         DungeonSpecialRecipeBuilder.special(EDGRecipeSerializers.DUNGEON_KEY_COPY.get()).save(consumer, "key_copy");
+        DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.METAL_DEVICES, EDGItems.METAL_FRAME_ITEM.get())
+                .define('W', Items.IRON_BLOCK)
+                .define('I', Items.IRON_INGOT)
+                .pattern("IWI")
+                .pattern("W W")
+                .pattern("IWI")
+                .group("metal_frame")
+                .unlockedBy("has_iron_bars", has(Items.IRON_BARS))
+                .save(consumer);
     }
 }

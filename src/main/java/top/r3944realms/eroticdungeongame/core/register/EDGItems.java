@@ -388,6 +388,7 @@ public class EDGItems {
     public static final RegistryObject<Item> BAMBOO_HANGING_POST =  registerHangingPostItem(WoodType.BAMBOO);
 
     public static final RegistryObject<Item> IRON_CAGE_ITEM = ITEMS.register("iron_cage", () -> new IronCageItem(new Item.Properties()));
+    public static final RegistryObject<Item> METAL_FRAME_ITEM = registerMetalFrameItem();
 
     public static final RegistryObject<Item> GLASS_DISPLAY_RACK = registerGlassDisplayRackItem();
     public static final RegistryObject<Item> WHITE_STAINED_GLASS_DISPLAY_RACK = registerGlassDisplayRackItem(ColorContent.WHITE);
@@ -571,6 +572,15 @@ public class EDGItems {
         }
         RegistryObject<Item> item = ITEMS.register("glass_display_rack", () -> new BlockItem(
                 EDGBlocks.getGlassDisplayRackBlock()
+                , new Item.Properties()
+        ));
+        SEAT_ITEMS.add(item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerMetalFrameItem() {
+        RegistryObject<Item> item = ITEMS.register("metal_frame", () -> new BlockItem(
+                EDGBlocks.METAL_FRAME.get()
                 , new Item.Properties()
         ));
         SEAT_ITEMS.add(item);

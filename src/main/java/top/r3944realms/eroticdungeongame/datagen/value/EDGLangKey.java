@@ -2420,6 +2420,21 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                     )
             );
         }
+        {
+            LangKeyValue keyValue = LangKeyValue.ofSupplier(
+                    EDGItems.METAL_FRAME_ITEM, ModPartEnum.ITEM,
+                    "Metal Frame", "金属架", "金屬架", "架"
+            );
+            addLang(
+                    keyValue
+            );
+            addLang(
+                    LangKeyValue.copyOf(
+                            EDGBlocks.METAL_FRAME, ModPartEnum.BLOCK,
+                            keyValue
+                    )
+            );
+        }
         for (DisplayRackBlock displayRackBlock : EDGBlocks.getDisplayRackBlocks()) {
             Tuple colorNameTranslation = ColorContent.getColorNameTranslation(displayRackBlock.getColor());
             LangKeyValue keyValue = LangKeyValue.ofSupplier(

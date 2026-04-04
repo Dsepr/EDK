@@ -32,47 +32,90 @@ import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 
 public enum DeviceInfoOverlay implements IGuiOverlay {
     INSTANCE;
+
     private float alpha = 0f;
-    private long lastUpdateTime = 0;
+    private long lastUpdateTime = System.currentTimeMillis();  // 修复1：初始化为当前时间
     private boolean isShowing = false;
+    private boolean lastShouldShow = false;  // 新增：记录上一帧的状态
+    private int stableCounter = 0;  // 新增：稳定计数器，防止抖动
+    private static final int STABLE_THRESHOLD = 3;  // 需要连续稳定3帧才切换
+
+    private static final Minecraft mc = Minecraft.getInstance();
+
     private float easeInOutCubic(float t) {
         return t < 0.5f ? 4 * t * t * t : 1 - (float) Math.pow(-2 * t + 2, 3) / 2;
     }
-    private static final Minecraft mc = Minecraft.getInstance();
+
     public static boolean shouldNotShowOverlay() {
         return mc.level == null || mc.player == null || mc.player.isSpectator() || !EDGConfig.COMMON.SHOW_LOCK_OVERLAY.get();
     }
+
     @Override
     public void render(ForgeGui gui, GuiGraphics guiGraphics, float partialTick, int screenWidth, int screenHeight) {
-        if (shouldNotShowOverlay()) return;
-        if (!EDGConfig.COMMON.SHOW_LOCK_OVERLAY.get()) return;
+        if (shouldNotShowOverlay()) {
+            // 确保离开时完全淡出
+            if (isShowing) {
+                isShowing = false;
+                stableCounter = 0;
+            }
+            updateAlpha();
+            if (alpha > 0.01f) {
+                renderLockText(guiGraphics, screenWidth, screenHeight, easeInOutCubic(alpha));
+            }
+            return;
+        }
+
+        // 检测当前是否应该显示
+        boolean currentShouldShow = checkShouldShow();
+
+        // 防抖处理：只有连续多帧状态一致才切换
+        if (currentShouldShow == lastShouldShow) {
+            stableCounter = Math.min(stableCounter + 1, STABLE_THRESHOLD + 1);
+        } else {
+            stableCounter = 0;
+        }
+
+        lastShouldShow = currentShouldShow;
+
+        // 只有稳定后才切换显示状态
+        boolean targetShowing = stableCounter >= STABLE_THRESHOLD && currentShouldShow;
+
+        if (targetShowing != isShowing) {
+            isShowing = targetShowing;
+        }
+
+        // 更新透明度
+        updateAlpha();
+
+        // 渲染
+        if (alpha > 0.01f) {
+            renderLockText(guiGraphics, screenWidth, screenHeight, easeInOutCubic(alpha));
+        }
+    }
+
+    private boolean checkShouldShow() {
+        if (shouldNotShowOverlay()) return false;
 
         BlockPos lookingAtBlock = getLookingAtBlock();
-        boolean shouldShow = false;
+        if (lookingAtBlock == null) return false;
 
-        if (lookingAtBlock != null) {
-            assert mc.level != null;
-            BaseSeatBlockEntity seatBlockEntity = FurnitureHelper.getSeatBlockEntity(mc.level, lookingAtBlock);
-            if (seatBlockEntity != null && seatBlockEntity.hasLockCode()) {
-                shouldShow = true;
-            }
-        }
+        assert mc.level != null;
+        BaseSeatBlockEntity seatBlockEntity = FurnitureHelper.getSeatBlockEntity(mc.level, lookingAtBlock);
+        return seatBlockEntity != null && seatBlockEntity.hasLockCode();
+    }
 
+    private void updateAlpha() {
         long currentTime = System.currentTimeMillis();
-        float deltaTime = Math.min(0.05f, (currentTime - lastUpdateTime) / 1000f);
+        float deltaTime = (currentTime - lastUpdateTime) / 1000f;
+
+        // 限制最大delta，避免跳跃太大
+        deltaTime = Math.min(0.05f, deltaTime);
         lastUpdateTime = currentTime;
 
-        if (shouldShow && !isShowing) {
-            isShowing = true;
-        } else if (!shouldShow && isShowing) {
-            isShowing = false;
-        }
-
-        // 使用缓动函数使动画更平滑
-        float fadeDuration = 0.3f; // 淡入淡出持续时间（秒）
+        float fadeDuration = 0.2f;  // 缩短淡入淡出时间，响应更快
         float targetAlpha = isShowing ? 1f : 0f;
 
-        if (Math.abs(alpha - targetAlpha) < 0.01f) {
+        if (Math.abs(alpha - targetAlpha) < 0.005f) {
             alpha = targetAlpha;
         } else {
             float step = deltaTime / fadeDuration;
@@ -81,12 +124,6 @@ public enum DeviceInfoOverlay implements IGuiOverlay {
             } else {
                 alpha = Math.max(0f, alpha - step);
             }
-        }
-
-        if (alpha > 0.01f) {
-            // 应用缓动效果到alpha值
-            float easedAlpha = easeInOutCubic(alpha);
-            renderLockText(guiGraphics, screenWidth, screenHeight, easedAlpha);
         }
     }
 
@@ -113,17 +150,25 @@ public enum DeviceInfoOverlay implements IGuiOverlay {
                     scale = (float) (1.5 - t * 0.7);
                 }
 
-                // 计算颜色，包含alpha通道
-                int color = (int)(alpha * 255) << 24 | 0xFF5555; // 保留红色，应用alpha
+                // 颜色随距离变化，更直观
+                int color = (int)(alpha * 255) << 24;
+                if (distance > 4.0) {
+                    color |= 0xFF6666;  // 远距离淡红色
+                } else if (distance > 3.0) {
+                    color |= 0xFF8888;
+                } else {
+                    color |= 0xFF5555;  // 近距离鲜红色
+                }
 
-                int scaledTextWidth = (int)(mc.font.width(message) * scale);
+                int textWidth = mc.font.width(message);
+                int scaledTextWidth = (int)(textWidth * scale);
                 int x = (screenWidth - scaledTextWidth) / 2;
                 int y = screenHeight - 80;
 
                 guiGraphics.pose().pushPose();
                 guiGraphics.pose().translate(x, y, 0);
                 guiGraphics.pose().scale(scale, scale, scale);
-                guiGraphics.drawString(mc.font, message, 0, 0, color);
+                guiGraphics.drawString(mc.font, message, 0, 0, color, false);  // 添加阴影更清晰
                 guiGraphics.pose().popPose();
             }
         }

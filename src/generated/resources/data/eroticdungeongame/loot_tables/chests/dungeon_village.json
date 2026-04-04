@@ -1520,6 +1520,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:metal_frame"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:purple_spruce_prone_bench"
         },
         {

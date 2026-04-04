@@ -1,4 +1,4 @@
-// 1.20.1	2026-03-04T01:11:29.2433329	Loot Tables
+// 1.20.1	2026-04-04T17:59:28.3027978	Loot Tables
 50ca00bfc913111d52edecb78f3cd2e5a0e295c8 data/eroticdungeongame/loot_tables/blocks/acacia_crux.json
 0f31a8aa4b8ff0dfd57361414a1ec1ec34e557ef data/eroticdungeongame/loot_tables/blocks/acacia_cuff_pole.json
 26fe092b0ae90db25d1a5961d36647aab0c55857 data/eroticdungeongame/loot_tables/blocks/acacia_hanging_post.json
@@ -216,6 +216,7 @@ c11871620cc4354438bd751196ec01d614e3544b data/eroticdungeongame/loot_tables/bloc
 b560dd199ff5d7e842bd15a3200b7c2ad487b86c data/eroticdungeongame/loot_tables/blocks/mangrove_spanish_donkey.json
 89fa849b6ff3180899f8da8f6148f66fc704f1e6 data/eroticdungeongame/loot_tables/blocks/mangrove_wall_rack.json
 2cd0ef3363ed7c218a096cd2921b4efb497317d0 data/eroticdungeongame/loot_tables/blocks/mangrove_x_cross.json
+1f37cd6205c87da76e11a3b85fd9c77299e38ce4 data/eroticdungeongame/loot_tables/blocks/metal_frame.json
 c3f08cfa779291a9228f7c19058e7f1a29d6b7d4 data/eroticdungeongame/loot_tables/blocks/oak_crux.json
 13dcf6ece8873aa1265d9fbb1435333a29ef13aa data/eroticdungeongame/loot_tables/blocks/oak_cuff_pole.json
 47b7c4be11030a4e3912f21e218559b537fa24ff data/eroticdungeongame/loot_tables/blocks/oak_hanging_post.json
@@ -327,4 +328,4 @@ b0a1662fe298f2f3835cd4721a974c3966c70ceb data/eroticdungeongame/loot_tables/bloc
 e7d8ce90b5e125773fae1a0dc678502e5f75b04b data/eroticdungeongame/loot_tables/blocks/yellow_spruce_prone_bench.json
 83f9473ace3cdd190aedb0124c863d24e3a3cb93 data/eroticdungeongame/loot_tables/blocks/yellow_stained_glass_display_rack.json
 a0621907e932740d2c965d6a63a813603586102a data/eroticdungeongame/loot_tables/blocks/yellow_warped_prone_bench.json
-24461b95d785eb3b49727a21efca9429d77af0d7 data/eroticdungeongame/loot_tables/chests/dungeon_village.json
+4663a688a5e6a5386d3c563bb7aee4fe358c9934 data/eroticdungeongame/loot_tables/chests/dungeon_village.json

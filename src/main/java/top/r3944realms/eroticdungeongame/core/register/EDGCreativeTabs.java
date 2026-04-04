@@ -56,6 +56,7 @@ public class EDGCreativeTabs {
                 EDGItems.DISPLAY_RACK_ITEMS.values().forEach(i -> output.accept(i.get()));
                 output.accept(EDGItems.GLASS_DISPLAY_RACK.get());
                 EDGItems.STAINED_GLASS_DISPLAY_RACK_ITEMS.values().forEach(i -> output.accept(i.get()));
+                output.accept(EDGItems.METAL_FRAME_ITEM.get());
             })
             .build()
     );

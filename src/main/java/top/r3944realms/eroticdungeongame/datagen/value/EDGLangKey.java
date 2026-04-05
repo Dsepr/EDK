@@ -131,18 +131,42 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 "此鑰匙與當前設備不匹配",
                 "鑰機不契"
         ));
+
         addLang(LangKeyValue.ofSupplier(EDGItems.DEVICE_KEY, ModPartEnum.ITEM,
                 "Device Key",
                 "设备钥匙",
                 "設備鑰匙",
                 "机钥"
         ));
+
+        addLang(LangKeyValue.ofSupplier(EDGItems.MASTER_DEVICE_KEY, ModPartEnum.ITEM,
+                "Master Device Key",
+                "万能设备钥匙",
+                "萬能設備鑰匙",
+                "萬能机钥"
+        ));
+
+        addLang(LangKeyValue.ofKey(ModPartEnum.MESSAGE.getFullKey(EroticDungeon.MOD_ID, "master_dungeon_key_01"), ModPartEnum.MESSAGE,
+                "Hold key in main hand and Right Click to lock the corresponding device, Only unlocked by master device key",
+                "主手持有万能钥匙右键锁定对应设备，仅万能钥匙可解锁",
+                "主手持有萬能鑰匙右鍵鎖定對應設備，僅萬能鑰匙可解鎖",
+                "主手持萬能鑰，右擊鎖定對應之機，唯此类鑰可解"
+        ));
+
+        addLang(LangKeyValue.ofKey(ModPartEnum.MESSAGE.getFullKey(EroticDungeon.MOD_ID, "master_dungeon_key_02"), ModPartEnum.MESSAGE,
+                "Hold key in main hand and Right Click to unlock the corresponding device",
+                "主手持有万能钥匙右键解锁对应设备",
+                "主手持有萬能鑰匙右鍵解鎖對應設備",
+                "主手持萬能鑰，右擊解鎖對應之機"
+        ));
+
         addLang(LangKeyValue.ofKey(ModPartEnum.MESSAGE.getFullKey(EroticDungeon.MOD_ID, "dungeon_key_01"), ModPartEnum.MESSAGE,
                 "Hold key in main hand and Right Click to lock the corresponding device",
                 "主手持有钥匙右键锁定对应设备",
                 "主手持有鑰匙右鍵鎖定對應設備",
                 "主手持鑰，右擊，可鎖對應之機"
         ));
+
         addLang(LangKeyValue.ofKey(
                 ModPartEnum.DESCRIPTION.getFullKey(EroticDungeon.MOD_ID, "key_content"),ModPartEnum.DESCRIPTION,
                 "Device Key: ",
@@ -2193,6 +2217,11 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                     "Seat", "座椅", "座椅", "座"
                 )
         );
+        addLang(
+                LangKeyValue.ofKey(ModPartEnum.ENTITY.getFullKey(EroticDungeon.MOD_ID, "iron_ball"), ModPartEnum.ENTITY,
+                        "Iron Ball", "铁球", "鐵球", "鐵球"
+                )
+        );
     }
 
     private void initBlockAndBlockItemLangKeyValues() {
@@ -2434,6 +2463,13 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                             keyValue
                     )
             );
+        }
+        {
+            addLang(
+                    LangKeyValue.ofSupplier(
+                    EDGItems.IRON_BALL, ModPartEnum.ITEM,
+                    "Iron Ball", "铁球", "鐵球", "鐵球"
+            ));
         }
         for (DisplayRackBlock displayRackBlock : EDGBlocks.getDisplayRackBlocks()) {
             Tuple colorNameTranslation = ColorContent.getColorNameTranslation(displayRackBlock.getColor());

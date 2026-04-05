@@ -61,7 +61,8 @@ public class EroticDungeon {
         EDGRecipeBookTypes.init();
         EDGRecipeTypeCategories.init();
         EDGNetworkHandler.register();
-        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, EDGConfig.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, EDGConfig.COMMON_SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, EDGConfig.SERVER_SPEC);
     }
     @Contract("_ -> new")
     public static @NotNull ResourceLocation rl(String path) {

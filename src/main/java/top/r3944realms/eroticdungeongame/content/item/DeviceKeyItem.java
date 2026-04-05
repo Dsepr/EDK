@@ -114,7 +114,7 @@ public class DeviceKeyItem extends Item {
         return InteractionResult.PASS;
     }
 
-    private static @Nullable InteractionResult keyBindLogic(@NotNull BlockState state, BlockPos pos, Level level, ItemStack itemInHand, Player player) {
+    protected @Nullable InteractionResult keyBindLogic(@NotNull BlockState state, BlockPos pos, Level level, ItemStack itemInHand, Player player) {
         if (state.getBlock() instanceof ISeatBlock seatBlock) {
             if (seatBlock instanceof IHasPrimaryPart<?> part) {
                 pos = part.getPrimaryPartPos(state, pos);
@@ -210,7 +210,7 @@ public class DeviceKeyItem extends Item {
      * 匹配密码
      */
     public static boolean isMatch(@NotNull ItemStack stack, long code) {
-        return stack.getItem() instanceof DeviceKeyItem && stack.getOrCreateTag().contains(LOCK_CODE) && Objects.equals(stack.getOrCreateTag().getLong(LOCK_CODE), code);
+        return (stack.getItem() instanceof DeviceKeyItem && stack.getOrCreateTag().contains(LOCK_CODE) && Objects.equals(stack.getOrCreateTag().getLong(LOCK_CODE), code)) || stack.getItem() instanceof MasterDeviceKeyItem;
     }
 
     @Override
@@ -233,7 +233,7 @@ public class DeviceKeyItem extends Item {
             pTooltipComponents.add(Component.translatable("message.eroticdungeongame.dungeon_key_03").withStyle(ChatFormatting.GRAY));
             pTooltipComponents.add(component);
 
-        }else pTooltipComponents.add(Component.translatable("message.eroticdungeongame.dungeon_key_01").withStyle(ChatFormatting.GRAY));
+        } else pTooltipComponents.add(Component.translatable("message.eroticdungeongame.dungeon_key_01").withStyle(ChatFormatting.GRAY));
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
     }
 }

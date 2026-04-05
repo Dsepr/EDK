@@ -17,12 +17,14 @@
 package top.r3944realms.eroticdungeongame.workspace;
 
 import net.minecraft.world.entity.Entity;
+import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.eventbus.api.IEventBus;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.capability.IPlayerDungeonData;
 import top.r3944realms.eroticdungeongame.api.workspace.IWorkSpaceHelper;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
+import top.r3944realms.eroticdungeongame.core.capability.AbstractPlayerDungeonData;
 import top.r3944realms.eroticdungeongame.core.capability.PlayerDungeonDataProvider;
 
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -37,12 +39,15 @@ public class WorkSpaceHelper implements IWorkSpaceHelper {
     public boolean isInDevice(@NotNull Entity player) {
         if (checkIsPlayer(player) && player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
             AtomicBoolean hasSeat = new AtomicBoolean(false);
-            player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP)
-                    .ifPresent(i->{
-                        if (i.getDeviceMainBlockPos() != null) {
-                            hasSeat.set(true);
-                        }
-                    });
+            LazyOptional<AbstractPlayerDungeonData> capability = player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP);
+            if (capability.isPresent()) {
+                capability
+                        .ifPresent(i -> {
+                            if (i.getDeviceMainBlockPos() != null) {
+                                hasSeat.set(true);
+                            }
+                        });
+            } else return false;
             return hasSeat.get();
         }
         return false;
@@ -51,12 +56,15 @@ public class WorkSpaceHelper implements IWorkSpaceHelper {
     @Override
     public void tryToDoIfInDevice(@NotNull Entity player, Consumer<IPlayerDungeonData> action, Runnable fallback) {
         if (checkIsPlayer(player) && player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
-            player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP)
-                    .ifPresent(i->{
-                        if (i.getDeviceMainBlockPos() != null) {
-                            action.accept(i);
-                        } else fallback.run();
-                    });
+            LazyOptional<AbstractPlayerDungeonData> capability = player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP);
+            if (capability.isPresent()) {
+                capability
+                        .ifPresent(i -> {
+                            if (i.getDeviceMainBlockPos() != null) {
+                                action.accept(i);
+                            } else fallback.run();
+                        });
+            } else fallback.run();
             return;
         }
         fallback.run();
@@ -66,12 +74,15 @@ public class WorkSpaceHelper implements IWorkSpaceHelper {
     public <T> T tryToDoIfInDeviceAndRet(@NotNull Entity player, Function<IPlayerDungeonData, T> action, Supplier<T> fallback) {
         if (checkIsPlayer(player) && player.isPassenger() && player.getVehicle() instanceof SeatEntity) {
             AtomicReference<T> ret = new AtomicReference<>();
-            player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP)
-                    .ifPresent(i->{
-                        if (i.getDeviceMainBlockPos() != null) {
-                            ret.set(action.apply(i));
-                        } else ret.set(fallback.get());
-                    });
+            LazyOptional<AbstractPlayerDungeonData> capability = player.getCapability(PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP);
+            if (capability.isPresent()) {
+                capability
+                        .ifPresent(i -> {
+                            if (i.getDeviceMainBlockPos() != null) {
+                                ret.set(action.apply(i));
+                            } else ret.set(fallback.get());
+                        });
+            } else ret.set(fallback.get());
             return ret.get();
         }
         return fallback.get();

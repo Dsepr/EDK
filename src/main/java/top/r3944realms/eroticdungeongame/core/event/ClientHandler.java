@@ -45,6 +45,7 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.client.ClientNPCManager;
 import top.r3944realms.eroticdungeongame.client.EDGKeyBindings;
+import top.r3944realms.eroticdungeongame.client.renderer.entity.IronBallRenderer;
 import top.r3944realms.eroticdungeongame.client.shader.EDGShaders;
 import top.r3944realms.eroticdungeongame.client.gui.overlays.DeviceInfoOverlay;
 import top.r3944realms.eroticdungeongame.client.gui.screens.DungeonCraftingScreen;
@@ -258,6 +259,7 @@ public class ClientHandler {
                 }
             });
             event.registerEntityRenderer(EDGEntities.SEAT.get(), EmptySeatRenderer::new);
+            event.registerEntityRenderer(EDGEntities.IRON_BALL.get(), IronBallRenderer::new);
         }
         @SubscribeEvent
         public static void onRegisterParticles (RegisterParticleProvidersEvent event) {

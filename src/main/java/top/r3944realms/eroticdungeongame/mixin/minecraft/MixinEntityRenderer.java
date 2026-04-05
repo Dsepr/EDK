@@ -18,17 +18,24 @@ package top.r3944realms.eroticdungeongame.mixin.minecraft;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
+import top.r3944realms.eroticdungeongame.content.entity.IAnchorableEntity;
+import top.r3944realms.eroticdungeongame.util.ChainRenderUtil;
 
 @Mixin(EntityRenderer.class)
 public abstract class MixinEntityRenderer<T extends Entity> {
     @WrapMethod(method = "getSkyLightLevel")
-    protected int edg$getSkyLightLevel(T entity, BlockPos pos, Operation<Integer> original) {
+    protected int edg$render(T entity, BlockPos pos, Operation<Integer> original) {
         return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(
                 entity,
                 data -> {
@@ -41,5 +48,14 @@ public abstract class MixinEntityRenderer<T extends Entity> {
                 },
                 () -> original.call(entity, pos)
         );
+    }
+    @WrapMethod(method = "render")
+    protected void edg$render(T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight, Operation<Void> original) {
+        //noinspection MixinExtrasOperationParameters
+        original.call(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
+        if(entity instanceof IAnchorableEntity anchorable && anchorable.edg$getAnchorClientSide() != null ) {
+           ChainRenderUtil.renderChainTo(entity, partialTick, poseStack, buffer, anchorable.edg$getAnchorClientSide());
+        }
+
     }
 }

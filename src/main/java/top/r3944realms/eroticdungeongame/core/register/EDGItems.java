@@ -18,6 +18,7 @@ package top.r3944realms.eroticdungeongame.core.register;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -68,6 +69,7 @@ public class EDGItems {
             "filter", () -> new FilterItem(new Item.Properties().stacksTo(1))
     );
     public static final RegistryObject<Item> DEVICE_KEY = ITEMS.register("device_key", () -> new DeviceKeyItem(new Item.Properties()));
+    public static final RegistryObject<Item> MASTER_DEVICE_KEY = ITEMS.register("master_device_key", () -> new MasterDeviceKeyItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> WHIP = ITEMS.register("whip", () -> new WhipItem(5));
     // 床物品注册
     public static final RegistryObject<Item> WHITE_CUFF_BED = registerCuffBedItem(ColorContent.WHITE);
@@ -424,6 +426,10 @@ public class EDGItems {
     public static final RegistryObject<Item> GREEN_DISPLAY_RACK = registerDisplayRackItem(ColorContent.GREEN);
     public static final RegistryObject<Item> RED_DISPLAY_RACK = registerDisplayRackItem(ColorContent.RED);
     public static final RegistryObject<Item> BLACK_DISPLAY_RACK = registerDisplayRackItem(ColorContent.BLACK);
+
+    public static final RegistryObject<Item> IRON_BALL = ITEMS.register("iron_ball",
+            () -> new IronBallItem(new Item.Properties())
+    );
     private static RegistryObject<Item> registerCuffBedItem(@NotNull ColorContent color) {
         String name = color.getName() + "_cuff_bed";
         RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(

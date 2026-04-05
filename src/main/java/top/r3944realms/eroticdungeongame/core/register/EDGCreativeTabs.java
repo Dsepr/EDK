@@ -35,11 +35,13 @@ public class EDGCreativeTabs {
             .displayItems((itemDisplayParameters, output) -> {
                 output.accept(EDGItems.DUNGEON_CRAFTING_TABLE.get());
                 output.accept(EDGItems.DEVICE_KEY.get());
+                output.accept(EDGItems.MASTER_DEVICE_KEY.get());
                 output.accept(EDGItems.END_ROD_LOVE_MACHINE.get());
                 output.accept(EDGItems.LIGHTNING_ROD_LOVE_MACHINE.get());
                 for (int i = 1; i <= 5; i++){
                     output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(EDGEnchantments.CARROT_AND_STICK.get(), i)));
                 }
+                output.accept(EDGItems.IRON_BALL.get());
                 output.accept(EDGItems.WHIP.get());
                 EDGItems.CUFF_BED_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.RACK_ITEMS.values().forEach(i -> output.accept(i.get()));

@@ -19,26 +19,35 @@ package top.r3944realms.eroticdungeongame.config;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 public class EDGConfig {
-    public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
+    public static final ForgeConfigSpec.Builder COMMON_BUILDER = new ForgeConfigSpec.Builder();
     /**
      * The constant SPEC.
      */
-    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec COMMON_SPEC;
+    public static final ForgeConfigSpec.Builder SERVER_BUILDER = new ForgeConfigSpec.Builder();
+    /**
+     * The constant SPEC.
+     */
+    public static final ForgeConfigSpec SERVER_SPEC;
     /**
      * The constant COMMON.
      */
     public static final Common COMMON;
+
+    public static final Server SERVER;
     static {
-        BUILDER.comment("EroticDungeon Common Configuration / 通用配置").push("EroticDungeon");
+        COMMON_BUILDER.comment("EroticDungeon Common Configuration / 通用配置").push("EroticDungeon");
+        COMMON = new Common(COMMON_BUILDER);
+        COMMON_BUILDER.pop();
+        COMMON_SPEC = COMMON_BUILDER.build();
 
-        COMMON = new Common(BUILDER);
-
-        BUILDER.pop();
-        SPEC = BUILDER.build();
+        SERVER_BUILDER.comment("EroticDungeon Server Configuration / 服务器用配置").push("EroticDungeon");
+        SERVER = new Server(SERVER_BUILDER);
+        SERVER_BUILDER.pop();
+        SERVER_SPEC = SERVER_BUILDER.build();
     }
 
     public static class Common {
-
         // NORP相关配置
         public final ForgeConfigSpec.BooleanValue ENABLE_NORP;
         public final ForgeConfigSpec.IntValue NORP_INTERVAL_TIME;
@@ -171,6 +180,61 @@ public class EDGConfig {
             // 这里可以添加其他通用配置
 
             builder.pop(); // 退出通用配置组
+        }
+    }
+
+    public static class Server {
+        public final ForgeConfigSpec.DoubleValue ANCHORING_MAX_CHAIN_LENGTH;
+        public final ForgeConfigSpec.DoubleValue ANCHORING_SUFFOCATION_LENGTH;
+        public final ForgeConfigSpec.BooleanValue ANCHORING_ALLOW_ANCHORING_TO_WEIGHTED_ANCHORS;
+        public Server(ForgeConfigSpec.Builder builder) {
+            builder.comment(
+                    "Anchoring System Settings / 锚定系统设置",
+                    "----------------------------------------",
+                    "EN: Settings for entity anchoring mechanics",
+                    "CN: 实体锚定机制设置"
+            ).push("anchoring_settings");
+
+            ANCHORING_MAX_CHAIN_LENGTH = builder
+                    .comment(
+                            "EN: Maximum chain length for anchoring",
+                            "    Maximum distance between anchor and anchored entity",
+                            "    Default: 10.0 blocks",
+                            "    Min: 1.0, Max: 50.0",
+                            "",
+                            "CN: 锚定最大链长度",
+                            "    锚点与锚定实体之间的最大距离",
+                            "    默认值: 10.0格",
+                            "    最小值: 1.0, 最大值: 50.0"
+                    )
+                    .defineInRange("anchoringMaxChainLength", 10.0, 1.0, 50.0);
+
+            ANCHORING_SUFFOCATION_LENGTH = builder
+                    .comment(
+                            "EN: Suffocation length for anchoring",
+                            "    Distance at which anchored entity starts taking damage",
+                            "    Default: 15.0 blocks",
+                            "    Min: 5.0, Max: 30.0",
+                            "",
+                            "CN: 锚定窒息长度",
+                            "    锚定实体开始受到伤害的距离",
+                            "    默认值: 15.0格",
+                            "    最小值: 5.0, 最大值: 30.0"
+                    )
+                    .defineInRange("anchoringSuffocationLength", 15.0, 5.0, 30.0);
+
+            ANCHORING_ALLOW_ANCHORING_TO_WEIGHTED_ANCHORS = builder
+                    .comment(
+                            "EN: Allow anchoring to weighted anchors",
+                            "    If set to true, entities can be anchored to weighted anchors",
+                            "    Default: true",
+                            "",
+                            "CN: 允许锚定到加重锚点",
+                            "    如果设为true，实体可以锚定到加重锚点",
+                            "    默认值: true"
+                    )
+                    .define("anchoringAllowAnchoringToWeightedAnchors", true);
+
         }
     }
 }

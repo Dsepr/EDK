@@ -914,6 +914,7 @@ public class EDGCommand extends SimpleHelpCommand {
                     BlockEntity blockEntity = source.getLevel().getBlockEntity(data.getDeviceMainBlockPos());
                     if (blockEntity instanceof BaseSeatBlockEntity seatBlockEntity) {
                         seatBlockEntity.setLockCode(-1L);
+                        seatBlockEntity.setMasterLocked(false);
                         source.sendSuccess(() -> Component.translatable(
                                 "command.eroticdungeongame.device.unlock.self.success"), true);
                         return 1;
@@ -937,6 +938,7 @@ public class EDGCommand extends SimpleHelpCommand {
         BaseSeatBlockEntity seatBlockEntity = FurnitureHelper.getSeatBlockEntity(source.getLevel(), pos);
         if (seatBlockEntity != null) {
             seatBlockEntity.setLockCode(-1L);
+            seatBlockEntity.setMasterLocked(false);
             source.sendSuccess(() -> Component.translatable(
                     "command.eroticdungeongame.device.unlock.pos.success",
                     formatBlockPos(pos)), true);
@@ -957,6 +959,7 @@ public class EDGCommand extends SimpleHelpCommand {
                     BlockEntity blockEntity = source.getLevel().getBlockEntity(data.getDeviceMainBlockPos());
                     if (blockEntity instanceof BaseSeatBlockEntity seatBlockEntity) {
                         seatBlockEntity.setLockCode(-1L);
+                        seatBlockEntity.setMasterLocked(false);
                         source.sendSuccess(() -> Component.translatable(
                                 "command.eroticdungeongame.device.unlock.player.success",
                                 targetPlayer.getDisplayName()), true);

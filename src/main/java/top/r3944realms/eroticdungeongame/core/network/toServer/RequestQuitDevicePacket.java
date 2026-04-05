@@ -19,12 +19,14 @@ package top.r3944realms.eroticdungeongame.core.network.toServer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.network.NetworkEvent;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
+import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 import top.r3944realms.eroticdungeongame.util.IEDGEntity;
 
 import java.util.Objects;
@@ -63,8 +65,8 @@ public record RequestQuitDevicePacket(Optional<Long> code, Optional<UUID> otherP
 
                 if (isSelf) {
                     Player finalPlayer = player;
-                    if (player.isCreative()) {
-                        Services.WORK_SPACE.tryToDoIfInDevice(player, i -> ((IEDGEntity)finalPlayer).releaseEntityFromEDGDevice());
+                    if (player.isCreative() || sender.getItemInHand(InteractionHand.MAIN_HAND).is(EDGItems.MASTER_DEVICE_KEY.get())) {
+                        Services.WORK_SPACE.tryToDoIfInDevice(player, i -> ((IEDGEntity)finalPlayer).releaseEntityFromEDGDevice(true));
                     } else {
                         Services.WORK_SPACE.tryToDoIfInDevice(player, i -> {
                             if(sender.level().getBlockEntity(i.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seat) {
@@ -82,6 +84,10 @@ public record RequestQuitDevicePacket(Optional<Long> code, Optional<UUID> otherP
                 } else {
                     if (!Services.WORK_SPACE.isInDevice(sender)) {
                         Player finalPlayer = player;
+                        if (sender.getItemInHand(InteractionHand.MAIN_HAND).is(EDGItems.MASTER_DEVICE_KEY.get())) {
+                            ((IEDGEntity)finalPlayer).releaseEntityFromEDGDevice(true);
+                            return;
+                        }
                         Services.WORK_SPACE.tryToDoIfInDevice(player, i -> {
                             if(sender.level().getBlockEntity(i.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seat) {
                                 if (!seat.hasLockCode()) {

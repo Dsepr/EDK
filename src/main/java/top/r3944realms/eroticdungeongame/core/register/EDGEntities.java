@@ -24,12 +24,22 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
+import top.r3944realms.eroticdungeongame.content.entity.IronBallEntity;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 
 public class EDGEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, EroticDungeon.MOD_ID);
     public static final RegistryObject<EntityType<SeatEntity>> SEAT = registerSeat(SeatEntity::new);
+    public static final RegistryObject<EntityType<IronBallEntity>> IRON_BALL = registerIronBall(IronBallEntity::new);
 
+    private static <T extends Entity> RegistryObject<EntityType<T>> registerIronBall(EntityType.EntityFactory<T> entityFactory) {
+        return ENTITIES.register("iron_ball", () -> EntityType.Builder
+                .of(entityFactory, MobCategory.MISC)
+                .sized(8 / 16f, 0.5f)
+                .canSpawnFarFromPlayer().fireImmune()
+                .clientTrackingRange(10)
+                .build(EroticDungeon.rl("iron_ball").toString()));
+    }
     private static <T extends Entity> RegistryObject<EntityType<T>> registerSeat(EntityType.EntityFactory<T> entityFactory) {
         return ENTITIES.register("seat", () -> EntityType.Builder
                 .of(entityFactory, MobCategory.MISC)
@@ -37,6 +47,7 @@ public class EDGEntities {
                 .updateInterval(4)
                 .build(EroticDungeon.rl("seat").toString()));
     }
+
     public static void register(IEventBus eventBus) {
         ENTITIES.register(eventBus);
     }

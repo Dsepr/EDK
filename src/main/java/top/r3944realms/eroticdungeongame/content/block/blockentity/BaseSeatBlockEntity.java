@@ -52,12 +52,14 @@ import java.util.UUID;
 public abstract class BaseSeatBlockEntity extends BlockEntity {
     private UUID boundPlayerUUID;
     private long lockCode = -1;
+    private boolean isMasterLocked = false;
     private final String LOCK_CODE = "lock_code";
+    private final String MASTER_KEY_LOCKED = "master_key_locked";
     public long getLockCode() {
         return lockCode;
     }
     public boolean hasLockCode() {
-        return lockCode != -1;
+        return lockCode != -1 || isMasterLocked;
     }
 
     public void setLockCode(long lock) {
@@ -68,6 +70,20 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
     }
+
+    public boolean isMasterLocked() {
+        return isMasterLocked;
+    }
+
+    public void setMasterLocked(boolean locked) {
+        this.isMasterLocked = locked;
+        setChanged();
+        if (level != null && !level.isClientSide) {
+            // 强制发送更新包到客户端
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
     public BaseSeatBlockEntity(BlockEntityType<? extends BaseSeatBlockEntity> entity, BlockPos blockPos, BlockState blockState) {
         super(entity, blockPos, blockState);
 
@@ -199,6 +215,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         NBTWriter.of(compoundTag)
                         .string("Lock", "3944Realms")
                         .longValue(LOCK_CODE, getLockCode())
+                        .booleanValue(MASTER_KEY_LOCKED, isMasterLocked())
                         .uuidValueIf("PlayerUUID", hasBoundPlayer, this::getBoundPlayerUUID);
     }
 
@@ -208,6 +225,7 @@ public abstract class BaseSeatBlockEntity extends BlockEntity {
         NBTReader.of(compoundTag)
                 .string("Lock",ig -> {})
                 .longValue(LOCK_CODE, this::setLockCode)
+                .booleanValue(MASTER_KEY_LOCKED, this::setMasterLocked)
                 .uuid("PlayerUUID", this::setBoundPlayerUUID);
     }
 

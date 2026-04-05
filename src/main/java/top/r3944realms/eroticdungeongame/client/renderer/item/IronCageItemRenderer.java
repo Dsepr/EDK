@@ -20,7 +20,7 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
 import top.r3944realms.eroticdungeongame.client.model.item.IronCageItemModel;
 import top.r3944realms.eroticdungeongame.content.item.IronCageItem;
 
-public class IronCageItemRenderer  extends GeoItemRenderer<IronCageItem> {
+public class IronCageItemRenderer extends GeoItemRenderer<IronCageItem> {
     public IronCageItemRenderer() {
         super(new IronCageItemModel());
     }

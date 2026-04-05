@@ -38,6 +38,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
+import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 import top.r3944realms.eroticdungeongame.core.service.SeatService;
@@ -93,7 +94,7 @@ public interface ISeatBlock extends EntityBlock, IShapeCache<Map<Direction, Voxe
             return InteractionResult.SUCCESS;
         }
         ItemStack itemInHand = player.getItemInHand(hand);
-        if (itemInHand.is(EDGItems.DEVICE_KEY.get())) {
+        if (itemInHand.getItem() instanceof DeviceKeyItem) {
             return InteractionResult.PASS;
         }
 

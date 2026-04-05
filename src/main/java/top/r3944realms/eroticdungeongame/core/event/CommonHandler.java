@@ -20,8 +20,13 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.client.RecipeBookCategories;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterRecipeBookCategoriesEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -30,12 +35,16 @@ import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -43,6 +52,8 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.EDGVillagerTrades;
 import top.r3944realms.eroticdungeongame.content.command.EDGCommand;
+import top.r3944realms.eroticdungeongame.content.entity.IAnchorableEntity;
+import top.r3944realms.eroticdungeongame.content.entity.IronBallEntity;
 import top.r3944realms.eroticdungeongame.content.entity.npc.INPCPlayer;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCategory;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
@@ -54,6 +65,7 @@ import top.r3944realms.eroticdungeongame.core.compat.*;
 import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
 import top.r3944realms.eroticdungeongame.core.network.toClient.NPCInfoUpdatePacket;
 import top.r3944realms.eroticdungeongame.core.register.EDGCapabilities;
+import top.r3944realms.eroticdungeongame.core.register.EDGEntities;
 import top.r3944realms.eroticdungeongame.core.register.EDGRecipeTypes;
 import top.r3944realms.eroticdungeongame.datagen.EDGDataGenEvent;
 import top.r3944realms.eroticdungeongame.util.IEDGMinecraftServer;
@@ -119,9 +131,44 @@ public class CommonHandler {
             if (player == null || player.level().isClientSide()) return;
             DungeonDataSyncManager.logout(player);
         }
+
         @SubscribeEvent
         public static void onCommandRegister(RegisterCommandsEvent event) {
             EDGCommand command = new EDGCommand(event.getDispatcher(), event.getBuildContext());
+        }
+
+        @SubscribeEvent(priority = EventPriority.HIGHEST)
+        public static void playerInteractEntity(PlayerInteractEvent.EntityInteract event) {
+            if (event.getSide() == LogicalSide.CLIENT)
+                return;
+            if (event.getHand() == InteractionHand.MAIN_HAND) {
+                ServerPlayer player = (ServerPlayer) event.getEntity();
+
+                if (event.getTarget() instanceof Player) {
+                    IAnchorableEntity anchorableEntity = (IAnchorableEntity) event.getTarget();
+                    if (anchorableEntity.edg$isAnchored()) {
+                        if (player.getItemInHand(event.getHand()).is(Items.AIR)){
+                            anchorableEntity.edg$setAnchoredTo(null);
+
+                            player.level().playSound(null, event.getPos(), SoundEvents.CHAIN_BREAK, SoundSource.PLAYERS,
+                                    0.7f, 1);
+
+                            event.setCancellationResult(InteractionResult.SUCCESS);
+                            event.setCanceled(true);
+                        }
+                    } else if (player.getItemInHand(event.getHand()).is(Items.CHAIN)) {
+                        anchorableEntity.edg$setAnchoredTo(player);
+                        player.getItemInHand(InteractionHand.MAIN_HAND).shrink(1);
+
+                        player.level().playSound(null, event.getPos(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS,
+                                0.7f, 1);
+
+                        event.setCancellationResult(InteractionResult.SUCCESS);
+                        event.setCanceled(true);
+                    }
+
+                }
+            }
         }
     }
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)
@@ -181,6 +228,10 @@ public class CommonHandler {
         @SubscribeEvent
         public static void onSetUp (FMLCommonSetupEvent event) {
             event.enqueueWork(() -> EDGVillagerTrades.init(VillagerTrades.TRADES));
+        }
+        @SubscribeEvent
+        public static void registerAttributes(EntityAttributeCreationEvent event) {
+            event.put(EDGEntities.IRON_BALL.get(), IronBallEntity.createAttributes().build());
         }
 
         @SubscribeEvent

@@ -16,5 +16,14 @@
 
 package top.r3944realms.eroticdungeongame.content.entity.npc;
 
-public interface INPCPlayer {
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Targeting;
+import org.jetbrains.annotations.Nullable;
+
+public interface INPCPlayer extends Targeting {
+    @Nullable
+    @Override
+    default LivingEntity getTarget() {
+        return null;
+    }
 }

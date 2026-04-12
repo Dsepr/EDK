@@ -258,6 +258,11 @@ public class NPCServerPlayer extends ServerPlayer implements INPCPlayer {
         return animStep;
     }
 
+    @Override
+    public void setSpeed(float speed) {
+        super.setSpeed(speed);
+        this.setZza(speed);
+    }
 
     protected void updateControlFlags() {
         boolean flag = !(this.getControllingPassenger() instanceof Mob);

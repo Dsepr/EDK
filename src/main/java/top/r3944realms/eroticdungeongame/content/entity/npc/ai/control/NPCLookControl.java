@@ -21,6 +21,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.control.Control;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
 
 import java.util.Optional;
@@ -39,17 +40,17 @@ public class NPCLookControl implements Control {
     }
 
 
-    public void setLookAt(Vec3 lookVector) {
+    public void setLookAt(@NotNull Vec3 lookVector) {
         this.setLookAt(lookVector.x, lookVector.y, lookVector.z);
     }
 
 
-    public void setLookAt(Entity entity) {
+    public void setLookAt(@NotNull Entity entity) {
         this.setLookAt(entity.getX(), getWantedY(entity), entity.getZ());
     }
 
 
-    public void setLookAt(Entity entity, float deltaYaw, float deltaPitch) {
+    public void setLookAt(@NotNull Entity entity, float deltaYaw, float deltaPitch) {
         this.setLookAt(entity.getX(), getWantedY(entity), entity.getZ(), deltaYaw, deltaPitch);
     }
 
@@ -76,11 +77,11 @@ public class NPCLookControl implements Control {
 
         if (this.lookAtCooldown > 0) {
             --this.lookAtCooldown;
-            this.getYRotD().ifPresent((p_287447_) -> {
-                this.npc.yHeadRot = this.rotateTowards(this.npc.yHeadRot, p_287447_, this.yMaxRotSpeed);
+            this.getYRotD().ifPresent((aFloat) -> {
+                this.npc.yHeadRot = this.rotateTowards(this.npc.yHeadRot, aFloat, this.yMaxRotSpeed);
             });
-            this.getXRotD().ifPresent((p_289400_) -> {
-                this.npc.setXRot(this.rotateTowards(this.npc.getXRot(), p_289400_, this.xMaxRotAngle));
+            this.getXRotD().ifPresent((aFloat) -> {
+                this.npc.setXRot(this.rotateTowards(this.npc.getXRot(), aFloat, this.xMaxRotAngle));
             });
         } else {
             this.npc.yHeadRot = this.rotateTowards(this.npc.yHeadRot, this.npc.yBodyRot, 10.0F);

@@ -38,22 +38,28 @@ public class NPCFollowGoal extends Goal {
     @Override
     public boolean canUse() {
         this.target = npc.getTarget();
-        return target != null && npc.distanceToSqr(target) > stopDistance;
+        return target != null && target.isAlive() && npc.distanceToSqr(target) > stopDistance;
     }
     @Override
     public boolean canContinueToUse() {
-        return target != null && npc.distanceToSqr(target) > followDistance;
+        return target != null && target.isAlive() && npc.distanceToSqr(target) > followDistance;
     }
 
     @Override
     public void start() {
         npc.getNavigation().moveTo(target, speedModifier);
     }
+
+    @Override
+    public void stop() {
+        npc.setTarget(null);
+    }
+
     @Override
     public void tick() {
         npc.getLookControl().setLookAt(target, 30.0f, 30.0f);
         if (npc.distanceToSqr(target) > stopDistance) {
-            npc.getNavigation().moveTo(target, speedModifier);
+            npc.getNavigation().moveTo(target, speedModifier*5);
         } else {
             npc.getNavigation().stop();
         }

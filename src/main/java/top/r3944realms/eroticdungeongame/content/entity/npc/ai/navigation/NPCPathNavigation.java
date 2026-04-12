@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.*;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
 import top.r3944realms.eroticdungeongame.content.entity.npc.ai.navigation.pathfinder.NPCNodeEvaluator;
@@ -126,7 +127,7 @@ public abstract class NPCPathNavigation {
      * Returns a path to one of the elements of the stream or null
      */
     @Nullable
-    public Path createPath(Stream<BlockPos> targets, int accuracy) {
+    public Path createPath(@NotNull Stream<BlockPos> targets, int accuracy) {
         return this.createPath(targets.collect(Collectors.toSet()), 8, false, accuracy);
     }
 
@@ -152,7 +153,7 @@ public abstract class NPCPathNavigation {
      * Returns a path to the given entity or null
      */
     @Nullable
-    public Path createPath(Entity entity, int accuracy) {
+    public Path createPath(@NotNull Entity entity, int accuracy) {
         return this.createPath(ImmutableSet.of(entity.blockPosition()), 16, true, accuracy);
     }
 
@@ -165,7 +166,7 @@ public abstract class NPCPathNavigation {
     }
 
     @Nullable
-    protected Path createPath(Set<BlockPos> targets, int regionOffset, boolean offsetUpward, int accuracy, float followRange) {
+    protected Path createPath(@NotNull Set<BlockPos> targets, int regionOffset, boolean offsetUpward, int accuracy, float followRange) {
         if (targets.isEmpty()) {
             return null;
         } else if (this.npc.getY() < (double)this.level.getMinBuildHeight()) {
@@ -222,7 +223,7 @@ public abstract class NPCPathNavigation {
                 return false;
             } else {
                 this.trimPath();
-                if (this.path.getNodeCount() <= 0) {
+                if (this.path != null && this.path.getNodeCount() <= 0) {
                     return false;
                 } else {
                     this.speedModifier = speed;

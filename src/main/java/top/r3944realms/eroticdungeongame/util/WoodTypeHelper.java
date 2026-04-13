@@ -63,7 +63,9 @@ public class WoodTypeHelper {
                     Items.OAK_STAIRS,
                     Items.OAK_SLAB,
                     Items.OAK_FENCE,
-                    Items.OAK_FENCE_GATE
+                    Items.OAK_FENCE_GATE,
+                    Items.OAK_SIGN,
+                    Items.OAK_HANGING_SIGN
             )),
             Map.entry(WoodType.SPRUCE, Tuple.of(
                     Items.SPRUCE_LOG,
@@ -74,7 +76,9 @@ public class WoodTypeHelper {
                     Items.SPRUCE_STAIRS,
                     Items.SPRUCE_SLAB,
                     Items.SPRUCE_FENCE,
-                    Items.SPRUCE_FENCE_GATE
+                    Items.SPRUCE_FENCE_GATE,
+                    Items.SPRUCE_SIGN,
+                    Items.SPRUCE_HANGING_SIGN
             )),
             Map.entry(WoodType.BIRCH, Tuple.of(
                     Items.BIRCH_LOG,
@@ -85,7 +89,9 @@ public class WoodTypeHelper {
                     Items.BIRCH_STAIRS,
                     Items.BIRCH_SLAB,
                     Items.BIRCH_FENCE,
-                    Items.BIRCH_FENCE_GATE
+                    Items.BIRCH_FENCE_GATE,
+                    Items.BIRCH_SIGN,
+                    Items.BIRCH_HANGING_SIGN
             )),
             Map.entry(WoodType.JUNGLE, Tuple.of(
                     Items.JUNGLE_LOG,
@@ -96,7 +102,9 @@ public class WoodTypeHelper {
                     Items.JUNGLE_STAIRS,
                     Items.JUNGLE_SLAB,
                     Items.JUNGLE_FENCE,
-                    Items.JUNGLE_FENCE_GATE
+                    Items.JUNGLE_FENCE_GATE,
+                    Items.JUNGLE_SIGN,
+                    Items.JUNGLE_HANGING_SIGN
             )),
             Map.entry(WoodType.ACACIA, Tuple.of(
                     Items.ACACIA_LOG,
@@ -107,7 +115,9 @@ public class WoodTypeHelper {
                     Items.ACACIA_STAIRS,
                     Items.ACACIA_SLAB,
                     Items.ACACIA_FENCE,
-                    Items.ACACIA_FENCE_GATE
+                    Items.ACACIA_FENCE_GATE,
+                    Items.ACACIA_SIGN,
+                    Items.ACACIA_HANGING_SIGN
             )),
             Map.entry(WoodType.DARK_OAK, Tuple.of(
                     Items.DARK_OAK_LOG,
@@ -118,7 +128,9 @@ public class WoodTypeHelper {
                     Items.DARK_OAK_STAIRS,
                     Items.DARK_OAK_SLAB,
                     Items.DARK_OAK_FENCE,
-                    Items.DARK_OAK_FENCE_GATE
+                    Items.DARK_OAK_FENCE_GATE,
+                    Items.DARK_OAK_SIGN,
+                    Items.DARK_OAK_HANGING_SIGN
             )),
             Map.entry(WoodType.CHERRY, Tuple.of(
                     Items.CHERRY_LOG,
@@ -129,7 +141,9 @@ public class WoodTypeHelper {
                     Items.CHERRY_STAIRS,
                     Items.CHERRY_SLAB,
                     Items.CHERRY_FENCE,
-                    Items.CHERRY_FENCE_GATE
+                    Items.CHERRY_FENCE_GATE,
+                    Items.CHERRY_SIGN,
+                    Items.CHERRY_HANGING_SIGN
             )),
             Map.entry(WoodType.CRIMSON, Tuple.of(
                     Items.CRIMSON_STEM,
@@ -140,7 +154,9 @@ public class WoodTypeHelper {
                     Items.CRIMSON_STAIRS,
                     Items.CRIMSON_SLAB,
                     Items.CRIMSON_FENCE,
-                    Items.CRIMSON_FENCE_GATE
+                    Items.CRIMSON_FENCE_GATE,
+                    Items.CRIMSON_SIGN,
+                    Items.CRIMSON_HANGING_SIGN
             )),
             Map.entry(WoodType.WARPED, Tuple.of(
                     Items.WARPED_STEM,
@@ -151,7 +167,9 @@ public class WoodTypeHelper {
                     Items.WARPED_STAIRS,
                     Items.WARPED_SLAB,
                     Items.WARPED_FENCE,
-                    Items.WARPED_FENCE_GATE
+                    Items.WARPED_FENCE_GATE,
+                    Items.WARPED_SIGN,
+                    Items.WARPED_HANGING_SIGN
             )),
             Map.entry(WoodType.MANGROVE, Tuple.of(
                     Items.MANGROVE_LOG,
@@ -162,7 +180,9 @@ public class WoodTypeHelper {
                     Items.MANGROVE_STAIRS,
                     Items.MANGROVE_SLAB,
                     Items.MANGROVE_FENCE,
-                    Items.MANGROVE_FENCE_GATE
+                    Items.MANGROVE_FENCE_GATE,
+                    Items.MANGROVE_SIGN,
+                    Items.MANGROVE_HANGING_SIGN
             )),
             Map.entry(WoodType.BAMBOO, Tuple.of(
                     Items.BAMBOO_BLOCK,
@@ -173,7 +193,9 @@ public class WoodTypeHelper {
                     Items.BAMBOO_STAIRS,
                     Items.BAMBOO_SLAB,
                     Items.BAMBOO_FENCE,
-                    Items.BAMBOO_FENCE_GATE
+                    Items.BAMBOO_FENCE_GATE,
+                    Items.BAMBOO_SIGN,
+                    Items.BAMBOO_HANGING_SIGN
             ))
     );
 
@@ -265,6 +287,26 @@ public class WoodTypeHelper {
     public static Item getFenceGateItem(WoodType woodType) {
         Tuple tuple = WOOD_ITEM_MAP.get(woodType);
         return tuple != null ? (Item) tuple.get(8) : Items.AIR;
+    }
+
+    /**
+     * 获取告示牌 Item
+     * @param woodType 木材类型
+     * @return 告示牌 Item
+     */
+    public static Item getSignItem(WoodType woodType) {
+        Tuple tuple = WOOD_ITEM_MAP.get(woodType);
+        return tuple != null ? (Item) tuple.get(9) : Items.AIR;
+    }
+
+    /**
+     * 获取悬挂告示牌 Item
+     * @param woodType 木材类型
+     * @return 悬挂告示牌 Item
+     */
+    public static Item getHangingSignItem(WoodType woodType) {
+        Tuple tuple = WOOD_ITEM_MAP.get(woodType);
+        return tuple != null ? (Item) tuple.get(10) : Items.AIR;
     }
 
     /**

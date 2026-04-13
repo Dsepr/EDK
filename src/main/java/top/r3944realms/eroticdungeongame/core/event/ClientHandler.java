@@ -22,6 +22,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -29,6 +30,9 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -38,13 +42,17 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.jetbrains.annotations.NotNull;
+import software.bernie.geckolib.renderer.GeoArmorRenderer;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.client.ClientNPCManager;
 import top.r3944realms.eroticdungeongame.client.EDGKeyBindings;
+import top.r3944realms.eroticdungeongame.client.gui.screens.SignArmorEditScreen;
 import top.r3944realms.eroticdungeongame.client.renderer.entity.IronBallRenderer;
 import top.r3944realms.eroticdungeongame.client.shader.EDGShaders;
 import top.r3944realms.eroticdungeongame.client.gui.overlays.DeviceInfoOverlay;
@@ -61,6 +69,7 @@ import top.r3944realms.eroticdungeongame.content.block.type.LoveMachineBlock;
 import top.r3944realms.eroticdungeongame.content.block.type.SpanishDonkeyBlock;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
+import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
 import top.r3944realms.eroticdungeongame.content.particle.VerticalWhipSweepParticle;
 import top.r3944realms.eroticdungeongame.content.particle.WhipScarParticle;
 import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
@@ -70,6 +79,7 @@ import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 import top.r3944realms.eroticdungeongame.core.register.EDGEntities;
 import top.r3944realms.eroticdungeongame.core.register.EDGMenuTypes;
 import top.r3944realms.eroticdungeongame.core.register.EDGParticleTypes;
+import top.r3944realms.eroticdungeongame.core.register.tag.EDGItemTags;
 import top.r3944realms.eroticdungeongame.util.EntityUtil;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
@@ -161,7 +171,7 @@ public class ClientHandler {
             }
         }
 
-        private static void tremble(Player player, PoseStack poseStack, float percent){
+        private static void tremble(@NotNull Player player, @NotNull PoseStack poseStack, float percent){
             float pRotationYaw = (float)(Math.cos((double)player.tickCount * 3.25) * Math.PI * percent);
             poseStack.mulPose(Axis.YP.rotationDegrees(pRotationYaw));
         }
@@ -181,6 +191,28 @@ public class ClientHandler {
                     if (entity != null) {
                         EDGNetworkHandler.CHANNEL.sendToServer(new RequestQuitDevicePacket(itemInHand.isEmpty() || !itemInHand.getOrCreateTag().contains(DeviceKeyItem.LOCK_CODE) ? Optional.empty() : Optional.of(itemInHand.getOrCreateTag().getLong(DeviceKeyItem.LOCK_CODE)), Optional.of(entity.getUUID())));
                     }
+                }
+            } if (EDGKeyBindings.KEY_EDIT_SIGN_ARMOR.isDown()) {
+                if (minecraft.level == null) return;
+                ItemStack main = player.getItemInHand(InteractionHand.MAIN_HAND);
+                ItemStack off = player.getItemInHand(InteractionHand.OFF_HAND);
+                boolean flagM = main.getItem() instanceof SignArmorItem;
+                boolean flagO = off.getItem() instanceof SignArmorItem;
+                if ((flagM || flagO) && !(flagM && flagO)) {
+                    minecraft.setScreen(new SignArmorEditScreen(minecraft.player, true, minecraft.isTextFilteringEnabled()));
+                }
+            }
+        }
+        @SubscribeEvent
+        public static void onPlayerInteractEntity(PlayerInteractEvent.@NotNull EntityInteract event) {
+            Entity target = event.getTarget();
+            Player player = event.getEntity();
+            Minecraft mc = Minecraft.getInstance();
+            if (target instanceof LivingEntity livingEntity && player == mc.player && player.isShiftKeyDown()) {
+                SlotAccess slotAccess = SlotAccess.forEquipmentSlot(livingEntity, EquipmentSlot.CHEST);
+                ItemStack stack = slotAccess.get();
+                if (!stack.isEmpty() && stack.getItem() instanceof SignArmorItem) {
+                    mc.setScreen(new SignArmorEditScreen(livingEntity, false, mc.isTextFilteringEnabled()));
                 }
             }
         }
@@ -276,6 +308,7 @@ public class ClientHandler {
     @SubscribeEvent
     public static void onRegisterKeyMappings (RegisterKeyMappingsEvent event) {
         event.register(EDGKeyBindings.KEY_QUIT);
+        event.register(EDGKeyBindings.KEY_EDIT_SIGN_ARMOR);
     }
 
 

@@ -1,0 +1,13 @@
+{
+  "type": "eroticdungeongame:dungeon_shapeless_recipe",
+  "category": "misc",
+  "group": "sign_armor",
+  "ingredients": [
+    {
+      "item": "minecraft:warped_hanging_sign"
+    }
+  ],
+  "result": {
+    "item": "eroticdungeongame:warped_sign_armor"
+  }
+}

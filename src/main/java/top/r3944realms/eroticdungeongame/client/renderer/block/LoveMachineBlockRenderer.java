@@ -22,6 +22,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 import top.r3944realms.eroticdungeongame.client.model.block.LoveMachineBlockModel;
@@ -59,7 +60,7 @@ public class LoveMachineBlockRenderer extends GeoBlockRenderer<LoveMachineBlockE
         }
     }
 
-    protected void rotateBlock(Direction facing, PoseStack poseStack) {
+    protected void rotateBlock(@NotNull Direction facing, PoseStack poseStack) {
         switch (facing) {
             case SOUTH, NORTH, WEST, EAST -> super.rotateBlock(facing, poseStack);
             case UP -> {

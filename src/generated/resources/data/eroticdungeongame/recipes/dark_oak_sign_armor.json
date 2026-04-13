@@ -1,0 +1,22 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "misc",
+  "group": "sign_armor",
+  "key": {
+    "X": {
+      "item": "minecraft:chain"
+    },
+    "Z": {
+      "item": "minecraft:stripped_dark_oak_log"
+    }
+  },
+  "pattern": [
+    "X X",
+    "ZZZ",
+    "ZZZ"
+  ],
+  "result": {
+    "item": "eroticdungeongame:dark_oak_sign_armor"
+  },
+  "show_notification": true
+}

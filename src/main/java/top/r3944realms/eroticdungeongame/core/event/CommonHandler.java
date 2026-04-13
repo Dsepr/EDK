@@ -24,10 +24,13 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.*;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterRecipeBookCategoriesEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -37,6 +40,7 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
@@ -51,12 +55,13 @@ import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
+import top.r3944realms.eroticdungeongame.client.gui.screens.SignArmorEditScreen;
 import top.r3944realms.eroticdungeongame.content.EDGVillagerTrades;
 import top.r3944realms.eroticdungeongame.content.command.EDGCommand;
 import top.r3944realms.eroticdungeongame.content.entity.IAnchorableEntity;
 import top.r3944realms.eroticdungeongame.content.entity.IronBallEntity;
 import top.r3944realms.eroticdungeongame.content.entity.npc.INPCPlayer;
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
+import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCategory;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
@@ -99,7 +104,7 @@ public class CommonHandler {
         }
 
         @SubscribeEvent
-        public static void syncCapabilities(SyncManagerRegisterEvent event) {
+        public static void syncCapabilities(@NotNull SyncManagerRegisterEvent event) {
             dungeonDataSyncManager = new DungeonDataSyncManager();
             event.registerSyncManager(DUNGEON_SYNC, dungeonDataSyncManager, PlayerDungeonDataProvider.PLAYER_DUNGEON_DATA_CAP);
             event.addAllowEntityClass(DUNGEON_SYNC, Player.class);
@@ -107,7 +112,7 @@ public class CommonHandler {
 
         private static char ticks = 0;
         @SubscribeEvent
-        public static void onPlayerTick (TickEvent.PlayerTickEvent event) {
+        public static void onPlayerTick(TickEvent.@NotNull PlayerTickEvent event) {
             Player player = event.player;
             ticks++;
 
@@ -117,7 +122,17 @@ public class CommonHandler {
         }
 
         @SubscribeEvent
-        public static void onPlayerLogin (PlayerEvent.PlayerLoggedInEvent event) {
+        public static void onLivingTick(LivingEvent.@NotNull LivingTickEvent event) {
+            LivingEntity livingEntity = event.getEntity();
+            SlotAccess slotAccess = SlotAccess.forEquipmentSlot(livingEntity, EquipmentSlot.CHEST);
+            if (!slotAccess.get().isEmpty() && slotAccess.get().getItem() instanceof SignArmorItem signArmorItem) {
+                signArmorItem.tick(slotAccess.get().getCraftingRemainingItem(), livingEntity.level(), livingEntity);
+            }
+        }
+
+
+        @SubscribeEvent
+        public static void onPlayerLogin (PlayerEvent.@NotNull PlayerLoggedInEvent event) {
             Player player = event.getEntity();
             if (player == null || player.level().isClientSide()) return;
             DungeonDataSyncManager.login(player);
@@ -128,28 +143,29 @@ public class CommonHandler {
         }
 
         @SubscribeEvent
-        public static void onPlayerLogout (PlayerEvent.PlayerLoggedOutEvent event) {
+        public static void onPlayerLogout (PlayerEvent.@NotNull PlayerLoggedOutEvent event) {
             Player player = event.getEntity();
             if (player == null || player.level().isClientSide()) return;
             DungeonDataSyncManager.logout(player);
         }
 
         @SubscribeEvent
-        public static void onCommandRegister(RegisterCommandsEvent event) {
+        public static void onCommandRegister(@NotNull RegisterCommandsEvent event) {
             EDGCommand command = new EDGCommand(event.getDispatcher(), event.getBuildContext());
         }
 
         @SubscribeEvent(priority = EventPriority.HIGHEST)
-        public static void playerInteractEntity(PlayerInteractEvent.EntityInteract event) {
+        public static void playerInteractEntity(PlayerInteractEvent.@NotNull EntityInteract event) {
             if (event.getSide() == LogicalSide.CLIENT)
                 return;
             if (event.getHand() == InteractionHand.MAIN_HAND) {
                 ServerPlayer player = (ServerPlayer) event.getEntity();
-
-                if (event.getTarget() instanceof Player) {
-                    IAnchorableEntity anchorableEntity = (IAnchorableEntity) event.getTarget();
+                Entity target = event.getTarget();
+                ItemStack funcItemStack = player.getItemInHand(event.getHand());
+                if (target instanceof Player) {
+                    IAnchorableEntity anchorableEntity = (IAnchorableEntity) target;
                     if (anchorableEntity.edg$isAnchored()) {
-                        if (player.getItemInHand(event.getHand()).is(Items.AIR)){
+                        if (funcItemStack.is(Items.AIR)){
                             anchorableEntity.edg$setAnchoredTo(null);
 
                             player.level().playSound(null, event.getPos(), SoundEvents.CHAIN_BREAK, SoundSource.PLAYERS,
@@ -158,7 +174,7 @@ public class CommonHandler {
                             event.setCancellationResult(InteractionResult.SUCCESS);
                             event.setCanceled(true);
                         }
-                    } else if (player.getItemInHand(event.getHand()).is(Items.CHAIN)) {
+                    } else if (funcItemStack.is(Items.CHAIN)) {
                         anchorableEntity.edg$setAnchoredTo(player);
                         player.getItemInHand(InteractionHand.MAIN_HAND).shrink(1);
 
@@ -170,9 +186,37 @@ public class CommonHandler {
                     }
 
                 }
+                if (target instanceof LivingEntity living) {
+                    ItemStack bySlot = living.getItemBySlot(EquipmentSlot.CHEST);
+                    Item item = funcItemStack.getItem();
+                    if (SignArmorItem.handleSignArmor(item, bySlot, player.level(), target) && !player.isCreative()) {
+                        funcItemStack.shrink(1);
+                    }
+                }
             }
         }
+        @SubscribeEvent
+        public static void playerRightUse(PlayerInteractEvent.@NotNull RightClickItem event) {
+            Player player = event.getEntity();
+            ItemStack main = player.getItemInHand(InteractionHand.MAIN_HAND);
+            ItemStack off = player.getItemInHand(InteractionHand.OFF_HAND);
+            boolean flagM = main.getItem() instanceof SignArmorItem;
+            boolean flagO = off.getItem() instanceof SignArmorItem;
+            if ((flagM || flagO) && !(flagM && flagO)) {
+                if (flagM && SignArmorItem.handleSignArmor(off.getItem(), main, player.level(), player)) {
+                    if (!player.isCreative())
+                        off.shrink(1);
+                    event.setCanceled(true);
+                } else if(SignArmorItem.handleSignArmor(main.getItem(), off, player.level(), player) && !player.isCreative()) {
+                    if (!player.isCreative())
+                        main.shrink(1);
+                    event.setCanceled(true);
+                }
+            }
+        }
+
     }
+
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)
     public static class Mod extends CommonHandler {
         public static final IEventBus EVENT_BUS = FMLJavaModLoadingContext.get().getModEventBus();
@@ -204,7 +248,7 @@ public class CommonHandler {
          * @param event the event
          */
         @SubscribeEvent
-        public static void onConstructMod(FMLConstructModEvent event) {
+        public static void onConstructMod(@NotNull FMLConstructModEvent event) {
             event.enqueueWork(() -> {
                 ForgeCompatManager orCreateCompatManager = Mod.getOrCreateCompatManager();
                 orCreateCompatManager
@@ -228,11 +272,11 @@ public class CommonHandler {
             });
         }
         @SubscribeEvent
-        public static void onSetUp (FMLCommonSetupEvent event) {
+        public static void onSetUp (@NotNull FMLCommonSetupEvent event) {
             event.enqueueWork(() -> EDGVillagerTrades.init(VillagerTrades.TRADES));
         }
         @SubscribeEvent
-        public static void registerAttributes(EntityAttributeCreationEvent event) {
+        public static void registerAttributes(@NotNull EntityAttributeCreationEvent event) {
             event.put(EDGEntities.IRON_BALL.get(), IronBallEntity.createAttributes().build());
         }
 
@@ -245,7 +289,7 @@ public class CommonHandler {
             EDGDataGenEvent.gatherData(event);
         }
         @SubscribeEvent
-        public static void RegisterRecipeBookCategories (RegisterRecipeBookCategoriesEvent event) {
+        public static void RegisterRecipeBookCategories (@NotNull RegisterRecipeBookCategoriesEvent event) {
             EDGRecipeTypeCategories.reload();
             event.registerBookCategories(EDGRecipeBookTypes.DUNGEON_CRAFTING, List.of(
                     EDGRecipeTypeCategories.EDG_CRAFTING_SEARCH ,EDGRecipeTypeCategories.WOODEN_DEVICE,

@@ -39,4 +39,12 @@ public class EDGKeyBindings {
             GLFW.GLFW_KEY_X,
             "key.categories.eroticdungeongame"
     );
+    public static final KeyMapping KEY_EDIT_SIGN_ARMOR = new KeyMapping(
+            "key.eroticdungeongame.edit.sign_armor",
+            KeyConflictContext.IN_GAME,
+            KeyModifier.ALT,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_K,
+            "key.categories.eroticdungeongame"
+    );
 }

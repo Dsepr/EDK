@@ -19,6 +19,7 @@ package top.r3944realms.eroticdungeongame.core.register.tag;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 
@@ -36,7 +37,10 @@ public class EDGItemTags {
     public static final TagKey<Item>  PRONE_BENCH =             tag("prone_bench");
     public static final TagKey<Item>  HANGING_POST =            tag("hanging_post");
     public static final TagKey<Item>  DISPLAY_RACK =            tag("display_rack");
-    public static final TagKey<Item> GLASS_DISPLAY_RACK =       tag("glass_display_rack");
+    public static final TagKey<Item>  GLASS_DISPLAY_RACK =      tag("glass_display_rack");
+    public static final TagKey<Item>  LOVE_MACHINE       =      tag("love_machine");
+    public static final TagKey<Item>  DEVICE_KEY       =        tag("device_key");
+    public static final TagKey<Item>  SIGN_ARMOR       =        tag("sign_armor");
     private static @NotNull TagKey<Item> tag(String name) {
         return TagKey.create(Registries.ITEM, EroticDungeon.rl(EroticDungeon.MOD_ID, "item/" + name));
     }

@@ -42,6 +42,7 @@ public class EDGCreativeTabs {
                     output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(EDGEnchantments.CARROT_AND_STICK.get(), i)));
                 }
                 output.accept(EDGItems.IRON_BALL.get());
+                EDGItems.SIGN_ARMOR_ITEMS.values().forEach(i -> output.accept(i.get()));
                 output.accept(EDGItems.WHIP.get());
                 EDGItems.CUFF_BED_ITEMS.values().forEach(i -> output.accept(i.get()));
                 EDGItems.RACK_ITEMS.values().forEach(i -> output.accept(i.get()));

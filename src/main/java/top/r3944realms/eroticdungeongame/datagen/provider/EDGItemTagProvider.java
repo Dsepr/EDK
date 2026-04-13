@@ -29,6 +29,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
+import top.r3944realms.eroticdungeongame.core.register.tag.EDGBlockTags;
 import top.r3944realms.eroticdungeongame.core.register.tag.EDGItemTags;
 
 import java.util.Collection;
@@ -57,6 +58,13 @@ public class EDGItemTagProvider extends ItemTagsProvider {
         addTagFromCollection(EDGItemTags.DISPLAY_RACK, EDGItems.DISPLAY_RACK_ITEMS.values());
         //noinspection unchecked
         addTagFromCollection(EDGItemTags.GLASS_DISPLAY_RACK, Lists.asList(EDGItems.GLASS_DISPLAY_RACK, EDGItems.STAINED_GLASS_DISPLAY_RACK_ITEMS.values().toArray(RegistryObject[]::new)));
+        addTagFromCollection(EDGItemTags.SIGN_ARMOR, EDGItems.SIGN_ARMOR_ITEMS.values());
+        tag(EDGItemTags.LOVE_MACHINE)
+                .add(EDGItems.END_ROD_LOVE_MACHINE.get())
+                .add(EDGItems.LIGHTNING_ROD_LOVE_MACHINE.get());
+        tag(EDGItemTags.DEVICE_KEY)
+                .add(EDGItems.DEVICE_KEY.get())
+                .add(EDGItems.MASTER_DEVICE_KEY.get());
 
     }
     private void addTagFromStream(TagKey<Item> tag, @NotNull Stream<RegistryObject<Item>> stream) {

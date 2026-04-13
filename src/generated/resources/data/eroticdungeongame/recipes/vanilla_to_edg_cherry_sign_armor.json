@@ -1,0 +1,13 @@
+{
+  "type": "eroticdungeongame:dungeon_shapeless_recipe",
+  "category": "misc",
+  "group": "sign_armor",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_hanging_sign"
+    }
+  ],
+  "result": {
+    "item": "eroticdungeongame:cherry_sign_armor"
+  }
+}

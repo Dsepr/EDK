@@ -55,7 +55,7 @@ public class EDGItems {
     public static final Map<WoodType, RegistryObject<Item>> HANGING_POST_ITEMS = new HashMap<>();
     public static final Map<ColorContent, RegistryObject<Item>> DISPLAY_RACK_ITEMS = new HashMap<>();
     public static final Map<ColorContent, RegistryObject<Item>> STAINED_GLASS_DISPLAY_RACK_ITEMS = new HashMap<>();
-
+    public static final Map<WoodType, RegistryObject<Item>> SIGN_ARMOR_ITEMS = new HashMap<>();
     public static final RegistryObject<Item> DUNGEON_CRAFTING_TABLE = ITEMS.register("dungeon_crafting_table", () ->
             new BlockItem(EDGBlocks.DUNGEON_CRAFTING_TABLE.get(), new Item.Properties())
     );
@@ -68,6 +68,18 @@ public class EDGItems {
     public static final RegistryObject<Item> FILTER = ITEMS.register(
             "filter", () -> new FilterItem(new Item.Properties().stacksTo(1))
     );
+    public static final RegistryObject<Item> OAK_SIGN_ARMOR =  registerSignArmor(WoodType.OAK);
+    public static final RegistryObject<Item> SPRUCE_SIGN_ARMOR =  registerSignArmor(WoodType.SPRUCE);
+    public static final RegistryObject<Item> BIRCH_SIGN_ARMOR =  registerSignArmor(WoodType.BIRCH);
+    public static final RegistryObject<Item> ACACIA_SIGN_ARMOR =  registerSignArmor(WoodType.ACACIA);
+    public static final RegistryObject<Item> CHERRY_SIGN_ARMOR =  registerSignArmor(WoodType.CHERRY);
+    public static final RegistryObject<Item> JUNGLE_SIGN_ARMOR =  registerSignArmor(WoodType.JUNGLE);
+    public static final RegistryObject<Item> DARK_OAK_SIGN_ARMOR =  registerSignArmor(WoodType.DARK_OAK);
+    public static final RegistryObject<Item> CRIMSON_SIGN_ARMOR =  registerSignArmor(WoodType.CRIMSON);
+    public static final RegistryObject<Item> WARPED_SIGN_ARMOR =  registerSignArmor(WoodType.WARPED);
+    public static final RegistryObject<Item> MANGROVE_SIGN_ARMOR =  registerSignArmor(WoodType.MANGROVE);
+    public static final RegistryObject<Item> BAMBOO_SIGN_ARMOR =  registerSignArmor(WoodType.BAMBOO);
+
     public static final RegistryObject<Item> DEVICE_KEY = ITEMS.register("device_key", () -> new DeviceKeyItem(new Item.Properties()));
     public static final RegistryObject<Item> MASTER_DEVICE_KEY = ITEMS.register("master_device_key", () -> new MasterDeviceKeyItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> WHIP = ITEMS.register("whip", () -> new WhipItem(5));
@@ -590,6 +602,11 @@ public class EDGItems {
                 , new Item.Properties()
         ));
         SEAT_ITEMS.add(item);
+        return item;
+    }
+    private static RegistryObject<Item> registerSignArmor(WoodType type) {
+        RegistryObject<Item> item = ITEMS.register(type.name() + "_sign_armor", () -> new SignArmorItem(type));
+        SIGN_ARMOR_ITEMS.put(type,item);
         return item;
     }
 

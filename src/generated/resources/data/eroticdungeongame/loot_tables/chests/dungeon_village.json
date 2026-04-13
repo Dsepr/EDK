@@ -78,6 +78,16 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:oak_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:oak_hanging_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:spruce_log",
           "quality": 4
         },
@@ -119,6 +129,16 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:spruce_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spruce_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spruce_hanging_sign",
           "quality": 4
         },
         {
@@ -168,6 +188,16 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:birch_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:birch_hanging_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:acacia_log",
           "quality": 4
         },
@@ -209,6 +239,16 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:acacia_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:acacia_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:acacia_hanging_sign",
           "quality": 4
         },
         {
@@ -258,6 +298,16 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:cherry_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cherry_hanging_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:jungle_log",
           "quality": 4
         },
@@ -299,6 +349,16 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:jungle_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:jungle_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:jungle_hanging_sign",
           "quality": 4
         },
         {
@@ -348,6 +408,16 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:dark_oak_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dark_oak_hanging_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:crimson_stem",
           "quality": 4
         },
@@ -389,6 +459,16 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:crimson_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crimson_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crimson_hanging_sign",
           "quality": 4
         },
         {
@@ -438,6 +518,16 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:warped_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:warped_hanging_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:mangrove_log",
           "quality": 4
         },
@@ -483,6 +573,16 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:mangrove_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mangrove_hanging_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:bamboo_block",
           "quality": 4
         },
@@ -524,6 +624,16 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:bamboo_fence_gate",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bamboo_sign",
+          "quality": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bamboo_hanging_sign",
           "quality": 4
         },
         {

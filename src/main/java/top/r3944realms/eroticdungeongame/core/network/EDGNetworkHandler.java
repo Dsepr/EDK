@@ -23,13 +23,13 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraftforge.server.ServerLifecycleHooks;
-import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.network.toClient.NPCInfoRemovePacket;
 import top.r3944realms.eroticdungeongame.core.network.toClient.NPCInfoUpdatePacket;
 import top.r3944realms.eroticdungeongame.core.network.toServer.LoveMachineConfigPacket;
 import top.r3944realms.eroticdungeongame.core.network.toServer.RefreshPlayerAnimationPacket;
 import top.r3944realms.eroticdungeongame.core.network.toServer.RequestQuitDevicePacket;
+import top.r3944realms.eroticdungeongame.core.network.toServer.SignArmorUpdatePacket;
 import top.r3944realms.eroticdungeongame.util.IEDGMinecraftServer;
 
 import java.util.concurrent.atomic.AtomicInteger;
@@ -74,6 +74,11 @@ public class EDGNetworkHandler {
                 .encoder(RefreshPlayerAnimationPacket::encode)
                 .decoder(RefreshPlayerAnimationPacket::new)
                 .consumerMainThread(RefreshPlayerAnimationPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(SignArmorUpdatePacket.class, getIndex(), NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SignArmorUpdatePacket::encode)
+                .decoder(SignArmorUpdatePacket::new)
+                .consumerMainThread(SignArmorUpdatePacket::handle)
                 .add();
     }
     public static int getIndex() {

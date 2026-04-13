@@ -1,0 +1,13 @@
+{
+  "type": "eroticdungeongame:dungeon_shapeless_recipe",
+  "category": "misc",
+  "group": "sign_armor",
+  "ingredients": [
+    {
+      "item": "minecraft:oak_hanging_sign"
+    }
+  ],
+  "result": {
+    "item": "eroticdungeongame:oak_sign_armor"
+  }
+}

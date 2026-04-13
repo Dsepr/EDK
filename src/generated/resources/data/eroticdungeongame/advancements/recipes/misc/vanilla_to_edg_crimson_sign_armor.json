@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_handing_signs": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "minecraft:hanging_signs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "eroticdungeongame:vanilla_to_edg_crimson_sign_armor"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_handing_signs",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "eroticdungeongame:vanilla_to_edg_crimson_sign_armor"
+    ]
+  },
+  "sends_telemetry_event": false
+}

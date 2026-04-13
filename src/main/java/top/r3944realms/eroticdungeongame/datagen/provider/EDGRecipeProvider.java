@@ -34,6 +34,7 @@ import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipeCategory;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 import top.r3944realms.eroticdungeongame.core.register.EDGRecipeSerializers;
+import top.r3944realms.eroticdungeongame.core.register.tag.EDGBlockTags;
 import top.r3944realms.eroticdungeongame.core.register.tag.EDGItemTags;
 import top.r3944realms.eroticdungeongame.datagen.builder.DungeonShapedRecipeBuilder;
 import top.r3944realms.eroticdungeongame.datagen.builder.DungeonShapelessRecipeBuilder;
@@ -290,6 +291,21 @@ public class EDGRecipeProvider extends RecipeProvider {
                         .group("dyed_prone_bench")
                         .save(consumer, EroticDungeon.rl("dyed_"+ proneBenchObj.getId().getPath()));
             }
+            RegistryObject<Item> signArmorObj = EDGItems.SIGN_ARMOR_ITEMS.get(woodType);
+            DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MISC, signArmorObj.get())
+                    .define('X', Items.CHAIN)
+                    .define('Z', WoodTypeHelper.getStrippedLogItem(woodType))
+                    .pattern("X X")
+                    .pattern("ZZZ")
+                    .pattern("ZZZ")
+                    .group("sign_armor")
+                    .unlockedBy("has_chain", has(Items.CHAIN))
+                    .save(consumer);
+            DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.MISC, signArmorObj.get())
+                    .requires(WoodTypeHelper.getHangingSignItem(woodType))
+                    .group("sign_armor")
+                    .unlockedBy("has_handing_signs", has(ItemTags.HANGING_SIGNS))
+                    .save(consumer, EroticDungeon.rl("vanilla_to_edg_"+ signArmorObj.getId().getPath()));
         }
         DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.METAL_DEVICES, EDGItems.IRON_CAGE_ITEM.get())
                 .define('W', Items.IRON_BARS)

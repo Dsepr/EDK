@@ -126,7 +126,7 @@ public class NPCDataStorage {
                 compoundtag = NbtIo.readCompressed(file1);
             }
         } catch (Exception exception) {
-            LOGGER.warn("Failed to load player data for {}", uuid, exception);
+            LOGGER.warn("Failed to checkInit player data for {}", uuid, exception);
         }
         NPCServerPlayer npcServerPlayer = loader.apply(compoundtag);
         if (compoundtag != null) {
@@ -147,7 +147,7 @@ public class NPCDataStorage {
                 compoundtag = NbtIo.readCompressed(file1);
             }
         } catch (Exception exception) {
-            LOGGER.warn("Failed to load player data for {}", npcServerPlayer.getName().getString());
+            LOGGER.warn("Failed to checkInit player data for {}", npcServerPlayer.getName().getString());
         }
 
         if (compoundtag != null) {

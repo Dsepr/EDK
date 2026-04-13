@@ -231,7 +231,7 @@ public class NPCPlayerList {
                     LOGGER.info("Loaded NPC {} from disk", uuidStr);
                 }
             } catch (Exception e) {
-                LOGGER.error("Failed to load NPC with UUID: {}", uuidStr, e);
+                LOGGER.error("Failed to checkInit NPC with UUID: {}", uuidStr, e);
             }
         }
     }

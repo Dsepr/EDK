@@ -1,15 +1,18 @@
-// 1.20.1	2026-04-05T20:41:13.9332929	Tags for minecraft:item mod id eroticdungeongame
-4ae9f0e9da928e8532812462907fe9100ded459d data/eroticdungeongame/tags/items/item/crux.json
-b7f9ba355f6c55d7d94a48df5ba6da2d3602fa2a data/eroticdungeongame/tags/items/item/cuff_bed.json
-c52d6a4b4fd682971314095bb2d337541dde5cf5 data/eroticdungeongame/tags/items/item/cuff_pole.json
-8dbd58227744dab099863f3157cfd203fedf75ad data/eroticdungeongame/tags/items/item/display_rack.json
-7eacbd09a69c2fcbbbddc92f830a792b03079294 data/eroticdungeongame/tags/items/item/glass_display_rack.json
-b5aa62e0c2053fb72e989dc92076c750f4d31531 data/eroticdungeongame/tags/items/item/hanging_post.json
-9cd92131262180a5c7a40ce564dade9d68085f2c data/eroticdungeongame/tags/items/item/petrine_cross.json
-8773ad362f7abc9799d33e042eabea82cea8914d data/eroticdungeongame/tags/items/item/pillory.json
-5c78fe0254e2516097361cd4a524f7630bdadb4c data/eroticdungeongame/tags/items/item/prone_bench.json
-c28ec62afe248e58d9704a0a77870dbe47f04d64 data/eroticdungeongame/tags/items/item/rack.json
+// 1.20.1	2026-04-13T23:11:58.2518337	Tags for minecraft:item mod id eroticdungeongame
+b608cdca5f8963e283ce0f681575585bfbd7c9db data/eroticdungeongame/tags/items/item/crux.json
+3d396ce08932aae1dcd8973c78f3d1bbfde61827 data/eroticdungeongame/tags/items/item/cuff_bed.json
+6e1895e94a2fe5b450cd32d41eca52a871c9989e data/eroticdungeongame/tags/items/item/cuff_pole.json
+c45513cb67bc3b976305966b08064d5bc956271c data/eroticdungeongame/tags/items/item/device_key.json
+a209d4fc6bea64d350837f83da9c79690769d435 data/eroticdungeongame/tags/items/item/display_rack.json
+20ec98dba66cba776d7477456ddf7ca154cbe1e5 data/eroticdungeongame/tags/items/item/glass_display_rack.json
+d9cf0b2536cd0e85c6dfce729b2f99820a29b795 data/eroticdungeongame/tags/items/item/hanging_post.json
+11a82e1d1067e111589a3587b37562b0071afa8e data/eroticdungeongame/tags/items/item/love_machine.json
+9766f0e4bbf5ee9a7c96463c57523471abf2a346 data/eroticdungeongame/tags/items/item/petrine_cross.json
+b58f4d97cbe94f9696bd145f0e43c93c133965c4 data/eroticdungeongame/tags/items/item/pillory.json
+808ee2c0daff363a455f59135c9353a987d426f9 data/eroticdungeongame/tags/items/item/prone_bench.json
+6dfd5d740ec74e33906f0cdeb7ffdf79fd528eba data/eroticdungeongame/tags/items/item/rack.json
 0d64675f9c623327b54cf38c3938d810fe4f45e4 data/eroticdungeongame/tags/items/item/seat.json
-0049cf61079331c403fec479da1e148416821df6 data/eroticdungeongame/tags/items/item/spanish_donkey.json
-9b3164f1b3f13fc8dfd227d43013d2285cb0afb0 data/eroticdungeongame/tags/items/item/wall_rack.json
-08ce4b19dc173241182c9451e760a0900122a5f6 data/eroticdungeongame/tags/items/item/x_cross.json
+db02bb00704ce856f46e3486ab69a50996a5bb92 data/eroticdungeongame/tags/items/item/sign_armor.json
+a3bf0505eabe5cf8f9ffee7ad57cf6cb626d7929 data/eroticdungeongame/tags/items/item/spanish_donkey.json
+5c8629c7900901ca821d23e286dbcee0c81e18ee data/eroticdungeongame/tags/items/item/wall_rack.json
+30bb12bab03bf381d81e53be905213cf73562b19 data/eroticdungeongame/tags/items/item/x_cross.json

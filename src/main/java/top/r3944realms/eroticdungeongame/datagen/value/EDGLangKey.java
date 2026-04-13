@@ -16,6 +16,9 @@
 
 package top.r3944realms.eroticdungeongame.datagen.value;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Unmodifiable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
@@ -34,6 +37,7 @@ import top.r3944realms.lib39.util.lang.Tuple;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public enum EDGLangKey implements ILangKeyValueCollection {
     INSTANCE;
@@ -145,6 +149,65 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 "萬能設備鑰匙",
                 "萬能机钥"
         ));
+        // 蜡封状态提示
+        addLang(LangKeyValue.ofKey(
+                "item.eroticdungeongame.sign_armor.waxed",
+                ModPartEnum.MESSAGE,
+                "Waxed",
+                "已涂蜡",
+                "已塗蠟",
+                "已塗蠟"
+        ));
+
+// 可编辑者提示
+        addLang(LangKeyValue.ofKey(
+                "item.eroticdungeongame.sign_armor.editable_by",
+                ModPartEnum.MESSAGE,
+                "Editable by: %s",
+                "可编辑者：%s",
+                "可編輯者：%s",
+                "可編者：%s"
+        ));
+
+// 文字内容标题
+        addLang(LangKeyValue.ofKey(
+                "item.eroticdungeongame.sign_armor.text",
+                ModPartEnum.MESSAGE,
+                "Text:",
+                "文字内容：",
+                "文字內容：",
+                "文曰："
+        ));
+
+// 空白提示
+        addLang(LangKeyValue.ofKey(
+                "item.eroticdungeongame.sign_armor.empty",
+                ModPartEnum.MESSAGE,
+                "Empty",
+                "空白",
+                "空白",
+                "空白"
+        ));
+
+// 颜色信息
+        addLang(LangKeyValue.ofKey(
+                "item.eroticdungeongame.sign_armor.color",
+                ModPartEnum.MESSAGE,
+                "Color: %s",
+                "颜色：%s",
+                "顏色：%s",
+                "色：%s"
+        ));
+
+// 发光效果提示
+        addLang(LangKeyValue.ofKey(
+                "item.eroticdungeongame.sign_armor.glowing",
+                ModPartEnum.MESSAGE,
+                "Glowing Text",
+                "发光文字",
+                "發光文字",
+                "發光文"
+        ));
 
         addLang(LangKeyValue.ofKey(ModPartEnum.MESSAGE.getFullKey(EroticDungeon.MOD_ID, "master_dungeon_key_01"), ModPartEnum.MESSAGE,
                 "Hold key in main hand and Right Click to lock the corresponding device, Only unlocked by master device key",
@@ -239,6 +302,12 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 "将玩家绑定在设备上",
                 "將玩家綁定在設備上",
                 "綁至設備"
+        ));
+        addLang(LangKeyValue.ofKey("key.eroticdungeongame.edit.sign_armor", ModPartEnum.MESSAGE,
+                "Edit sign armor in hand",
+                "编辑手上的告示牌盔甲",
+                "編輯手上的告示牌盔甲",
+                "執牌甲而修之"
         ));
         addLang(LangKeyValue.ofKey(
                 "mount.eroticdungeongame.seat.onboard", ModPartEnum.MESSAGE,
@@ -2413,6 +2482,19 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                             EDGItems.PRONE_BENCH_ITEMS.get(Pair.of(proneBenchBlock.getColor(), proneBenchBlock.getWoodType())), ModPartEnum.ITEM,
                             keyValue
                     )
+            );
+        }
+        for (Map.Entry<WoodType, RegistryObject<Item>> entry : EDGItems.SIGN_ARMOR_ITEMS.entrySet()) {
+            Tuple woodNameTranslation = WoodTypeHelper.getWoodNameTranslation(entry.getKey());
+            LangKeyValue keyValue = LangKeyValue.ofSupplier(
+                    entry.getValue(), ModPartEnum.ITEM,
+                    woodNameTranslation.get(0) + "Sign Armor",
+                    woodNameTranslation.get(1) + "告示牌甲",
+                    woodNameTranslation.get(2) + "告示牌甲",
+                    woodNameTranslation.get(2) + "告示牌甲"
+            );
+            addLang(
+                    keyValue
             );
         }
         for (CuffPoleBlock cuffPoleBlock : EDGBlocks.getCuffPoleBlocks()) {

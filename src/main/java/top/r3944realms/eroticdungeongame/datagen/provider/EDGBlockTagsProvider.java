@@ -74,5 +74,8 @@ public class EDGBlockTagsProvider extends BlockTagsProvider {
         tag(EDGBlockTags.HANGING_POST).add(EDGBlocks.getHangingPostBlocks());
         tag(EDGBlockTags.DISPLAY_RACK).add(EDGBlocks.getDisplayRackBlocks());
         tag(EDGBlockTags.GLASS_DISPLAY_RACK).add(EDGBlocks.getGlassDisplayRackBlocks());
+        tag(EDGBlockTags.LOVE_MACHINE)
+                .add(EDGBlocks.END_ROD_LOVE_MACHINE.get())
+                .add(EDGBlocks.LIGHTNING_ROD_LOVE_MACHINE.get());
     }
 }

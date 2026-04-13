@@ -96,8 +96,11 @@ public class EDGItemModelProvider extends ItemModelProvider {
             for (String color : ColorContent.COLORS) {
                 createProneBenchItemModel(color, woodType);
             }
+            createSignArmorModel(woodType);
         }
     }
+
+
 
     private void createCuffPoleItemModel(@NotNull WoodType wood) {
         String itemName = wood.name() + "_cuff_pole";
@@ -205,5 +208,13 @@ public class EDGItemModelProvider extends ItemModelProvider {
                 .parent(getExistingFile(EroticDungeon.rl("item/base_wall_rack")))
                 .texture("plank", woodPlankRL)
                 .texture("wood", woodLogRL);
+    }
+
+    private void createSignArmorModel(@NotNull WoodType type) {
+        String itemName = type.name() + "_sign_armor";
+        ResourceLocation signRL = EroticDungeon.rl("item/sign/" + type.name());
+        getBuilder(itemName)
+                .parent(getExistingFile(EroticDungeon.rl("item/base_sign_armor")))
+                .texture("wood", signRL);
     }
 }

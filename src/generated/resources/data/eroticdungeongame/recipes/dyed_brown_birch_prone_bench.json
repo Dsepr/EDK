@@ -8,40 +8,13 @@
     },
     [
       {
-        "item": "eroticdungeongame:black_birch_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:magenta_birch_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:light_gray_birch_prone_bench"
+        "item": "eroticdungeongame:pink_birch_prone_bench"
       },
       {
         "item": "eroticdungeongame:purple_birch_prone_bench"
       },
       {
-        "item": "eroticdungeongame:pink_birch_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:gray_birch_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:lime_birch_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:light_blue_birch_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:white_birch_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:red_birch_prone_bench"
-      },
-      {
         "item": "eroticdungeongame:blue_birch_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:yellow_birch_prone_bench"
       },
       {
         "item": "eroticdungeongame:orange_birch_prone_bench"
@@ -50,7 +23,34 @@
         "item": "eroticdungeongame:cyan_birch_prone_bench"
       },
       {
+        "item": "eroticdungeongame:black_birch_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:red_birch_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:white_birch_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:yellow_birch_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:magenta_birch_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:light_blue_birch_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:lime_birch_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:gray_birch_prone_bench"
+      },
+      {
         "item": "eroticdungeongame:green_birch_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:light_gray_birch_prone_bench"
       }
     ]
   ],

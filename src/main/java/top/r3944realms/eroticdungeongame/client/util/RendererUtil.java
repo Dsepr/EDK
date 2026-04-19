@@ -67,7 +67,7 @@ public class RendererUtil {
 //        case HANGING_POST -> new Vec3(0, 0, -0.1);
 //        default -> new Vec3(0, 0, 0);
 //    };
-    private static void translate(ISeatType iSeatType, Direction direction, PoseStack poseStack) {
+    private static void translate(@NotNull ISeatType iSeatType, Direction direction, @NotNull PoseStack poseStack) {
         Vec3 vec3 = iSeatType.getFirstModelOffset();
         Vec3 translate = rotateVectorByFacing(vec3, direction);
         poseStack.translate(direction.get3DDataValue() >= 4 ? -translate.x : translate.x, translate.y, direction.get3DDataValue() >= 4 ? -translate.z : translate.z);

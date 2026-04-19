@@ -27,6 +27,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -57,32 +58,62 @@ public class SignArmorEditScreen extends Screen {
     private final SignArmorItem item;
     private final ItemStack itemStack;
 
-    private final boolean isEditInHand;
-    public SignArmorEditScreen(@NotNull LivingEntity holder, boolean isEditInHand, boolean isFiltered) {
-        this(holder, isEditInHand, findSignArmorItemStack(holder, isEditInHand), isFiltered, Component.translatable("sign.edit"));
-    }
-    private static @NotNull ItemStack findSignArmorItemStack(LivingEntity holder, boolean isEditInHand) {
-        if (isEditInHand) {
-            ItemStack main = holder.getItemBySlot(EquipmentSlot.MAINHAND);
-            ItemStack off = holder.getItemBySlot(EquipmentSlot.OFFHAND);
-            if (main.getItem() instanceof SignArmorItem) {
-                return main;
-            } else if (off.getItem() instanceof SignArmorItem) {
-                return off;
-            }
-            throw new IllegalStateException("Can't find sign armor item for holder: " + holder);
-        } else {
-            ItemStack itemBySlot = holder.getItemBySlot(EquipmentSlot.CHEST);
-            if (itemBySlot.getItem() instanceof SignArmorItem) {
-                return itemBySlot;
-            } else throw new IllegalArgumentException("Excepted for SignArmorItem but found " + itemBySlot.getItem().getClass().getSimpleName());
-        }
+    private final int slotId;
+
+    public SignArmorEditScreen(@NotNull LivingEntity holder, boolean isFiltered, boolean isChest) {
+        this(holder, isChest ? -1 : -2, isChest ? findSignArmorItemStackFromChest(holder) : findSignArmorItemStackByHand(holder), isFiltered, Component.translatable("sign.edit"));
     }
 
-    public SignArmorEditScreen(LivingEntity holder, boolean isEditInHand, @NotNull ItemStack signArmorItemStack, boolean isFiltered, Component title) {
+    public SignArmorEditScreen(@NotNull LivingEntity holder, int slotId, boolean isFiltered) {
+        this(holder, slotId, findSignArmorItemStackBySlotId(holder, slotId), isFiltered, Component.translatable("sign.edit"));
+    }
+
+    public SignArmorEditScreen(@NotNull Player player, int slotId, boolean isFiltered) {
+        this(player, slotId, findSignArmorItemStackByPlayerContainerSlot(player, slotId), isFiltered, Component.translatable("sign.edit"));
+    }
+
+    private static @NotNull ItemStack findSignArmorItemStackFromChest(@NotNull LivingEntity holder) {
+        ItemStack itemBySlot = holder.getItemBySlot(EquipmentSlot.CHEST);
+        if (itemBySlot.getItem() instanceof SignArmorItem) {
+            return itemBySlot;
+        } else throw new IllegalArgumentException("Excepted for SignArmorItem but found " + itemBySlot.getItem().getClass().getSimpleName());
+    }
+
+    private static @NotNull ItemStack findSignArmorItemStackByHand(@NotNull LivingEntity holder) {
+        ItemStack main = holder.getItemBySlot(EquipmentSlot.MAINHAND);
+        ItemStack off = holder.getItemBySlot(EquipmentSlot.OFFHAND);
+        if (main.getItem() instanceof SignArmorItem) {
+            return main;
+        } else if (off.getItem() instanceof SignArmorItem) {
+            return off;
+        }
+        throw new IllegalStateException("Can't find sign armor item for holder: " + holder);
+    }
+
+    private static @NotNull ItemStack findSignArmorItemStackBySlotId(@NotNull LivingEntity holder, int slotId) {
+        ItemStack stack = holder.getSlot(slotId).get();
+        if (stack.getItem() instanceof SignArmorItem) {
+            return stack;
+        }
+        throw new IllegalStateException("Can't find sign armor item for holder: " + holder + ",slotId:" + slotId);
+    }
+
+    private static @NotNull ItemStack findSignArmorItemStackByPlayerContainerSlot(@NotNull Player player, int slotId) {
+        ItemStack container = player.containerMenu.getSlot(slotId).getItem();
+        if (container.getItem() instanceof SignArmorItem) {
+            return container;
+        }
+        ItemStack inv = player.inventoryMenu.getSlot(slotId).getItem();
+        if (inv.getItem() instanceof SignArmorItem) {
+            return inv;
+        }
+        throw new IllegalStateException("Can't find sign armor item for holder: " + player + ",slotId:" + slotId);
+    }
+
+    public SignArmorEditScreen(LivingEntity holder, int slotId, @NotNull ItemStack signArmorItemStack, boolean isFiltered, Component title) {
         super(title);
         this.holder = holder;
-        this.isEditInHand = isEditInHand;
+        this.slotId = slotId;
         if (signArmorItemStack.getItem() instanceof SignArmorItem signArmorItem) {
             item = signArmorItem;
 
@@ -98,6 +129,9 @@ public class SignArmorEditScreen extends Screen {
 
     @Override
     protected void init() {
+        if (item.isWaxed(itemStack) && minecraft != null) {
+            minecraft.setScreen(null);
+        }
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, (p_251194_) -> {
             this.onDone();
         }).bounds(this.width / 2 - 100, this.height / 4 + 144, 200, 20).build());
@@ -139,8 +173,10 @@ public class SignArmorEditScreen extends Screen {
     @Override
     public boolean charTyped(char codePoint, int modifiers) {
         assert this.signField != null;
-        this.signField.charTyped(codePoint);
-        return true;
+        boolean canEdit = frame > 0;
+        if (canEdit)
+            this.signField.charTyped(codePoint);
+        return canEdit;
     }
 
     public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
@@ -160,7 +196,7 @@ public class SignArmorEditScreen extends Screen {
     @Override
     public void removed() {
         assert this.minecraft != null;
-        EDGNetworkHandler.sendToServer(new SignArmorUpdatePacket(holder.getUUID(), isEditInHand, messages[0], messages[1], messages[2], messages[3]));
+        EDGNetworkHandler.sendToServer(new SignArmorUpdatePacket(holder.getUUID(), slotId, messages[0], messages[1], messages[2], messages[3]));
 
     }
 
@@ -260,7 +296,6 @@ public class SignArmorEditScreen extends Screen {
     private void setMessage(String message) {
         this.messages[this.line] = message;
         this.text = this.text.setMessage(this.line, Component.literal(message));
-        this.item.setText(itemStack, this.text);
     }
 
     private void onDone() {

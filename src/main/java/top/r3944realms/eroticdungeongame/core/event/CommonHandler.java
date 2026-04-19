@@ -28,9 +28,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterRecipeBookCategoriesEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -192,6 +195,32 @@ public class CommonHandler {
                     if (SignArmorItem.handleSignArmor(item, bySlot, player.level(), target) && !player.isCreative()) {
                         funcItemStack.shrink(1);
                     }
+                    if (item instanceof SignArmorItem) {
+                        ItemStack itemBySlot = living.getItemBySlot(EquipmentSlot.CHEST);
+                        if (!EnchantmentHelper.hasBindingCurse(itemBySlot) || player.isCreative()) {
+                            ItemEntity itemEntity = new ItemEntity(living.level(), living.getX(), living.getY(), living.getZ(), itemBySlot.copy());
+                            itemEntity.addDeltaMovement(new Vec3(0, 0.3f, 0));
+                            itemEntity.setPickUpDelay(50);
+                            living.level().addFreshEntity(itemEntity);
+                            living.setItemSlot(EquipmentSlot.CHEST, funcItemStack.copy());
+                            if (!player.isCreative()) {
+                                funcItemStack.shrink(1);
+                            }
+                        }
+                    }
+                    if (item instanceof ShearsItem) {
+                        ItemStack itemBySlot = living.getItemBySlot(EquipmentSlot.CHEST);
+                        if (itemBySlot.getItem() instanceof SignArmorItem && !EnchantmentHelper.hasBindingCurse(itemBySlot) || player.isCreative()) {
+                            ItemEntity itemEntity = new ItemEntity(living.level(), living.getX(), living.getY(), living.getZ(), itemBySlot.copy());
+                            itemEntity.addDeltaMovement(new Vec3(0, 0.3f, 0));
+                            itemEntity.setPickUpDelay(50);
+                            living.level().addFreshEntity(itemEntity);
+                            living.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+                            if (!player.isCreative()) {
+                                funcItemStack.hurtAndBreak(1, player, e -> e.broadcastBreakEvent(event.getHand()));
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -212,6 +241,10 @@ public class CommonHandler {
                         main.shrink(1);
                     event.setCanceled(true);
                 }
+            }
+            if (main.getItem() instanceof SignArmorItem) {
+                event.setCancellationResult(InteractionResult.PASS);
+                event.setCanceled(true);
             }
         }
 

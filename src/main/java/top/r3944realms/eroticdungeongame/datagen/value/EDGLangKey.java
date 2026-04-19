@@ -178,6 +178,15 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 "文字內容：",
                 "文曰："
         ));
+        addLang(LangKeyValue.ofKey(
+                "item.eroticdungeongame.sign_armor.cannot_edit",
+                ModPartEnum.MESSAGE,
+                "Cannot Edit",
+                "无法编辑",
+                "無法編輯",
+                "不可編"
+        ));
+
 
 // 空白提示
         addLang(LangKeyValue.ofKey(

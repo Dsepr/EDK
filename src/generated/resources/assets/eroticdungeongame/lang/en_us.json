@@ -553,6 +553,7 @@
   "item.eroticdungeongame.mangrove_sign_armor": "MangroveSign Armor",
   "item.eroticdungeongame.master_device_key": "Master Device Key",
   "item.eroticdungeongame.oak_sign_armor": "OakSign Armor",
+  "item.eroticdungeongame.sign_armor.cannot_edit": "Cannot Edit",
   "item.eroticdungeongame.sign_armor.color": "Color: %s",
   "item.eroticdungeongame.sign_armor.editable_by": "Editable by: %s",
   "item.eroticdungeongame.sign_armor.empty": "Empty",

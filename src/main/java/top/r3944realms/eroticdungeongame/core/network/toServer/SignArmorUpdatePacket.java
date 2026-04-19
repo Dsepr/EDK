@@ -18,11 +18,11 @@ package top.r3944realms.eroticdungeongame.core.network.toServer;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.FilteredText;
 import net.minecraft.server.network.TextFilter;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,16 +40,16 @@ import java.util.function.BiFunction;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
-public record SignArmorUpdatePacket(UUID entityUUID, boolean isEditInHand, String line1, String line2, String line3, String line4) {
+public record SignArmorUpdatePacket(UUID entityUUID, int slotId, String line1, String line2, String line3, String line4) {
     private static final int MAX_STRING_LENGTH = 384;
 
     public SignArmorUpdatePacket(@NotNull FriendlyByteBuf buf) {
-        this(buf.readUUID(), buf.readBoolean(),  buf.readUtf(MAX_STRING_LENGTH), buf.readUtf(MAX_STRING_LENGTH), buf.readUtf(MAX_STRING_LENGTH), buf.readUtf(MAX_STRING_LENGTH));
+        this(buf.readUUID(), buf.readInt(),  buf.readUtf(MAX_STRING_LENGTH), buf.readUtf(MAX_STRING_LENGTH), buf.readUtf(MAX_STRING_LENGTH), buf.readUtf(MAX_STRING_LENGTH));
     }
 
     public void encode(@NotNull FriendlyByteBuf buf) {
         buf.writeUUID(entityUUID);
-        buf.writeBoolean(isEditInHand);
+        buf.writeInt(slotId);
         buf.writeUtf(line1);
         buf.writeUtf(line2);
         buf.writeUtf(line3);
@@ -74,26 +74,111 @@ public record SignArmorUpdatePacket(UUID entityUUID, boolean isEditInHand, Strin
     private void updateSignText(@NotNull ServerPlayer sender, List<FilteredText> filteredText) {
         sender.resetLastActionTime();
         ServerLevel serverlevel = sender.serverLevel();
-        if (isEditInHand) {
-            if (sender.getUUID().equals(entityUUID)) {
-                ItemStack mainHand = sender.getItemInHand(InteractionHand.MAIN_HAND);
-                ItemStack offHand = sender.getItemInHand(InteractionHand.OFF_HAND);
-                if (mainHand.getItem() instanceof SignArmorItem signArmorItem) {
-                    signArmorItem.updateSignText(mainHand, sender, filteredText);
-                } else if (offHand.getItem() instanceof SignArmorItem signArmorItem) {
-                    signArmorItem.updateSignText(offHand, sender, filteredText);
-                } else EroticDungeon.LOGGER.warn("Can't find vaild armor item from sender {}", sender.getUUID());
-            } else EroticDungeon.LOGGER.warn("Entity {} which is not sender {} is editing in in-hand packet", entityUUID, sender.getUUID());
-        } else {
+
+        // 获取被编辑的 SignArmorItem 和对应的 ItemStack
+        SignArmorItem signArmorItem;
+        ItemStack targetStack;
+
+        if (slotId == -1) {
             Entity entity = serverlevel.getEntity(entityUUID);
             if (entity instanceof LivingEntity living) {
                 ItemStack itemStack = living.getItemBySlot(EquipmentSlot.CHEST);
-                if (!itemStack.isEmpty() && itemStack.getItem() instanceof SignArmorItem signArmorItem) {
-                    signArmorItem.updateSignText(itemStack, sender, filteredText);
+                if (!itemStack.isEmpty() && itemStack.getItem() instanceof SignArmorItem item) {
+                    signArmorItem = item;
+                    targetStack = itemStack;
+                } else {
+                    EroticDungeon.LOGGER.warn("Can't find SignArmorItem on entity {}", entityUUID);
+                    return;
+                }
+            } else {
+                EroticDungeon.LOGGER.warn("Entity {} not found or not a LivingEntity", entityUUID);
+                return;
+            }
+        } else if (slotId == -2) {
+            Entity entity = serverlevel.getEntity(entityUUID);
+            if (entity instanceof LivingEntity living) {
+                ItemStack main = living.getItemBySlot(EquipmentSlot.MAINHAND);
+                ItemStack off = living.getItemBySlot(EquipmentSlot.OFFHAND);
+                if (!main.isEmpty() && main.getItem() instanceof SignArmorItem item) {
+                    signArmorItem = item;
+                    targetStack = main;
+                } else if (off.isEmpty() && off.getItem() instanceof SignArmorItem item) {
+                    signArmorItem = item;
+                    targetStack = off;
+
+                } else {
+                    EroticDungeon.LOGGER.warn("Can't find SignArmorItem on entity {}", entityUUID);
+                    return;
+                }
+            } else {
+                EroticDungeon.LOGGER.warn("Entity {} not found or not a LivingEntity", entityUUID);
+                return;
+            }
+        } else {
+            ItemStack bySlot = sender.containerMenu.getSlot(slotId).getItem();
+            if (bySlot.getItem() instanceof SignArmorItem item) {
+                signArmorItem = item;
+                targetStack = bySlot;
+            } else {
+                ItemStack inv = sender.inventoryMenu.getSlot(slotId).getItem();
+                if (inv.getItem() instanceof SignArmorItem item){
+                   signArmorItem = item;
+                   targetStack = inv;
+                } else {
+                    EroticDungeon.LOGGER.warn("Can't find valid armor item from sender {}", sender.getUUID());
+                    return;
                 }
             }
         }
 
+        // 核心验证逻辑
+        if (targetStack.isEmpty()) {
+            EroticDungeon.LOGGER.warn("SignArmorItem not found for editing");
+            return;
+        }
+
+        // 1. 检查牌子是否被涂蜡
+        if (signArmorItem.isWaxed(targetStack)) {
+            EroticDungeon.LOGGER.warn("Player {} tried to edit waxed sign armor", sender.getUUID());
+            sender.displayClientMessage(
+                    Component.translatable("item.eroticdungeongame.sign_armor.cannot_edit")
+                            .withStyle(ChatFormatting.RED),
+                    true
+            );
+            return;
+        }
+
+        // 2. 获取允许编辑的玩家UUID
+        UUID allowedEditor = signArmorItem.getPlayerWhoMayEdit(targetStack);
+
+        // 3. 验证权限
+        boolean isOwner = sender.getUUID().equals(entityUUID);
+        boolean isAllowedEditor = allowedEditor != null && sender.getUUID().equals(allowedEditor);
+        boolean isOperator = sender.hasPermissions(2); // OP权限
+
+        if (isOwner || isAllowedEditor || isOperator) {
+            // 有权限，执行更新
+            signArmorItem.updateSignText(targetStack, sender, filteredText);
+
+            // 更新成功后，清除临时的编辑者权限（一次性编辑）
+            if (!isOwner && !isOperator) {
+                signArmorItem.setAllowedPlayerEditor(targetStack, null);
+            }
+        } else {
+            // 无权限，拒绝编辑
+            EroticDungeon.LOGGER.warn(
+                    "Player {} (UUID: {}) tried to edit sign armor owned by entity {} without permission",
+                    sender.getName().getString(),
+                    sender.getUUID(),
+                    entityUUID
+            );
+
+            sender.displayClientMessage(
+                    Component.translatable("item.eroticdungeongame.sign_armor.cannot_edit")
+                            .withStyle(ChatFormatting.RED),
+                    true
+            );
+        }
     }
 
     private <T, R> CompletableFuture<R> filterTextPacket(@NotNull ServerPlayer sender, T message, @NotNull BiFunction<TextFilter, T, CompletableFuture<R>> processor) {

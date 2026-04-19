@@ -22,7 +22,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -42,17 +42,16 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
-import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.jetbrains.annotations.NotNull;
-import software.bernie.geckolib.renderer.GeoArmorRenderer;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.client.ClientNPCManager;
 import top.r3944realms.eroticdungeongame.client.EDGKeyBindings;
 import top.r3944realms.eroticdungeongame.client.gui.screens.SignArmorEditScreen;
+import top.r3944realms.eroticdungeongame.client.gui.tooltip.ClientSignArmorTooltip;
 import top.r3944realms.eroticdungeongame.client.renderer.entity.IronBallRenderer;
 import top.r3944realms.eroticdungeongame.client.shader.EDGShaders;
 import top.r3944realms.eroticdungeongame.client.gui.overlays.DeviceInfoOverlay;
@@ -72,6 +71,7 @@ import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
 import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
 import top.r3944realms.eroticdungeongame.content.particle.VerticalWhipSweepParticle;
 import top.r3944realms.eroticdungeongame.content.particle.WhipScarParticle;
+import top.r3944realms.eroticdungeongame.content.tooltip.SignArmorTooltip;
 import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
 import top.r3944realms.eroticdungeongame.core.network.NPCEmptyClientConnection;
 import top.r3944realms.eroticdungeongame.core.network.toServer.RequestQuitDevicePacket;
@@ -79,7 +79,6 @@ import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 import top.r3944realms.eroticdungeongame.core.register.EDGEntities;
 import top.r3944realms.eroticdungeongame.core.register.EDGMenuTypes;
 import top.r3944realms.eroticdungeongame.core.register.EDGParticleTypes;
-import top.r3944realms.eroticdungeongame.core.register.tag.EDGItemTags;
 import top.r3944realms.eroticdungeongame.util.EntityUtil;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
@@ -192,16 +191,25 @@ public class ClientHandler {
                         EDGNetworkHandler.CHANNEL.sendToServer(new RequestQuitDevicePacket(itemInHand.isEmpty() || !itemInHand.getOrCreateTag().contains(DeviceKeyItem.LOCK_CODE) ? Optional.empty() : Optional.of(itemInHand.getOrCreateTag().getLong(DeviceKeyItem.LOCK_CODE)), Optional.of(entity.getUUID())));
                     }
                 }
-            } if (EDGKeyBindings.KEY_EDIT_SIGN_ARMOR.isDown()) {
+            }
+           if (EDGKeyBindings.KEY_EDIT_SIGN_ARMOR.isDown()) {
                 if (minecraft.level == null) return;
-                ItemStack main = player.getItemInHand(InteractionHand.MAIN_HAND);
-                ItemStack off = player.getItemInHand(InteractionHand.OFF_HAND);
-                boolean flagM = main.getItem() instanceof SignArmorItem;
-                boolean flagO = off.getItem() instanceof SignArmorItem;
-                if ((flagM || flagO) && !(flagM && flagO)) {
-                    minecraft.setScreen(new SignArmorEditScreen(minecraft.player, true, minecraft.isTextFilteringEnabled()));
+                if (minecraft.screen == null)  {
+                    ItemStack main = player.getItemInHand(InteractionHand.MAIN_HAND);
+                    ItemStack off = player.getItemInHand(InteractionHand.OFF_HAND);
+                    boolean flagM = main.getItem() instanceof SignArmorItem;
+                    boolean flagO = off.getItem() instanceof SignArmorItem;
+                    if ((flagM || flagO) && !(flagM && flagO)) {
+                        minecraft.setScreen(new SignArmorEditScreen(minecraft.player, minecraft.isTextFilteringEnabled(), false));
+                    }
                 }
             }
+//            if (EDGKeyBindings.KEY_EDIT_SIGN_ARMOR.getKey().getValue() == event.getKey()) {
+//                if (minecraft.level ==null) return;
+//                if (minecraft.screen instanceof AbstractContainerScreen<?> screen && screen.getSlotUnderMouse() != null && screen.getSlotUnderMouse().getItem().getItem() instanceof SignArmorItem signArmorItem) {
+//                    minecraft.setScreen(new SignArmorEditScreen(minecraft.player, screen.getSlotUnderMouse().getSlotIndex(), minecraft.isTextFilteringEnabled()));
+//                }
+//            }
         }
         @SubscribeEvent
         public static void onPlayerInteractEntity(PlayerInteractEvent.@NotNull EntityInteract event) {
@@ -212,7 +220,7 @@ public class ClientHandler {
                 SlotAccess slotAccess = SlotAccess.forEquipmentSlot(livingEntity, EquipmentSlot.CHEST);
                 ItemStack stack = slotAccess.get();
                 if (!stack.isEmpty() && stack.getItem() instanceof SignArmorItem) {
-                    mc.setScreen(new SignArmorEditScreen(livingEntity, false, mc.isTextFilteringEnabled()));
+                    mc.setScreen(new SignArmorEditScreen(livingEntity, mc.isTextFilteringEnabled(), true));
                 }
             }
         }
@@ -225,6 +233,11 @@ public class ClientHandler {
                 MenuScreens.register(EDGMenuTypes.DUNGEON_CRAFTING_MENU.get(), DungeonCraftingScreen::new);
                 EDGArmPose.init();
             });
+        }
+
+        @SubscribeEvent
+        public static void onRegisterClientTooltipComponentFactories(RegisterClientTooltipComponentFactoriesEvent event) {
+            event.register(SignArmorTooltip.class, ClientSignArmorTooltip::new);
         }
 
         @SubscribeEvent

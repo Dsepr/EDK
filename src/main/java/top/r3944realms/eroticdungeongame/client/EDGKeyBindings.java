@@ -18,11 +18,25 @@ package top.r3944realms.eroticdungeongame.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
+import net.minecraftforge.client.settings.IKeyConflictContext;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.client.settings.KeyModifier;
 import org.lwjgl.glfw.GLFW;
 
 public class EDGKeyBindings {
+    public static IKeyConflictContext GUI_OR_GAME = new IKeyConflictContext() {
+        @Override
+        public boolean isActive() {
+            return KeyConflictContext.IN_GAME.isActive() || KeyConflictContext.GUI.isActive();
+        }
+
+        @Override
+        public boolean conflicts(IKeyConflictContext other) {
+            return other == KeyConflictContext.IN_GAME ||
+                    other == KeyConflictContext.GUI ||
+                    other == this;
+        }
+    };
     public static final KeyMapping KEY_QUIT = new KeyMapping(
             "key.eroticdungeongame.quit",
             KeyConflictContext.IN_GAME,
@@ -41,7 +55,7 @@ public class EDGKeyBindings {
     );
     public static final KeyMapping KEY_EDIT_SIGN_ARMOR = new KeyMapping(
             "key.eroticdungeongame.edit.sign_armor",
-            KeyConflictContext.IN_GAME,
+            KeyConflictContext.UNIVERSAL,
             KeyModifier.ALT,
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_K,

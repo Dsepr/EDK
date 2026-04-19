@@ -17,7 +17,9 @@
 package top.r3944realms.eroticdungeongame.content.item;
 
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
@@ -30,7 +32,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.SignText;
@@ -44,12 +50,15 @@ import software.bernie.geckolib.renderer.GeoArmorRenderer;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.client.renderer.armor.SignArmorRenderer;
+import top.r3944realms.eroticdungeongame.client.renderer.item.SignArmorItemRenderer;
+import top.r3944realms.eroticdungeongame.content.tooltip.SignArmorTooltip;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
 
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -205,6 +214,8 @@ public class SignArmorItem extends ArmorItem implements GeoItem {
     public void initializeClient(@NotNull Consumer<IClientItemExtensions> consumer) {
         consumer.accept(new IClientItemExtensions() {
             private GeoArmorRenderer<?> renderer;
+            private SignArmorItemRenderer itemRenderer;
+
 
             @Override
             public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
@@ -213,86 +224,121 @@ public class SignArmorItem extends ArmorItem implements GeoItem {
                 this.renderer.prepForRender(livingEntity, itemStack, equipmentSlot, original);
                 return this.renderer;
             }
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (this.itemRenderer == null) {
+                    this.itemRenderer = new SignArmorItemRenderer(SignArmorItem.this);
+                }
+                return this.itemRenderer;
+            }
         });
     }
 
     @Override
+    public boolean overrideOtherStackedOnMe(@NotNull ItemStack stack, @NotNull ItemStack other, @NotNull Slot slot, @NotNull ClickAction action, @NotNull Player player, @NotNull SlotAccess access) {
+        if (SignArmorItem.handleSignArmor(other.getItem(), stack, player.level(), player)) {
+             if (!player.isCreative()) {
+                 other.shrink(1);
+             }
+             return true;
+        }
+        return false;
+    }
+
+    @Override
+    public @NotNull Optional<TooltipComponent> getTooltipImage(@NotNull ItemStack stack) {
+        return Optional.of(new SignArmorTooltip(getSignText(stack), getWoodType(), getTextLineHeight(), getMaxTextLineWidth()));
+    }
+
+    @Override
     public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag isAdvanced) {
-        SignText signText = getSignText(stack);
+        if (isAdvanced.isAdvanced()) {
+            SignText signText = getSignText(stack);
 
-        // 添加蜡封状态提示
-        if (isWaxed(stack)) {
-            tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.waxed")
-                    .withStyle(Style.EMPTY.withColor(0xFFAA00)));
-        }
-
-        // 添加可编辑者提示
-        UUID editorUUID = getPlayerWhoMayEdit(stack);
-        if (editorUUID != null && level != null) {
-            Player editor = level.getPlayerByUUID(editorUUID);
-            if (editor != null) {
-                tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.editable_by", editor.getName())
-                        .withStyle(Style.EMPTY.withColor(0x55FF55)));
+            // 添加蜡封状态提示
+            if (isWaxed(stack)) {
+                tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.waxed")
+                        .withStyle(Style.EMPTY.withColor(0xFFAA00)));
             }
-        }
 
-        // 添加文字内容（非空行才显示）
-        boolean hasText = false;
-        for (int i = 0; i < 4; i++) {
-            Component message = signText.getMessage(i, false);
-            if (!message.getString().trim().isEmpty()) {
-                if (!hasText) {
-                    tooltipComponents.add(Component.empty());
-                    tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.text")
-                            .withStyle(Style.EMPTY.withColor(0xAAAAAA)));
-                    hasText = true;
+            // 添加可编辑者提示
+            UUID editorUUID = getPlayerWhoMayEdit(stack);
+            if (editorUUID != null && level != null) {
+                Player editor = level.getPlayerByUUID(editorUUID);
+                if (editor != null) {
+                    tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.editable_by", editor.getName())
+                            .withStyle(Style.EMPTY.withColor(0x55FF55)));
                 }
-                // 显示每行文字，如果有发光效果则添加样式
-                MutableComponent line = Component.literal("  " + (i + 1) + ": ").append(message.copy().withStyle(Style.EMPTY.withColor(signText.getColor().getTextColor())));
-                if (signText.hasGlowingText()) {
-                    line = line.withStyle(Style.EMPTY.withColor(0xFFDD55));
-                }
-                tooltipComponents.add(line);
             }
-        }
 
-        // 如果没有文字内容，显示空白提示
-        if (!hasText) {
-            tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.empty")
-                    .withStyle(Style.EMPTY.withColor(0x888888)));
-        }
+            // 添加文字内容（非空行才显示）
+            boolean hasText = false;
+            for (int i = 0; i < 4; i++) {
+                Component message = signText.getMessage(i, false);
+                if (!message.getString().trim().isEmpty()) {
+                    if (!hasText) {
+                        tooltipComponents.add(Component.empty());
+                        tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.text")
+                                .withStyle(Style.EMPTY.withColor(0xAAAAAA)));
+                        hasText = true;
+                    }
+                    // 显示每行文字，如果有发光效果则添加样式
+                    MutableComponent line = Component.literal("  " + (i + 1) + ": ").append(message.copy().withStyle(Style.EMPTY.withColor(signText.getColor() == DyeColor.BLACK ? 0xAAAAAA : signText.getColor().getTextColor())));
+                    if (signText.hasGlowingText()) {
+                        line = line.withStyle(Style.EMPTY.withColor(0xFFDD55));
+                    } else line = line.withStyle(Style.EMPTY.withColor(0x55DD55));
+                    tooltipComponents.add(line);
+                }
+            }
 
-        // 显示颜色信息
-        if (signText.getColor() != DyeColor.BLACK) {
-            tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.color",
-                            Component.translatable("color.minecraft." + signText.getColor().getName()).withStyle(Style.EMPTY.withColor(signText.getColor().getTextColor()))
-                    ).withStyle(Style.EMPTY.withColor(0x888888))
-            );
-        }
+            // 如果没有文字内容，显示空白提示
+            if (!hasText) {
+                tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.empty")
+                        .withStyle(Style.EMPTY.withColor(0x888888)));
+            }
 
-        // 显示发光效果提示
-        if (signText.hasGlowingText()) {
-            tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.glowing")
-                    .withStyle(Style.EMPTY.withColor(0xFFDD55)));
+            // 显示颜色信息
+            if (signText.getColor() != DyeColor.BLACK) {
+                tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.color",
+                                Component.translatable("color.minecraft." + signText.getColor().getName()).withStyle(Style.EMPTY.withColor(signText.getColor().getTextColor()))
+                        ).withStyle(Style.EMPTY.withColor(0x888888))
+                );
+            }
+
+            // 显示发光效果提示
+            if (signText.hasGlowingText()) {
+                tooltipComponents.add(Component.translatable("item.eroticdungeongame.sign_armor.glowing")
+                        .withStyle(Style.EMPTY.withColor(0xFFDD55)));
+            }
         }
     }
 
     public static boolean handleSignArmor(Item funcItem, @NotNull ItemStack signArmor, Level level, Entity target) {
-        if (signArmor.getItem() instanceof SignArmorItem signArmorItem){
+        if (signArmor.getItem() instanceof SignArmorItem signArmorItem && !signArmorItem.isWaxed(signArmor)) {
             if (funcItem instanceof DyeItem dyeItem && !Objects.equals(signArmorItem.getSignText(signArmor).getColor(), dyeItem.getDyeColor())) {
                 signArmorItem.updateText(signArmor, signText -> signText.setColor(dyeItem.getDyeColor()));
-                level.playSound(null, target.getOnPos(), SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                if (!level.isClientSide)
+                    level.playSound(null, target.getOnPos(), SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                else
+                    target.playSound(SoundEvents.DYE_USE, 1.0F, 1.0F);
                 return true;
             } else if (funcItem instanceof HoneycombItem honeycombItem && !signArmorItem.isWaxed(signArmor)) {
                 signArmorItem.setWaxed(signArmor, true);
                 return true;
             } else if (funcItem instanceof InkSacItem inkSacItem && signArmorItem.getSignText(signArmor).hasGlowingText()) {
                 signArmorItem.updateText(signArmor, signText -> signText.setHasGlowingText(false));
-                level.playSound(null, target.getOnPos(), SoundEvents.INK_SAC_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                if (!level.isClientSide)
+                    level.playSound(null, target.getOnPos(), SoundEvents.INK_SAC_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                else
+                    target.playSound(SoundEvents.INK_SAC_USE, 1.0F, 1.0F);
                 return true;
             } else if (funcItem instanceof GlowInkSacItem inkSacItem && !signArmorItem.getSignText(signArmor).hasGlowingText()) {
                 signArmorItem.updateText(signArmor, signText -> signText.setHasGlowingText(true));
-                level.playSound(null, target.getOnPos(), SoundEvents.INK_SAC_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                if (!level.isClientSide)
+                    level.playSound(null, target.getOnPos(), SoundEvents.INK_SAC_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                else
+                    target.playSound(SoundEvents.INK_SAC_USE, 1.0F, 1.0F);
                 return true;
             }
         }

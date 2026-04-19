@@ -553,6 +553,7 @@
   "item.eroticdungeongame.mangrove_sign_armor": "紅樹木告示牌甲",
   "item.eroticdungeongame.master_device_key": "萬能机钥",
   "item.eroticdungeongame.oak_sign_armor": "橡木告示牌甲",
+  "item.eroticdungeongame.sign_armor.cannot_edit": "不可編",
   "item.eroticdungeongame.sign_armor.color": "色：%s",
   "item.eroticdungeongame.sign_armor.editable_by": "可編者：%s",
   "item.eroticdungeongame.sign_armor.empty": "空白",

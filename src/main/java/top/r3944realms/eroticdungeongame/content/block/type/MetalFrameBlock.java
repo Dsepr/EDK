@@ -30,8 +30,10 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -53,10 +55,12 @@ import java.util.Map;
 public class MetalFrameBlock extends AbstractSeatBlock implements IHasPrimaryPart<HollowFrame3x3Part> {
     public static final EnumProperty<HollowFrame3x3Part> PART =
             EnumProperty.create("part", HollowFrame3x3Part.class);
+    public static BlockBehaviour.Properties PROPERTIES = Properties
+            .copy(Blocks.IRON_BLOCK)
+            .requiresCorrectToolForDrops()
+            .strength(5.0F, 6.0F);
     public MetalFrameBlock() {
-        super(Properties
-                .copy(Blocks.IRON_BLOCK)
-        );
+        super(PROPERTIES);
         registerDefaultState(
                 setPrimaryStatePart(
                         getStateDefinition().any()
@@ -125,7 +129,7 @@ public class MetalFrameBlock extends AbstractSeatBlock implements IHasPrimaryPar
     }
 
     @Override
-    public BlockPos getPrimaryPartPos(BlockState blockState, BlockPos blockPos) {
+    public BlockPos getPrimaryPartPos(@NotNull BlockState blockState, BlockPos blockPos) {
         HollowFrame3x3Part part = blockState.getValue(PART);
         Direction facing = blockState.getValue(FACING);
         final Direction opposite = facing.getCounterClockWise().getOpposite();
@@ -203,9 +207,22 @@ public class MetalFrameBlock extends AbstractSeatBlock implements IHasPrimaryPar
         Direction facing = state.getValue(FACING);
         return getOtherPartPositions(pos, part, facing);
     }
+    private boolean isPartOfSameStructure(Level level, BlockPos pos1, BlockState state1, BlockPos pos2, @NotNull BlockState state2) {
+        // 如果位置2不是同类方块，直接返回 false
+        if (!(state2.getBlock() instanceof MetalFrameBlock)) {
+            return false;
+        }
+
+        // 获取两个方块的主部件位置
+        BlockPos primary1 = getPrimaryPartPos(state1, pos1);
+        BlockPos primary2 = getPrimaryPartPos(state2, pos2);
+
+        // 如果主部件位置相同，说明属于同一个结构
+        return primary1.equals(primary2);
+    }
 
     @Contract("_, _, _ -> new")
-    private BlockPos @NotNull [] getOtherPartPositions(@NotNull BlockPos pos, HollowFrame3x3Part part, @NotNull Direction facing) {
+    private BlockPos @NotNull [] getOtherPartPositions(@NotNull BlockPos pos, @NotNull HollowFrame3x3Part part, @NotNull Direction facing) {
         Direction oppositeDir = facing.getCounterClockWise().getOpposite();
         Direction counterClockWiseDir = facing.getCounterClockWise();
         BlockPos above = pos.above();
@@ -391,7 +408,10 @@ public class MetalFrameBlock extends AbstractSeatBlock implements IHasPrimaryPar
     private void handleOtherPartsRemoval(@NotNull Level level, @NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         BlockPos[] otherPartPositions = getOtherPartPositions(blockPos, blockState);
         for (BlockPos otherPos : otherPartPositions) {
-            removeIfSameBlock(level, otherPos);
+            BlockState otherState = level.getBlockState(otherPos);
+            if (isPartOfSameStructure(level, blockPos, blockState, otherPos, otherState)) {
+                removeIfSameBlock(level, otherPos);
+            }
         }
     }
 }

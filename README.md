@@ -3,8 +3,10 @@
 
 [![CurseForge Download](https://img.shields.io/curseforge/dt/1445908?logo=curseforge&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/dungeon-game)
 [![Modrinth Download](https://img.shields.io/modrinth/dt/oaqKSBPT?logo=modrinth&label=Modrinth)](https://modrinth.com/mod/dungeongame)
-
-
+## todo:
+- [ ] Metal Frame 镐子没法加速挖掉、无法掉落
+- [x] Metal Frame 破坏逻辑有问题
+- [ ] secret片元着色器删除
 
 # 对于开发者
 

@@ -247,7 +247,8 @@ public class ClientHandler {
 
         @SubscribeEvent
         public static void onRegisterShaders(RegisterShadersEvent event) throws IOException {
-            event.registerShader(new ShaderInstance(event.getResourceProvider(), EroticDungeon.rl("secret"), DefaultVertexFormat.POSITION), EDGShaders::setSecretShader);
+            // 取消注册该着色器
+            // event.registerShader(new ShaderInstance(event.getResourceProvider(), EroticDungeon.rl("secret"), DefaultVertexFormat.POSITION), EDGShaders::setSecretShader);
         }
 
         private static final Map<WoodType, SpanishDonkeyBlockRenderer> SPANISH_DONKEY_RENDERERS = new HashMap<>();

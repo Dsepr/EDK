@@ -18,8 +18,10 @@ package top.r3944realms.eroticdungeongame.datagen.provider;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -77,5 +79,9 @@ public class EDGBlockTagsProvider extends BlockTagsProvider {
         tag(EDGBlockTags.LOVE_MACHINE)
                 .add(EDGBlocks.END_ROD_LOVE_MACHINE.get())
                 .add(EDGBlocks.LIGHTNING_ROD_LOVE_MACHINE.get());
+        tag(Tags.Blocks.NEEDS_WOOD_TOOL)
+                .add(EDGBlocks.METAL_FRAME.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(EDGBlocks.METAL_FRAME.get());
     }
 }

@@ -74,6 +74,7 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
         generateDisplayRackBlockStates();
         generateGlassDisplayRackBlockStates();
         generateMetalFrameBlockStates();
+        generatePronePositionLimbRestraintBlockStates();
     }
     private void generateDungeonCraftingBlockStates() {
         Block block = EDGBlocks.DUNGEON_CRAFTING_TABLE.get();
@@ -498,6 +499,31 @@ public class EDGBlockStatesProvider extends BlockStateProvider {
         });
 
 
+    }
+    private void generatePronePositionLimbRestraintBlockStates() {
+        for (@NotNull PronePositionLimbRestraintBlock block : EDGBlocks.getPronePositionLimbRestraintBlocks()) {
+
+            // 获取颜色名称
+            String colorName = block.getColor().getName();
+
+            // 获取对应的模型文件
+            ModelFile headModel = models().getExistingFile(EroticDungeon.rl("block/prone_position_limb_restraint/" + colorName + "_head"));
+            ModelFile footModel = models().getExistingFile(EroticDungeon.rl("block/prone_position_limb_restraint/" + colorName + "_foot"));
+
+            // 使用 forAllStates 方法简化状态配置
+            getVariantBuilder(block).forAllStates(state -> {
+                Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                SeatPart part = state.getValue(AbstractTwoPartSeatBlock.PART);
+
+                ModelFile model = (part == SeatPart.HEAD) ? headModel : footModel;
+                int rotationY = getMainNorthRotationY(direction);
+
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(rotationY)
+                        .build();
+            });
+        }
     }
 
 

@@ -56,15 +56,16 @@ public class DungeonDataSyncManager extends CachedSyncManager<Capability<Abstrac
                       EntityDimensions dimensions = player.getDimensions(player.getPose());
                       player.eyeHeight = cap.getEyeHeight() * dimensions.height;
                   }
-
-              } else IEDGAnimation.stop(player);
+              } else {
+                  IEDGAnimation.Device.stop(player);
+              }
           }
         );
     }
 
     @OnlyIn(Dist.CLIENT)
     public static void clientTick(@NotNull Player player, AbstractPlayerDungeonData dungeonData) {
-        if (IEDGAnimation.getPlayingAnimation(player) == null) {
+        if (IEDGAnimation.Device.getPlayingAnimation(player) == null) {
             if (dungeonData.getDeviceMainBlockPos() != null && player.level().getBlockEntity(dungeonData.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity baseSeatBlockEntity) {
                 ISeatType seatType = FurnitureHelper.getSeatType(baseSeatBlockEntity.getBlockState().getBlock());
                 if (seatType != null && cooldown == 0) {
@@ -86,7 +87,7 @@ public class DungeonDataSyncManager extends CachedSyncManager<Capability<Abstrac
                             } else return;
                         }
                     }
-                    IEDGAnimation.stop(player);
+                    IEDGAnimation.Device.stop(player);
                 }
         );
     }

@@ -26,7 +26,7 @@ import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.LevelStorageSource;
 import org.slf4j.Logger;
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCServerPlayer;
 
 import javax.annotation.Nullable;
 import java.io.File;

@@ -1,0 +1,7 @@
+{
+  "parent": "eroticdungeongame:block/base_prone_position_limb_restraint_foot",
+  "ambientocclusion": false,
+  "textures": {
+    "wool": "minecraft:block/lime_wool"
+  }
+}

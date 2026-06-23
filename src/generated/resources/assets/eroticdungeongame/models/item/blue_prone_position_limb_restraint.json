@@ -1,0 +1,6 @@
+{
+  "parent": "eroticdungeongame:item/base_prone_position_limb_restraint",
+  "textures": {
+    "wool": "minecraft:block/blue_wool"
+  }
+}

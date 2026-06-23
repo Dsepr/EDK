@@ -123,13 +123,13 @@ public class EDGConfig {
                     .comment(
                             "EN: Enable Love Machine damage",
                             "    If set to true, love machines can deal damage",
-                            "    Default: false",
+                            "    Default: true",
                             "",
                             "CN: 启用爱机伤害",
                             "    如果设为true，爱机可以造成伤害",
-                            "    默认值: false"
+                            "    默认值: true"
                     )
-                    .define("enableLoveMachineDamage", false);
+                    .define("enableLoveMachineDamage", true);
 
             LOVE_MACHINE_DAMAGE_FACTOR = builder
                     .comment(

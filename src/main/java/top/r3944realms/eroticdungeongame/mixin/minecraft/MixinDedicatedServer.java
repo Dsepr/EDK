@@ -22,7 +22,7 @@ import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.players.PlayerList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCPlayerList;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCPlayerList;
 import top.r3944realms.eroticdungeongame.util.IEDGMinecraftServer;
 
 @Mixin(DedicatedServer.class)

@@ -29,6 +29,7 @@ public class EDGAnimationLayerProvider extends ACAnimationLayerProvider {
     @Override
     protected LayerBuilder createLayerData() {
         return LayerBuilder.create()
-                .addBaseLayer(EDGAnimations.LAYER, Integer.MAX_VALUE);
+                .addBaseLayer(EDGAnimations.EQUIP_LAYER, Integer.MAX_VALUE - 1)
+                .addBaseLayer(EDGAnimations.DEVICE_LAYER, Integer.MAX_VALUE);
     }
 }

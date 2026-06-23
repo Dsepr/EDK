@@ -55,6 +55,7 @@ public class EDGItems {
     public static final Map<WoodType, RegistryObject<Item>> HANGING_POST_ITEMS = new HashMap<>();
     public static final Map<ColorContent, RegistryObject<Item>> DISPLAY_RACK_ITEMS = new HashMap<>();
     public static final Map<ColorContent, RegistryObject<Item>> STAINED_GLASS_DISPLAY_RACK_ITEMS = new HashMap<>();
+    public static final Map<ColorContent, RegistryObject<Item>> PRONE_POSITION_LIMB_RESTRAINT_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> SIGN_ARMOR_ITEMS = new HashMap<>();
     public static final RegistryObject<Item> DUNGEON_CRAFTING_TABLE = ITEMS.register("dungeon_crafting_table", () ->
             new BlockItem(EDGBlocks.DUNGEON_CRAFTING_TABLE.get(), new Item.Properties())
@@ -439,6 +440,26 @@ public class EDGItems {
     public static final RegistryObject<Item> RED_DISPLAY_RACK = registerDisplayRackItem(ColorContent.RED);
     public static final RegistryObject<Item> BLACK_DISPLAY_RACK = registerDisplayRackItem(ColorContent.BLACK);
 
+    public static final RegistryObject<Item> KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem();
+
+    public static final RegistryObject<Item> WHITE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.WHITE);
+    public static final RegistryObject<Item> ORANGE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.ORANGE);
+    public static final RegistryObject<Item> MAGENTA_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.MAGENTA);
+    public static final RegistryObject<Item> LIGHT_BLUE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.LIGHT_BLUE);
+    public static final RegistryObject<Item> YELLOW_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.YELLOW);
+    public static final RegistryObject<Item> LIME_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.LIME);
+    public static final RegistryObject<Item> PINK_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.PINK);
+    public static final RegistryObject<Item> GRAY_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.GRAY);
+    public static final RegistryObject<Item> LIGHT_GRAY_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.LIGHT_GRAY);
+    public static final RegistryObject<Item> CYAN_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.CYAN);
+    public static final RegistryObject<Item> PURPLE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.PURPLE);
+    public static final RegistryObject<Item> BLUE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.BLUE);
+    public static final RegistryObject<Item> BROWN_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.BROWN);
+    public static final RegistryObject<Item> GREEN_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.GREEN);
+    public static final RegistryObject<Item> RED_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.RED);
+    public static final RegistryObject<Item> BLACK_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.BLACK);
+
+
     public static final RegistryObject<Item> IRON_BALL = ITEMS.register("iron_ball",
             () -> new IronBallItem(new Item.Properties())
     );
@@ -592,6 +613,27 @@ public class EDGItems {
                 EDGBlocks.getGlassDisplayRackBlock()
                 , new Item.Properties()
         ));
+        SEAT_ITEMS.add(item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerKneelDisplayRackItem() {
+        String name = "kneel_display_rack";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.KNEEL_DISPLAY_RACK.get()
+                ,new Item.Properties()
+        ));
+        SEAT_ITEMS.add(item);
+        return item;
+    }
+
+    private static RegistryObject<Item> registerPronePositionLimbRestraintItem(@NotNull ColorContent color) {
+        String name = color.getName() + "_prone_position_limb_restraint";
+        RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
+                EDGBlocks.getPronePositionLimbRestraintBlock(color)
+                , new Item.Properties()
+        ));
+        PRONE_POSITION_LIMB_RESTRAINT_ITEMS.put(color, item);
         SEAT_ITEMS.add(item);
         return item;
     }

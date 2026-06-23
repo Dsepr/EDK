@@ -48,7 +48,7 @@ import top.r3944realms.eroticdungeongame.config.EDGConfig;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCServerPlayer;
 import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
 import top.r3944realms.eroticdungeongame.content.item.FilterItem;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;

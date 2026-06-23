@@ -1,0 +1,12 @@
+{
+  "camPosOffset": {
+    "relative": true,
+    "x": 0.0,
+    "y": -0.3,
+    "z": 0.0
+  },
+  "heightModifier": 1.0,
+  "key": "eroticdungeongame:kneel_display_rack_pose_01",
+  "name": "kneel_display_rack",
+  "priority": 0
+}

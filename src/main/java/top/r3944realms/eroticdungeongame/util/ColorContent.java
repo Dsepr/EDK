@@ -105,6 +105,25 @@ public enum ColorContent implements StringRepresentable {
             Map.entry(BLACK,        Items.BLACK_WOOL)
     );
 
+    public final static Map<ColorContent, Item> COLOR_CARPET_ITEM_MAP = Map.ofEntries(
+            Map.entry(WHITE,        Items.WHITE_CARPET),
+            Map.entry(ORANGE,       Items.ORANGE_CARPET),
+            Map.entry(MAGENTA,      Items.MAGENTA_CARPET),
+            Map.entry(LIGHT_BLUE,   Items.LIGHT_BLUE_CARPET),
+            Map.entry(YELLOW,       Items.YELLOW_CARPET),
+            Map.entry(LIME,         Items.LIME_CARPET),
+            Map.entry(PINK,         Items.PINK_CARPET),
+            Map.entry(GRAY,         Items.GRAY_CARPET),
+            Map.entry(LIGHT_GRAY,   Items.LIGHT_GRAY_CARPET),
+            Map.entry(CYAN,         Items.CYAN_CARPET),
+            Map.entry(PURPLE,       Items.PURPLE_CARPET),
+            Map.entry(BLUE,         Items.BLUE_CARPET),
+            Map.entry(BROWN,        Items.BROWN_CARPET),
+            Map.entry(GREEN,        Items.GREEN_CARPET),
+            Map.entry(RED,          Items.RED_CARPET),
+            Map.entry(BLACK,        Items.BLACK_CARPET)
+    );
+
     public final static Map<ColorContent, Item> COLOR_GLASS_BLOCK_MAP = Map.ofEntries(
             Map.entry(WHITE,        Items.WHITE_STAINED_GLASS),
             Map.entry(ORANGE,       Items.ORANGE_STAINED_GLASS),

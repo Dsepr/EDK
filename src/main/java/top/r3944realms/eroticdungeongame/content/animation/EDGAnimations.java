@@ -43,7 +43,9 @@ public enum EDGAnimations implements IEDGAnimation {
     X_CROSS("x_cross", XCrossBlock.class),
     DISPLAY_RACK("display_rack", DisplayRackBlock.class),
     GLASS_DISPLAY_RACK("glass_display_rack", GlassDisplayRackBlock.class),
-    METAL_FRAME("metal_frame", MetalFrameBlock.class),;
+    METAL_FRAME("metal_frame", MetalFrameBlock.class),
+    KNEEL_DISPLAY_RACK("kneel_display_rack", KneelDisplayRackBlock.class),
+    PRONE_POSITION_LIMB_RESTRAINT("prone_position_limb_restraint", PronePositionLimbRestraintBlock.class),;
     private final ResourceLocation baseId;
     private final Class<?> blockClass;
 

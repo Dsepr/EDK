@@ -41,6 +41,7 @@ public class EDGItemModelProvider extends ItemModelProvider {
         generateSpanishDonkeyItemModels();
         generateDungeonCraftingTableItemModel();
         generateLoveMachineItemItemModel();
+        generatePronePositionLimbRestraintModels();
     }
 
     protected void generateWhipItemModel() {
@@ -217,4 +218,20 @@ public class EDGItemModelProvider extends ItemModelProvider {
                 .parent(getExistingFile(EroticDungeon.rl("item/base_sign_armor")))
                 .texture("wood", signRL);
     }
+
+    /*Prone Position Limb Restraint Items*/
+    //============= BEGIN
+    protected void generatePronePositionLimbRestraintModels() {
+        for (String color : ColorContent.COLORS) {
+            createPronePositionLimbRestraintItemModel(color);
+        }
+    }
+
+    private void createPronePositionLimbRestraintItemModel(String color) {
+        ResourceLocation woolRl = EroticDungeon.mrl("block/" + color + "_wool");
+        getBuilder("item/" + color + "_prone_position_limb_restraint")
+                .parent(getExistingFile(EroticDungeon.rl("item/base_prone_position_limb_restraint")))
+                .texture("wool", woolRl);
+    }
+    //============= END
 }

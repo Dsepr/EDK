@@ -31,7 +31,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.PacketUtils;
 import net.minecraft.network.protocol.game.*;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.vehicle.Boat;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -45,7 +44,7 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 import top.r3944realms.eroticdungeongame.client.ClientNPCManager;
 import top.r3944realms.eroticdungeongame.client.EDGKeyBindings;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCRemotePlayer;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCRemotePlayer;
 import top.r3944realms.eroticdungeongame.util.IEDGClientPacketListener;
 
 import javax.annotation.Nullable;

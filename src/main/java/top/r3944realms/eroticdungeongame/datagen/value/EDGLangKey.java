@@ -2618,6 +2618,40 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 );
             }
         }
+        {
+            LangKeyValue keyValue = LangKeyValue.ofSupplier(
+                    EDGBlocks.KNEEL_DISPLAY_RACK, ModPartEnum.BLOCK,
+                    " Kneel Display Rack",
+                    "跪姿展示架",
+                    "跪姿展示架",
+                    "跪姿展示架"
+            );
+            addLang(
+                    keyValue
+            );
+            addLang(
+                    LangKeyValue.copyOf(EDGItems.KNEEL_DISPLAY_RACK, ModPartEnum.ITEM, keyValue)
+            );
+        }
+        for (PronePositionLimbRestraintBlock pronePositionLimbRestraintBlock : EDGBlocks.getPronePositionLimbRestraintBlocks()) {
+            Tuple colorNameTranslation = ColorContent.getColorNameTranslation(pronePositionLimbRestraintBlock.getColor());
+            LangKeyValue keyValue = LangKeyValue.ofSupplier(
+                    () -> pronePositionLimbRestraintBlock, ModPartEnum.BLOCK,
+                    colorNameTranslation.get(0) + " Prone Position Limb Restraint",
+                    colorNameTranslation.get(1) + "躺姿拘束架",
+                    colorNameTranslation.get(2) + "躺姿拘束架",
+                    colorNameTranslation.get(3) + "臥姿束縛架"
+            );
+            addLang(
+                    keyValue
+            );
+            addLang(
+                    LangKeyValue.copyOf(
+                            EDGItems.PRONE_POSITION_LIMB_RESTRAINT_ITEMS.get(pronePositionLimbRestraintBlock.getColor()), ModPartEnum.ITEM,
+                            keyValue
+                    )
+            );
+        }
     }
 
     @Contract(pure = true)

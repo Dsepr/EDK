@@ -1,6 +1,10 @@
 [
   {
-    "key": "eroticdungeongame:top_height_layer",
+    "key": "eroticdungeongame:equip_layer",
+    "priority": 2147483646
+  },
+  {
+    "key": "eroticdungeongame:device_layer",
     "priority": 2147483647
   }
 ]

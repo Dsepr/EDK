@@ -49,8 +49,9 @@ public class EDGBlocks {
     public static final Map<WoodType, RegistryObject<Block>> CUFF_POLE_BLOCKS = new HashMap<>();
     public static final Map<Pair<ColorContent, WoodType>, RegistryObject<Block>> PRONE_BENCH_BLOCKS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Block>> HANGING_POST_BLOCKS = new HashMap<>();
-    public static final Map<ColorContent, RegistryObject<Block>> DISPLAY_RACKS = new HashMap<>();
-    public static final Map<ColorContent, RegistryObject<Block>> STAINED_GLASS_DISPLAY_RACKS = new HashMap<>();
+    public static final Map<ColorContent, RegistryObject<Block>> DISPLAY_RACK_BLOCKS = new HashMap<>();
+    public static final Map<ColorContent, RegistryObject<Block>> STAINED_GLASS_DISPLAY_RACK_BLOCKS = new HashMap<>();
+    public static final Map<ColorContent, RegistryObject<Block>> PRONE_POSITION_LIMB_RESTRAINT_BLOCKS = new HashMap<>();
 
     public static final RegistryObject<Block> DUNGEON_CRAFTING_TABLE = (RegistryObject<Block>) BlockRegistryBuilder.create()
             .withName("dungeon_crafting_table")
@@ -429,6 +430,25 @@ public class EDGBlocks {
     public static final RegistryObject<Block> RED_DISPLAY_RACK = registerDisplayRack(ColorContent.RED);
     public static final RegistryObject<Block> BLACK_DISPLAY_RACK = registerDisplayRack(ColorContent.BLACK);
 
+    public static final RegistryObject<Block> KNEEL_DISPLAY_RACK = registerKneelDisplayRack();
+
+    public static final RegistryObject<Block> WHITE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.WHITE);
+    public static final RegistryObject<Block> ORANGE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.ORANGE);
+    public static final RegistryObject<Block> MAGENTA_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.MAGENTA);
+    public static final RegistryObject<Block> LIGHT_BLUE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.LIGHT_BLUE);
+    public static final RegistryObject<Block> YELLOW_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.YELLOW);
+    public static final RegistryObject<Block> LIME_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.LIME);
+    public static final RegistryObject<Block> PINK_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.PINK);
+    public static final RegistryObject<Block> GRAY_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.GRAY);
+    public static final RegistryObject<Block> LIGHT_GRAY_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.LIGHT_GRAY);
+    public static final RegistryObject<Block> CYAN_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.CYAN);
+    public static final RegistryObject<Block> PURPLE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.PURPLE);
+    public static final RegistryObject<Block> BLUE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.BLUE);
+    public static final RegistryObject<Block> BROWN_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.BROWN);
+    public static final RegistryObject<Block> GREEN_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.GREEN);
+    public static final RegistryObject<Block> RED_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.RED);
+    public static final RegistryObject<Block> BLACK_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraint(ColorContent.BLACK);
+
     private static RegistryObject<Block> registerProneBench (@NotNull ColorContent color, @NotNull WoodType woodType) {
         String name =  color.getName() + "_" +  woodType.name() + "_prone_bench";
         RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
@@ -650,7 +670,7 @@ public class EDGBlocks {
         return HANGING_POST_BLOCKS.values().stream().map(RegistryObject::get).map(HangingPostBlock.class::cast).toArray(HangingPostBlock[]::new);
     }
 
-    private static RegistryObject<Block> registerDisplayRack(ColorContent color) {
+    private static RegistryObject<Block> registerDisplayRack(@NotNull ColorContent color) {
 
             String name = color.getName() + "display_rack";
             RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
@@ -658,17 +678,17 @@ public class EDGBlocks {
                     .withName(name)
                     .registerBlock(BLOCKS::register, () -> new DisplayRackBlock(color))
                     .build();
-            DISPLAY_RACKS.put(color, block);
+            DISPLAY_RACK_BLOCKS.put(color, block);
             SEAT_BLOCKS.add(block);
             return block;
     }
 
     public static @NotNull DisplayRackBlock getDisplayRackBlock(ColorContent color) {
-        return (DisplayRackBlock) DISPLAY_RACKS.get(color).get();
+        return (DisplayRackBlock) DISPLAY_RACK_BLOCKS.get(color).get();
     }
 
     public static @NotNull DisplayRackBlock @NotNull [] getDisplayRackBlocks() {
-        return DISPLAY_RACKS.values().stream().map(RegistryObject::get).map(DisplayRackBlock.class::cast).toArray(DisplayRackBlock[]::new);
+        return DISPLAY_RACK_BLOCKS.values().stream().map(RegistryObject::get).map(DisplayRackBlock.class::cast).toArray(DisplayRackBlock[]::new);
     }
 
     private static RegistryObject<Block> registerGlassDisplayRack() {
@@ -683,7 +703,7 @@ public class EDGBlocks {
                     .withName(name)
                     .registerBlock(BLOCKS::register, () -> new GlassDisplayRackBlock(color))
                     .build();
-            STAINED_GLASS_DISPLAY_RACKS.put(color, block);
+            STAINED_GLASS_DISPLAY_RACK_BLOCKS.put(color, block);
             SEAT_BLOCKS.add(block);
             return block;
         }
@@ -697,15 +717,47 @@ public class EDGBlocks {
         return getGlassDisplayRackBlock(null);
     }
     public static @NotNull GlassDisplayRackBlock getGlassDisplayRackBlock(ColorContent color) {
-        return color != null ? (GlassDisplayRackBlock) STAINED_GLASS_DISPLAY_RACKS.get(color).get() : (GlassDisplayRackBlock) GLASS_DISPLAY_RACK.get();
+        return color != null ? (GlassDisplayRackBlock) STAINED_GLASS_DISPLAY_RACK_BLOCKS.get(color).get() : (GlassDisplayRackBlock) GLASS_DISPLAY_RACK.get();
     }
 
     public static @NotNull GlassDisplayRackBlock @NotNull [] getGlassDisplayRackBlocks() {
-        @SuppressWarnings("unchecked") List<RegistryObject<?>> values = Lists.asList(GLASS_DISPLAY_RACK, STAINED_GLASS_DISPLAY_RACKS.values().toArray(RegistryObject[]::new));
+        @SuppressWarnings("unchecked") List<RegistryObject<?>> values = Lists.asList(GLASS_DISPLAY_RACK, STAINED_GLASS_DISPLAY_RACK_BLOCKS.values().toArray(RegistryObject[]::new));
         return values.stream().map(RegistryObject::get).map(GlassDisplayRackBlock.class::cast).toArray(GlassDisplayRackBlock[]::new);
+    }
+
+    private static RegistryObject<Block> registerKneelDisplayRack() {
+        String name = "kneel_display_rack";
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
+                .create()
+                .withName(name)
+                .registerBlock(BLOCKS::register, KneelDisplayRackBlock::new)
+                .build();
+        SEAT_BLOCKS.add(block);
+        return block;
+    }
+
+    private static RegistryObject<Block> registerPronePositionLimbRestraint(@NotNull ColorContent color) {
+        String name = color.getName() + "_prone_position_limb_restraint";
+        RegistryObject<Block> block = (RegistryObject<Block>) BlockRegistryBuilder
+                .create()
+                .withName(name)
+                .registerBlock(BLOCKS::register, () -> new PronePositionLimbRestraintBlock(color))
+                .build();
+        PRONE_POSITION_LIMB_RESTRAINT_BLOCKS.put(color, block);
+        SEAT_BLOCKS.add(block);
+        return block;
+    }
+
+    public static @NotNull PronePositionLimbRestraintBlock getPronePositionLimbRestraintBlock(@NotNull ColorContent color) {
+        return (PronePositionLimbRestraintBlock) PRONE_POSITION_LIMB_RESTRAINT_BLOCKS.get(color).get();
+    }
+    public static @NotNull PronePositionLimbRestraintBlock @NotNull [] getPronePositionLimbRestraintBlocks() {
+        return PRONE_POSITION_LIMB_RESTRAINT_BLOCKS.values().stream().map(RegistryObject::get).map(PronePositionLimbRestraintBlock.class::cast).toArray(PronePositionLimbRestraintBlock[]::new);
     }
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
     }
+
+
 }

@@ -28,7 +28,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
-import top.r3944realms.eroticdungeongame.content.entity.npc.INPCPlayer;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.INPCPlayer;
 
 import java.util.UUID;
 
@@ -60,6 +60,15 @@ public abstract class MixinPlayer extends LivingEntity {
         Player player = Player.class.cast(this);
         return Services.WORK_SPACE.tryToDoIfInDeviceAndRet(player, data -> false, original::call);
     }
+    @Override
+    public boolean isPushable() {
+        Player player = Player.class.cast(this);
+        if (Services.WORK_SPACE.isInDevice(player)) {
+            return false;
+        }
+        return !this.isSpectator() && super.isPushable();
+    }
+
     @WrapOperation(
             method = "readAdditionalSaveData",
             at = @At(

@@ -20,16 +20,14 @@ import com.google.common.collect.Lists;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.server.IntegratedServer;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.players.PlayerList;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCPlayerList;
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCPlayerList;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCServerPlayer;
 import top.r3944realms.eroticdungeongame.util.IEDGMinecraftServer;
 
 import javax.annotation.Nullable;

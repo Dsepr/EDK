@@ -1,0 +1,13 @@
+{
+  "camPitch": 90.0,
+  "camPosOffset": {
+    "relative": true,
+    "x": 0.0,
+    "y": -0.9,
+    "z": 0.8
+  },
+  "heightModifier": 1.0,
+  "key": "eroticdungeongame:prone_position_limb_restraint_pose_01",
+  "name": "prone_position_limb_restraint",
+  "priority": 0
+}

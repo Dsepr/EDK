@@ -63,7 +63,7 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
             UUID boundPlayerUUID = pBlockEntity.getBoundPlayerUUID();
             if (boundPlayerUUID != null) {
                 Player playerByUUID = pLevel.getPlayerByUUID(boundPlayerUUID);
-                if (playerByUUID != null && !IEDGAnimation.isPlayerAnimation(playerByUUID, EDGAnimations.SPANISH_DONKEY, 3)) {
+                if (playerByUUID != null && !IEDGAnimation.Device.isPlaying(playerByUUID, EDGAnimations.SPANISH_DONKEY, 3)) {
                     EDGAnimations.SPANISH_DONKEY.play(playerByUUID, 3);
                 }
             }
@@ -71,7 +71,7 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
             UUID boundPlayerUUID = pBlockEntity.getBoundPlayerUUID();
             if (boundPlayerUUID != null) {
                 Player playerByUUID = pLevel.getPlayerByUUID(boundPlayerUUID);
-                if (playerByUUID != null && !IEDGAnimation.isPlayerAnimation(playerByUUID, EDGAnimations.SPANISH_DONKEY, 4)) {
+                if (playerByUUID != null && !IEDGAnimation.Device.isPlaying(playerByUUID, EDGAnimations.SPANISH_DONKEY, 4)) {
                     EDGAnimations.SPANISH_DONKEY.play(playerByUUID, 4);
                 }
             }

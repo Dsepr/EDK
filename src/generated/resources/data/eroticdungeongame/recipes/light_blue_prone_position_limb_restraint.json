@@ -1,0 +1,25 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "prone_position_limb_restraint",
+  "key": {
+    "#": {
+      "tag": "forge:ingots/iron"
+    },
+    "$": {
+      "item": "minecraft:end_stone_bricks"
+    },
+    "%": {
+      "item": "minecraft:light_blue_carpet"
+    }
+  },
+  "pattern": [
+    " ##",
+    " $$",
+    "#%%"
+  ],
+  "result": {
+    "item": "eroticdungeongame:light_blue_prone_position_limb_restraint"
+  },
+  "show_notification": true
+}

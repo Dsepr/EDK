@@ -16,7 +16,7 @@
 
 package top.r3944realms.eroticdungeongame.util;
 
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCPlayerList;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCPlayerList;
 import top.r3944realms.eroticdungeongame.core.storage.NPCDataStorage;
 
 public interface IEDGMinecraftServer {

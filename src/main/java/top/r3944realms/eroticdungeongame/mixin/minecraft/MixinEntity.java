@@ -26,10 +26,13 @@ import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCServerPlayer;
 import top.r3944realms.eroticdungeongame.core.service.SeatService;
 import top.r3944realms.eroticdungeongame.util.BoundingBoxCalculator;
 import top.r3944realms.eroticdungeongame.util.IEDGEntity;
@@ -45,6 +48,8 @@ public abstract class MixinEntity implements IEDGEntity {
     @Shadow public abstract void stopRiding();
 
     @Shadow @Nullable private Entity vehicle;
+
+    @Shadow public boolean noPhysics;
 
     @Shadow public abstract void removeVehicle();
 
@@ -75,9 +80,19 @@ public abstract class MixinEntity implements IEDGEntity {
                             return false;
                         }
                     }
-                    return original.call(vehicle, force);
+                    boolean result = original.call(vehicle, force);
+                    if (result && vehicle instanceof SeatEntity) {
+                        this.noPhysics = true;
+                    }
+                    return result;
                 },
-                () -> original.call(vehicle, force)
+                () -> {
+                    boolean result = original.call(vehicle, force);
+                    if (result && vehicle instanceof SeatEntity) {
+                        this.noPhysics = true;
+                    }
+                    return result;
+                }
         );
     }
 
@@ -90,14 +105,19 @@ public abstract class MixinEntity implements IEDGEntity {
                 data -> {
                     if (data.getDeviceMainBlockPos() == null || !(level.getBlockEntity(data.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity seatBe) || !seatBe.hasLockCode()) {
                         original.call();
+                        this.noPhysics = false;
                     } else if (entity instanceof Player player) {
                         Optional<SeatEntity> playerSeat = SeatService.getPlayerSeat(player);
                         if (playerSeat.isEmpty() || playerSeat.get().isRemoved()) {
                             original.call();
+                            this.noPhysics = false;
                         }
                     }
                 },
-                original::call
+                () -> {
+                    original.call();
+                    this.noPhysics = false;
+                }
         );
     }
     @WrapMethod(
@@ -110,6 +130,13 @@ public abstract class MixinEntity implements IEDGEntity {
         return original.call();
     }
 
+
+    @Inject(method = "removeVehicle", at = @At("HEAD"))
+    private void edg$onRemoveVehicle(CallbackInfo ci) {
+        if (this.vehicle instanceof SeatEntity) {
+            this.noPhysics = false;
+        }
+    }
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override

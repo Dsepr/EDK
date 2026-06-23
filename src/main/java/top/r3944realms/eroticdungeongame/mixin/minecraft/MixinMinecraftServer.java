@@ -32,7 +32,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCPlayerList;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCPlayerList;
 import top.r3944realms.eroticdungeongame.core.storage.NPCDataStorage;
 import top.r3944realms.eroticdungeongame.util.IEDGLevelStorageAccess;
 import top.r3944realms.eroticdungeongame.util.IEDGMinecraftServer;

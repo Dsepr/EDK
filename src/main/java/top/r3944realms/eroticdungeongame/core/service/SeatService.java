@@ -306,7 +306,7 @@ public class SeatService {
 
             // 停止动画
             if (playerByUUID != null) {
-                IEDGAnimation.stop(playerByUUID);
+                IEDGAnimation.Device.stop(playerByUUID);
                 EroticDungeon.EVENT_BUS.post(new UnRideDeviceEvent.Post(playerByUUID, blockPos, blockState, be));
             }
         }

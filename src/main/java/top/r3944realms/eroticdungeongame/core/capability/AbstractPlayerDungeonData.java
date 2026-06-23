@@ -34,12 +34,12 @@ public sealed abstract class AbstractPlayerDungeonData extends NBTEntitySyncData
     }
 
     public void setDungeonData(@NotNull ISeatType ISeatType, SeatEntity seat) {
-        setAnimationResourceLocation(Objects.requireNonNull(ISeatType.getAnimation(), "Seat Type has no animation.").getDefaultRL());
+        setAnimationResourceLocation(Objects.requireNonNull(ISeatType.getAnimation(), "Seat Type has no animation.").getDefaultId());
         setDungeonData_(seat, ISeatType);
     }
 
     public void setDungeonData(@NotNull ISeatType ISeatType, int varNumber, SeatEntity seat) {
-        setAnimationResourceLocation(Objects.requireNonNull(ISeatType.getAnimation(), "Seat Type has no animation.").getVarietyRL(varNumber));
+        setAnimationResourceLocation(Objects.requireNonNull(ISeatType.getAnimation(), "Seat Type has no animation.").getVariantId(varNumber));
         setDungeonData_(seat, ISeatType);
     }
 

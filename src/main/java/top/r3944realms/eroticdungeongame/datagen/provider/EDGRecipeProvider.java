@@ -27,11 +27,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipeCategory;
+import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 import top.r3944realms.eroticdungeongame.core.register.EDGRecipeSerializers;
 import top.r3944realms.eroticdungeongame.core.register.tag.EDGBlockTags;
@@ -50,6 +52,7 @@ public class EDGRecipeProvider extends RecipeProvider {
         super(output);
     }
 
+    @SuppressWarnings("DataFlowIssue")
     @Override
     protected void buildRecipes(@NotNull Consumer<FinishedRecipe> consumer) {
 
@@ -158,6 +161,29 @@ public class EDGRecipeProvider extends RecipeProvider {
                     .unlockedBy("has_glass_display_rack", has(EDGItemTags.GLASS_DISPLAY_RACK))
                     .group("dyed_glass_display_rack")
                     .save(consumer, EroticDungeon.rl("dyed_"+ glassDisplayRackObj.getId().getPath()));
+            RegistryObject<Item> pronePositionLimbRestraintObj = EDGItems.PRONE_POSITION_LIMB_RESTRAINT_ITEMS.get(color);
+            Item[] otherPronePositionLimbRestraintObj;
+            DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, pronePositionLimbRestraintObj.get())
+                    .define('$', Items.END_STONE_BRICKS)
+                    .define('%', ColorContent.COLOR_CARPET_ITEM_MAP.get(color))
+                    .define('#', Tags.Items.INGOTS_IRON)
+                    .pattern(" ##")
+                    .pattern(" $$")
+                    .pattern("#%%")
+                    .unlockedBy("has_irons_iron", has(Tags.Items.INGOTS_IRON))
+                    .group("prone_position_limb_restraint")
+                    .save(consumer);
+            Item[] otherPronePositionLimbRestraint = EDGItems.PRONE_POSITION_LIMB_RESTRAINT_ITEMS.values().stream()
+                    .filter(i -> !i.equals(pronePositionLimbRestraintObj))
+                    .map(RegistryObject::get)
+                    .toArray(Item[]::new);
+
+            DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, pronePositionLimbRestraintObj.get())
+                    .requires(ColorContent.COLOR_DYE_ITEM_MAP.get(color))
+                    .requires(Ingredient.of(otherPronePositionLimbRestraint))
+                    .unlockedBy("has_prone_position_limb_restraint", has(EDGItemTags.PRONE_POSITION_LIMB_RESTRAINT))
+                    .group("dyed_prone_position_limb_restraint")
+                    .save(consumer, EroticDungeon.rl("dyed_" + pronePositionLimbRestraintObj.getId().getPath()));
         }
         DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, EDGItems.GLASS_DISPLAY_RACK.get(), 2)
                 .define('#', Items.GLASS)
@@ -325,6 +351,17 @@ public class EDGRecipeProvider extends RecipeProvider {
                 .pattern("IWI")
                 .group("metal_frame")
                 .unlockedBy("has_iron_bars", has(Items.IRON_BARS))
+                .save(consumer);
+        DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.METAL_DEVICES, EDGItems.KNEEL_DISPLAY_RACK.get())
+                .define('W', Items.IRON_BARS)
+                .define('S', Items.STICK)
+                .define('I', Items.IRON_INGOT)
+                .define('#', Items.SMOOTH_STONE_SLAB)
+                .pattern("ISI")
+                .pattern("IWI")
+                .pattern(" # ")
+                .group("kneel_display_rack")
+                .unlockedBy("has_iron_bars", has(Items.IRON_BLOCK))
                 .save(consumer);
     }
 }

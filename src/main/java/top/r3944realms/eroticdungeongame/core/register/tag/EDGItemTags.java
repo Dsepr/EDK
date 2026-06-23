@@ -24,23 +24,24 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 
 public class EDGItemTags {
-    public static final TagKey<Item>  SEAT =                    tag("seat");
-    public static final TagKey<Item>  CUFF_BED =                tag("cuff_bed");
-    public static final TagKey<Item>  RACK =                    tag("rack");
-    public static final TagKey<Item>  X_CROSS =                 tag("x_cross");
-    public static final TagKey<Item>  PETRINE_CROSS =           tag("petrine_cross");
-    public static final TagKey<Item>  CRUX =                    tag("crux");
-    public static final TagKey<Item>  SPANISH_DONKEY =          tag("spanish_donkey");
-    public static final TagKey<Item>  PILLORY =                 tag("pillory");
-    public static final TagKey<Item>  WALL_RACK =               tag("wall_rack");
-    public static final TagKey<Item>  CUFF_POLE =               tag("cuff_pole");
-    public static final TagKey<Item>  PRONE_BENCH =             tag("prone_bench");
-    public static final TagKey<Item>  HANGING_POST =            tag("hanging_post");
-    public static final TagKey<Item>  DISPLAY_RACK =            tag("display_rack");
-    public static final TagKey<Item>  GLASS_DISPLAY_RACK =      tag("glass_display_rack");
-    public static final TagKey<Item>  LOVE_MACHINE       =      tag("love_machine");
-    public static final TagKey<Item>  DEVICE_KEY       =        tag("device_key");
-    public static final TagKey<Item>  SIGN_ARMOR       =        tag("sign_armor");
+    public static final TagKey<Item>  SEAT =                            tag("seat");
+    public static final TagKey<Item>  CUFF_BED =                        tag("cuff_bed");
+    public static final TagKey<Item>  RACK =                            tag("rack");
+    public static final TagKey<Item>  X_CROSS =                         tag("x_cross");
+    public static final TagKey<Item>  PETRINE_CROSS =                   tag("petrine_cross");
+    public static final TagKey<Item>  CRUX =                            tag("crux");
+    public static final TagKey<Item>  SPANISH_DONKEY =                  tag("spanish_donkey");
+    public static final TagKey<Item>  PILLORY =                         tag("pillory");
+    public static final TagKey<Item>  WALL_RACK =                       tag("wall_rack");
+    public static final TagKey<Item>  CUFF_POLE =                       tag("cuff_pole");
+    public static final TagKey<Item>  PRONE_BENCH =                     tag("prone_bench");
+    public static final TagKey<Item>  HANGING_POST =                    tag("hanging_post");
+    public static final TagKey<Item>  DISPLAY_RACK =                    tag("display_rack");
+    public static final TagKey<Item>  GLASS_DISPLAY_RACK =              tag("glass_display_rack");
+    public static final TagKey<Item>  LOVE_MACHINE       =              tag("love_machine");
+    public static final TagKey<Item>  DEVICE_KEY       =                tag("device_key");
+    public static final TagKey<Item>  SIGN_ARMOR       =                tag("sign_armor");
+    public static final TagKey<Item> PRONE_POSITION_LIMB_RESTRAINT =    tag("prone_position_limb_restraint");
     private static @NotNull TagKey<Item> tag(String name) {
         return TagKey.create(Registries.ITEM, EroticDungeon.rl(EroticDungeon.MOD_ID, "item/" + name));
     }

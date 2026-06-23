@@ -49,7 +49,8 @@ public enum SeatTypes implements ISeatType {
     DISPLAY_RACK(FurnitureShapeType.VERTICAL_DOUBLE, "display_rack", DisplayRackBlock.class, 0.5d, 0.0d, -0.5d, true, new Vec3(0, 0, -0.1)),
     GLASS_DISPLAY_RACK(FurnitureShapeType.VERTICAL_DOUBLE, "glass_display_rack", GlassDisplayRackBlock.class, -0.5d, -0.2d, 0.5d, false),
     METAL_FRAME(FurnitureShapeType.HOLLOW_FRAME_3x3, "metal_frame", MetalFrameBlock.class, 0.5d, 0.2d, -0.95d, true, new Vec3(0, 0.05, -0.2)),
-    ;
+    PRONE_POSITION_LIMB_RESTRAINT(FurnitureShapeType.HORIZONTAL_DOUBLE, "prone_position_limb_restraint", PronePositionLimbRestraintBlock.class, 0.5d, -0.7d, 0.1d, true, new AABB(0,0,0, 1,1, 1)),
+    KNEEL_DISPLAY_RACK(FurnitureShapeType.VERTICAL_DOUBLE, "kneel_display_rack", KneelDisplayRackBlock.class, 0.5d, -0.7d, 0.1d, true);
     private final String name;
     private final Class<?> blockClass;
     private final double offsetX;
@@ -85,6 +86,8 @@ public enum SeatTypes implements ISeatType {
         register(DISPLAY_RACK);
         register(GLASS_DISPLAY_RACK);
         register(METAL_FRAME);
+        register(PRONE_POSITION_LIMB_RESTRAINT);
+        register(KNEEL_DISPLAY_RACK);
     }
 
     @Override
@@ -129,7 +132,7 @@ public enum SeatTypes implements ISeatType {
 
     @Override
     public float getEyeHeight() {
-        return eyeHeight;
+        return eyeHeight ;
     }
 
     @Override

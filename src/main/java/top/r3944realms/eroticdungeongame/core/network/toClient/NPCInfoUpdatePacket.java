@@ -34,7 +34,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.client.ClientNPCManager;
-import top.r3944realms.eroticdungeongame.content.entity.npc.NPCServerPlayer;
+import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCServerPlayer;
 import top.r3944realms.eroticdungeongame.util.IEDGClientPacketListener;
 
 import java.util.*;

@@ -1030,6 +1030,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:yellow_prone_position_limb_restraint"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:spruce_hanging_post"
         },
         {
@@ -1038,11 +1042,23 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:kneel_display_rack"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:acacia_cuff_pole"
         },
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:mangrove_pillory"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:pink_prone_position_limb_restraint"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:blue_prone_position_limb_restraint"
         },
         {
           "type": "minecraft:item",
@@ -1122,6 +1138,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:lime_prone_position_limb_restraint"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:white_birch_prone_bench"
         },
         {
@@ -1171,6 +1191,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:magenta_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:green_prone_position_limb_restraint"
         },
         {
           "type": "minecraft:item",
@@ -1243,6 +1267,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:gray_birch_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:purple_prone_position_limb_restraint"
         },
         {
           "type": "minecraft:item",
@@ -1350,6 +1378,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:magenta_prone_position_limb_restraint"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:pink_oak_prone_bench"
         },
         {
@@ -1454,6 +1486,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:cyan_prone_position_limb_restraint"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:dark_oak_spanish_donkey"
         },
         {
@@ -1550,6 +1586,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:light_gray_prone_position_limb_restraint"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:yellow_dark_oak_prone_bench"
         },
         {
@@ -1563,6 +1603,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:warped_rack"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:orange_prone_position_limb_restraint"
         },
         {
           "type": "minecraft:item",
@@ -1618,11 +1662,19 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:brown_prone_position_limb_restraint"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:oak_x_cross"
         },
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:purple_acacia_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:white_prone_position_limb_restraint"
         },
         {
           "type": "minecraft:item",
@@ -1655,6 +1707,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:blue_warped_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:black_prone_position_limb_restraint"
         },
         {
           "type": "minecraft:item",
@@ -1703,6 +1759,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:red_dark_oak_prone_bench"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:red_prone_position_limb_restraint"
         },
         {
           "type": "minecraft:item",
@@ -1866,6 +1926,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_prone_position_limb_restraint"
+        },
+        {
+          "type": "minecraft:item",
           "name": "eroticdungeongame:yellow_crimson_prone_bench"
         },
         {
@@ -1899,6 +1963,10 @@
         {
           "type": "minecraft:item",
           "name": "eroticdungeongame:dark_oak_x_cross"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:light_blue_prone_position_limb_restraint"
         },
         {
           "type": "minecraft:item",

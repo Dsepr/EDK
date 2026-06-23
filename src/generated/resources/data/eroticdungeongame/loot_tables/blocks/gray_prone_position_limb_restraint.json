@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "eroticdungeongame:gray_prone_position_limb_restraint"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "eroticdungeongame:blocks/gray_prone_position_limb_restraint"
+}

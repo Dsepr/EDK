@@ -39,7 +39,7 @@ public record RefreshPlayerAnimationPacket(UUID uuid) {
         context.enqueueWork(() -> {
             if (sender != null) {
                 if (sender.serverLevel().getEntity(uuid) instanceof ServerPlayer target) {
-                    IEDGAnimation.refresh(target, sender);
+                    IEDGAnimation.Device.refresh(target);
                 }
             }
         });

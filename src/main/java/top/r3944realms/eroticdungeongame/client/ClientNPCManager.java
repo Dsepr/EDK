@@ -25,9 +25,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.entity.npc.INPCPlayer;
 import top.r3944realms.eroticdungeongame.util.IEDGClientPacketListener;
-import top.r3944realms.superleadrope.util.riding.RidingFinder;
 
 import java.util.*;
 

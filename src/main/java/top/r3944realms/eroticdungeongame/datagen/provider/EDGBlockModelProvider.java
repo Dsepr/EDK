@@ -48,6 +48,7 @@ public class EDGBlockModelProvider extends BlockModelProvider {
         generateDungeonCraftingTableModels();
         generateDisplayRackModels();
         generateGlassDisplayRackModels();
+        generatePronePositionLimbRestraintModels();
     }
 
     protected void generateDungeonCraftingTableModels() {
@@ -523,5 +524,31 @@ public class EDGBlockModelProvider extends BlockModelProvider {
                     .ao(false);
         }
     }
+    //============= END
+
+    /*Prone Position Limb Restraint*/
+    //============= BEGIN
+        protected void generatePronePositionLimbRestraintModels() {
+            for (String color : ColorContent.COLORS) {
+                createPronePositionLimbRestraintHeadModel(color);
+                createPronePositionLimbRestraintFootModel(color);
+            }
+        }
+
+        private void createPronePositionLimbRestraintHeadModel(String color) {
+            ResourceLocation rl = EroticDungeon.mrl("block/" + color + "_wool");
+            getBuilder("block/prone_position_limb_restraint/" + color + "_head")
+                    .parent(getExistingFile(EroticDungeon.rl("block/base_prone_position_limb_restraint_head")))
+                    .texture("wool", rl)
+                    .ao(false);
+        }
+
+        private void createPronePositionLimbRestraintFootModel(String color) {
+            ResourceLocation rl = EroticDungeon.mrl("block/" + color + "_wool");
+            getBuilder("block/prone_position_limb_restraint/" + color + "_foot")
+                    .parent(getExistingFile(EroticDungeon.rl("block/base_prone_position_limb_restraint_foot")))
+                    .texture("wool", rl)
+                    .ao(false);
+        }
     //============= END
 }

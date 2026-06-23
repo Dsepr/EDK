@@ -29,7 +29,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
-import top.r3944realms.eroticdungeongame.core.register.tag.EDGBlockTags;
 import top.r3944realms.eroticdungeongame.core.register.tag.EDGItemTags;
 
 import java.util.Collection;
@@ -65,6 +64,7 @@ public class EDGItemTagProvider extends ItemTagsProvider {
         tag(EDGItemTags.DEVICE_KEY)
                 .add(EDGItems.DEVICE_KEY.get())
                 .add(EDGItems.MASTER_DEVICE_KEY.get());
+        addTagFromCollection(EDGItemTags.PRONE_POSITION_LIMB_RESTRAINT, EDGItems.PRONE_POSITION_LIMB_RESTRAINT_ITEMS.values());
 
     }
     private void addTagFromStream(TagKey<Item> tag, @NotNull Stream<RegistryObject<Item>> stream) {

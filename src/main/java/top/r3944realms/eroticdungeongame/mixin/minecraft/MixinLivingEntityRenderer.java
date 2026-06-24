@@ -25,6 +25,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import top.r3944realms.eroticdungeongame.client.renderer.armor.SignArmorLayer;
+import top.r3944realms.eroticdungeongame.client.renderer.armor.WhiteConicalPaperHatLayer;
 
 @Mixin(LivingEntityRenderer.class)
 public class MixinLivingEntityRenderer {
@@ -32,8 +33,13 @@ public class MixinLivingEntityRenderer {
     @SuppressWarnings({"unchecked"})
     @Inject(method = "<init>", at = @At("RETURN"))
     private void edg$addSignArmorLayer(CallbackInfo ci) {
-        LivingEntityRenderer.class.cast(this) .addLayer(
+        var livingEntityRenderer = LivingEntityRenderer.class.cast(this);
+        livingEntityRenderer.addLayer(
                 new SignArmorLayer(
+                        (RenderLayerParent<LivingEntity, EntityModel<LivingEntity>>) this)
+        );
+        livingEntityRenderer.addLayer(
+                new WhiteConicalPaperHatLayer(
                         (RenderLayerParent<LivingEntity, EntityModel<LivingEntity>>) this)
         );
     }

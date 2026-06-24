@@ -24,13 +24,14 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.content.item.FilterItem;
+import top.r3944realms.eroticdungeongame.core.compat.maid.data.FilterTaskData;
 
 import java.util.Optional;
 import java.util.Set;
 
 public class DungeonFilterBauble implements IMaidBauble {
-    public FilterItem.FilterMode filterMode = FilterItem.FilterMode.WHITELIST;
-    public Set<FilterItem.GameMode> gameModes = Set.of();
+    public FilterTaskData.FilterMode filterMode = FilterTaskData.FilterMode.WHITELIST;
+    public Set<FilterTaskData.GameMode> gameModes = Set.of();
     public Set<String> tags = Set.of();
     public BlockPos workPos = null;
     public Set<String> teams = Set.of();

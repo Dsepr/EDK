@@ -26,6 +26,7 @@ import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -38,6 +39,8 @@ import top.r3944realms.eroticdungeongame.util.BoundingBoxCalculator;
 import top.r3944realms.eroticdungeongame.util.IEDGEntity;
 
 import javax.annotation.Nullable;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -152,4 +155,28 @@ public abstract class MixinEntity implements IEDGEntity {
         );
     }
 
+    @Unique
+    ExtraData<Object> edg$ExtraData = new ExtraData<>() {
+        final Map<String, Object> extraData = new HashMap<>();
+        @Override
+        public Map<String, Object> getExtraDataMap() {
+            return extraData;
+        }
+
+        @Override
+        public Object setExtraData(String key, Object value) {
+            return extraData.put(key, value);
+        }
+
+        @Override
+        public void clear() {
+            extraData.clear();
+        }
+    };
+
+    @SuppressWarnings("AddedMixinMembersNamePattern")
+    @Override
+    public ExtraData<Object> getExtraEDGData() {
+        return edg$ExtraData;
+    }
 }

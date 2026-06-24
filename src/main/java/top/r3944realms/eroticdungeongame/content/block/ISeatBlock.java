@@ -40,7 +40,6 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.BaseSeatBlockEntity;
 import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
-import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 import top.r3944realms.eroticdungeongame.core.service.SeatService;
 
 import javax.annotation.Nullable;

@@ -18,20 +18,27 @@ package top.r3944realms.eroticdungeongame.core.compat.maid.task;
 
 import com.github.tartaricacid.touhoulittlemaid.api.task.IMaidTask;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import com.github.tartaricacid.touhoulittlemaid.inventory.container.AbstractMaidContainer;
 import com.github.tartaricacid.touhoulittlemaid.util.ItemsUtil;
 import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.ai.behavior.BehaviorControl;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.wrapper.CombinedInvWrapper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
+import top.r3944realms.eroticdungeongame.core.compat.maid.LittleMaid;
 import top.r3944realms.eroticdungeongame.core.compat.maid.barin.FindPlayerNearWorkPos;
 import top.r3944realms.eroticdungeongame.core.compat.maid.barin.LeadTargetPlayerToDevice;
-import top.r3944realms.eroticdungeongame.core.compat.maid.bauble.DungeonFilterBauble;
+import top.r3944realms.eroticdungeongame.core.compat.maid.data.FilterTaskData;
+import top.r3944realms.eroticdungeongame.core.compat.maid.gui.container.BindPlayerToDeviceTaskConfigContainer;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 import top.r3944realms.superleadrope.core.register.SLPItems;
 
@@ -52,12 +59,6 @@ public class BindPlayerToDeviceTask implements IMaidTask {
     @Override
     public @NotNull ItemStack getIcon() {
         return ICON;
-    }
-
-    @Override
-    public boolean isEnable(@NotNull EntityMaid maid) {
-        DungeonFilterBauble firstFilterBauble = DungeonFilterBauble.getFirstFilterBauble(maid);
-        return firstFilterBauble != null && firstFilterBauble.workPos != null;
     }
 
     @Nullable
@@ -91,7 +92,10 @@ public class BindPlayerToDeviceTask implements IMaidTask {
     @Override
     public @NotNull List<Pair<String, Predicate<EntityMaid>>> getConditionDescription(@NotNull EntityMaid maid) {
         return Lists.newArrayList(
-                Pair.of("no_vaild_filter", DungeonFilterBauble::hasVaildFilterBauble)
+                Pair.of("has_work_pos", m -> {
+                    FilterTaskData d = m.getData(LittleMaid.FILTER_DATA_KEY);
+                    return d != null && d.hasValidConfig();
+                })
         );
     }
 
@@ -111,6 +115,24 @@ public class BindPlayerToDeviceTask implements IMaidTask {
         return ItemsUtil.getStack(itemHandler, stack -> stack.getItem() == SLPItems.SUPER_LEAD_ROPE.get());
     }
 
+    @Override
+    public MenuProvider getTaskConfigGuiProvider(@NotNull EntityMaid maid) {
+        final int entityId = maid.getId();
+        return new MenuProvider() {
+            @Override
+            public @NotNull Component getDisplayName() {
+                return Component.translatable("gui.eroticdungeongame.task.bind_player_to_device.config");
+            }
 
+            @Override
+            public AbstractMaidContainer createMenu(int index, @NotNull Inventory inventory, @NotNull Player player) {
+                return new BindPlayerToDeviceTaskConfigContainer(index, inventory, entityId);
+            }
+        };
+    }
 
+    @Override
+    public MenuProvider getTaskInfoGuiProvider(EntityMaid maid) {
+        return IMaidTask.super.getTaskInfoGuiProvider(maid);
+    }
 }

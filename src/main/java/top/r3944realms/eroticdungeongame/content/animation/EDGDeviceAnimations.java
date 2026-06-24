@@ -28,7 +28,7 @@ import top.r3944realms.eroticdungeongame.content.block.type.*;
 import java.util.HashSet;
 import java.util.Set;
 
-public enum EDGAnimations implements IEDGAnimation {
+public enum EDGDeviceAnimations implements IEDGAnimation {
     CUFF_BED("cuff_bed", CuffBedBlock.class),
     PRONE_BENCH("prone_bench", ProneBenchBlock.class),
     IRON_CAGE("iron_cage", IronCageBlock.class),
@@ -49,7 +49,7 @@ public enum EDGAnimations implements IEDGAnimation {
     private final ResourceLocation baseId;
     private final Class<?> blockClass;
 
-    EDGAnimations(String baseId, Class<?> blockClass) {
+    EDGDeviceAnimations(String baseId, Class<?> blockClass) {
         this.baseId = EroticDungeon.rl(baseId + "_pose_");
         this.blockClass = blockClass;
     }
@@ -66,7 +66,7 @@ public enum EDGAnimations implements IEDGAnimation {
     @Nullable
     public static IEDGAnimation getAnimation(@NotNull Class<?> blockClass) {
         if (ISeatBlock.class.isAssignableFrom(blockClass)) {
-            for (EDGAnimations value : values()) {
+            for (EDGDeviceAnimations value : values()) {
                 if (value.blockClass.equals(blockClass)) {
                     return value;
                 }

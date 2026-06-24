@@ -30,7 +30,7 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimations;
+import top.r3944realms.eroticdungeongame.content.animation.EDGDeviceAnimations;
 import top.r3944realms.eroticdungeongame.content.animation.IEDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.type.SpanishDonkeyBlock;
 import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
@@ -63,16 +63,16 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
             UUID boundPlayerUUID = pBlockEntity.getBoundPlayerUUID();
             if (boundPlayerUUID != null) {
                 Player playerByUUID = pLevel.getPlayerByUUID(boundPlayerUUID);
-                if (playerByUUID != null && !IEDGAnimation.Device.isPlaying(playerByUUID, EDGAnimations.SPANISH_DONKEY, 3)) {
-                    EDGAnimations.SPANISH_DONKEY.play(playerByUUID, 3);
+                if (playerByUUID != null && !IEDGAnimation.Device.isPlaying(playerByUUID, EDGDeviceAnimations.SPANISH_DONKEY, 3)) {
+                    EDGDeviceAnimations.SPANISH_DONKEY.play(playerByUUID, 3);
                 }
             }
         } else if (pBlockEntity.shouldPlayUnrouting) {
             UUID boundPlayerUUID = pBlockEntity.getBoundPlayerUUID();
             if (boundPlayerUUID != null) {
                 Player playerByUUID = pLevel.getPlayerByUUID(boundPlayerUUID);
-                if (playerByUUID != null && !IEDGAnimation.Device.isPlaying(playerByUUID, EDGAnimations.SPANISH_DONKEY, 4)) {
-                    EDGAnimations.SPANISH_DONKEY.play(playerByUUID, 4);
+                if (playerByUUID != null && !IEDGAnimation.Device.isPlaying(playerByUUID, EDGDeviceAnimations.SPANISH_DONKEY, 4)) {
+                    EDGDeviceAnimations.SPANISH_DONKEY.play(playerByUUID, 4);
                 }
             }
         }

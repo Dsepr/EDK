@@ -24,6 +24,7 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
+import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 import top.r3944realms.eroticdungeongame.util.ColorContent;
 import top.r3944realms.eroticdungeongame.util.WoodTypeHelper;
 
@@ -42,6 +43,7 @@ public class EDGItemModelProvider extends ItemModelProvider {
         generateDungeonCraftingTableItemModel();
         generateLoveMachineItemItemModel();
         generatePronePositionLimbRestraintModels();
+        creatWhiteConicalPaperHatModel();
     }
 
     protected void generateWhipItemModel() {
@@ -101,7 +103,9 @@ public class EDGItemModelProvider extends ItemModelProvider {
         }
     }
 
-
+    private void creatWhiteConicalPaperHatModel() {
+        basicItem(EDGItems.WHITE_CONICAL_PAPER_HAT.get());
+    }
 
     private void createCuffPoleItemModel(@NotNull WoodType wood) {
         String itemName = wood.name() + "_cuff_pole";

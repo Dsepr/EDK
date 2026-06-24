@@ -17,7 +17,6 @@
 package top.r3944realms.eroticdungeongame.content.item;
 
 import com.mojang.datafixers.util.Pair;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.nbt.CompoundTag;
@@ -25,7 +24,6 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.FilteredText;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -46,12 +44,11 @@ import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.renderer.GeoArmorRenderer;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.client.renderer.armor.SignArmorRenderer;
 import top.r3944realms.eroticdungeongame.client.renderer.item.SignArmorItemRenderer;
 import top.r3944realms.eroticdungeongame.content.tooltip.SignArmorTooltip;
+import top.r3944realms.eroticdungeongame.core.event.ClientHandler;
 import top.r3944realms.lib39.util.nbt.NBTReader;
 import top.r3944realms.lib39.util.nbt.NBTWriter;
 
@@ -68,9 +65,9 @@ import java.util.function.UnaryOperator;
 public class SignArmorItem extends ArmorItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final WoodType woodType;
-    public static String IS_WAXED = "is_waxed";
-    public static String TEXT = "text";
-    public static String PLAYER_WHO_MAY_EDIT = "player_who_may_edit";
+    public static final String IS_WAXED = "is_waxed";
+    public static final String TEXT = "text";
+    public static final String PLAYER_WHO_MAY_EDIT = "player_who_may_edit";
 
     public SignArmorItem(WoodType woodType) {
         super(ArmorMaterials.CHAIN, Type.CHESTPLATE, new Properties());
@@ -214,11 +211,10 @@ public class SignArmorItem extends ArmorItem implements GeoItem {
     public void initializeClient(@NotNull Consumer<IClientItemExtensions> consumer) {
         consumer.accept(new IClientItemExtensions() {
             private SignArmorItemRenderer itemRenderer;
-
             @Override
             public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-                // 告示牌甲的模型渲染由 SignArmorLayer 统一处理，此处返回原始模型避免双重渲染
-                return original;
+                // 告示牌甲由 SignArmorLayer 渲染，盔甲系统不画模型
+                return ClientHandler.Game.EMPTY_MODEL;
             }
 
             @Override

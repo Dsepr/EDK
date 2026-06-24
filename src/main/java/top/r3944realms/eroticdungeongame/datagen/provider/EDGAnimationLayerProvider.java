@@ -19,7 +19,7 @@ package top.r3944realms.eroticdungeongame.datagen.provider;
 import net.minecraft.data.DataGenerator;
 import top.leisuretimedock.animationcore.animation.data.ACAnimationLayerProvider;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.animation.EDGAnimations;
+import top.r3944realms.eroticdungeongame.content.animation.EDGDeviceAnimations;
 
 public class EDGAnimationLayerProvider extends ACAnimationLayerProvider {
     public EDGAnimationLayerProvider(DataGenerator generator) {
@@ -29,7 +29,7 @@ public class EDGAnimationLayerProvider extends ACAnimationLayerProvider {
     @Override
     protected LayerBuilder createLayerData() {
         return LayerBuilder.create()
-                .addBaseLayer(EDGAnimations.EQUIP_LAYER, Integer.MAX_VALUE - 1)
-                .addBaseLayer(EDGAnimations.DEVICE_LAYER, Integer.MAX_VALUE);
+                .addBaseLayer(EDGDeviceAnimations.EQUIP_LAYER, Integer.MAX_VALUE - 1)
+                .addBaseLayer(EDGDeviceAnimations.DEVICE_LAYER, Integer.MAX_VALUE);
     }
 }

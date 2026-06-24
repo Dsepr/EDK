@@ -30,7 +30,9 @@ import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCServerPlayer;
 
 import javax.annotation.Nullable;
 import java.io.File;
-import java.util.*;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 import java.util.function.Function;
 
 public class NPCDataStorage {

@@ -52,6 +52,7 @@ import top.r3944realms.eroticdungeongame.content.entity.npc.v1.NPCServerPlayer;
 import top.r3944realms.eroticdungeongame.content.item.DeviceKeyItem;
 import top.r3944realms.eroticdungeongame.content.item.FilterItem;
 import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
+import top.r3944realms.eroticdungeongame.core.compat.maid.data.FilterTaskData;
 import top.r3944realms.eroticdungeongame.core.service.NorpService;
 import top.r3944realms.eroticdungeongame.core.service.SeatService;
 import top.r3944realms.lib39.core.command.ICommandHelpManager;
@@ -83,8 +84,8 @@ public class EDGCommand extends SimpleHelpCommand {
     };
 
     private static final SuggestionProvider<CommandSourceStack> GAME_MODE_SUGGESTIONS = (context, builder) -> {
-        Arrays.stream(FilterItem.GameMode.values())
-                .map(FilterItem.GameMode::getName)
+        Arrays.stream(FilterTaskData.GameMode.values())
+                .map(FilterTaskData.GameMode::getName)
                 .forEach(builder::suggest);
         return builder.buildFuture();
     };
@@ -556,7 +557,7 @@ public class EDGCommand extends SimpleHelpCommand {
         }
     }
 
-    private int bind$fail(BlockPos pos, ServerPlayer targetPlayer, CommandSourceStack source) {
+    private int bind$fail(BlockPos pos, @NotNull ServerPlayer targetPlayer, CommandSourceStack source) {
         BlockState blockState = targetPlayer.level().getBlockState(pos);
         if (blockState.getBlock() instanceof ISeatBlock) {
             Boolean occupied = blockState.getValue(ISeatBlock.OCCUPIED);
@@ -578,7 +579,7 @@ public class EDGCommand extends SimpleHelpCommand {
         }
     }
 
-    private Component formatBlockPos(BlockPos pos) {
+    private @NotNull Component formatBlockPos(@NotNull BlockPos pos) {
         return Component.literal(String.format("[%d, %d, %d]", pos.getX(), pos.getY(), pos.getZ()))
                 .setStyle(Style.EMPTY
                         .withColor(net.minecraft.ChatFormatting.GREEN)
@@ -588,7 +589,7 @@ public class EDGCommand extends SimpleHelpCommand {
                                 String.format("/tp @p %d %d %d", pos.getX(), pos.getY(), pos.getZ()))));
     }
 
-    private Component generateCodeComponent(long code) {
+    private @NotNull Component generateCodeComponent(long code) {
         return Component.translatable("description.eroticdungeongame.key_content", code).append(
                 DeviceKeyItem.turnLockCodeToComponent(code)
                         .copy()
@@ -698,7 +699,7 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     // ============ Device Unbind Methods ============
-    private int edg$device$unbind$self(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private int edg$device$unbind$self(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         CommandSourceStack source = context.getSource();
 
@@ -777,7 +778,7 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     // ============ Device Lock Methods ============
-    private int edg$device$lock$self(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private int edg$device$lock$self(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         CommandSourceStack source = context.getSource();
         long randomCode = generateRandomCode(source.getLevel());
@@ -905,7 +906,7 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     // ============ Device Unlock Methods ============
-    private int edg$device$unlock$self(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private int edg$device$unlock$self(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         CommandSourceStack source = context.getSource();
 
@@ -980,7 +981,7 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     // ============ Key Lock Methods ============
-    private int edg$key$lock$set(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private int edg$key$lock$set(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         CommandSourceStack source = context.getSource();
 
@@ -1000,7 +1001,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 0;
     }
 
-    private int edg$key$lock$set$code(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private int edg$key$lock$set$code(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         long code = LongArgumentType.getLong(context, "code");
 
@@ -1019,7 +1020,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 0;
     }
 
-    private int edg$key$lock$clear(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private int edg$key$lock$clear(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
 
         ItemStack heldItem = player.getMainHandItem();
@@ -1036,7 +1037,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 0;
     }
 
-    private int edg$key$lock$get(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private int edg$key$lock$get(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
 
         ItemStack heldItem = player.getMainHandItem();
@@ -1058,9 +1059,9 @@ public class EDGCommand extends SimpleHelpCommand {
                 "command.eroticdungeongame.key.lock.get.fail"));
         return 0;
     }
-    private static int giveFilter(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> targets, int amount) {
+    private static int giveFilter(CommandContext<CommandSourceStack> context, @NotNull Collection<ServerPlayer> targets, int amount) {
         for (ServerPlayer player : targets) {
-            ItemStack filter = FilterItem.createFilter(FilterItem.FilterMode.WHITELIST);
+            ItemStack filter = FilterItem.createFilter(FilterTaskData.FilterMode.WHITELIST);
             filter.setCount(amount);
             player.getInventory().add(filter);
         }
@@ -1072,7 +1073,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return targets.size();
     }
 
-    private static int setFilterMode(CommandContext<CommandSourceStack> context, String modeStr) throws CommandSyntaxException {
+    private static int setFilterMode(@NotNull CommandContext<CommandSourceStack> context, String modeStr) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1081,7 +1082,7 @@ public class EDGCommand extends SimpleHelpCommand {
             return 0;
         }
 
-        FilterItem.FilterMode mode = modeStr.equalsIgnoreCase("whitelist") ? FilterItem.FilterMode.WHITELIST : FilterItem.FilterMode.BLACKLIST;
+        FilterTaskData.FilterMode mode = modeStr.equalsIgnoreCase("whitelist") ? FilterTaskData.FilterMode.WHITELIST : FilterTaskData.FilterMode.BLACKLIST;
         FilterItem.setFilterMode(stack, mode);
 
         context.getSource().sendSuccess(() ->
@@ -1098,7 +1099,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return modifyGameMode(context, gameModeStr, false);
     }
 
-    private static int modifyGameMode(CommandContext<CommandSourceStack> context, String gameModeStr, boolean add) throws CommandSyntaxException {
+    private static int modifyGameMode(@NotNull CommandContext<CommandSourceStack> context, String gameModeStr, boolean add) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1107,7 +1108,7 @@ public class EDGCommand extends SimpleHelpCommand {
             return 0;
         }
 
-        FilterItem.GameMode gameMode = Arrays.stream(FilterItem.GameMode.values())
+        FilterTaskData.GameMode gameMode = Arrays.stream(FilterTaskData.GameMode.values())
                 .filter(gm -> gm.getName().equalsIgnoreCase(gameModeStr))
                 .findFirst()
                 .orElse(null);
@@ -1130,7 +1131,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int clearGameModes(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int clearGameModes(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1140,7 +1141,7 @@ public class EDGCommand extends SimpleHelpCommand {
         }
 
         // 清除所有游戏模式
-        for (FilterItem.GameMode gm : FilterItem.GameMode.values()) {
+        for (FilterTaskData.GameMode gm : FilterTaskData.GameMode.values()) {
             FilterItem.removeGameMode(stack, gm);
         }
 
@@ -1150,7 +1151,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int addTag(CommandContext<CommandSourceStack> context, String tag) throws CommandSyntaxException {
+    private static int addTag(@NotNull CommandContext<CommandSourceStack> context, String tag) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1166,7 +1167,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int removeTag(CommandContext<CommandSourceStack> context, String tag) throws CommandSyntaxException {
+    private static int removeTag(@NotNull CommandContext<CommandSourceStack> context, String tag) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1182,7 +1183,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int clearTags(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int clearTags(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1198,7 +1199,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int addTeam(CommandContext<CommandSourceStack> context, String team) throws CommandSyntaxException {
+    private static int addTeam(@NotNull CommandContext<CommandSourceStack> context, String team) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1214,7 +1215,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int removeTeam(CommandContext<CommandSourceStack> context, String team) throws CommandSyntaxException {
+    private static int removeTeam(@NotNull CommandContext<CommandSourceStack> context, String team) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1230,7 +1231,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int clearTeams(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int clearTeams(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1246,7 +1247,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int setWorkPosition(CommandContext<CommandSourceStack> context, BlockPos pos) throws CommandSyntaxException {
+    private static int setWorkPosition(@NotNull CommandContext<CommandSourceStack> context, BlockPos pos) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1265,7 +1266,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int removeWorkPosition(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int removeWorkPosition(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1282,7 +1283,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int addWhitelistPlayer(CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
+    private static int addWhitelistPlayer(@NotNull CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1298,7 +1299,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int removeWhitelistPlayer(CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
+    private static int removeWhitelistPlayer(@NotNull CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1314,7 +1315,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int clearWhitelist(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int clearWhitelist(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1330,7 +1331,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int addBlacklistPlayer(CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
+    private static int addBlacklistPlayer(@NotNull CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1346,7 +1347,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int removeBlacklistPlayer(CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
+    private static int removeBlacklistPlayer(@NotNull CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1362,7 +1363,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int clearBlacklist(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int clearBlacklist(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1378,7 +1379,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int listPlayers(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int listPlayers(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1406,7 +1407,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int showFilterInfo(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int showFilterInfo(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1415,7 +1416,7 @@ public class EDGCommand extends SimpleHelpCommand {
             return 0;
         }
 
-        FilterItem.FilterMode mode = FilterItem.getFilterMode(stack);
+        FilterTaskData.FilterMode mode = FilterItem.getFilterMode(stack);
         var gameModes = FilterItem.getGameModes(stack);
         var tags = FilterItem.getTags(stack);
         var teams = FilterItem.getTeams(stack);
@@ -1432,7 +1433,7 @@ public class EDGCommand extends SimpleHelpCommand {
 
         context.getSource().sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.info.gamemodes",
-                        gameModes.stream().map(FilterItem.GameMode::getName).collect(Collectors.joining(", "))), true);
+                        gameModes.stream().map(FilterTaskData.GameMode::getName).collect(Collectors.joining(", "))), true);
 
         context.getSource().sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.info.tags",
@@ -1460,7 +1461,7 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int resetFilter(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int resetFilter(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
@@ -1470,7 +1471,7 @@ public class EDGCommand extends SimpleHelpCommand {
         }
 
         // 重置为新的过滤器
-        ItemStack newFilter = FilterItem.createFilter(FilterItem.FilterMode.WHITELIST);
+        ItemStack newFilter = FilterItem.createFilter(FilterTaskData.FilterMode.WHITELIST);
         player.setItemInHand(player.getUsedItemHand(), newFilter);
 
         context.getSource().sendSuccess(() ->

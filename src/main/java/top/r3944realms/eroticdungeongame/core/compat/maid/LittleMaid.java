@@ -18,15 +18,28 @@ package top.r3944realms.eroticdungeongame.core.compat.maid;
 
 import com.github.tartaricacid.touhoulittlemaid.api.ILittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.api.LittleMaidExtension;
+import com.github.tartaricacid.touhoulittlemaid.api.entity.data.TaskDataKey;
+import com.github.tartaricacid.touhoulittlemaid.entity.data.TaskDataRegister;
 import com.github.tartaricacid.touhoulittlemaid.entity.task.TaskManager;
 import com.github.tartaricacid.touhoulittlemaid.item.bauble.BaubleManager;
 import net.minecraftforge.fml.ModList;
+import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.compat.maid.bauble.DungeonFilterBauble;
+import top.r3944realms.eroticdungeongame.core.compat.maid.data.FilterTaskData;
 import top.r3944realms.eroticdungeongame.core.compat.maid.task.BindPlayerToDeviceTask;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 
 @LittleMaidExtension
 public class LittleMaid implements ILittleMaid {
+
+    public static TaskDataKey<FilterTaskData> FILTER_DATA_KEY;
+
+    @Override
+    public void registerTaskData(TaskDataRegister register) {
+        FILTER_DATA_KEY = register.register(
+                EroticDungeon.rl("bind_player_to_device_filter"), FilterTaskData.CODEC);
+    }
+
     @Override
     public void addMaidTask(TaskManager manager) {
         if (ModList.get().isLoaded("superleadrope")) {

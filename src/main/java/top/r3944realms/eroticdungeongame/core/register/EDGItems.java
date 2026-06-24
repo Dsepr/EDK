@@ -69,6 +69,7 @@ public class EDGItems {
     public static final RegistryObject<Item> FILTER = ITEMS.register(
             "filter", () -> new FilterItem(new Item.Properties().stacksTo(1))
     );
+    public static final RegistryObject<Item> WHITE_CONICAL_PAPER_HAT = registerPaperHat();
     public static final RegistryObject<Item> OAK_SIGN_ARMOR =  registerSignArmor(WoodType.OAK);
     public static final RegistryObject<Item> SPRUCE_SIGN_ARMOR =  registerSignArmor(WoodType.SPRUCE);
     public static final RegistryObject<Item> BIRCH_SIGN_ARMOR =  registerSignArmor(WoodType.BIRCH);
@@ -650,6 +651,9 @@ public class EDGItems {
         RegistryObject<Item> item = ITEMS.register(type.name() + "_sign_armor", () -> new SignArmorItem(type));
         SIGN_ARMOR_ITEMS.put(type,item);
         return item;
+    }
+    private static RegistryObject<Item> registerPaperHat() {
+        return ITEMS.register("white_conical_paper_hat", WhiteConicalPaperHat::new);
     }
 
     public static void register(IEventBus eventBus) {

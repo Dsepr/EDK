@@ -90,6 +90,12 @@ repositories {
         name = "LTD Maven"
         url = "https://nexus.bot.leisuretimedock.top/repository/maven-public/"
     }
+    maven {
+        url 'https://jitpack.io'
+        content {
+            includeGroup "com.github.mcmodderanchor"
+        }
+    }
     flatDir { dir "libs" }
 }
 
@@ -222,6 +228,15 @@ dependencies {
     modImplementation("top.r3944realms.lib39:lib39-forge-1.20.1:${lib39_version}")
     implementation("io.zershyan:sccore:1.20.1-1.0.0")
     modImplementation(jarJar("top.leisuiretimedock.animationcore:animcore:${accore_version}"))
+//    // SimpleBedrockModel
+//    modCompileOnly('com.github.mcmodderanchor:simplebedrockmodel:2.3.3-forge-mc1.20.1')
+//
+//    // MAE 依赖（SimpleBedrockModel 的传递依赖）
+//    compileOnly("com.maydaymemory:mae:1.1.2") {
+//        exclude group: 'com.google.code.findbugs', module: 'jsr305'
+//        exclude group: 'it.unimi.dsi', module: 'fastutil'
+//        exclude group: 'org.joml', module: 'joml'
+//    }
 }
 mixin {
     add sourceSets.main, "${mod_id}.refmap.json"

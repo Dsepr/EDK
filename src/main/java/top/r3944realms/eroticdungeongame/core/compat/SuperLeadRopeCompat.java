@@ -71,10 +71,7 @@ public class SuperLeadRopeCompat implements IForgeCompat {
 
     @Override
     public void initialize() {
-        EDGNetworkHandler.CHANNEL.messageBuilder(
-                SuperLeadRopeCompat.LeashBindPacket.class
-                , EDGNetworkHandler.getIndex()
-        )
+        EDGNetworkHandler.CHANNEL.messageBuilder(SuperLeadRopeCompat.LeashBindPacket.class, EDGNetworkHandler.ID_LEASH_BIND)
                 .encoder(LeashBindPacket::encode)
                 .decoder(LeashBindPacket::decode)
                 .consumerMainThread(LeashBindPacket::handle)

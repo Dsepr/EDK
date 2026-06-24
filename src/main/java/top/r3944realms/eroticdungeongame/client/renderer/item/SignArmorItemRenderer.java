@@ -36,7 +36,6 @@ import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
 import top.r3944realms.eroticdungeongame.util.ColorUtil;
 
 import java.util.List;
-import java.util.Optional;
 
 public class SignArmorItemRenderer extends GeoItemRenderer<SignArmorItem> {
     private static final float TEXT_SCALE = 0.015625F * 0.9f;

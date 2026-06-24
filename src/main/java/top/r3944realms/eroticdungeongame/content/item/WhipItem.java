@@ -338,7 +338,7 @@ public class WhipItem extends TieredItem {
     /**
      * 对实体应用竖向伤害并生成鞭痕粒子
      */
-    private void applyVerticalDamageToEntity(LivingEntity entity, LivingEntity target) {
+    private void applyVerticalDamageToEntity(@NotNull LivingEntity entity, LivingEntity target) {
         // 计算基础伤害
         float baseDamage = attackDamage;
 

@@ -149,6 +149,12 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 "萬能設備鑰匙",
                 "萬能机钥"
         ));
+        addLang(LangKeyValue.ofSupplier(EDGItems.WHITE_CONICAL_PAPER_HAT, ModPartEnum.ITEM,
+                "White Conical Paper Hat",
+                "白纸锥形帽",
+                "白紙錐形帽",
+                "白锥帽"
+        ));
         // 蜡封状态提示
         addLang(LangKeyValue.ofKey(
                 "item.eroticdungeongame.sign_armor.waxed",
@@ -1412,11 +1418,11 @@ public enum EDGLangKey implements ILangKeyValueCollection {
         );
 
         addLang(
-                LangKeyValue.ofKey("task.eroticdungeongame.bind_player_to_device.condition.no_vaild_filter", ModPartEnum.DESCRIPTION,
-                        "Require a filter which has workPos",
-                        "需要有设置工作坐标的过滤器",
-                        "需要有設置過濾器工作坐標的過濾器",
-                        "据所置工作點之過濾器"
+                LangKeyValue.ofKey("task.eroticdungeongame.bind_player_to_device.condition.has_work_pos", ModPartEnum.DESCRIPTION,
+                        "Require workPos",
+                        "需要设置工作坐标",
+                        "需要有設置工作坐標",
+                        "据置工作點"
                 )
         );
 
@@ -1428,6 +1434,15 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                         "需神駒繩"
                 )
         );
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.task.bind_player_to_device.config", ModPartEnum.GUI,
+                        "Bind PlayerTask Config",
+                        "抓玩家任务配置",
+                        "抓玩家任務配置",
+                        "抓戲者事設"
+                )
+        );
+
 
         addLang(
                 LangKeyValue.ofKey("filter.eroticdungeongame.mode.whitelist", ModPartEnum.DESCRIPTION,

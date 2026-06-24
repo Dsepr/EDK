@@ -1,0 +1,58 @@
+/*
+ *  Copyright 2025-2026 R3944Realms
+ *
+ *    Licensed under the Apache License, Version 2.0 (the "License");
+ *    you may not use this file except in compliance with the License.
+ *    You may obtain a copy of the License at
+ *
+ *        http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *    Unless required by applicable law or agreed to in writing, software
+ *    distributed under the License is distributed on an "AS IS" BASIS,
+ *    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *    See the License for the specific language governing permissions and
+ *    limitations under the License.
+ */
+
+package top.r3944realms.eroticdungeongame.core.compat.maid.network;
+
+import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraftforge.network.NetworkEvent;
+import org.jetbrains.annotations.NotNull;
+import top.r3944realms.eroticdungeongame.core.compat.maid.LittleMaid;
+import top.r3944realms.eroticdungeongame.core.compat.maid.data.FilterTaskData;
+
+import java.util.function.Supplier;
+
+/** 同步女仆过滤器配置到服务端 */
+public record SetFilterDataMessage(int entityId, FilterTaskData data) {
+
+    public static void encode(@NotNull SetFilterDataMessage msg, @NotNull FriendlyByteBuf buf) {
+        buf.writeInt(msg.entityId);
+        buf.writeJsonWithCodec(FilterTaskData.CODEC, msg.data);
+    }
+
+    public static @NotNull SetFilterDataMessage decode(@NotNull FriendlyByteBuf buf) {
+        int id = buf.readInt();
+        FilterTaskData data = buf.readJsonWithCodec(FilterTaskData.CODEC);
+        return new SetFilterDataMessage(id, data);
+    }
+
+    public static void handle(SetFilterDataMessage msg, @NotNull Supplier<NetworkEvent.Context> ctx) {
+        NetworkEvent.Context context = ctx.get();
+        if (context.getDirection().getReceptionSide().isServer()) {
+            context.enqueueWork(() -> {
+                ServerPlayer sender = context.getSender();
+                if (sender == null) return;
+                Entity entity = sender.serverLevel().getEntity(msg.entityId);
+                if (entity instanceof EntityMaid maid && maid.isOwnedBy(sender)) {
+                    maid.setAndSyncData(LittleMaid.FILTER_DATA_KEY, msg.data);
+                }
+            });
+        }
+        context.setPacketHandled(true);
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "misc",
+  "group": "white_conical_paper_hat",
+  "key": {
+    "W": {
+      "item": "minecraft:paper"
+    }
+  },
+  "pattern": [
+    " W ",
+    "W W"
+  ],
+  "result": {
+    "item": "eroticdungeongame:white_conical_paper_hat"
+  },
+  "show_notification": true
+}

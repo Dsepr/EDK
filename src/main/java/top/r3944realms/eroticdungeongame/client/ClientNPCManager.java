@@ -27,7 +27,10 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.util.IEDGClientPacketListener;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.UUID;
 
 @SuppressWarnings("ConstantValue")
 public class ClientNPCManager {

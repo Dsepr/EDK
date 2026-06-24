@@ -33,10 +33,8 @@ import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.content.block.IWoodTypeBlock;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipeCategory;
-import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeTypeCategories;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 import top.r3944realms.eroticdungeongame.core.register.EDGRecipeSerializers;
-import top.r3944realms.eroticdungeongame.core.register.tag.EDGBlockTags;
 import top.r3944realms.eroticdungeongame.core.register.tag.EDGItemTags;
 import top.r3944realms.eroticdungeongame.datagen.builder.DungeonShapedRecipeBuilder;
 import top.r3944realms.eroticdungeongame.datagen.builder.DungeonShapelessRecipeBuilder;
@@ -362,6 +360,13 @@ public class EDGRecipeProvider extends RecipeProvider {
                 .pattern(" # ")
                 .group("kneel_display_rack")
                 .unlockedBy("has_iron_bars", has(Items.IRON_BLOCK))
+                .save(consumer);
+        DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MISC, EDGItems.WHITE_CONICAL_PAPER_HAT.get())
+                .define('W', Items.PAPER)
+                .pattern(" W ")
+                .pattern("W W")
+                .group("white_conical_paper_hat")
+                .unlockedBy("has_paper", has(Items.PAPER))
                 .save(consumer);
     }
 }

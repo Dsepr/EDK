@@ -31,7 +31,10 @@ import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -64,6 +67,7 @@ import top.r3944realms.eroticdungeongame.content.entity.IAnchorableEntity;
 import top.r3944realms.eroticdungeongame.content.entity.IronBallEntity;
 import top.r3944realms.eroticdungeongame.content.entity.npc.v1.INPCPlayer;
 import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
+import top.r3944realms.eroticdungeongame.content.item.WhiteConicalPaperHat;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCategory;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
@@ -189,9 +193,9 @@ public class CommonHandler {
 
                 }
                 if (target instanceof LivingEntity living) {
-                    ItemStack bySlot = living.getItemBySlot(EquipmentSlot.CHEST);
+                    ItemStack chestSlot = living.getItemBySlot(EquipmentSlot.CHEST);
                     Item item = funcItemStack.getItem();
-                    if (SignArmorItem.handleSignArmor(item, bySlot, player.level(), target) && !player.isCreative()) {
+                    if (SignArmorItem.handleSignArmor(item, chestSlot, player.level(), target) && !player.isCreative()) {
                         funcItemStack.shrink(1);
                     }
                     if (item instanceof SignArmorItem) {
@@ -206,6 +210,18 @@ public class CommonHandler {
                                 funcItemStack.shrink(1);
                             }
                         }
+                    } else if (item instanceof WhiteConicalPaperHat) {
+                        ItemStack itemBySlot = living.getItemBySlot(EquipmentSlot.HEAD);
+                        if (!EnchantmentHelper.hasBindingCurse(itemBySlot) || player.isCreative()) {
+                            ItemEntity itemEntity = new ItemEntity(living.level(), living.getX(), living.getY(), living.getZ(), itemBySlot.copy());
+                            itemEntity.addDeltaMovement(new Vec3(0, 0.3f, 0));
+                            itemEntity.setPickUpDelay(50);
+                            living.level().addFreshEntity(itemEntity);
+                            living.setItemSlot(EquipmentSlot.HEAD, funcItemStack.copy());
+                            if (!player.isCreative()) {
+                                funcItemStack.shrink(1);
+                            }
+                        }
                     }
                     if (item instanceof ShearsItem) {
                         ItemStack itemBySlot = living.getItemBySlot(EquipmentSlot.CHEST);
@@ -215,6 +231,17 @@ public class CommonHandler {
                             itemEntity.setPickUpDelay(50);
                             living.level().addFreshEntity(itemEntity);
                             living.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+                            if (!player.isCreative()) {
+                                funcItemStack.hurtAndBreak(1, player, e -> e.broadcastBreakEvent(event.getHand()));
+                            }
+                        }
+                        itemBySlot = living.getItemBySlot(EquipmentSlot.HEAD);
+                        if (itemBySlot.getItem() instanceof WhiteConicalPaperHat && !EnchantmentHelper.hasBindingCurse(itemBySlot) || player.isCreative()) {
+                            ItemEntity itemEntity = new ItemEntity(living.level(), living.getX(), living.getY(), living.getZ(), itemBySlot.copy());
+                            itemEntity.addDeltaMovement(new Vec3(0, 0.3f, 0));
+                            itemEntity.setPickUpDelay(50);
+                            living.level().addFreshEntity(itemEntity);
+                            living.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
                             if (!player.isCreative()) {
                                 funcItemStack.hurtAndBreak(1, player, e -> e.broadcastBreakEvent(event.getHand()));
                             }

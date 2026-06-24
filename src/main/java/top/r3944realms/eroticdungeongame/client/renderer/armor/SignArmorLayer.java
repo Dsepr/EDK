@@ -16,6 +16,8 @@
 
 package top.r3944realms.eroticdungeongame.client.renderer.armor;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -37,9 +39,12 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoRenderer;
 import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
+import top.r3944realms.eroticdungeongame.util.IEDGEntity;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 public class SignArmorLayer extends RenderLayer<LivingEntity, EntityModel<LivingEntity>> {
 
@@ -53,9 +58,9 @@ public class SignArmorLayer extends RenderLayer<LivingEntity, EntityModel<Living
 
     /** 前进速度缩放 */
     private static final float FORWARD_SCALE = 100.0F;
-    /** 前进旋转钳制 [min, max] 度 */
-    private static final float FORWARD_CLAMP_MIN = 0.0F;
-    private static final float FORWARD_CLAMP_MAX = 150.0F;
+    /** 前进旋转钳制 [min, max] 度 - 限制后仰 */
+    private static final float FORWARD_CLAMP_MIN = 0.0F;      // 不允许后仰
+    private static final float FORWARD_CLAMP_MAX = 150.0F;    // 允许前倾
 
     /** 侧向速度缩放 */
     private static final float SIDEWAYS_SCALE = 100.0F;
@@ -63,24 +68,27 @@ public class SignArmorLayer extends RenderLayer<LivingEntity, EntityModel<Living
     private static final float SIDEWAYS_CLAMP_MIN = -20.0F;
     private static final float SIDEWAYS_CLAMP_MAX = 20.0F;
 
-    /** 基准俯仰角（负值=后仰远离身体） */
-    private static final float BASE_PITCH_DEG = -7.5F;
+    /** 基准俯仰角（改为0或正值，避免初始后仰） */
+    private static final float BASE_PITCH_DEG = 0.0F;  // 改为0，不再默认后仰
 
     /** 旋转除数 */
     private static final float FORWARD_DIVISOR = 2.0F;
     private static final float SIDEWAYS_DIVISOR = 2.0F;
     private static final float YAW_BASE_DEG = 180.0F;
 
-    /** 走路弹跳幅度 */
-    private static final float WALK_BOB_SCALE = 32.0F;
-    /** 蹲下附加上仰 */
-    private static final float CROUCH_BONUS = 25.0F;
+    /** 走路弹跳幅度 - 减小以减少上下晃动 */
+    private static final float WALK_BOB_SCALE = 16.0F;  // 从32减半
+    /** 蹲下附加上仰 - 减小 */
+    private static final float CROUCH_BONUS = 20.0F;    // 从25减小
 
-    /** 旋转平滑系数 (0=无平滑, 1=完全不更新) */
+    /** 旋转平滑系数 */
     private static final float SMOOTHING = 0.5F;
 
-    private static final float BASE_YP_ROTATION = 180F;
+    /** 最终俯仰角总范围限制 [min, max] 度 - 新增 */
+    private static final float TOTAL_PITCH_MIN = -10.0F;   // 最小后仰10度
+    private static final float TOTAL_PITCH_MAX = 45.0F;    // 最大前倾45度
 
+    private static final float BASE_YP_ROTATION = 180F;
     private static final double BASE_X_TRANS = 0;
     private static final double BASE_Y_TRANS = -1.5D;
     private static final double BASE_Z_TRANS = 0;
@@ -90,8 +98,35 @@ public class SignArmorLayer extends RenderLayer<LivingEntity, EntityModel<Living
     // ==================== 实现 ====================
 
     private static final Map<WoodType, SignArmorRenderer> RENDERERS = new HashMap<>();
-    private float smoothPitch, smoothRoll, smoothYaw;
 
+    /**
+     * Guava Cache 存储每个实体的平滑值
+     * - expireAfterAccess: 5分钟无访问自动过期，防止内存泄漏
+     * - maximumSize: 限制最大条目数，防止无限增长
+     */
+    private static final Cache<UUID, SmoothValues> SMOOTH_VALUES = CacheBuilder.newBuilder()
+            .expireAfterAccess(5, TimeUnit.MINUTES)  // 5分钟无访问自动清理
+            .maximumSize(1000)                       // 最多缓存1000个实体
+            .build();
+
+    // 内部类存储平滑值
+    private static class SmoothValues {
+        float pitch;
+        float roll;
+        float yaw;
+
+        SmoothValues() {
+            this.pitch = 0f;
+            this.roll = 0f;
+            this.yaw = 0f;
+        }
+
+        // 方便调试的 toString
+        @Override
+        public String toString() {
+            return String.format("SmoothValues{pitch=%.2f, roll=%.2f, yaw=%.2f}", pitch, roll, yaw);
+        }
+    }
     public SignArmorLayer(RenderLayerParent<LivingEntity, EntityModel<LivingEntity>> parent) {
         super(parent);
     }
@@ -122,10 +157,10 @@ public class SignArmorLayer extends RenderLayer<LivingEntity, EntityModel<Living
         // GeckoLib armor 内部坐标系矫正 (GeoArmorRenderer.render 默认应用此变换)
         poseStack.scale(-1, -1, 1);
         poseStack.mulPose(Axis.YP.rotationDegrees(BASE_YP_ROTATION));
-        poseStack.translate(BASE_X_TRANS, BASE_Y_TRANS, BASE_Z_TRANS);
+        poseStack.translate(BASE_X_TRANS, BASE_Y_TRANS, BASE_Z_TRANS +0.03f);
 
 
-        GeoRenderer<SignArmorItem> gr = renderer;
+        GeoRenderer<SignArmorItem> armorRenderer = renderer;
         ResourceLocation modelRes = renderer.getGeoModel().getModelResource(signItem);
         BakedGeoModel baked = renderer.getGeoModel().getBakedModel(modelRes);
         RenderType rt = RenderType.entityCutoutNoCull(
@@ -133,7 +168,7 @@ public class SignArmorLayer extends RenderLayer<LivingEntity, EntityModel<Living
         VertexConsumer vc = buffer.getBuffer(rt);
 
         for (GeoBone topBone : baked.topLevelBones()) {
-            gr.renderRecursively(poseStack, signItem, topBone, rt, buffer, vc,
+            armorRenderer.renderRecursively(poseStack, signItem, topBone, rt, buffer, vc,
                     false, partialTick, packedLight, OverlayTexture.NO_OVERLAY,
                     1, 1, 1, 1);
         }
@@ -148,6 +183,7 @@ public class SignArmorLayer extends RenderLayer<LivingEntity, EntityModel<Living
     private void applyCapeLayerPhysics(@NotNull LivingEntity entity, float partialTick,
                                        float limbSwing, float limbSwingAmount,
                                        SignArmorRenderer renderer) {
+        // ============ 1. 计算基础运动数据 ============
         float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
         float yawRad = bodyYaw * Mth.DEG_TO_RAD;
         double sin = Mth.sin(yawRad);
@@ -157,38 +193,84 @@ public class SignArmorLayer extends RenderLayer<LivingEntity, EntityModel<Living
         double dy = entity.getY() - entity.yo;
         double dz = entity.getZ() - entity.zo;
 
-        float forward = (float) (dx * sin + dz * cos) * FORWARD_SCALE;
-        forward = Mth.clamp(forward, FORWARD_CLAMP_MIN, FORWARD_CLAMP_MAX);
-        if (forward < 0.0F) forward = 0.0F;
+        // ============ 2. 计算各方向速度分量 ============
+        float forwardRaw = (float) (dx * sin + dz * cos) * FORWARD_SCALE;
+        float sidewaysRaw = (float) (dx * cos - dz * sin) * SIDEWAYS_SCALE;
+        float verticalRaw = (float) dy * VERTICAL_SCALE;
 
-        float sideways = (float) (dx * cos - dz * sin) * SIDEWAYS_SCALE;
-        sideways = Mth.clamp(sideways, SIDEWAYS_CLAMP_MIN, SIDEWAYS_CLAMP_MAX);
+        // ============ 3. 应用钳制 ============
+        float forward = Mth.clamp(forwardRaw, FORWARD_CLAMP_MIN, FORWARD_CLAMP_MAX);
+        float sideways = Mth.clamp(sidewaysRaw, SIDEWAYS_CLAMP_MIN, SIDEWAYS_CLAMP_MAX);
+        float vertical = Mth.clamp(verticalRaw, VERTICAL_CLAMP_MIN, VERTICAL_CLAMP_MAX);
 
-        float vertical = (float) dy * VERTICAL_SCALE;
-        vertical = Mth.clamp(vertical, VERTICAL_CLAMP_MIN, VERTICAL_CLAMP_MAX);
-
-        // 走路弹跳：使用 limbSwing 和 walkDist
+        // ============ 4. 走路弹跳（减小影响） ============
         float walkDist = Mth.lerp(partialTick, entity.walkDistO, entity.walkDist);
         float bobAmount = Math.min(limbSwingAmount * 1.5F, 1.0F);
-        vertical += Mth.sin(walkDist * 6.0F) * WALK_BOB_SCALE * bobAmount;
+        float walkBob = Mth.sin(walkDist * 6.0F) * WALK_BOB_SCALE * bobAmount;
+        vertical += walkBob;
 
+        // ============ 5. 蹲下修正（减小影响） ============
         if (entity.isCrouching()) {
             vertical += CROUCH_BONUS;
         }
 
+        // ============ 6. 计算目标旋转角度 ============
+        // 俯仰角
         float targetPitch = BASE_PITCH_DEG + forward / FORWARD_DIVISOR + vertical;
+
+        // **关键修改：限制总俯仰角范围，防止穿模**
+        targetPitch = Mth.clamp(targetPitch, TOTAL_PITCH_MIN, TOTAL_PITCH_MAX);
+
         float targetRoll = sideways / SIDEWAYS_DIVISOR;
         float targetYaw = YAW_BASE_DEG - sideways / SIDEWAYS_DIVISOR;
 
-        float a = SMOOTHING;
-        smoothPitch = Mth.lerp(a, smoothPitch, targetPitch);
-        smoothRoll = Mth.lerp(a, smoothRoll, targetRoll);
-        smoothYaw = Mth.lerp(a, smoothYaw, targetYaw);
+        // ============ 7. 从 Guava Cache 获取该实体的平滑值 ============
+        UUID uuid = entity.getUUID();
+        SmoothValues smooth;
+        try {
+            smooth = SMOOTH_VALUES.get(uuid, SmoothValues::new);
+        } catch (Exception e) {
+            // 如果获取失败，创建新实例
+            smooth = new SmoothValues();
+            SMOOTH_VALUES.put(uuid, smooth);
+        }
 
+        // ============ 8. 平滑插值 ============
+        float a = SMOOTHING;
+        smooth.pitch = Mth.lerp(a, smooth.pitch, targetPitch);
+        smooth.roll = Mth.lerp(a, smooth.roll, targetRoll);
+        smooth.yaw = Mth.lerp(a, smooth.yaw, targetYaw);
+
+        // ============ 9. 获取实体额外数据 ============
+        float exPitch;
+        float exRoll;
+        float exYaw;
+
+        if (entity instanceof IEDGEntity iedgEntity) {
+            if (iedgEntity.getExtraEDGData().getExtraData("exSignArmorPitch") instanceof Float f) exPitch = f;
+            else {
+                exPitch = 0f;
+            }
+            if (iedgEntity.getExtraEDGData().getExtraData("exSignArmorRoll") instanceof Float f) exRoll = f;
+            else {
+                exRoll = 0f;
+            }
+            if (iedgEntity.getExtraEDGData().getExtraData("exSignArmorYaw") instanceof Float f) exYaw = f;
+            else {
+                exYaw = 0f;
+            }
+        } else {
+            exRoll = 0f;
+            exYaw = 0f;
+            exPitch = 0f;
+        }
+
+        // ============ 10. 应用到模型骨骼 ============
+        SmoothValues finalSmooth = smooth;
         renderer.getGeoModel().getBone("bipedBody").ifPresent(b -> {
-            b.setRotX(smoothPitch * Mth.DEG_TO_RAD);
-            b.setRotY(smoothYaw * Mth.DEG_TO_RAD);
-            b.setRotZ(smoothRoll * Mth.DEG_TO_RAD);
+            b.setRotX((finalSmooth.pitch + exPitch) * Mth.DEG_TO_RAD);
+            b.setRotY((finalSmooth.yaw + exYaw) * Mth.DEG_TO_RAD);
+            b.setRotZ((finalSmooth.roll + exRoll) * Mth.DEG_TO_RAD);
         });
     }
 }

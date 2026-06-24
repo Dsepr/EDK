@@ -63,16 +63,31 @@ public class DungeonDataSyncManager extends CachedSyncManager<Capability<Abstrac
         );
     }
 
+    @SuppressWarnings("unchecked")
     @OnlyIn(Dist.CLIENT)
     public static void clientTick(@NotNull Player player, AbstractPlayerDungeonData dungeonData) {
-        if (IEDGAnimation.Device.getPlayingAnimation(player) == null) {
-            if (dungeonData.getDeviceMainBlockPos() != null && player.level().getBlockEntity(dungeonData.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity baseSeatBlockEntity) {
-                ISeatType seatType = FurnitureHelper.getSeatType(baseSeatBlockEntity.getBlockState().getBlock());
+        if (dungeonData.getDeviceMainBlockPos() != null && player.level().getBlockEntity(dungeonData.getDeviceMainBlockPos()) instanceof BaseSeatBlockEntity baseSeatBlockEntity) {
+            ISeatType seatType = FurnitureHelper.getSeatType(baseSeatBlockEntity.getBlockState().getBlock());
+            if (seatType != null) {
+                seatType.getConfig().ifPresent(
+                        config -> {
+                            Float signArmorPitch = config.getCustomParameter("SignArmorPitch", Float.class);
+                            if (signArmorPitch != null) {
+                                IEDGEntity.ExtraData<Object> extraEDGData = (IEDGEntity.ExtraData<Object>) ((IEDGEntity) player).getExtraEDGData();
+                                extraEDGData.setExtraData("exSignArmorPitch", signArmorPitch);
+                            }
+                        }
+                );
+            }
+            if (IEDGAnimation.Device.getPlayingAnimation(player) == null) {
                 if (seatType != null && cooldown == 0) {
                     EDGNetworkHandler.sendToServer(new RefreshPlayerAnimationPacket(player.getUUID()));
                     cooldown = 100; //5s
                 }
             }
+        } else {
+            IEDGEntity.ExtraData<Object> extraEDGData = (IEDGEntity.ExtraData<Object>) ((IEDGEntity) player).getExtraEDGData();
+            extraEDGData.setExtraData("exSignArmorPitch", 0f);
         }
     }
 

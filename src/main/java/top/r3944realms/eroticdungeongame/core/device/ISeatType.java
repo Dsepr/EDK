@@ -26,6 +26,8 @@ import top.r3944realms.eroticdungeongame.content.animation.IEDGAnimation;
 import top.r3944realms.eroticdungeongame.content.block.FurnitureShapeType;
 import top.r3944realms.eroticdungeongame.content.entity.SeatEntity;
 
+import java.util.Optional;
+
 public interface ISeatType {
     FurnitureShapeType getFurnitureShapeType();
 
@@ -56,4 +58,8 @@ public interface ISeatType {
 
     @NotNull
     EntityType<SeatEntity> getEntityType();
+
+    default Optional<SeatTypeConfig> getConfig() {
+        return Optional.empty();
+    }
 }

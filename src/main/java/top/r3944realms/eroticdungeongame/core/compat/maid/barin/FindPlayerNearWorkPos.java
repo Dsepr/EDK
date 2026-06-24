@@ -34,10 +34,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.api.EroticDungeonGameApi;
-import top.r3944realms.eroticdungeongame.content.item.FilterItem;
-import top.r3944realms.eroticdungeongame.core.compat.maid.bauble.DungeonFilterBauble;
+import top.r3944realms.eroticdungeongame.core.compat.maid.LittleMaid;
+import top.r3944realms.eroticdungeongame.core.compat.maid.data.FilterTaskData;
 import top.r3944realms.eroticdungeongame.core.compat.maid.extra.ChatBabbles;
-import top.r3944realms.eroticdungeongame.core.compat.maid.task.BindPlayerToDeviceTask;
 import top.r3944realms.superleadrope.api.SuperLeadRopeApi;
 import top.r3944realms.superleadrope.core.register.SLPItems;
 import top.r3944realms.superleadrope.core.register.SLPSoundEvents;
@@ -58,7 +57,7 @@ public class FindPlayerNearWorkPos extends MaidCheckRateTask {
 
     private int searchCooldown = 0;
     private Player targetPlayer = null;
-    private DungeonFilterBauble currentBauble = null;
+    private FilterTaskData currentConfig = null;
     private int returnToWorkPosTimer = 0;
     private int costToApproachToPlayer = 0;
 
@@ -77,14 +76,12 @@ public class FindPlayerNearWorkPos extends MaidCheckRateTask {
         if (maid.getScheduleDetail() != Activity.WORK) {
             return false;
         }
-        Optional<DungeonFilterBauble> baubleOpt = DungeonFilterBauble.getFirstFilterBaubleOpt(maid);
-        if (baubleOpt.isEmpty()) {
+        FilterTaskData config = maid.getData(LittleMaid.FILTER_DATA_KEY);
+        if (config == null || !config.hasValidConfig()) {
             return false;
         }
 
         if (!maid.getItemInHand(InteractionHand.MAIN_HAND).is(SLPItems.SUPER_LEAD_ROPE.get())) {
-            ItemStack superLeadItem = BindPlayerToDeviceTask.getSuperLeadItem(maid);
-            // 遍历女仆的所有物品栏槽位（不包括装备槽）
             handleItem(maid);
         }
 
@@ -96,27 +93,20 @@ public class FindPlayerNearWorkPos extends MaidCheckRateTask {
             return false;
         }
 
-
-
-        currentBauble = baubleOpt.get();
-
-        // 检查是否有工作点
-        if (currentBauble.workPos == null) {
-            return false;
-        }
+        currentConfig = config;
 
         maid.setHomeModeEnable(true);
-        maid.getSchedulePos().setHomeModeEnable(maid, currentBauble.workPos);
+        maid.getSchedulePos().setHomeModeEnable(maid, currentConfig.workPos());
 
         // 检查女仆是否在工作区域内
-        double distanceToWorkPos = currentBauble.getDistanceToWorkPos(maid);
+        BlockPos wp = currentConfig.workPos();
+        double distanceToWorkPos = Math.sqrt(maid.distanceToSqr(wp.getX(), wp.getY(), wp.getZ()));
         if (distanceToWorkPos > WORK_AREA_RADIUS) {
-            // 如果女仆离开工作区域，尝试返回
             if (returnToWorkPosTimer <= 0) {
                 maid.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
                 BehaviorUtils.setWalkAndLookTargetMemories(maid,
-                        new BlockPosTracker(currentBauble.workPos), 1.0f, 2);
-                returnToWorkPosTimer = 20; // 5秒后重试
+                        new BlockPosTracker(wp), 1.0f, 2);
+                returnToWorkPosTimer = 20;
             } else {
                 returnToWorkPosTimer--;
             }
@@ -162,26 +152,19 @@ public class FindPlayerNearWorkPos extends MaidCheckRateTask {
         // 重置搜索冷却
         searchCooldown = 20; // 1秒冷却
 
-        if (currentBauble == null || currentBauble.workPos == null) {
+        if (currentConfig == null || !currentConfig.hasValidConfig()) {
             return;
         }
         AtomicBoolean isIdle = new AtomicBoolean(true);
-        // 寻找工作点附近的玩家
-        findNearestPlayerNearWorkPos(level, maid, currentBauble.workPos, this::filterPlayer)
+        findNearestPlayerNearWorkPos(level, maid, currentConfig.workPos(), this::filterPlayer)
                 .ifPresent(player -> {
                     this.targetPlayer = player;
                     maid.getBrain().setMemory(MemoryModuleType.NEAREST_VISIBLE_PLAYER, player);
                     maid.getBrain().setMemory(MemoryModuleType.LOOK_TARGET, new EntityTracker(player, true));
                     maid.getChatBubbleManager().addChatBubble(ChatBabbles.createTextChatBubbleData(20, ChatBabbles.getRandomBabbleComponent("find", maid)));
-                    // 如果玩家在可互动范围内，走过去
                     if (maid.distanceToSqr(player) < MAX_PLAYER_DISTANCE * MAX_PLAYER_DISTANCE) {
                         isIdle.set(false);
                         BehaviorUtils.setWalkAndLookTargetMemories(maid, player, 0.6f, 2);
-                    }
-
-                    // 触发饰品事件
-                    if (currentBauble != null) {
-                        currentBauble.onPlayerFound(maid, player);
                     }
                 });
         if (isIdle.get()) {
@@ -191,64 +174,11 @@ public class FindPlayerNearWorkPos extends MaidCheckRateTask {
     }
 
 
-    /**
-     * 玩家过滤逻辑
-     */
     private boolean filterPlayer(ServerPlayer player) {
-        if (SuperLeadRopeApi.getLeashHelper().getLeashedHelper(player).isLeashed()) {
-            return false;
-        }
-        if (EroticDungeonGameApi.isInDevice(player)) {
-            return false;
-        }
-        if (currentBauble == null) {
-            return false;
-        }
-
-        // 检查白名单
-        if (currentBauble.whitelist.contains(player.getUUID().toString())) {
-            return true;
-        }
-
-        // 检查黑名单
-        if (currentBauble.blacklist.contains(player.getUUID().toString())) {
-            return false;
-        }
-
-        // 根据过滤模式判断
-        return switch (currentBauble.filterMode) {
-            case WHITELIST -> {
-                // 检查标签
-                for (String tag : currentBauble.tags) {
-                    if (!player.getTags().contains(tag)) {
-                        yield false;
-                    }
-                }
-                // 检查队伍
-                if (!currentBauble.teams.isEmpty() &&
-                        (player.getTeam() == null || !currentBauble.teams.contains(player.getTeam().getName()))) {
-                    yield false;
-                }
-                // 检查游戏模式
-                yield currentBauble.gameModes.contains(FilterItem.getPlayerGameMode(player));
-            }
-            case BLACKLIST -> {
-                // 检查标签
-                for (String tag : currentBauble.tags) {
-                    if (player.getTags().contains(tag)) {
-                        yield false;
-                    }
-                }
-                // 检查队伍
-                if (!currentBauble.teams.isEmpty() &&
-                        player.getTeam() != null &&
-                        currentBauble.teams.contains(player.getTeam().getName())) {
-                    yield false;
-                }
-                // 检查游戏模式
-                yield !currentBauble.gameModes.contains(FilterItem.getPlayerGameMode(player));
-            }
-        };
+        if (SuperLeadRopeApi.getLeashHelper().getLeashedHelper(player).isLeashed()) return false;
+        if (EroticDungeonGameApi.isInDevice(player)) return false;
+        if (currentConfig == null) return false;
+        return currentConfig.toMutable().matches(player);
     }
 
     @Override
@@ -269,12 +199,13 @@ public class FindPlayerNearWorkPos extends MaidCheckRateTask {
             return false;
         }
         // 检查工作点是否存在
-        return currentBauble != null && currentBauble.workPos != null && targetPlayer.distanceToSqr(currentBauble.workPos.getCenter()) < MAX_PLAYER_DISTANCE * MAX_PLAYER_DISTANCE;
+        return currentConfig != null && currentConfig.hasValidConfig()
+                && targetPlayer.distanceToSqr(currentConfig.workPos().getCenter()) < MAX_PLAYER_DISTANCE * MAX_PLAYER_DISTANCE;
     }
 
     @Override
     protected void tick(@NotNull ServerLevel level, @NotNull EntityMaid maid, long gameTime) {
-        if (targetPlayer == null || !targetPlayer.isAlive() || currentBauble == null) {
+        if (targetPlayer == null || !targetPlayer.isAlive() || currentConfig == null) {
             return;
         }
         // 更新注视目标
@@ -298,11 +229,6 @@ public class FindPlayerNearWorkPos extends MaidCheckRateTask {
                 maid.swing(InteractionHand.MAIN_HAND);
             }
 
-            // 周期性触发饰品效果
-            if (maid.tickCount % 20 == 0) {
-
-                currentBauble.onPlayerNearby(maid, targetPlayer);
-            }
             costToApproachToPlayer--;
         }
 
@@ -315,13 +241,8 @@ public class FindPlayerNearWorkPos extends MaidCheckRateTask {
         maid.getBrain().eraseMemory(MemoryModuleType.LOOK_TARGET);
         maid.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
 
-        // 触发饰品事件
-        if (currentBauble != null) {
-            currentBauble.onPlayerLost(maid);
-        }
-
         targetPlayer = null;
-        currentBauble = null;
+        currentConfig = null;
     }
 
     protected boolean timedOut(long gameTime) {

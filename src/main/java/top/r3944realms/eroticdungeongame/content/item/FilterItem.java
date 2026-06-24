@@ -30,6 +30,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import top.r3944realms.eroticdungeongame.core.compat.maid.data.FilterTaskData;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 
 import java.util.HashSet;
@@ -53,47 +54,6 @@ public class FilterItem extends Item {
     private static final String TAG_BLACKLIST_PLAYERS = "BlacklistPlayers";
 
 
-    public enum FilterMode {
-        WHITELIST("whitelist"),  // 白名单模式：只有符合条件的才允许
-        BLACKLIST("blacklist");  // 黑名单模式：符合条件的被禁止
-
-        private final String name;
-
-        FilterMode(String name) {
-            this.name = name;
-        }
-
-        public String getName() {
-            return name;
-        }
-
-        public static FilterMode fromName(String name) {
-            for (FilterMode mode : values()) {
-                if (mode.name.equals(name)) {
-                    return mode;
-                }
-            }
-            return WHITELIST; // 默认白名单
-        }
-    }
-
-    public enum GameMode {
-        SURVIVAL("survival"),
-        CREATIVE("creative"),
-        ADVENTURE("adventure"),
-        SPECTATOR("spectator");
-
-        private final String name;
-
-        GameMode(String name) {
-            this.name = name;
-        }
-
-        public String getName() {
-            return name;
-        }
-    }
-
     public FilterItem(Properties properties) {
         super(properties);
     }
@@ -101,7 +61,7 @@ public class FilterItem extends Item {
     /**
      * 初始化过滤器数据
      */
-    public static @NotNull ItemStack createFilter(@NotNull FilterMode mode) {
+    public static @NotNull ItemStack createFilter(@NotNull FilterTaskData.FilterMode mode) {
         ItemStack stack = new ItemStack(EDGItems.FILTER.get());
         CompoundTag tag = stack.getOrCreateTag();
         tag.putString(TAG_FILTER_MODE, mode.getName());
@@ -118,14 +78,14 @@ public class FilterItem extends Item {
     /**
      * 设置过滤器模式
      */
-    public static void setFilterMode(@NotNull ItemStack stack, @NotNull FilterMode mode) {
+    public static void setFilterMode(@NotNull ItemStack stack, @NotNull FilterTaskData.FilterMode mode) {
         stack.getOrCreateTag().putString(TAG_FILTER_MODE, mode.getName());
     }
 
     /**
      * 添加游戏模式过滤
      */
-    public static void addGameMode(@NotNull ItemStack stack, @NotNull GameMode mode) {
+    public static void addGameMode(@NotNull ItemStack stack, @NotNull FilterTaskData.GameMode mode) {
         CompoundTag tag = stack.getOrCreateTag();
         ListTag list = tag.getList(TAG_GAME_MODES, 8); // 8 是 String 的 ID
         if (isNotContains(list, mode.getName())) {
@@ -137,7 +97,7 @@ public class FilterItem extends Item {
     /**
      * 移除游戏模式过滤
      */
-    public static void removeGameMode(@NotNull ItemStack stack, GameMode mode) {
+    public static void removeGameMode(@NotNull ItemStack stack, FilterTaskData.GameMode mode) {
         CompoundTag tag = stack.getOrCreateTag();
         ListTag list = tag.getList(TAG_GAME_MODES, 8);
         list.removeIf(t -> t.getAsString().equals(mode.getName()));
@@ -220,25 +180,25 @@ public class FilterItem extends Item {
     /**
      * 获取过滤器模式
      */
-    public static FilterMode getFilterMode(@NotNull ItemStack stack) {
+    public static FilterTaskData.FilterMode getFilterMode(@NotNull ItemStack stack) {
         CompoundTag tag = stack.getTag();
         if (tag != null && tag.contains(TAG_FILTER_MODE)) {
-            return FilterMode.fromName(tag.getString(TAG_FILTER_MODE));
+            return FilterTaskData.FilterMode.fromName(tag.getString(TAG_FILTER_MODE));
         }
-        return FilterMode.WHITELIST; // 默认白名单
+        return FilterTaskData.FilterMode.WHITELIST; // 默认白名单
     }
 
     /**
      * 获取游戏模式列表
      */
-    public static @NotNull Set<GameMode> getGameModes(@NotNull ItemStack stack) {
-        Set<GameMode> modes = new HashSet<>();
+    public static @NotNull Set<FilterTaskData.GameMode> getGameModes(@NotNull ItemStack stack) {
+        Set<FilterTaskData.GameMode> modes = new HashSet<>();
         CompoundTag tag = stack.getTag();
         if (tag != null && tag.contains(TAG_GAME_MODES)) {
             ListTag list = tag.getList(TAG_GAME_MODES, 8);
             for (int i = 0; i < list.size(); i++) {
                 String modeName = list.getString(i);
-                for (GameMode mode : GameMode.values()) {
+                for (FilterTaskData.GameMode mode : FilterTaskData.GameMode.values()) {
                     if (mode.getName().equals(modeName)) {
                         modes.add(mode);
                         break;
@@ -312,7 +272,7 @@ public class FilterItem extends Item {
      * 检查玩家是否被允许使用
      */
     public static boolean isPlayerAllowed(ItemStack stack, @NotNull ServerPlayer player) {
-        FilterMode mode = getFilterMode(stack);
+        FilterTaskData.FilterMode mode = getFilterMode(stack);
         String playerUUID = player.getUUID().toString();
 
         // 检查玩家名单
@@ -323,19 +283,19 @@ public class FilterItem extends Item {
         boolean inBlacklist = blacklist.contains(playerUUID);
 
         // 黑名单模式：在黑名单中的禁止
-        if (mode == FilterMode.BLACKLIST && inBlacklist) {
+        if (mode == FilterTaskData.FilterMode.BLACKLIST && inBlacklist) {
             return false;
         }
 
         // 白名单模式：不在白名单中的禁止（如果白名单不为空）
-        if (mode == FilterMode.WHITELIST && !whitelist.isEmpty() && !inWhitelist) {
+        if (mode == FilterTaskData.FilterMode.WHITELIST && !whitelist.isEmpty() && !inWhitelist) {
             return false;
         }
 
         // 检查游戏模式
-        Set<GameMode> allowedModes = getGameModes(stack);
+        Set<FilterTaskData.GameMode> allowedModes = getGameModes(stack);
         if (!allowedModes.isEmpty()) {
-            GameMode playerMode = getPlayerGameMode(player);
+            FilterTaskData.GameMode playerMode = getPlayerGameMode(player);
             if (!allowedModes.contains(playerMode)) {
                 return false;
             }
@@ -416,12 +376,12 @@ public class FilterItem extends Item {
     }
 
 
-    public static GameMode getPlayerGameMode(@NotNull ServerPlayer player) {
+    public static FilterTaskData.GameMode getPlayerGameMode(@NotNull ServerPlayer player) {
         return switch (player.gameMode.getGameModeForPlayer()) {
-            case SURVIVAL -> GameMode.SURVIVAL;
-            case CREATIVE -> GameMode.CREATIVE;
-            case ADVENTURE -> GameMode.ADVENTURE;
-            case SPECTATOR -> GameMode.SPECTATOR;
+            case SURVIVAL -> FilterTaskData.GameMode.SURVIVAL;
+            case CREATIVE -> FilterTaskData.GameMode.CREATIVE;
+            case ADVENTURE -> FilterTaskData.GameMode.ADVENTURE;
+            case SPECTATOR -> FilterTaskData.GameMode.SPECTATOR;
         };
     }
 
@@ -447,13 +407,13 @@ public class FilterItem extends Item {
     public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
 
-        FilterMode mode = getFilterMode(stack);
+        FilterTaskData.FilterMode mode = getFilterMode(stack);
         // 模式: 白名单/黑名单
-        String modeKey = mode == FilterMode.WHITELIST ? "whitelist" : "blacklist";
+        String modeKey = mode == FilterTaskData.FilterMode.WHITELIST ? "whitelist" : "blacklist";
         tooltip.add(Component.translatable("tooltip.eroticdungeongame.filter.mode",
                 Component.translatable("filter.eroticdungeongame.mode." + modeKey)));
 
-        Set<GameMode> gameModes = getGameModes(stack);
+        Set<FilterTaskData.GameMode> gameModes = getGameModes(stack);
         if (!gameModes.isEmpty()) {
             // 游戏模式列表
             List<MutableComponent> modeComponents = gameModes.stream()

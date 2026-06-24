@@ -16,6 +16,13 @@
 
 package top.r3944realms.eroticdungeongame.util;
 
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Unmodifiable;
+
+import java.util.HashMap;
+import java.util.Map;
+
 public interface IEDGEntity {
     default void releaseEntityFromEDGDevice(long lock) {
         releaseEntityFromEDGDevice(lock, false);
@@ -28,5 +35,39 @@ public interface IEDGEntity {
     default void releaseEntityFromEDGDevice() {
         releaseEntityFromEDGDevice(false);
     }
+    default ExtraData<?> getExtraEDGData() {
+        return ExtraData.EMPTY;
+    }
 
+    interface ExtraData<T> {
+        ExtraData<Void> EMPTY = new ExtraData<>() {
+            final Map<String, Void> extraData = new HashMap<>(0);
+
+            @Contract(pure = true)
+            @Override
+            public @NotNull @Unmodifiable Map<String, Void> getExtraDataMap() {
+                return extraData;
+            }
+
+            @Override
+            public Void setExtraData(String key, Void value) {
+                return extraData.put(key, value);
+            }
+
+            @Override
+            public void clear() {
+                extraData.clear();
+            }
+        };
+
+        Map<String, T> getExtraDataMap();
+
+        T setExtraData(String key, T value);
+
+        void clear();
+
+        default T getExtraData(String key) {
+            return getExtraDataMap().get(key);
+        }
+    }
 }

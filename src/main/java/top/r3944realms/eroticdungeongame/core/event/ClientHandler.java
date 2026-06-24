@@ -16,16 +16,15 @@
 
 package top.r3944realms.eroticdungeongame.core.event;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.InteractionHand;
@@ -50,17 +49,16 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.client.ClientNPCManager;
 import top.r3944realms.eroticdungeongame.client.EDGKeyBindings;
-import top.r3944realms.eroticdungeongame.client.gui.screens.SignArmorEditScreen;
-import top.r3944realms.eroticdungeongame.client.gui.tooltip.ClientSignArmorTooltip;
-import top.r3944realms.eroticdungeongame.client.renderer.entity.IronBallRenderer;
-import top.r3944realms.eroticdungeongame.client.shader.EDGShaders;
 import top.r3944realms.eroticdungeongame.client.gui.overlays.DeviceInfoOverlay;
 import top.r3944realms.eroticdungeongame.client.gui.screens.DungeonCraftingScreen;
+import top.r3944realms.eroticdungeongame.client.gui.screens.SignArmorEditScreen;
+import top.r3944realms.eroticdungeongame.client.gui.tooltip.ClientSignArmorTooltip;
 import top.r3944realms.eroticdungeongame.client.model.EDGArmPose;
 import top.r3944realms.eroticdungeongame.client.renderer.block.IronCageBlockRenderer;
 import top.r3944realms.eroticdungeongame.client.renderer.block.LoveMachineBlockRenderer;
 import top.r3944realms.eroticdungeongame.client.renderer.block.SpanishDonkeyBlockRenderer;
 import top.r3944realms.eroticdungeongame.client.renderer.entity.EmptySeatRenderer;
+import top.r3944realms.eroticdungeongame.client.renderer.entity.IronBallRenderer;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.LoveMachineBlockEntity;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.SpanishDonkeyBlockEntity;
@@ -91,6 +89,17 @@ import java.util.Optional;
 public class ClientHandler {
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = EroticDungeon.MOD_ID, bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static class Game extends ClientHandler {
+        public static final HumanoidModel<?> EMPTY_MODEL = new HumanoidModel<>(
+                new ModelPart(List.of(), Map.of(
+                        "head",      new ModelPart(List.of(), Map.of()),
+                        "hat",       new ModelPart(List.of(), Map.of()),
+                        "body",      new ModelPart(List.of(), Map.of()),
+                        "right_arm", new ModelPart(List.of(), Map.of()),
+                        "left_arm",  new ModelPart(List.of(), Map.of()),
+                        "right_leg", new ModelPart(List.of(), Map.of()),
+                        "left_leg",  new ModelPart(List.of(), Map.of())
+                ))
+        );
         @SubscribeEvent
         public static void onLoginIn(ClientPlayerNetworkEvent.LoggingIn event) {
             if (!(event.getConnection() instanceof NPCEmptyClientConnection)) {

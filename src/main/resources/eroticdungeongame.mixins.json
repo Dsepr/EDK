@@ -25,6 +25,7 @@
     "minecraft.MixinGameRender",
     "minecraft.MixinIntegratedServer",
     "minecraft.MixinItemInHandRenderer",
+    "minecraft.MixinLivingEntityRenderer",
     "minecraft.MixinMinecraft",
     "minecraft.MixinPlayerRenderer"
   ]

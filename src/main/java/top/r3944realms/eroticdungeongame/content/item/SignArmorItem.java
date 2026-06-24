@@ -213,16 +213,12 @@ public class SignArmorItem extends ArmorItem implements GeoItem {
     @Override
     public void initializeClient(@NotNull Consumer<IClientItemExtensions> consumer) {
         consumer.accept(new IClientItemExtensions() {
-            private GeoArmorRenderer<?> renderer;
             private SignArmorItemRenderer itemRenderer;
-
 
             @Override
             public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-                if (this.renderer == null)
-                    this.renderer = new SignArmorRenderer(woodType);
-                this.renderer.prepForRender(livingEntity, itemStack, equipmentSlot, original);
-                return this.renderer;
+                // 告示牌甲的模型渲染由 SignArmorLayer 统一处理，此处返回原始模型避免双重渲染
+                return original;
             }
 
             @Override

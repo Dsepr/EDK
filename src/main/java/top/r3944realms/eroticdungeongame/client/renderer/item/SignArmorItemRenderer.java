@@ -31,7 +31,7 @@ import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
-import top.r3944realms.eroticdungeongame.client.model.item.SignArmorModel;
+import top.r3944realms.eroticdungeongame.client.model.armor.SignArmorModel;
 import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
 import top.r3944realms.eroticdungeongame.util.ColorUtil;
 
@@ -52,11 +52,22 @@ public class SignArmorItemRenderer extends GeoItemRenderer<SignArmorItem> {
     private int signTextColor;
     private int signDarkColor;
 
-    public SignArmorItemRenderer(SignArmorItem item) {
+    public SignArmorItemRenderer(@NotNull SignArmorItem item) {
         super(new SignArmorModel(item.getWoodType()));
         this.item = item;
     }
 
+    @Override
+    public void preRender(PoseStack poseStack, SignArmorItem animatable, BakedGeoModel model,
+                          MultiBufferSource bufferSource, VertexConsumer buffer,
+                          boolean isReRender, float partialTick, int packedLight, int packedOverlay,
+                          float red, float green, float blue, float alpha) {
+
+        // 调用父类的preRender（这会应用GeckoLib的默认变换）
+        super.preRender(poseStack, animatable, model, bufferSource, buffer,
+                isReRender, partialTick, packedLight, packedOverlay,
+                red, green, blue, alpha);
+    }
     @Override
     public void renderByItem(@NotNull ItemStack stack, @NotNull ItemDisplayContext transformType,
                              @NotNull PoseStack poseStack, @NotNull MultiBufferSource bufferSource,
@@ -67,19 +78,31 @@ public class SignArmorItemRenderer extends GeoItemRenderer<SignArmorItem> {
     }
 
     @Override
-    public void actuallyRender(PoseStack poseStack, SignArmorItem animatable, BakedGeoModel model,
-                                RenderType renderType, MultiBufferSource bufferSource,
-                                VertexConsumer buffer, boolean isReRender, float partialTick,
-                                int packedLight, int packedOverlay,
-                                float red, float green, float blue, float alpha) {
-        super.actuallyRender(poseStack, animatable, model, renderType, bufferSource,
+    public void renderRecursively(PoseStack poseStack, SignArmorItem animatable, GeoBone bone,
+                                  RenderType renderType, MultiBufferSource bufferSource,
+                                  VertexConsumer buffer, boolean isReRender, float partialTick,
+                                  int packedLight, int packedOverlay,
+                                  float red, float green, float blue, float alpha) {
+        super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource,
                 buffer, isReRender, partialTick, packedLight, packedOverlay,
                 red, green, blue, alpha);
 
-        // 直接在模型渲染完成后渲染文字
-        if (signMessages != null) {
-            renderSignTextOnBone(poseStack, model, bufferSource, packedLight);
+        // 当遍历到 "bone" 骨骼时渲染文字
+        if ("bone".equals(bone.getName()) && signMessages != null) {
+            renderSignTextInBoneSpace(poseStack, bufferSource, packedLight);
         }
+    }
+
+    @Override
+    public void actuallyRender(PoseStack poseStack, SignArmorItem animatable, BakedGeoModel model,
+                               RenderType renderType, MultiBufferSource bufferSource,
+                               VertexConsumer buffer, boolean isReRender, float partialTick,
+                               int packedLight, int packedOverlay,
+                               float red, float green, float blue, float alpha) {
+        super.actuallyRender(poseStack, animatable, model, renderType, bufferSource,
+                buffer, isReRender, partialTick, packedLight, packedOverlay,
+                red, green, blue, alpha);
+        signMessages = null;
     }
 
     private void prepareSignText(ItemStack stack) {
@@ -109,40 +132,10 @@ public class SignArmorItemRenderer extends GeoItemRenderer<SignArmorItem> {
     }
 
     /**
-     * 从 BakedGeoModel 找到 "bone" 骨骼，在其局部空间渲染文字。
-     * 手动遍历骨骼层级累积变换矩阵，不依赖 renderRecursively 回调。
+     * 在 bone 骨骼局部空间中渲染文字。
+     * PoseStack 已累积了完整的层级变换（含任意角度骨骼旋转），
+     * 此处的 translate 在已旋转空间中位移至牌面位置。
      */
-    private void renderSignTextOnBone(PoseStack poseStack, BakedGeoModel model,
-                                       MultiBufferSource bufferSource, int packedLight) {
-        for (GeoBone topBone : model.topLevelBones()) {
-            findAndRenderOnBone(poseStack, topBone, bufferSource, packedLight);
-        }
-    }
-
-    private boolean findAndRenderOnBone(PoseStack poseStack, GeoBone bone,
-                                         MultiBufferSource bufferSource, int packedLight) {
-        poseStack.pushPose();
-        // 应用骨骼变换
-        poseStack.translate(bone.getPivotX() / 16f, -bone.getPivotY() / 16f, bone.getPivotZ() / 16f);
-        poseStack.mulPose(Axis.XP.rotation(bone.getRotX()));
-        poseStack.mulPose(Axis.YP.rotation(bone.getRotY()));
-        poseStack.mulPose(Axis.ZP.rotation(bone.getRotZ()));
-
-        boolean found = false;
-        if ("bone".equals(bone.getName())) {
-            renderSignTextInBoneSpace(poseStack, bufferSource, packedLight);
-            found = true;
-        }
-
-        for (GeoBone child : bone.getChildBones()) {
-            if (findAndRenderOnBone(poseStack, child, bufferSource, packedLight)) {
-                found = true;
-            }
-        }
-        poseStack.popPose();
-        return found;
-    }
-
     private void renderSignTextInBoneSpace(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
         if (signMessages == null) return;
 

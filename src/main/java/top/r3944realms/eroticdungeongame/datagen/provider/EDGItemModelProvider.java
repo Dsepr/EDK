@@ -219,8 +219,7 @@ public class EDGItemModelProvider extends ItemModelProvider {
         String itemName = type.name() + "_sign_armor";
         ResourceLocation signRL = EroticDungeon.rl("item/sign/" + type.name());
         getBuilder(itemName)
-                .parent(getExistingFile(EroticDungeon.rl("item/base_sign_armor")))
-                .texture("wood", signRL);
+                .parent(getExistingFile(EroticDungeon.rl("item/base_sign_armor")));
     }
 
     /*Prone Position Limb Restraint Items*/

@@ -653,7 +653,7 @@ public class EDGItems {
         return item;
     }
     private static RegistryObject<Item> registerPaperHat() {
-        return ITEMS.register("white_conical_paper_hat", WhiteConicalPaperHat::new);
+        return ITEMS.register("white_conical_paper_hat", WhiteConicalPaperHatItem::new);
     }
 
     public static void register(IEventBus eventBus) {

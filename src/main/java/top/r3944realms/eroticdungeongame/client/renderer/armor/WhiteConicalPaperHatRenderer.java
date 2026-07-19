@@ -17,12 +17,12 @@
 package top.r3944realms.eroticdungeongame.client.renderer.armor;
 
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
-import top.r3944realms.eroticdungeongame.client.model.item.WhiteConicalPaperHatModel;
-import top.r3944realms.eroticdungeongame.content.item.WhiteConicalPaperHat;
+import top.r3944realms.eroticdungeongame.client.model.armor.WhiteConicalPaperHatArmorModel;
+import top.r3944realms.eroticdungeongame.content.item.WhiteConicalPaperHatItem;
 
-public class WhiteConicalPaperHatRenderer extends GeoArmorRenderer<WhiteConicalPaperHat> {
+public class WhiteConicalPaperHatRenderer extends GeoArmorRenderer<WhiteConicalPaperHatItem> {
 
     public WhiteConicalPaperHatRenderer() {
-        super(new WhiteConicalPaperHatModel());
+        super(new WhiteConicalPaperHatArmorModel());
     }
 }

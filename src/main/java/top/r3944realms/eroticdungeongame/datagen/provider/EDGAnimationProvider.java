@@ -195,7 +195,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
                 .withName("prone_position_limb_restraint")
                 .withCamPosOffsetRelative(true)
                 .withCamPitch(90.0f)
-                .addCamPosOffset(new Vec3(0, -0.8, 0.8))
+                .addCamPosOffset(new Vec3(0, -1, 0.8))
                 .buildGeneric();
         consumer.accept(pronePositionLimbRestraint);
     }

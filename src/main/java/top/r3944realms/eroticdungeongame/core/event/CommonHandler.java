@@ -67,7 +67,7 @@ import top.r3944realms.eroticdungeongame.content.entity.IAnchorableEntity;
 import top.r3944realms.eroticdungeongame.content.entity.IronBallEntity;
 import top.r3944realms.eroticdungeongame.content.entity.npc.v1.INPCPlayer;
 import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
-import top.r3944realms.eroticdungeongame.content.item.WhiteConicalPaperHat;
+import top.r3944realms.eroticdungeongame.content.item.WhiteConicalPaperHatItem;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonCraftingBookCategory;
 import top.r3944realms.eroticdungeongame.content.recipe.DungeonRecipe;
 import top.r3944realms.eroticdungeongame.content.recipe.EDGRecipeBookTypes;
@@ -210,7 +210,7 @@ public class CommonHandler {
                                 funcItemStack.shrink(1);
                             }
                         }
-                    } else if (item instanceof WhiteConicalPaperHat) {
+                    } else if (item instanceof WhiteConicalPaperHatItem) {
                         ItemStack itemBySlot = living.getItemBySlot(EquipmentSlot.HEAD);
                         if (!EnchantmentHelper.hasBindingCurse(itemBySlot) || player.isCreative()) {
                             ItemEntity itemEntity = new ItemEntity(living.level(), living.getX(), living.getY(), living.getZ(), itemBySlot.copy());
@@ -236,7 +236,7 @@ public class CommonHandler {
                             }
                         }
                         itemBySlot = living.getItemBySlot(EquipmentSlot.HEAD);
-                        if (itemBySlot.getItem() instanceof WhiteConicalPaperHat && !EnchantmentHelper.hasBindingCurse(itemBySlot) || player.isCreative()) {
+                        if (itemBySlot.getItem() instanceof WhiteConicalPaperHatItem && !EnchantmentHelper.hasBindingCurse(itemBySlot) || player.isCreative()) {
                             ItemEntity itemEntity = new ItemEntity(living.level(), living.getX(), living.getY(), living.getZ(), itemBySlot.copy());
                             itemEntity.addDeltaMovement(new Vec3(0, 0.3f, 0));
                             itemEntity.setPickUpDelay(50);

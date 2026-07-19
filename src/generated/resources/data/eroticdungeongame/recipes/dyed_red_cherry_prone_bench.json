@@ -8,19 +8,37 @@
     },
     [
       {
-        "item": "eroticdungeongame:brown_cherry_prone_bench"
+        "item": "eroticdungeongame:orange_cherry_prone_bench"
       },
       {
-        "item": "eroticdungeongame:light_gray_cherry_prone_bench"
+        "item": "eroticdungeongame:black_cherry_prone_bench"
       },
       {
-        "item": "eroticdungeongame:green_cherry_prone_bench"
+        "item": "eroticdungeongame:purple_cherry_prone_bench"
       },
       {
         "item": "eroticdungeongame:magenta_cherry_prone_bench"
       },
       {
+        "item": "eroticdungeongame:lime_cherry_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:blue_cherry_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:gray_cherry_prone_bench"
+      },
+      {
         "item": "eroticdungeongame:white_cherry_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:pink_cherry_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:light_gray_cherry_prone_bench"
+      },
+      {
+        "item": "eroticdungeongame:brown_cherry_prone_bench"
       },
       {
         "item": "eroticdungeongame:cyan_cherry_prone_bench"
@@ -29,28 +47,10 @@
         "item": "eroticdungeongame:yellow_cherry_prone_bench"
       },
       {
-        "item": "eroticdungeongame:gray_cherry_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:purple_cherry_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:blue_cherry_prone_bench"
-      },
-      {
         "item": "eroticdungeongame:light_blue_cherry_prone_bench"
       },
       {
-        "item": "eroticdungeongame:black_cherry_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:lime_cherry_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:orange_cherry_prone_bench"
-      },
-      {
-        "item": "eroticdungeongame:pink_cherry_prone_bench"
+        "item": "eroticdungeongame:green_cherry_prone_bench"
       }
     ]
   ],

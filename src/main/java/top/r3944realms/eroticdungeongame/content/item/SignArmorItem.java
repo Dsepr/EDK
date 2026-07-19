@@ -65,6 +65,7 @@ import java.util.function.UnaryOperator;
 public class SignArmorItem extends ArmorItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final WoodType woodType;
+    public static final String POSITION = "position";
     public static final String IS_WAXED = "is_waxed";
     public static final String TEXT = "text";
     public static final String PLAYER_WHO_MAY_EDIT = "player_who_may_edit";
@@ -117,7 +118,7 @@ public class SignArmorItem extends ArmorItem implements GeoItem {
         return setText(stack, newText);
     }
 
-    public boolean setText(@NotNull ItemStack stack, SignText text) {
+    public boolean setText(@NotNull ItemStack stack, @NotNull SignText text) {
         SignText currentText = getSignText(stack);
         if (!text.equals(currentText)) {
             save(stack, text, isWaxed(stack), getPlayerWhoMayEdit(stack));

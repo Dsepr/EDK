@@ -1,6 +1,3 @@
 {
-  "parent": "eroticdungeongame:item/base_sign_armor",
-  "textures": {
-    "wood": "eroticdungeongame:item/sign/mangrove"
-  }
+  "parent": "eroticdungeongame:item/base_sign_armor"
 }

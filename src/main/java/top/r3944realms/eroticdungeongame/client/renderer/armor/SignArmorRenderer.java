@@ -31,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
-import top.r3944realms.eroticdungeongame.client.model.item.SignArmorModel;
+import top.r3944realms.eroticdungeongame.client.model.armor.SignArmorModel;
 import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
 import top.r3944realms.eroticdungeongame.util.ColorUtil;
 

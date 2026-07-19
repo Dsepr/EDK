@@ -134,14 +134,15 @@ public enum SeatTypes implements ISeatType {
             .build()),
 
     PRONE_POSITION_LIMB_RESTRAINT(new SeatTypeConfig.Builder(FurnitureShapeType.HORIZONTAL_DOUBLE, "prone_position_limb_restraint", PronePositionLimbRestraintBlock.class)
-            .offset(0.5d, -0.7d, 0.1d)
+            .offset(0.5d, -0.1d, 0.1d)
             .oppositeDirection(true)
             .playerBB(new AABB(0, 0, 0, 1, 1, 1))
+            .firstModelOffset(new Vec3(0, 0.08d, 0))
             .addCustomParameter("SignArmorPitch", 60f)
             .build()),
 
     KNEEL_DISPLAY_RACK(new SeatTypeConfig.Builder(FurnitureShapeType.VERTICAL_DOUBLE, "kneel_display_rack", KneelDisplayRackBlock.class)
-            .offset(0.5d, -0.7d, 0.1d)
+            .offset(0.5d, -0.2d, 0.1d)
             .oppositeDirection(true)
             .build());
 

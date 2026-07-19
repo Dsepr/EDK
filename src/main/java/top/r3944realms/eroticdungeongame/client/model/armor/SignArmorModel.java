@@ -14,7 +14,7 @@
  *    limitations under the License.
  */
 
-package top.r3944realms.eroticdungeongame.client.model.item;
+package top.r3944realms.eroticdungeongame.client.model.armor;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.WoodType;

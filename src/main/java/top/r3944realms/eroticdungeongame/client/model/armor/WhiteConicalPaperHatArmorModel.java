@@ -14,33 +14,30 @@
  *    limitations under the License.
  */
 
-package top.r3944realms.eroticdungeongame.client.model.item;
+package top.r3944realms.eroticdungeongame.client.model.armor;
 
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.DefaultedItemGeoModel;
+import software.bernie.geckolib.model.GeoModel;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
-import top.r3944realms.eroticdungeongame.content.item.WhiteConicalPaperHat;
+import top.r3944realms.eroticdungeongame.content.item.WhiteConicalPaperHatItem;
 
-public class WhiteConicalPaperHatModel extends DefaultedItemGeoModel<WhiteConicalPaperHat> {
+public class WhiteConicalPaperHatArmorModel extends GeoModel<WhiteConicalPaperHatItem> {
     public static final ResourceLocation ANIMATION = EroticDungeon.rl("animations/hat.animation.json");
     public static final ResourceLocation TEXTURE = EroticDungeon.rl("textures/armor/white_conical_paper_hat.png");
     public static final ResourceLocation MODEL = EroticDungeon.rl("geo/armor/white_conical_paper_hat.geo.json");
-    public WhiteConicalPaperHatModel() {
-        super(EroticDungeon.rl("white_conical_paper_hat"));
-    }
 
     @Override
-    public ResourceLocation getModelResource(WhiteConicalPaperHat animatable) {
+    public ResourceLocation getModelResource(WhiteConicalPaperHatItem animatable) {
         return MODEL;
     }
 
     @Override
-    public ResourceLocation getTextureResource(WhiteConicalPaperHat animatable) {
+    public ResourceLocation getTextureResource(WhiteConicalPaperHatItem animatable) {
         return TEXTURE;
     }
 
     @Override
-    public ResourceLocation getAnimationResource(WhiteConicalPaperHat animatable) {
+    public ResourceLocation getAnimationResource(WhiteConicalPaperHatItem animatable) {
         return ANIMATION;
     }
 }

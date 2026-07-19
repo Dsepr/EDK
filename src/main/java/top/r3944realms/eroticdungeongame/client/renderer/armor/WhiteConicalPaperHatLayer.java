@@ -33,7 +33,7 @@ import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoRenderer;
-import top.r3944realms.eroticdungeongame.content.item.WhiteConicalPaperHat;
+import top.r3944realms.eroticdungeongame.content.item.WhiteConicalPaperHatItem;
 
 public class WhiteConicalPaperHatLayer extends RenderLayer<LivingEntity, EntityModel<LivingEntity>> {
 
@@ -51,7 +51,7 @@ public class WhiteConicalPaperHatLayer extends RenderLayer<LivingEntity, EntityM
 
         // 检查是否穿戴了白纸锥形帽
         ItemStack helmet = entity.getItemBySlot(EquipmentSlot.HEAD);
-        if (!(helmet.getItem() instanceof WhiteConicalPaperHat)) return;
+        if (!(helmet.getItem() instanceof WhiteConicalPaperHatItem)) return;
 
         // 获取父模型（必须是 HumanoidModel 才能正确获取头部变换）
         EntityModel<LivingEntity> parentModel = getParentModel();
@@ -80,15 +80,15 @@ public class WhiteConicalPaperHatLayer extends RenderLayer<LivingEntity, EntityM
         poseStack.scale(scale, scale, scale);
 
         // 获取模型和渲染器
-        GeoRenderer<WhiteConicalPaperHat> armorRenderer = renderer;
+        GeoRenderer<WhiteConicalPaperHatItem> armorRenderer = renderer;
         ResourceLocation modelRes = renderer.getGeoModel().getModelResource(
-                (WhiteConicalPaperHat) helmet.getItem()
+                (WhiteConicalPaperHatItem) helmet.getItem()
         );
         BakedGeoModel baked = renderer.getGeoModel().getBakedModel(modelRes);
 
         // 获取渲染类型
         RenderType rt = RenderType.entityCutoutNoCull(
-                renderer.getGeoModel().getTextureResource((WhiteConicalPaperHat) helmet.getItem())
+                renderer.getGeoModel().getTextureResource((WhiteConicalPaperHatItem) helmet.getItem())
         );
         VertexConsumer vc = buffer.getBuffer(rt);
 
@@ -96,7 +96,7 @@ public class WhiteConicalPaperHatLayer extends RenderLayer<LivingEntity, EntityM
         for (GeoBone topBone : baked.topLevelBones()) {
             armorRenderer.renderRecursively(
                     poseStack,
-                    (WhiteConicalPaperHat) helmet.getItem(),
+                    (WhiteConicalPaperHatItem) helmet.getItem(),
                     topBone,
                     rt,
                     buffer,

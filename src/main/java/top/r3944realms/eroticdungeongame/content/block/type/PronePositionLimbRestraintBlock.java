@@ -42,20 +42,18 @@ public class PronePositionLimbRestraintBlock extends HorizontalDoubleSeatBlock i
 
         VoxelShape head = ShapeUtil.builder()
                 .addPixelBox(7.5, 6.775, 7.8, 8.75, 7.775, 16.05)
-                .addPixelBox(5.025, 6.9125, 9.75, 10.95, 7.49375, 10.35)
-                .addPixelBox(5.65, 7.04375, 12.3, 10.325, 7.45625, 12.9)
-                .addPixelBox(7.5, 0.25, 16, 8.75, 2.25, 17.25)
                 .addPixelBox(0, 0, 0, 16, 0.25, 16)
+                .addPixelBox(5.525, 6.9125, 9.75, 10.45, 7.49375, 10.35)
+                .addPixelBox(6.25, 7.04375, 12.3, 9.825, 7.45625, 12.9)
                 .build();
         VoxelShape foot = ShapeUtil.builder()
-                .addPixelBox(0, 0, 0, 16, 0.25, 5)
-                .addPixelBox(5.175, 5.6, 1, 10.8, 6.95, 2.25)
                 .addPixelBox(7.5, 4.975, 0, 8.75, 11.975, 1.25)
+                .addPixelBox(7.5, 0.25, 0, 8.75, 2.25, 1.25)
+                .addPixelBox(0, 0, 0, 16, 0.25, 5)
+                .addPixelBox(6.175, 5.6, 1, 10.05, 6.95, 2.25)
                 .build();
-
         Map<Direction, VoxelShape> headMap = ShapeUtil.createUniformDirectionMap(head);
         Map<Direction, VoxelShape> footMap = ShapeUtil.createUniformDirectionMap(foot);
-
 
         EnumMap<SeatPart, Map<Direction, VoxelShape>> shapes = new EnumMap<>(SeatPart.class);
 

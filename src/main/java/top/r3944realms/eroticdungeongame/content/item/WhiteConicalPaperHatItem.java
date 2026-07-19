@@ -17,8 +17,10 @@
 package top.r3944realms.eroticdungeongame.content.item;
 
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
@@ -29,16 +31,22 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.util.GeckoLibUtil;
+import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.event.ClientHandler;
 
 import java.util.function.Consumer;
 
-public class WhiteConicalPaperHat extends ArmorItem implements GeoItem {
+public class WhiteConicalPaperHatItem extends ArmorItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private static final ResourceLocation TEXTURE_LAYER_1 =
+            EroticDungeon.rl("textures/models/armor/white_conical_paper_hat_layer_1.png");
+    private static final ResourceLocation TEXTURE_LAYER_2 =
+            EroticDungeon.rl("textures/models/armor/white_conical_paper_hat_layer_2.png");
     static ArmorMaterial PAPER_MATERIAL = new ArmorMaterial() {
         @Override
         public int getDurabilityForType(@NotNull Type type) {
@@ -83,7 +91,7 @@ public class WhiteConicalPaperHat extends ArmorItem implements GeoItem {
             return 0;
         }
     };
-    public WhiteConicalPaperHat() {
+    public WhiteConicalPaperHatItem() {
         super(PAPER_MATERIAL, Type.HELMET, new Properties());
     }
 

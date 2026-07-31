@@ -27,6 +27,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
@@ -104,7 +105,7 @@ public class SignArmorRenderer extends GeoArmorRenderer<SignArmorItem> {
 
     // ==================== 文字渲染 ====================
 
-    void prepareSignText(SignArmorItem armorItem) {
+    void prepareSignText(@NotNull SignArmorItem armorItem) {
         SignText signText = armorItem.getSignText(currentStack);
         if (signText == null) { signMessages = null; return; }
         boolean any = false;

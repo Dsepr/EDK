@@ -29,7 +29,7 @@
 		},
 		"gui": {
 			"rotation": [34, -30, 0],
-			"translation": [0, -14, 0],
+			"translation": [1, -11, 0],
 			"scale": [1, 1, 1]
 		},
 		"head": {

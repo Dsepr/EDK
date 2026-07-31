@@ -2315,6 +2315,111 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                         "Iron Ball", "铁球", "鐵球", "鐵球"
                 )
         );
+        // ============ BindPlayerToDeviceConfigScreen GUI 翻译 ============
+        // 重置按钮
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.reset", ModPartEnum.GUI,
+                        "Reset",
+                        "重置",
+                        "重置",
+                        "重置"
+                )
+        );
+
+        // 列表标题
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.tags", ModPartEnum.GUI,
+                        "Tags",
+                        "标签",
+                        "標籤",
+                        "標籤"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.teams", ModPartEnum.GUI,
+                        "Teams",
+                        "队伍",
+                        "隊伍",
+                        "隊伍"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.players", ModPartEnum.GUI,
+                        "Players",
+                        "玩家",
+                        "玩家",
+                        "玩家"
+                )
+        );
+
+        // 模式按钮（带格式化占位符）
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode", ModPartEnum.GUI,
+                        "Mode: %s",
+                        "模式: %s",
+                        "模式: %s",
+                        "模式: %s"
+                )
+        );
+
+        // 输入框占位符
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.tag", ModPartEnum.GUI,
+                        "Tag",
+                        "标签",
+                        "標籤",
+                        "標籤"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.team", ModPartEnum.GUI,
+                        "Team",
+                        "队伍",
+                        "隊伍",
+                        "隊伍"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.uuid", ModPartEnum.GUI,
+                        "UUID",
+                        "UUID",
+                        "UUID",
+                        "UUID"
+                )
+        );
+
+        // 玩家列表前缀
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.whitelist.prefix", ModPartEnum.GUI,
+                        "[W]",
+                        "[白]",
+                        "[白]",
+                        "[白]"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.blacklist.prefix", ModPartEnum.GUI,
+                        "[B]",
+                        "[黑]",
+                        "[黑]",
+                        "[黑]"
+                )
+        );
+
+        // 分页显示格式
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.page", ModPartEnum.GUI,
+                        "%d/%d",
+                        "%d/%d",
+                        "%d/%d",
+                        "%d/%d"
+                )
+        );
     }
 
     private void initBlockAndBlockItemLangKeyValues() {
@@ -2633,19 +2738,23 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                 );
             }
         }
-        {
+        for (KneelDisplayRackBlock kneelDisplayRackBlock : EDGBlocks.getKneelDisplayRackBlocks()) {
+            Tuple colorNameTranslation = ColorContent.getColorNameTranslation(kneelDisplayRackBlock.getColor());
             LangKeyValue keyValue = LangKeyValue.ofSupplier(
-                    EDGBlocks.KNEEL_DISPLAY_RACK, ModPartEnum.BLOCK,
-                    " Kneel Display Rack",
-                    "跪姿展示架",
-                    "跪姿展示架",
-                    "跪姿展示架"
+                    () -> kneelDisplayRackBlock, ModPartEnum.BLOCK,
+                    colorNameTranslation.get(0) + " Kneel Display Rack",
+                    colorNameTranslation.get(1) + "跪姿展示架",
+                    colorNameTranslation.get(2) + "跪姿展示架",
+                    colorNameTranslation.get(3) + "跪姿展示架"
             );
             addLang(
                     keyValue
             );
             addLang(
-                    LangKeyValue.copyOf(EDGItems.KNEEL_DISPLAY_RACK, ModPartEnum.ITEM, keyValue)
+                    LangKeyValue.copyOf(
+                            EDGItems.KNEEL_DISPLAY_RACK_ITEMS.get(kneelDisplayRackBlock.getColor()), ModPartEnum.ITEM,
+                            keyValue
+                    )
             );
         }
         for (PronePositionLimbRestraintBlock pronePositionLimbRestraintBlock : EDGBlocks.getPronePositionLimbRestraintBlocks()) {

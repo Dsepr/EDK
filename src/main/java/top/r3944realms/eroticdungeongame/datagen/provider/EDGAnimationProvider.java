@@ -186,7 +186,7 @@ public class EDGAnimationProvider extends ACAnimationProvider {
                 .create(EDGDeviceAnimations.KNEEL_DISPLAY_RACK.getDefaultId())
                 .withName("kneel_display_rack")
                 .withCamPosOffsetRelative(true)
-                .withCamPosOffset(new Vec3(0, -0.3, 0))
+                .withCamPosOffset(new Vec3(0, 0.0, 0))
                 .buildGeneric();
         consumer.accept(kneelDisplayRack);
 

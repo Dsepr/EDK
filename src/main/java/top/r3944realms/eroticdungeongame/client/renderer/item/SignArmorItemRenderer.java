@@ -23,6 +23,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -30,6 +31,7 @@ import net.minecraft.world.level.block.entity.SignText;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 import top.r3944realms.eroticdungeongame.client.model.armor.SignArmorModel;
 import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
@@ -73,6 +75,38 @@ public class SignArmorItemRenderer extends GeoItemRenderer<SignArmorItem> {
                              @NotNull PoseStack poseStack, @NotNull MultiBufferSource bufferSource,
                              int packedLight, int packedOverlay) {
         prepareSignText(stack);
+        // 获取模型
+        BakedGeoModel model = this.getGeoModel().getBakedModel(
+                this.getGeoModel().getModelResource(this.animatable)
+        );
+        float rx = 0, ry = 0, rz = 0, tx = 0, ty = 0, tz = 0;
+        boolean t = false;
+        switch (transformType) {
+            case NONE, THIRD_PERSON_LEFT_HAND, THIRD_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND,
+                 FIRST_PERSON_RIGHT_HAND, HEAD -> {
+
+            }
+            case GUI -> {
+                ry = 60;
+                rz = 0;
+                t = true;
+            }
+        }
+        // 找到"bone"骨骼并固定其旋转
+        for (CoreGeoBone bone : model.getBones()) {
+            if ("bipedBody".equals(bone.getName())) {
+                if (t) {
+                    bone.setPosX(tx);
+                    bone.setPosY(ty);
+                    bone.setPosZ(tz);
+                }
+                bone.setRotX(rx);
+                bone.setRotY(ry);
+                bone.setRotZ(rz);
+            }
+
+        }
+
         super.renderByItem(stack, transformType, poseStack, bufferSource, packedLight, packedOverlay);
         signMessages = null;
     }

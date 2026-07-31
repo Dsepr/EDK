@@ -178,9 +178,4 @@ public class PilloryBlock extends VerticalDoubleSeatBlock implements IWoodTypeBl
         super.createBlockStateDefinition(builder);
         builder.add(CLOSED);
     }
-
-    @Override
-    public BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
-        return EDGBlockEntities.PILLORY_BLOCK_ENTITY.get().create(blockPos, blockState);
-    }
 }

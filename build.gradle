@@ -193,6 +193,7 @@ dependencies {
     modCompileOnly("blank:freecam-1.20.1:1.2.1")
     modCompileOnly("curse.maven:real-camera-851574:7082366")
     modCompileOnly("blank:firstperson-1.20.1:2.6.2")
+    modImplementation("curse.maven:female-gender-neoforge-481655:4896743")
     onlyInClient {
         modRuntimeOnly("blank:firstperson-1.20.1:2.6.2")
         modRuntimeOnly("blank:freecam-1.20.1:1.2.1")

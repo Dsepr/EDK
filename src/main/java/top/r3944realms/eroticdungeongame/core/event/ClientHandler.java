@@ -264,13 +264,13 @@ public class ClientHandler {
         private static final Map<String, LoveMachineBlockRenderer> LOVE_MACHINE_BLOCK_RENDERERS = new HashMap<>();
         @SubscribeEvent
         public static void onRegisterRenderer (EntityRenderersEvent.RegisterRenderers event) {
-            event.registerBlockEntityRenderer(EDGBlockEntities.IRON_CAGE_SEAT_BLOCK_ENTITY.get(), context -> new IronCageBlockRenderer());
+            event.registerBlockEntityRenderer(EDGBlockEntities.IRON_CAGE_SEAT.get(), context -> new IronCageBlockRenderer());
             for (WoodType woodType : WoodTypeHelper.SUPPORTED_WOOD_TYPES) {
                 SpanishDonkeyBlockRenderer renderer = new SpanishDonkeyBlockRenderer(woodType);
                 SPANISH_DONKEY_RENDERERS.put(woodType, renderer);
             }
             event.registerBlockEntityRenderer(
-                    EDGBlockEntities.SPANISH_DONKEY_BLOCK_ENTITY.get(),
+                    EDGBlockEntities.SPANISH_DONKEY.get(),
                     new BlockEntityRendererProvider<>() {
                         @Override
                         public @NotNull BlockEntityRenderer<SpanishDonkeyBlockEntity> create(@NotNull Context context) {
@@ -298,7 +298,7 @@ public class ClientHandler {
             for (String type : new String[]{"end_rod", "lightning_rod"}) {
                 LOVE_MACHINE_BLOCK_RENDERERS.put(type, new LoveMachineBlockRenderer(type));
             }
-            event.registerBlockEntityRenderer(EDGBlockEntities.LOVE_MACHINE_BLOCK_ENTITY.get(), new BlockEntityRendererProvider<>() {
+            event.registerBlockEntityRenderer(EDGBlockEntities.LOVE_MACHINE.get(), new BlockEntityRendererProvider<>() {
                 @Override
                 public @NotNull BlockEntityRenderer<LoveMachineBlockEntity> create(@NotNull Context context) {
                     return new BlockEntityRenderer<>() {

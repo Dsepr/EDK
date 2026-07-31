@@ -142,7 +142,7 @@ public enum SeatTypes implements ISeatType {
             .build()),
 
     KNEEL_DISPLAY_RACK(new SeatTypeConfig.Builder(FurnitureShapeType.VERTICAL_DOUBLE, "kneel_display_rack", KneelDisplayRackBlock.class)
-            .offset(0.5d, -0.2d, 0.1d)
+            .offset(0.5d, -0.3d, -0.35d)
             .oppositeDirection(true)
             .build());
 

@@ -50,7 +50,7 @@ public class IronCageBlockEntity extends BaseSeatBlockEntity implements GeoBlock
     private volatile boolean shouldPlayLocking = false;
 
     public IronCageBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(EDGBlockEntities.IRON_CAGE_SEAT_BLOCK_ENTITY.get(), blockPos, blockState);
+        super(EDGBlockEntities.IRON_CAGE_SEAT.get(), blockPos, blockState);
     }
 
     public static void serverTick(Level pLevel, BlockPos pPos, BlockState pState, IronCageBlockEntity pBlockEntity) {

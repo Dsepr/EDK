@@ -40,6 +40,7 @@ public class EDGItemTags {
     public static final TagKey<Item>  LOVE_MACHINE       =              tag("love_machine");
     public static final TagKey<Item>  DEVICE_KEY       =                tag("device_key");
     public static final TagKey<Item>  SIGN_ARMOR       =                tag("sign_armor");
+    public static final TagKey<Item>  KNEEL_DISPLAY_RACK =              tag("kneel_display_rack");
     public static final TagKey<Item> PRONE_POSITION_LIMB_RESTRAINT =    tag("prone_position_limb_restraint");
     private static @NotNull TagKey<Item> tag(String name) {
         return TagKey.create(Registries.ITEM, EroticDungeon.rl(EroticDungeon.MOD_ID, "item/" + name));

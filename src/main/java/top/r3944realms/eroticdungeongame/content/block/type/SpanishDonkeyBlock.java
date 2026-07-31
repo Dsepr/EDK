@@ -123,7 +123,7 @@ public class SpanishDonkeyBlock extends AbstractSeatBlock implements IWoodTypeBl
      */
     @SuppressWarnings("deprecation")
     @Override
-    public void onPlace(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull BlockState oldState, boolean movedByPiston) {
+    public void onPlace(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState oldState, boolean movedByPiston) {
         if (!level.isClientSide) {
             boolean isPowered = level.hasNeighborSignal(pos);
 
@@ -150,7 +150,7 @@ public class SpanishDonkeyBlock extends AbstractSeatBlock implements IWoodTypeBl
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level pLevel, @NotNull BlockState pState, @NotNull BlockEntityType<T> pBlockEntityType) {
-        return pLevel.isClientSide() ? null : ISeatBlock.createTickerHelper(pBlockEntityType, EDGBlockEntities.SPANISH_DONKEY_BLOCK_ENTITY.get(), SpanishDonkeyBlockEntity::serverTick);
+        return pLevel.isClientSide() ? null : ISeatBlock.createTickerHelper(pBlockEntityType, EDGBlockEntities.SPANISH_DONKEY.get(), SpanishDonkeyBlockEntity::serverTick);
     }
 
     @Override

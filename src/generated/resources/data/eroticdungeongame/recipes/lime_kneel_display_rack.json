@@ -1,0 +1,28 @@
+{
+  "type": "eroticdungeongame:dungeon_shaped_recipe",
+  "category": "wooden_device",
+  "group": "kneel_display_rack",
+  "key": {
+    "#": {
+      "tag": "forge:ingots/iron"
+    },
+    "$": {
+      "item": "minecraft:end_stone_bricks"
+    },
+    "%": {
+      "item": "minecraft:lime_wool"
+    },
+    "@": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "pattern": [
+    "#$#",
+    " @ ",
+    "%$%"
+  ],
+  "result": {
+    "item": "eroticdungeongame:lime_kneel_display_rack"
+  },
+  "show_notification": true
+}

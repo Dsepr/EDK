@@ -17,14 +17,12 @@
 package top.r3944realms.eroticdungeongame.core.compat.maid.gui.screen;
 
 import com.github.tartaricacid.touhoulittlemaid.client.gui.entity.maid.task.MaidTaskConfigGui;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraftforge.api.distmarker.Dist;
@@ -44,13 +42,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @OnlyIn(Dist.CLIENT)
 public class BindPlayerToDeviceConfigScreen extends MaidTaskConfigGui<BindPlayerToDeviceTaskConfigContainer> {
 
     private static final ResourceLocation BG =
-            EroticDungeon.rl("textures/gui/container/bind_player_config.png");
+            EroticDungeon.rl("textures/gui/container/maid/dungeon_task.png");
 
     // 每页显示数量
     private static final int ITEMS_PER_PAGE = 3;
@@ -83,8 +80,6 @@ public class BindPlayerToDeviceConfigScreen extends MaidTaskConfigGui<BindPlayer
     public BindPlayerToDeviceConfigScreen(BindPlayerToDeviceTaskConfigContainer container,
                                           Inventory inv, Component title) {
         super(container, inv, title);
-        this.imageWidth = 256;
-        this.imageHeight = 232;
 
         // 初始化游戏模式状态
         for (FilterTaskData.GameMode gm : FilterTaskData.GameMode.values()) {
@@ -110,8 +105,8 @@ public class BindPlayerToDeviceConfigScreen extends MaidTaskConfigGui<BindPlayer
 
     @Override
     protected void initAdditionWidgets() {
-        int left = this.leftPos + 8;
-        int top = this.topPos + 20;
+        int left = this.leftPos + 95;
+        int top = this.topPos + 40;
         int inputWidth = 90;
         int btnWidth = 36;
         int inputEnd = left + inputWidth;
@@ -125,14 +120,14 @@ public class BindPlayerToDeviceConfigScreen extends MaidTaskConfigGui<BindPlayer
         updateModeButton();
 
         // === 2. 游戏模式选择按钮 ===
-        int gmStartX = left + 72;
+        int gmStartX = left + 68;
         int gmIndex = 0;
         for (FilterTaskData.GameMode gm : FilterTaskData.GameMode.values()) {
             Button btn = Button.builder(
                             Component.literal(gm.getName()),
                             b -> toggleGameMode(gm)
-                    ).pos(gmStartX + gmIndex * 40, top)
-                    .size(36, 18)
+                    ).pos(gmStartX + gmIndex * 20, top)
+                    .size(18, 18)
                     .build();
             this.gameModeButtons.add(btn);
             this.addRenderableWidget(btn);
@@ -141,7 +136,7 @@ public class BindPlayerToDeviceConfigScreen extends MaidTaskConfigGui<BindPlayer
         updateGameModeButtons();
 
         // === 3. Tag 区域 ===
-        int tagTop = top + 24;
+        int tagTop = top + 20;
         this.tagInput = new EditBox(this.font, left, tagTop + 10, inputWidth, 14,
                 Component.literal("Tag"));
         this.tagInput.setMaxLength(64);
@@ -292,7 +287,7 @@ public class BindPlayerToDeviceConfigScreen extends MaidTaskConfigGui<BindPlayer
         drawPlayerList(graphics, allPlayers, playerPage, playerListTop, left);
     }
 
-    private void drawFilterList(GuiGraphics graphics, List<String> items, int page,
+    private void drawFilterList(GuiGraphics graphics, @NotNull List<String> items, int page,
                                 int listTop, int left, FilterTaskData.FilterType type) {
         int startIdx = page * ITEMS_PER_PAGE;
         int endIdx = Math.min(startIdx + ITEMS_PER_PAGE, items.size());
@@ -319,7 +314,7 @@ public class BindPlayerToDeviceConfigScreen extends MaidTaskConfigGui<BindPlayer
                 0xAAAAAA, false);
     }
 
-    private void drawPlayerList(GuiGraphics graphics, List<String> players, int page,
+    private void drawPlayerList(GuiGraphics graphics, @NotNull List<String> players, int page,
                                 int listTop, int left) {
         int startIdx = page * ITEMS_PER_PAGE;
         int endIdx = Math.min(startIdx + ITEMS_PER_PAGE, players.size());
@@ -359,7 +354,7 @@ public class BindPlayerToDeviceConfigScreen extends MaidTaskConfigGui<BindPlayer
                 0xAAAAAA, false);
     }
 
-    private List<String> getAllPlayers() {
+    private @NotNull List<String> getAllPlayers() {
         List<String> all = new ArrayList<>();
         all.addAll(config.whitelist.stream().map(s -> "[W] " + s).toList());
         all.addAll(config.blacklist.stream().map(s -> "[B] " + s).toList());
@@ -429,16 +424,13 @@ public class BindPlayerToDeviceConfigScreen extends MaidTaskConfigGui<BindPlayer
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTicks, int x, int y) {
         super.renderBg(graphics, partialTicks, x, y);
-        // 绘制背景
-//        RenderSystem.setShaderTexture(0, BG);
-//        graphics.blit(BG, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+        graphics.blit(BG, this.leftPos + 80, this.topPos + 28, 0, 0, this.imageWidth, this.imageHeight);
     }
 
     @Override
     public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTicks);
-        this.renderTooltip(graphics, mouseX, mouseY);
+//        this.renderTooltip(graphics, mouseX, mouseY);
     }
 
     @Override

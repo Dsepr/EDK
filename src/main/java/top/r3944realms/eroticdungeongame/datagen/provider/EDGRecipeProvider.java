@@ -182,6 +182,31 @@ public class EDGRecipeProvider extends RecipeProvider {
                     .unlockedBy("has_prone_position_limb_restraint", has(EDGItemTags.PRONE_POSITION_LIMB_RESTRAINT))
                     .group("dyed_prone_position_limb_restraint")
                     .save(consumer, EroticDungeon.rl("dyed_" + pronePositionLimbRestraintObj.getId().getPath()));
+
+            RegistryObject<Item> kneelDisplayRackObj = EDGItems.KNEEL_DISPLAY_RACK_ITEMS.get(color);
+            Item[] otherKneelDisplayRackObj;
+            DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, kneelDisplayRackObj.get())
+                    .define('$', Items.END_STONE_BRICKS)
+                    .define('%', ColorContent.COLOR_WOOL_ITEM_MAP.get(color))
+                    .define('#', Tags.Items.INGOTS_IRON)
+                    .define('@', Items.IRON_BLOCK)
+                    .pattern("#$#")
+                    .pattern(" @ ")
+                    .pattern("%$%")
+                    .unlockedBy("has_irons_iron", has(Tags.Items.INGOTS_IRON))
+                    .group("kneel_display_rack")
+                    .save(consumer);
+            otherKneelDisplayRackObj = EDGItems.KNEEL_DISPLAY_RACK_ITEMS.values().stream()
+                    .filter(i -> !i.equals(kneelDisplayRackObj))
+                    .map(RegistryObject::get)
+                    .toArray(Item[]::new);
+
+            DungeonShapelessRecipeBuilder.shapeless(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, kneelDisplayRackObj.get())
+                    .requires(ColorContent.COLOR_DYE_ITEM_MAP.get(color))
+                    .requires(Ingredient.of(otherKneelDisplayRackObj))
+                    .unlockedBy("has_kneel_display_rack", has(EDGItemTags.PRONE_POSITION_LIMB_RESTRAINT))
+                    .group("dyed_kneel_display_rack")
+                    .save(consumer, EroticDungeon.rl("dyed_" + kneelDisplayRackObj.getId().getPath()));
         }
         DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MAIN_COLORFUL_DEVICE, EDGItems.GLASS_DISPLAY_RACK.get(), 2)
                 .define('#', Items.GLASS)
@@ -349,17 +374,6 @@ public class EDGRecipeProvider extends RecipeProvider {
                 .pattern("IWI")
                 .group("metal_frame")
                 .unlockedBy("has_iron_bars", has(Items.IRON_BARS))
-                .save(consumer);
-        DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.METAL_DEVICES, EDGItems.KNEEL_DISPLAY_RACK.get())
-                .define('W', Items.IRON_BARS)
-                .define('S', Items.STICK)
-                .define('I', Items.IRON_INGOT)
-                .define('#', Items.SMOOTH_STONE_SLAB)
-                .pattern("ISI")
-                .pattern("IWI")
-                .pattern(" # ")
-                .group("kneel_display_rack")
-                .unlockedBy("has_iron_bars", has(Items.IRON_BLOCK))
                 .save(consumer);
         DungeonShapedRecipeBuilder.shaped(DungeonRecipeCategory.MISC, EDGItems.WHITE_CONICAL_PAPER_HAT.get())
                 .define('W', Items.PAPER)

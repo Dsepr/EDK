@@ -63,10 +63,12 @@ public class EDGBlockLootTables extends BlockLootTables {
         for (GlassDisplayRackBlock glassDisplayRackBlock : EDGBlocks.getGlassDisplayRackBlocks()) {
             dropSelf(glassDisplayRackBlock);
         }
+        for (KneelDisplayRackBlock kneelDisplayRackBlock : EDGBlocks.getKneelDisplayRackBlocks()) {
+            dropSelf(kneelDisplayRackBlock);
+        }
         for (PronePositionLimbRestraintBlock pronePositionLimbRestraintBlock : EDGBlocks.getPronePositionLimbRestraintBlocks()) {
             dropSelf(pronePositionLimbRestraintBlock);
         }
-        dropSelf(EDGBlocks.KNEEL_DISPLAY_RACK);
         dropSelf(EDGBlocks.METAL_FRAME);
         dropSelf(EDGBlocks.DUNGEON_CRAFTING_TABLE);
         dropSelf(EDGBlocks.END_ROD_LOVE_MACHINE);

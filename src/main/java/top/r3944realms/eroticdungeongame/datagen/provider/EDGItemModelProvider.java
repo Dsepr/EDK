@@ -43,6 +43,7 @@ public class EDGItemModelProvider extends ItemModelProvider {
         generateDungeonCraftingTableItemModel();
         generateLoveMachineItemItemModel();
         generatePronePositionLimbRestraintModels();
+        generateKneelDisplayRackRestraintModels();
         creatWhiteConicalPaperHatModel();
     }
 
@@ -234,6 +235,22 @@ public class EDGItemModelProvider extends ItemModelProvider {
         ResourceLocation woolRl = EroticDungeon.mrl("block/" + color + "_wool");
         getBuilder("item/" + color + "_prone_position_limb_restraint")
                 .parent(getExistingFile(EroticDungeon.rl("item/base_prone_position_limb_restraint")))
+                .texture("wool", woolRl);
+    }
+    //============= END
+
+    /*Kneel Displayer Rack Items*/
+    //============= BEGIN
+    protected void generateKneelDisplayRackRestraintModels() {
+        for (String color : ColorContent.COLORS) {
+            createKneelDisplayRackItemModel(color);
+        }
+    }
+
+    private void createKneelDisplayRackItemModel(String color) {
+        ResourceLocation woolRl = EroticDungeon.mrl("block/" + color + "_wool");
+        getBuilder("item/" + color + "_kneel_display_rack")
+                .parent(getExistingFile(EroticDungeon.rl("item/base_kneel_display_rack")))
                 .texture("wool", woolRl);
     }
     //============= END

@@ -265,7 +265,7 @@ public class LoveMachineBlock extends DirectionalBlock implements SimpleWaterlog
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level pLevel, @NotNull BlockState pState, @NotNull BlockEntityType<T> pBlockEntityType) {
-        return pLevel.isClientSide() ? null : ISeatBlock.createTickerHelper(pBlockEntityType, EDGBlockEntities.LOVE_MACHINE_BLOCK_ENTITY.get(), LoveMachineBlockEntity::serverTick);
+        return pLevel.isClientSide() ? null : ISeatBlock.createTickerHelper(pBlockEntityType, EDGBlockEntities.LOVE_MACHINE.get(), LoveMachineBlockEntity::serverTick);
     }
 
     @Override
@@ -284,7 +284,7 @@ public class LoveMachineBlock extends DirectionalBlock implements SimpleWaterlog
 
     @Override
     public BlockEntity newBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
-        return EDGBlockEntities.LOVE_MACHINE_BLOCK_ENTITY.get().create(blockPos, blockState);
+        return EDGBlockEntities.LOVE_MACHINE.get().create(blockPos, blockState);
     }
 
     @Override

@@ -40,13 +40,25 @@ import top.r3944realms.lib39.util.nbt.NBTWriter;
 import java.util.UUID;
 
 public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements GeoBlockEntity {
+    public static final String SHOCK = "shock";
+    public static final String IS_ROUTE = "isRoute";
+    public static final String SHOULD_PLAY_ROUTING = "shouldPlayRouting";
+    public static final String SHOULD_PLAY_UNROUTING = "shouldPlayUnrouting";
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    public static final RawAnimation SHOCK_WOR_ANIM = RawAnimation.begin().thenPlay("donkey.shock_without_route");
-    public static final RawAnimation SHOCK_WR_ANIM = RawAnimation.begin().thenPlay("donkey.shock_with_route");
-    public static final RawAnimation R_ANIM = RawAnimation.begin().thenPlay("donkey.routed");
-    public static final RawAnimation UR_ANIM = RawAnimation.begin().thenPlay("donkey.unrouted");
-    public static final RawAnimation RI_ANIM = RawAnimation.begin().thenPlay("donkey.routing").thenPlayAndHold("donkey.routed");
-    public static final RawAnimation URI_ANIM = RawAnimation.begin().thenPlay("donkey.unrouting").thenPlayAndHold("donkey.unrouted");
+
+    public static final String DONKEY_SHOCK_WITHOUT_ROUTE = "donkey.shock_without_route";
+    public static final String DONKEY_SHOCK_WITH_ROUTE = "donkey.shock_with_route";
+    public static final String DONKEY_ROUTED = "donkey.routed";
+    public static final String DONKEY_UNROUTED = "donkey.unrouted";
+    public static final String DONKEY_ROUTING = "donkey.routing";
+    public static final String DONKEY_UNROUTING = "donkey.unrouting";
+
+    public static final RawAnimation SHOCK_WOR_ANIM = RawAnimation.begin().thenPlay(DONKEY_SHOCK_WITHOUT_ROUTE);
+    public static final RawAnimation SHOCK_WR_ANIM = RawAnimation.begin().thenPlay(DONKEY_SHOCK_WITH_ROUTE);
+    public static final RawAnimation R_ANIM = RawAnimation.begin().thenPlay(DONKEY_ROUTED);
+    public static final RawAnimation UR_ANIM = RawAnimation.begin().thenPlay(DONKEY_UNROUTED);
+    public static final RawAnimation RI_ANIM = RawAnimation.begin().thenPlay(DONKEY_ROUTING).thenPlayAndHold(DONKEY_ROUTED);
+    public static final RawAnimation URI_ANIM = RawAnimation.begin().thenPlay(DONKEY_UNROUTING).thenPlayAndHold(DONKEY_UNROUTED);
 
     private volatile boolean isShock = false;
     private volatile boolean isRoute = false;
@@ -55,7 +67,7 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
     private volatile boolean shouldPlayUnrouting = false;
     private volatile WoodType woodType;
     public SpanishDonkeyBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(EDGBlockEntities.SPANISH_DONKEY_BLOCK_ENTITY.get(), blockPos, blockState);
+        super(EDGBlockEntities.SPANISH_DONKEY.get(), blockPos, blockState);
     }
     @Contract(pure = true)
     public static void serverTick(Level pLevel, BlockPos pPos, BlockState pState, @NotNull SpanishDonkeyBlockEntity pBlockEntity) {
@@ -154,11 +166,11 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
                             shouldPlayUnrouting = false;
                             return state.setAndContinue(URI_ANIM);
                         }
-                        if (state.isCurrentAnimationStage("donkey.routing")) {
+                        if (state.isCurrentAnimationStage(DONKEY_ROUTING)) {
                             return state.setAndContinue(RI_ANIM);
                         }
 
-                        if (state.isCurrentAnimationStage("donkey.unrouting")) {
+                        if (state.isCurrentAnimationStage(DONKEY_UNROUTING)) {
                             return state.setAndContinue(URI_ANIM);
                         }
                         return isRoute ? state.setAndContinue(R_ANIM) :
@@ -182,20 +194,20 @@ public class SpanishDonkeyBlockEntity extends BaseSeatBlockEntity implements Geo
     public void saveAdditional(@NotNull CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
         NBTWriter.of(compoundTag)
-                .booleanValue("shock", isShock)
-                .booleanValue("isRoute", isRoute)
-                .booleanValue("shouldPlayRouting", isShouldPlayRouting())
-                .booleanValue("shouldPlayUnrouting", isShouldPlayUnrouting());
+                .booleanValue(SHOCK, isShock)
+                .booleanValue(IS_ROUTE, isRoute)
+                .booleanValue(SHOULD_PLAY_ROUTING, isShouldPlayRouting())
+                .booleanValue(SHOULD_PLAY_UNROUTING, isShouldPlayUnrouting());
     }
 
     @Override
     public void load(@NotNull CompoundTag compoundTag) {
         super.load(compoundTag);
         NBTReader.of(compoundTag)
-                .booleanValue("shock",this::setShock)
-                .booleanValue("isRoute",this::setRoute)
-                .booleanValue("shouldPlayRouting",this::setShouldPlayRouting)
-                .booleanValue("shouldPlayUnrouting",this::setShouldPlayUnrouting);
+                .booleanValue(SHOCK,this::setShock)
+                .booleanValue(IS_ROUTE,this::setRoute)
+                .booleanValue(SHOULD_PLAY_ROUTING,this::setShouldPlayRouting)
+                .booleanValue(SHOULD_PLAY_UNROUTING,this::setShouldPlayUnrouting);
     }
 
 

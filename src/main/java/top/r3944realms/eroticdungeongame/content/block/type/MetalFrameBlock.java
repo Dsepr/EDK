@@ -172,7 +172,7 @@ public class MetalFrameBlock extends AbstractSeatBlock implements IHasPrimaryPar
 
     @Override
     public BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
-        return EDGBlockEntities.DEFAULT_SEAT_BLOCK_ENTITY.get().create(blockPos, blockState);
+        return EDGBlockEntities.DEFAULT_SEAT.get().create(blockPos, blockState);
     }
 
     @Override

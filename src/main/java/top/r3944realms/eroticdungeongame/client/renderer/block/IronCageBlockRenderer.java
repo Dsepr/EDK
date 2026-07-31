@@ -19,6 +19,7 @@ package top.r3944realms.eroticdungeongame.client.renderer.block;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.core.Direction;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 import top.r3944realms.eroticdungeongame.client.model.block.IronCageBlockModel;
 import top.r3944realms.eroticdungeongame.content.block.blockentity.IronCageBlockEntity;
@@ -28,7 +29,7 @@ public class IronCageBlockRenderer extends GeoBlockRenderer<IronCageBlockEntity>
         super(new IronCageBlockModel());
     }
     @Override
-    protected void rotateBlock(Direction facing, PoseStack poseStack) {
+    protected void rotateBlock(@NotNull Direction facing, PoseStack poseStack) {
         switch (facing) {
             case WEST -> poseStack.mulPose(Axis.YP.rotationDegrees(0));    // 西为基准，0度
             case NORTH -> poseStack.mulPose(Axis.YP.rotationDegrees(270));   // 北：西旋转90度

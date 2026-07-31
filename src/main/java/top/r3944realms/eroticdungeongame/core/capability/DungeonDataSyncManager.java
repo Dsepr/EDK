@@ -37,6 +37,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class DungeonDataSyncManager extends CachedSyncManager<Capability<AbstractPlayerDungeonData>, AbstractPlayerDungeonData> {
+    public static final String EX_SIGN_ARMOR_PITCH = "exSignArmorPitch";
+    public static final String SIGN_ARMOR_PITCH = "SignArmorPitch";
     public Map<Capability<AbstractPlayerDungeonData>, AbstractPlayerDungeonData> playerDungeonData = new HashMap<>();
     @Override
     public Map<Capability<AbstractPlayerDungeonData>, AbstractPlayerDungeonData> getSyncMap() {
@@ -71,10 +73,10 @@ public class DungeonDataSyncManager extends CachedSyncManager<Capability<Abstrac
             if (seatType != null) {
                 seatType.getConfig().ifPresent(
                         config -> {
-                            Float signArmorPitch = config.getCustomParameter("SignArmorPitch", Float.class);
+                            Float signArmorPitch = config.getCustomParameter(SIGN_ARMOR_PITCH, Float.class);
                             if (signArmorPitch != null) {
                                 IEDGEntity.ExtraData<Object> extraEDGData = (IEDGEntity.ExtraData<Object>) ((IEDGEntity) player).getExtraEDGData();
-                                extraEDGData.setExtraData("exSignArmorPitch", signArmorPitch);
+                                extraEDGData.setExtraData(EX_SIGN_ARMOR_PITCH, signArmorPitch);
                             }
                         }
                 );
@@ -87,7 +89,7 @@ public class DungeonDataSyncManager extends CachedSyncManager<Capability<Abstrac
             }
         } else {
             IEDGEntity.ExtraData<Object> extraEDGData = (IEDGEntity.ExtraData<Object>) ((IEDGEntity) player).getExtraEDGData();
-            extraEDGData.setExtraData("exSignArmorPitch", 0f);
+            extraEDGData.setExtraData(EX_SIGN_ARMOR_PITCH, 0f);
         }
     }
 

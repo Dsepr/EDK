@@ -1,0 +1,6 @@
+{
+  "parent": "eroticdungeongame:block/base_kneel_display_rack_foot",
+  "textures": {
+    "wool": "minecraft:block/brown_wool"
+  }
+}

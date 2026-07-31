@@ -22,6 +22,6 @@ import top.r3944realms.eroticdungeongame.core.register.EDGBlockEntities;
 
 public class DefaultSeatBlockEntity extends BaseSeatBlockEntity {
     public DefaultSeatBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(EDGBlockEntities.DEFAULT_SEAT_BLOCK_ENTITY.get(), blockPos, blockState);
+        super(EDGBlockEntities.DEFAULT_SEAT.get(), blockPos, blockState);
     }
 }

@@ -38,6 +38,13 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     public static final String CURRENT_EYE_HEIGHT = "current_eye_height";
     public static final String NORP_STATE = "norp_state";
     public static final String NORP_TIME = "norp_time";
+    public static final String MIN_X = "minX";
+    public static final String MIN_Y = "minY";
+    public static final String MIN_Z = "minZ";
+    public static final String MAX_X = "maxX";
+    public static final String MAX_Y = "maxY";
+    public static final String MAX_Z = "maxZ";
+
     public static final AABB ZERO = AABB.ofSize(Vec3.ZERO, 0, 0, 0);
     public Player player;
     public BlockPos pos;
@@ -66,23 +73,23 @@ public final class PlayerDungeonData extends AbstractPlayerDungeonData {
     }
 
     private void readBB(@NotNull CompoundTag aabbTag, @NotNull Consumer<AABB> consumer) {
-        double minX = aabbTag.getDouble("minX");
-        double minY = aabbTag.getDouble("minY");
-        double minZ = aabbTag.getDouble("minZ");
-        double maxX = aabbTag.getDouble("maxX");
-        double maxY = aabbTag.getDouble("maxY");
-        double maxZ = aabbTag.getDouble("maxZ");
+        double minX = aabbTag.getDouble(MIN_X);
+        double minY = aabbTag.getDouble(MIN_Y);
+        double minZ = aabbTag.getDouble(MIN_Z);
+        double maxX = aabbTag.getDouble(MAX_X);
+        double maxY = aabbTag.getDouble(MAX_Y);
+        double maxZ = aabbTag.getDouble(MAX_Z);
         consumer.accept(new AABB(minX, minY, minZ, maxX, maxY, maxZ));
     }
 
     private @NotNull CompoundTag writeBB(@NotNull AABB aabb) {
         CompoundTag aabbTag = new CompoundTag();
-        aabbTag.putDouble("minX", aabb.minX);
-        aabbTag.putDouble("minY", aabb.minY);
-        aabbTag.putDouble("minZ", aabb.minZ);
-        aabbTag.putDouble("maxX", aabb.maxX);
-        aabbTag.putDouble("maxY", aabb.maxY);
-        aabbTag.putDouble("maxZ", aabb.maxZ);
+        aabbTag.putDouble(MIN_X, aabb.minX);
+        aabbTag.putDouble(MIN_Y, aabb.minY);
+        aabbTag.putDouble(MIN_Z, aabb.minZ);
+        aabbTag.putDouble(MAX_X, aabb.maxX);
+        aabbTag.putDouble(MAX_Y, aabb.maxY);
+        aabbTag.putDouble(MAX_Z, aabb.maxZ);
         return aabbTag;
     }
 

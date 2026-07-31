@@ -79,6 +79,8 @@ public class EDGBlockTagsProvider extends BlockTagsProvider {
         tag(EDGBlockTags.LOVE_MACHINE)
                 .add(EDGBlocks.END_ROD_LOVE_MACHINE.get())
                 .add(EDGBlocks.LIGHTNING_ROD_LOVE_MACHINE.get());
+        tag(EDGBlockTags.KNEEL_DISPLAY_RACK)
+                .add(EDGBlocks.getKneelDisplayRackBlocks());
         tag(EDGBlockTags.PRONE_POSITION_LIMB_RESTRAINT)
                 .add(EDGBlocks.getPronePositionLimbRestraintBlocks());
         tag(Tags.Blocks.NEEDS_WOOD_TOOL)

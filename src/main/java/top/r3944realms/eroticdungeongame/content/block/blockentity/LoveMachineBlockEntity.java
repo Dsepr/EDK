@@ -107,7 +107,7 @@ public class LoveMachineBlockEntity extends BlockEntity implements GeoBlockEntit
     private boolean movingForward = true;
 
     public LoveMachineBlockEntity(BlockPos pos, BlockState blockState) {
-        super(EDGBlockEntities.LOVE_MACHINE_BLOCK_ENTITY.get(), pos, blockState);
+        super(EDGBlockEntities.LOVE_MACHINE.get(), pos, blockState);
     }
     public int ticks = 0;
     public static void serverTick(Level pLevel, BlockPos pPos, BlockState pState, @NotNull LoveMachineBlockEntity pBlockEntity) {

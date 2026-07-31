@@ -60,7 +60,7 @@ public class IronCageBlock extends VerticalDoubleSeatBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level pLevel, @NotNull BlockState pState, @NotNull BlockEntityType<T> pBlockEntityType) {
-        return pLevel.isClientSide() ? null : ISeatBlock.createTickerHelper(pBlockEntityType, EDGBlockEntities.IRON_CAGE_SEAT_BLOCK_ENTITY.get(), IronCageBlockEntity::serverTick);
+        return pLevel.isClientSide() ? null : ISeatBlock.createTickerHelper(pBlockEntityType, EDGBlockEntities.IRON_CAGE_SEAT.get(), IronCageBlockEntity::serverTick);
     }
 
     @Override
@@ -103,7 +103,7 @@ public class IronCageBlock extends VerticalDoubleSeatBlock {
     @Override
     @Nullable
     public BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
-        return EDGBlockEntities.IRON_CAGE_SEAT_BLOCK_ENTITY.get().create(blockPos, blockState);
+        return EDGBlockEntities.IRON_CAGE_SEAT.get().create(blockPos, blockState);
     }
 
     @SuppressWarnings("deprecation")

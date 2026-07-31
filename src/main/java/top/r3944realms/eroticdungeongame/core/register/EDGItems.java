@@ -55,6 +55,7 @@ public class EDGItems {
     public static final Map<WoodType, RegistryObject<Item>> HANGING_POST_ITEMS = new HashMap<>();
     public static final Map<ColorContent, RegistryObject<Item>> DISPLAY_RACK_ITEMS = new HashMap<>();
     public static final Map<ColorContent, RegistryObject<Item>> STAINED_GLASS_DISPLAY_RACK_ITEMS = new HashMap<>();
+    public static final  Map<ColorContent, RegistryObject<Item>> KNEEL_DISPLAY_RACK_ITEMS = new HashMap<>();
     public static final Map<ColorContent, RegistryObject<Item>> PRONE_POSITION_LIMB_RESTRAINT_ITEMS = new HashMap<>();
     public static final Map<WoodType, RegistryObject<Item>> SIGN_ARMOR_ITEMS = new HashMap<>();
     public static final RegistryObject<Item> DUNGEON_CRAFTING_TABLE = ITEMS.register("dungeon_crafting_table", () ->
@@ -441,7 +442,22 @@ public class EDGItems {
     public static final RegistryObject<Item> RED_DISPLAY_RACK = registerDisplayRackItem(ColorContent.RED);
     public static final RegistryObject<Item> BLACK_DISPLAY_RACK = registerDisplayRackItem(ColorContent.BLACK);
 
-    public static final RegistryObject<Item> KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem();
+    public static final RegistryObject<Item> WHITE_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.WHITE);
+    public static final RegistryObject<Item> ORANGE_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.ORANGE);
+    public static final RegistryObject<Item> MAGENTA_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.MAGENTA);
+    public static final RegistryObject<Item> LIGHT_BLUE_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.LIGHT_BLUE);
+    public static final RegistryObject<Item> YELLOW_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.YELLOW);
+    public static final RegistryObject<Item> LIME_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.LIME);
+    public static final RegistryObject<Item> PINK_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.PINK);
+    public static final RegistryObject<Item> GRAY_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.GRAY);
+    public static final RegistryObject<Item> LIGHT_GRAY_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.LIGHT_GRAY);
+    public static final RegistryObject<Item> CYAN_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.CYAN);
+    public static final RegistryObject<Item> PURPLE_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.PURPLE);
+    public static final RegistryObject<Item> BLUE_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.BLUE);
+    public static final RegistryObject<Item> BROWN_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.BROWN);
+    public static final RegistryObject<Item> GREEN_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.GREEN);
+    public static final RegistryObject<Item> RED_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.RED);
+    public static final RegistryObject<Item> BLACK_KNEEL_DISPLAY_RACK = registerKneelDisplayRackItem(ColorContent.BLACK);
 
     public static final RegistryObject<Item> WHITE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.WHITE);
     public static final RegistryObject<Item> ORANGE_PRONE_POSITION_LIMB_RESTRAINT = registerPronePositionLimbRestraintItem(ColorContent.ORANGE);
@@ -618,12 +634,13 @@ public class EDGItems {
         return item;
     }
 
-    private static RegistryObject<Item> registerKneelDisplayRackItem() {
-        String name = "kneel_display_rack";
+    private static RegistryObject<Item> registerKneelDisplayRackItem(@NotNull ColorContent color) {
+        String name =  color.getName() + "_kneel_display_rack";
         RegistryObject<Item> item = ITEMS.register(name, () -> new BlockItem(
-                EDGBlocks.KNEEL_DISPLAY_RACK.get()
+                EDGBlocks.getKneelDisplayRackBlock(color)
                 ,new Item.Properties()
         ));
+        KNEEL_DISPLAY_RACK_ITEMS.put(color,item);
         SEAT_ITEMS.add(item);
         return item;
     }

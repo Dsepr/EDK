@@ -87,7 +87,7 @@ public abstract class AbstractTwoPartSeatBlock extends AbstractSeatBlock impleme
 
     @Override
     public BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
-        return EDGBlockEntities.DEFAULT_SEAT_BLOCK_ENTITY.get().create(blockPos, blockState);
+        return EDGBlockEntities.DEFAULT_SEAT.get().create(blockPos, blockState);
     }
 
     // 坑: Forge初始化渲染形状时会加载一次方块形状， 具体实现未<init> 需返回默认值

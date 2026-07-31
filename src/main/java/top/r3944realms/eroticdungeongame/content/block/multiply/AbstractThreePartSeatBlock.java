@@ -122,7 +122,7 @@ public abstract class AbstractThreePartSeatBlock extends AbstractSeatBlock imple
 
     @Override
     public BlockEntity createPrimaryBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
-        return EDGBlockEntities.DEFAULT_SEAT_BLOCK_ENTITY.get().create(blockPos, blockState);
+        return EDGBlockEntities.DEFAULT_SEAT.get().create(blockPos, blockState);
     }
 
     @Override

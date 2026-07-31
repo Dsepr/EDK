@@ -1,13 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_iron_bars": {
+    "has_kneel_display_rack": {
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:iron_block"
-            ]
+            "tag": "eroticdungeongame:item/prone_position_limb_restraint"
           }
         ]
       },
@@ -15,20 +13,20 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "eroticdungeongame:kneel_display_rack"
+        "recipe": "eroticdungeongame:dyed_orange_kneel_display_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_iron_bars",
+      "has_kneel_display_rack",
       "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "eroticdungeongame:kneel_display_rack"
+      "eroticdungeongame:dyed_orange_kneel_display_rack"
     ]
   },
   "sends_telemetry_event": false

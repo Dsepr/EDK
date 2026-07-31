@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "eroticdungeongame:kneel_display_rack"
+          "name": "eroticdungeongame:light_blue_kneel_display_rack"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "eroticdungeongame:blocks/kneel_display_rack"
+  "random_sequence": "eroticdungeongame:blocks/light_blue_kneel_display_rack"
 }

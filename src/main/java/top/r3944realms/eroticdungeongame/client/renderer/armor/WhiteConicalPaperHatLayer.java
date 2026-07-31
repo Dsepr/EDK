@@ -46,7 +46,7 @@ public class WhiteConicalPaperHatLayer extends RenderLayer<LivingEntity, EntityM
 
     @Override
     public void render(@NotNull PoseStack poseStack, @NotNull MultiBufferSource buffer, int packedLight,
-                       LivingEntity entity, float limbSwing, float limbSwingAmount,
+                       @NotNull LivingEntity entity, float limbSwing, float limbSwingAmount,
                        float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
 
         // 检查是否穿戴了白纸锥形帽

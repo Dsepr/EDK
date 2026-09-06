@@ -43,7 +43,7 @@
 //            server.protocol = 763;
 //            server.status = formatPlayerCount(0, 32);
 //
-//            server.playerList = List.of();
+//            server.playerMap = List.of();
 //
 //            serverListUpdater.run();
 //        } else original.call(server, serverListUpdater);

@@ -47,7 +47,7 @@ public class WhiteConicalPaperHatItem extends ArmorItem implements GeoItem {
             EroticDungeon.rl("textures/models/armor/white_conical_paper_hat_layer_1.png");
     private static final ResourceLocation TEXTURE_LAYER_2 =
             EroticDungeon.rl("textures/models/armor/white_conical_paper_hat_layer_2.png");
-    static ArmorMaterial PAPER_MATERIAL = new ArmorMaterial() {
+    public static final ArmorMaterial PAPER_MATERIAL = new ArmorMaterial() {
         @Override
         public int getDurabilityForType(@NotNull Type type) {
             return 180;

@@ -18,6 +18,9 @@ package top.r3944realms.eroticdungeongame.client.util;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.core.BlockPos;
@@ -31,6 +34,20 @@ import top.r3944realms.eroticdungeongame.content.util.FurnitureHelper;
 import top.r3944realms.eroticdungeongame.core.device.ISeatType;
 
 public class RendererUtil {
+    public static final HumanoidModel<?> DEFAULT_HUMANOID_MODEL;
+
+    static {
+        // 使用默认的玩家模型层
+        Minecraft mc = Minecraft.getInstance();
+        DEFAULT_HUMANOID_MODEL = new HumanoidModel<>(
+                mc.getEntityModels().bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)
+        );
+        // 设置为标准姿态
+        DEFAULT_HUMANOID_MODEL.young = false;
+        DEFAULT_HUMANOID_MODEL.crouching = false;
+        DEFAULT_HUMANOID_MODEL.riding = false;
+    }
+
     public static boolean enabled = true;
     public static <T extends LivingEntity> boolean warpRenderer(BlockPos seatPos, PlayerRenderer instance, @NotNull T entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight, Operation<Void> original) {
         if (enabled) {

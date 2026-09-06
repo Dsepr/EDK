@@ -38,6 +38,7 @@ import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoRenderer;
+import top.r3944realms.eroticdungeongame.client.util.RendererUtil;
 import top.r3944realms.eroticdungeongame.content.item.SignArmorItem;
 import top.r3944realms.eroticdungeongame.util.IEDGEntity;
 
@@ -133,14 +134,17 @@ public class SignArmorLayer extends RenderLayer<LivingEntity, EntityModel<Living
 
     @Override
     public void render(@NotNull PoseStack poseStack, @NotNull MultiBufferSource buffer, int packedLight,
-                       LivingEntity entity, float limbSwing, float limbSwingAmount,
+                       @NotNull LivingEntity entity, float limbSwing, float limbSwingAmount,
                        float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
         ItemStack chest = entity.getItemBySlot(EquipmentSlot.CHEST);
         if (!(chest.getItem() instanceof SignArmorItem signItem)) return;
 
         // 模型必须有 body 部分才渲染（即 HumanoidModel 子类）
         EntityModel<LivingEntity> parentModel = getParentModel();
-        if (!(parentModel instanceof HumanoidModel<?> humanoidModel)) return;
+        HumanoidModel<?> humanoidModel = RendererUtil.DEFAULT_HUMANOID_MODEL;
+        if (parentModel instanceof HumanoidModel<?> _humanoidModel) {
+            humanoidModel = _humanoidModel;
+        }
 
         SignArmorRenderer renderer = RENDERERS.computeIfAbsent(
                 signItem.getWoodType(), SignArmorRenderer::new);
@@ -153,7 +157,7 @@ public class SignArmorLayer extends RenderLayer<LivingEntity, EntityModel<Living
         renderer.prepareSignText(signItem);
 
         poseStack.pushPose();
-        humanoidModel.body.translateAndRotate(poseStack);
+        if (humanoidModel != RendererUtil.DEFAULT_HUMANOID_MODEL) humanoidModel.body.translateAndRotate(poseStack);
         // GeckoLib armor 内部坐标系矫正 (GeoArmorRenderer.render 默认应用此变换)
         poseStack.scale(-1, -1, 1);
         poseStack.mulPose(Axis.YP.rotationDegrees(BASE_YP_ROTATION));

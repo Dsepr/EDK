@@ -49,7 +49,6 @@ public class KneelDisplayRackBlock extends VerticalDoubleSeatBlock implements IC
         super(PROPERTIES);
         this.color = color;
     }
-
     @Override
     public void setupShape() {
         VoxelShape head = ShapeUtil.builder()
@@ -60,18 +59,18 @@ public class KneelDisplayRackBlock extends VerticalDoubleSeatBlock implements IC
                 )
                 .addShape(
                         ShapeUtil.builder()
-                                .addPixelBox(15, 3, 8, 19, 4, 9)
-                                .addPixelBox(19, 3, 3, 20, 4, 9)
-                                .addPixelBox(14, 3, 3, 15, 4, 9)
-                                .addPixelBox(15, 3, 3, 19, 4, 4)
+                                .addPixelBox(14, 3, 8, 18, 4, 9)
+                                .addPixelBox(18, 3, 3, 19, 4, 9)
+                                .addPixelBox(13, 3, 3, 14, 4, 9)
+                                .addPixelBox(14, 3, 3, 18, 4, 4)
                                 .build()
                 )
                 .addShape(
                         ShapeUtil.builder()
-                                .addPixelBox(-3, 3, 8, 1, 4, 9)
-                                .addPixelBox(1, 3, 3, 2, 4, 9)
-                                .addPixelBox(-4, 3, 3, -3, 4, 9)
-                                .addPixelBox(-3, 3, 3, 1, 4, 4)
+                                .addPixelBox(-2, 3, 8, 2, 4, 9)
+                                .addPixelBox(2, 3, 3, 3, 4, 9)
+                                .addPixelBox(-3, 3, 3, -2, 4, 9)
+                                .addPixelBox(-2, 3, 3, 2, 4, 4)
                                 .build()
                 )
                 .addShape(
@@ -87,8 +86,8 @@ public class KneelDisplayRackBlock extends VerticalDoubleSeatBlock implements IC
                                 .addPixelBox(-2, 3, 11, 0, 4, 13)
                                 .addPixelBox(16, 3, 11, 18, 4, 13)
                                 .addPixelBox(0, 3, 11, 7, 4, 13)
-                                .addPixelBox(11.575, 3.5249999999999986, 10.98, 13.05, 4.225000000000001, 12.98)
-                                .addPixelBox(2.2, 3.6000000000000014, 10.98, 3.675, 4.300000000000001, 12.98)
+                                .addPixelBox(11.575, 3.525, 10.98, 13.05, 4.225, 12.98)
+                                .addPixelBox(2.2, 3.6, 10.98, 3.675, 4.3, 12.98)
                                 .addPixelBox(-2, 3, 9, 0, 4, 11)
                                 .addPixelBox(16, 3, 9, 18, 4, 11)
                                 .addPixelBox(3, 4, 11, 12, 5, 13)

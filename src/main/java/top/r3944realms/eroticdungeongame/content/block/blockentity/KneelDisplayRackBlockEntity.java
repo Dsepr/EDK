@@ -31,15 +31,23 @@ public class KneelDisplayRackBlockEntity extends BaseSeatBlockEntity {
 
     @Override
     public void passengerRot(@NotNull Entity passenger, @NotNull SeatEntity seat) {
-//        super.passengerRot(passenger, seat);
+        super.passengerRot(passenger, seat);
         // 仅允许头部左右旋转（偏航角），锁定俯仰角
+        // 限制俯仰角范围
         if (passenger instanceof LivingEntity living) {
-            // 保存当前的偏航角（Yaw），重置俯仰角（Pitch）为 0
-            float currentYaw = living.getYRot();
-            // 如果希望完全锁定俯仰角，可以设置为固定值（如 0）
-            living.setXRot(0);
-            // 保持偏航角不变（左右旋转）
-            living.setYRot(currentYaw);
+            float currentPitch = living.getXRot();
+            float targetPitch = 0f;
+
+            // 指数平滑，类似弹性效果
+            float decay = 0.85f; // 衰减因子，0-1之间
+            float newPitch = currentPitch * decay + targetPitch * (1 - decay);
+
+            // 当角度足够小时归零
+            if (Math.abs(newPitch) < 0.001f) {
+                living.setXRot(0f);
+            } else {
+                living.setXRot(newPitch);
+            }
         }
     }
 }

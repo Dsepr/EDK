@@ -46,6 +46,8 @@ public class EDGNetworkHandler {
     public static final int ID_LEASH_BIND              = 6;
     /** TouhouLittleMaidCompat 过滤器数据同步 */
     public static final int ID_SET_FILTER_DATA         = 7;
+    /** TouhouLittleMaidCompat 过滤器物品同步 */
+    public static final int ID_UPDATE_FILTER_ITEM      = 8;
 
     // ==================== Channel ====================
 

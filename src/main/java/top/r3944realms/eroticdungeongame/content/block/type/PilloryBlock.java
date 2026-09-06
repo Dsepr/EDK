@@ -20,6 +20,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -120,7 +123,7 @@ public class PilloryBlock extends VerticalDoubleSeatBlock implements IWoodTypeBl
                     }
                 }
             }
-            //TODO: 声音
+            level.playSound(null, blockPos, value ? SoundEvents.FENCE_GATE_OPEN :SoundEvents.FENCE_GATE_CLOSE, SoundSource.BLOCKS, 1.0F, 1.0F);
             level.setBlock(blockPos, blockState.setValue(CLOSED, value),UPDATE_ALL_IMMEDIATE);
         }
         return InteractionResult.SUCCESS;

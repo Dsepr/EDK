@@ -35,7 +35,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.compat.maid.LittleMaid;
-import top.r3944realms.eroticdungeongame.core.compat.maid.barin.FindPlayerNearWorkPos;
+import top.r3944realms.eroticdungeongame.core.compat.maid.barin.FindPlayerAndDeviceNearWorkPos;
 import top.r3944realms.eroticdungeongame.core.compat.maid.barin.LeadTargetPlayerToDevice;
 import top.r3944realms.eroticdungeongame.core.compat.maid.data.FilterTaskData;
 import top.r3944realms.eroticdungeongame.core.compat.maid.gui.container.BindPlayerToDeviceTaskConfigContainer;
@@ -44,7 +44,47 @@ import top.r3944realms.superleadrope.core.register.SLPItems;
 
 import java.util.List;
 import java.util.function.Predicate;
-
+/**
+<pre>
+ ┌─────────────────────────────────────────────────────────────────┐
+ │                    BindPlayerToDeviceTask                       │
+ │                         (任务管理)                              │
+ └─────────────────────────────────────────────────────────────────┘
+ │
+ ▼
+ ┌─────────────────────────────────────────────────────────────────┐
+ │              FindPlayerNearWorkPos (阶段1, 优先级0)             │
+ │                                                                 │
+ │  1. 查找可用设备 (搜索半径逐步扩大，带重试机制)                  │
+ │     └─ 找到 → 保存到 DeviceTaskData                            │
+ │     └─ 未找到 → 冷却后重试 (最多12次)                          │
+ │                                                                 │
+ │  2. 寻找符合条件的玩家                                          │
+ │     └─ 找到 → 靠近并拴绳                                       │
+ │     └─ 拴绳成功 → 标记完成                                     │
+ │                                                                 │
+ │  3. 任务结束 (stop)                                            │
+ │     └─ DeviceTaskData 保留给下一阶段                           │
+ └─────────────────────────────────────────────────────────────────┘
+ │
+ ▼
+ ┌─────────────────────────────────────────────────────────────────┐
+ │            LeadTargetPlayerToDevice (阶段2, 优先级1)            │
+ │                                                                 │
+ │  1. 读取 DeviceTaskData 中的设备位置                            │
+ │     └─ 有效 → 使用                                             │
+ │     └─ 无效 → 重新查找或失败                                   │
+ │                                                                 │
+ │  2. 获取被拴住的玩家列表                                        │
+ │     └─ 有玩家 → 引导到设备                                     │
+ │     └─ 无玩家 → 失败                                           │
+ │                                                                 │
+ │  3. 到达设备 → 绑定玩家                                        │
+ │     └─ 绑定成功 → 清除 DeviceTaskData                          │
+ │     └─ 绑定失败 → 重试                                         │
+ └─────────────────────────────────────────────────────────────────┘
+ </pre>
+ */
 public class BindPlayerToDeviceTask implements IMaidTask {
 
     private static final ResourceLocation UID = EroticDungeon.rl("bind_player_to_device");
@@ -69,9 +109,9 @@ public class BindPlayerToDeviceTask implements IMaidTask {
 
     @Override
     public @NotNull List<Pair<Integer, BehaviorControl<? super EntityMaid>>> createBrainTasks(@NotNull EntityMaid maid) {
-        FindPlayerNearWorkPos findPlayerNearWorkPos = new FindPlayerNearWorkPos();
+        FindPlayerAndDeviceNearWorkPos findPlayerAndDeviceNearWorkPos = new FindPlayerAndDeviceNearWorkPos();
         LeadTargetPlayerToDevice leadTargetPlayerToDevice = new LeadTargetPlayerToDevice();
-        return Lists.newArrayList(Pair.of(0, findPlayerNearWorkPos), Pair.of(1, leadTargetPlayerToDevice));
+        return Lists.newArrayList(Pair.of(5, findPlayerAndDeviceNearWorkPos), Pair.of(5, leadTargetPlayerToDevice));
     }
 
     @Override
@@ -100,6 +140,11 @@ public class BindPlayerToDeviceTask implements IMaidTask {
     }
 
     @Override
+    public boolean isEnable(@NotNull EntityMaid maid) {
+        return checkHasSuperLead(maid);
+    }
+
+    @Override
     public @NotNull List<Pair<String, Predicate<EntityMaid>>> getEnableConditionDesc(@NotNull EntityMaid maid) {
         return Lists.newArrayList(
                 Pair.of("need_a_super_lead", this::checkHasSuperLead)
@@ -110,13 +155,13 @@ public class BindPlayerToDeviceTask implements IMaidTask {
         return !getSuperLeadItem(maid).isEmpty();
     }
 
-    public static ItemStack getSuperLeadItem(EntityMaid entityMaid) {
+    public static @NotNull ItemStack getSuperLeadItem(@NotNull EntityMaid entityMaid) {
         CombinedInvWrapper itemHandler = entityMaid.getAvailableInv(false);
         return ItemsUtil.getStack(itemHandler, stack -> stack.getItem() == SLPItems.SUPER_LEAD_ROPE.get());
     }
 
     @Override
-    public MenuProvider getTaskConfigGuiProvider(@NotNull EntityMaid maid) {
+    public @NotNull MenuProvider getTaskConfigGuiProvider(@NotNull EntityMaid maid) {
         final int entityId = maid.getId();
         return new MenuProvider() {
             @Override
@@ -132,7 +177,7 @@ public class BindPlayerToDeviceTask implements IMaidTask {
     }
 
     @Override
-    public MenuProvider getTaskInfoGuiProvider(EntityMaid maid) {
+    public @NotNull MenuProvider getTaskInfoGuiProvider(@NotNull EntityMaid maid) {
         return IMaidTask.super.getTaskInfoGuiProvider(maid);
     }
 }

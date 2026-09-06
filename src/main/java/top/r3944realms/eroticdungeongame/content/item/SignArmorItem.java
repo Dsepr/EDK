@@ -25,6 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.server.network.FilteredText;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -36,6 +37,7 @@ import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -69,9 +71,49 @@ public class SignArmorItem extends ArmorItem implements GeoItem {
     public static final String IS_WAXED = "is_waxed";
     public static final String TEXT = "text";
     public static final String PLAYER_WHO_MAY_EDIT = "player_who_may_edit";
+    public static final ArmorMaterial SIGN = new ArmorMaterial() {
+        @Override
+        public int getDurabilityForType(@NotNull Type type) {
+            return 15;
+        }
 
+        @Override
+        public int getDefenseForType(@NotNull Type type) {
+            return 5;
+        }
+
+        @Override
+        public int getEnchantmentValue() {
+            return 5;
+        }
+
+        @Override
+        public @NotNull SoundEvent getEquipSound() {
+            return SoundEvents.ARMOR_EQUIP_CHAIN;
+        }
+
+        @Override
+        public @NotNull Ingredient getRepairIngredient() {
+            return Ingredient.of(Items.CHAIN, Items.STICK);
+        }
+
+        @Override
+        public @NotNull String getName() {
+            return "sign";
+        }
+
+        @Override
+        public float getToughness() {
+            return 0.0F;
+        }
+
+        @Override
+        public float getKnockbackResistance() {
+            return 0.0F;
+        }
+    };
     public SignArmorItem(WoodType woodType) {
-        super(ArmorMaterials.CHAIN, Type.CHESTPLATE, new Properties());
+        super(SIGN, Type.CHESTPLATE, new Properties());
         this.woodType = woodType;
     }
 

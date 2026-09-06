@@ -23,8 +23,10 @@ import com.github.tartaricacid.touhoulittlemaid.entity.data.TaskDataRegister;
 import com.github.tartaricacid.touhoulittlemaid.entity.task.TaskManager;
 import com.github.tartaricacid.touhoulittlemaid.item.bauble.BaubleManager;
 import net.minecraftforge.fml.ModList;
+import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.compat.maid.bauble.DungeonFilterBauble;
+import top.r3944realms.eroticdungeongame.core.compat.maid.data.DeviceTaskData;
 import top.r3944realms.eroticdungeongame.core.compat.maid.data.FilterTaskData;
 import top.r3944realms.eroticdungeongame.core.compat.maid.task.BindPlayerToDeviceTask;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
@@ -34,10 +36,19 @@ public class LittleMaid implements ILittleMaid {
 
     public static TaskDataKey<FilterTaskData> FILTER_DATA_KEY;
 
+    public static TaskDataKey<DeviceTaskData> DEVICE_TASK_DATA_KEY;
+
     @Override
-    public void registerTaskData(TaskDataRegister register) {
+    public void registerTaskData(@NotNull TaskDataRegister register) {
         FILTER_DATA_KEY = register.register(
-                EroticDungeon.rl("bind_player_to_device_filter"), FilterTaskData.CODEC);
+                EroticDungeon.rl("bind_player_to_device_filter"),
+                FilterTaskData.CODEC
+        );
+
+        DEVICE_TASK_DATA_KEY = register.register(
+                EroticDungeon.rl("device_task_data"),
+                DeviceTaskData.CODEC
+        );
     }
 
     @Override

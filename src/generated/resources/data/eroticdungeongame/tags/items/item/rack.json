@@ -1,15 +1,15 @@
 {
   "values": [
-    "eroticdungeongame:birch_rack",
-    "eroticdungeongame:spruce_rack",
-    "eroticdungeongame:bamboo_rack",
-    "eroticdungeongame:acacia_rack",
     "eroticdungeongame:cherry_rack",
-    "eroticdungeongame:warped_rack",
-    "eroticdungeongame:oak_rack",
-    "eroticdungeongame:mangrove_rack",
-    "eroticdungeongame:crimson_rack",
     "eroticdungeongame:jungle_rack",
-    "eroticdungeongame:dark_oak_rack"
+    "eroticdungeongame:dark_oak_rack",
+    "eroticdungeongame:spruce_rack",
+    "eroticdungeongame:warped_rack",
+    "eroticdungeongame:bamboo_rack",
+    "eroticdungeongame:birch_rack",
+    "eroticdungeongame:crimson_rack",
+    "eroticdungeongame:mangrove_rack",
+    "eroticdungeongame:oak_rack",
+    "eroticdungeongame:acacia_rack"
   ]
 }

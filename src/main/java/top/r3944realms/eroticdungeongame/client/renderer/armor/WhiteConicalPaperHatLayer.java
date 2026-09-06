@@ -33,6 +33,7 @@ import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoRenderer;
+import top.r3944realms.eroticdungeongame.client.util.RendererUtil;
 import top.r3944realms.eroticdungeongame.content.item.WhiteConicalPaperHatItem;
 
 public class WhiteConicalPaperHatLayer extends RenderLayer<LivingEntity, EntityModel<LivingEntity>> {
@@ -55,7 +56,10 @@ public class WhiteConicalPaperHatLayer extends RenderLayer<LivingEntity, EntityM
 
         // 获取父模型（必须是 HumanoidModel 才能正确获取头部变换）
         EntityModel<LivingEntity> parentModel = getParentModel();
-        if (!(parentModel instanceof HumanoidModel<?> humanoidModel)) return;
+        HumanoidModel<?> humanoidModel = RendererUtil.DEFAULT_HUMANOID_MODEL;
+        if (parentModel instanceof HumanoidModel<?> _humanoidModel) {
+            humanoidModel = _humanoidModel;
+        }
 
         // 保存头部旋转角度用于后续渲染
         this.headYaw = netHeadYaw;

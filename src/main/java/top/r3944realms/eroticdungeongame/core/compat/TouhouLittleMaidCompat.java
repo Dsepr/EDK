@@ -31,6 +31,7 @@ import top.r3944realms.eroticdungeongame.EroticDungeon;
 import top.r3944realms.eroticdungeongame.core.compat.maid.gui.container.BindPlayerToDeviceTaskConfigContainer;
 import top.r3944realms.eroticdungeongame.core.compat.maid.gui.screen.BindPlayerToDeviceConfigScreen;
 import top.r3944realms.eroticdungeongame.core.compat.maid.network.SetFilterDataMessage;
+import top.r3944realms.eroticdungeongame.core.compat.maid.network.UpdateFilterItem;
 import top.r3944realms.eroticdungeongame.core.network.EDGNetworkHandler;
 import top.r3944realms.eroticdungeongame.core.register.EDGCreativeTabs;
 import top.r3944realms.eroticdungeongame.core.register.EDGItems;
@@ -71,6 +72,11 @@ public class TouhouLittleMaidCompat implements IForgeCompat {
                 .encoder(SetFilterDataMessage::encode)
                 .decoder(SetFilterDataMessage::decode)
                 .consumerMainThread(SetFilterDataMessage::handle)
+                .add();
+        EDGNetworkHandler.CHANNEL.messageBuilder(UpdateFilterItem.class, EDGNetworkHandler.ID_UPDATE_FILTER_ITEM, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(UpdateFilterItem::encode)
+                .decoder(UpdateFilterItem::decode)
+                .consumerMainThread(UpdateFilterItem::handle)
                 .add();
     }
 

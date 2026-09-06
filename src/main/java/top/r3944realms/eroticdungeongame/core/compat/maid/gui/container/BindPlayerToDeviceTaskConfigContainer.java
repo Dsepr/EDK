@@ -17,12 +17,36 @@
 package top.r3944realms.eroticdungeongame.core.compat.maid.gui.container;
 
 import com.github.tartaricacid.touhoulittlemaid.inventory.container.task.TaskConfigContainer;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.items.ItemStackHandler;
+import org.jetbrains.annotations.NotNull;
 import top.r3944realms.eroticdungeongame.core.compat.TouhouLittleMaidCompat;
+import top.r3944realms.eroticdungeongame.core.register.EDGItems;
 
 public class BindPlayerToDeviceTaskConfigContainer extends TaskConfigContainer {
-
     public BindPlayerToDeviceTaskConfigContainer(int id, Inventory inventory, int entityId) {
         super(TouhouLittleMaidCompat.BIND_PLAYER_TO_DEVICE_CONFIG.get(), id, inventory, entityId);
+        ItemStackHandler taskInv = maid.getTaskInv();
+        Container taskInventoryContainer = new ItemHandlerContainer(maid.getTaskInv());
+        addSlot(new FilterSlot(taskInventoryContainer, 0, 234, 33));
+    }
+    public static class FilterSlot extends Slot {
+        public FilterSlot(Container container, int slot, int x, int y) {
+            super(container, slot, x, y);
+        }
+
+        @Override
+        public boolean mayPlace(@NotNull ItemStack stack) {
+            return !stack.isEmpty() && stack.is(EDGItems.FILTER.get());
+        }
+
+
+        @Override
+        public int getMaxStackSize() {
+            return 1;
+        }
     }
 }

@@ -16,7 +16,9 @@
 
 package top.r3944realms.eroticdungeongame.content.command;
 
+import com.google.common.collect.Sets;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -27,7 +29,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.TeamArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
@@ -36,6 +40,7 @@ import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -43,6 +48,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.util.FakePlayerFactory;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Unmodifiable;
 import top.r3944realms.eroticdungeongame.api.workspace.Services;
 import top.r3944realms.eroticdungeongame.config.EDGConfig;
 import top.r3944realms.eroticdungeongame.content.block.ISeatBlock;
@@ -59,10 +65,7 @@ import top.r3944realms.lib39.core.command.ICommandHelpManager;
 import top.r3944realms.lib39.core.command.SimpleHelpCommand;
 import top.r3944realms.lib39.util.command.CommandAliasHelper;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class EDGCommand extends SimpleHelpCommand {
@@ -79,7 +82,8 @@ public class EDGCommand extends SimpleHelpCommand {
 
     private static final SuggestionProvider<CommandSourceStack> FILTER_MODE_SUGGESTIONS = (context, builder) -> {
         builder.suggest("whitelist", Component.translatable("filter.eroticdungeongame.mode.whitelist"))
-                .suggest("blacklist", Component.literal("filter.eroticdungeongame.mode.blacklist"));
+                .suggest("blacklist", Component.translatable("filter.eroticdungeongame.mode.blacklist"))
+                .suggest("idle", Component.literal("IDLE"));
         return builder.buildFuture();
     };
 
@@ -104,7 +108,8 @@ public class EDGCommand extends SimpleHelpCommand {
         //     key lock set [code] 给命令执行者手上的钥匙设置<code> (没有[code]则随机生成一个)
         //              get 获取命令执行者手上的钥匙 code
         //              clear 清除命令执行者手上的钥匙 code
-        //     filter mode [whitelist/blacklist] 设置过滤器模式，缺省为白名单
+        //     filter mode [whitelist/blacklist/idle] 设置过滤器模式，缺省为IDLE
+        //            ignoreOwner [true/false] 忽略主人（默认true）
         //            gamemode add <gamemode> 添加游戏模式，只能生存/创造/冒险
         //                     remove [gamemode] 移除添加游戏模式，缺省全移除
         //            team add <team> 添加队伍
@@ -234,6 +239,14 @@ public class EDGCommand extends SimpleHelpCommand {
                                                 )
                                 )
                                 .then(
+                                        Commands.literal("ignoreOwner")
+                                                .executes(this::isIgnoreOwner)
+                                                .then(
+                                                        Commands.argument("value", BoolArgumentType.bool())
+                                                                .executes(context -> setIgnoreOwner(context, BoolArgumentType.getBool(context, "value")))
+                                                )
+                                )
+                                .then(
                                         Commands.literal("gamemode")
                                                 .then(
                                                         Commands.literal("add")
@@ -248,7 +261,7 @@ public class EDGCommand extends SimpleHelpCommand {
                                                                 .executes(EDGCommand::clearGameModes)
                                                                 .then(
                                                                         Commands.argument("gamemode", StringArgumentType.word())
-                                                                                .suggests(GAME_MODE_SUGGESTIONS)
+                                                                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(getFilterGameModeInfo(context), builder))
                                                                                 .executes(context -> removeGameMode(context, StringArgumentType.getString(context, "gamemode")))
                                                                 )
                                                 )
@@ -259,6 +272,7 @@ public class EDGCommand extends SimpleHelpCommand {
                                                         Commands.literal("add")
                                                                 .then(
                                                                         Commands.argument("tag", StringArgumentType.string())
+                                                                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(getTags(context.getSource().getLevel().players()), builder))
                                                                                 .executes(context -> addTag(context, StringArgumentType.getString(context, "tag")))
                                                                 )
                                                 )
@@ -267,6 +281,7 @@ public class EDGCommand extends SimpleHelpCommand {
                                                                 .executes(EDGCommand::clearTags)
                                                                 .then(
                                                                         Commands.argument("tag", StringArgumentType.string())
+                                                                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(getFilterTagsInfo(context), builder))
                                                                                 .executes(context -> removeTag(context, StringArgumentType.getString(context, "tag")))
                                                                 )
                                                 )
@@ -276,7 +291,11 @@ public class EDGCommand extends SimpleHelpCommand {
                                                 .then(
                                                         Commands.literal("add")
                                                                 .then(
-                                                                        Commands.argument("team", StringArgumentType.string())
+                                                                        Commands.argument("team", TeamArgument.team())
+                                                                                .executes(context -> addTeam(context, StringArgumentType.getString(context, "team")))
+                                                                )
+                                                                .then(
+                                                                        Commands.argument("teamStr", StringArgumentType.string())
                                                                                 .executes(context -> addTeam(context, StringArgumentType.getString(context, "team")))
                                                                 )
                                                 )
@@ -284,7 +303,11 @@ public class EDGCommand extends SimpleHelpCommand {
                                                         Commands.literal("remove")
                                                                 .executes(EDGCommand::clearTeams)
                                                                 .then(
-                                                                        Commands.argument("team", StringArgumentType.string())
+                                                                        Commands.argument("team", TeamArgument.team())
+                                                                                .executes(context -> removeTeam(context, StringArgumentType.getString(context, "team")))
+                                                                )
+                                                                .then(
+                                                                        Commands.argument("teamStr", StringArgumentType.string())
                                                                                 .executes(context -> removeTeam(context, StringArgumentType.getString(context, "team")))
                                                                 )
                                                 )
@@ -312,6 +335,10 @@ public class EDGCommand extends SimpleHelpCommand {
                                                                         Commands.argument("player", EntityArgument.player())
                                                                                 .executes(context -> addWhitelistPlayer(context, EntityArgument.getPlayer(context, "player")))
                                                                 )
+                                                                .then(
+                                                                        Commands.argument("name", StringArgumentType.string())
+                                                                                .executes(context -> addWhitelistPlayer(context, StringArgumentType.getString(context, "name")))
+                                                                )
                                                 )
                                                 .then(
                                                         Commands.literal("remove")
@@ -319,6 +346,10 @@ public class EDGCommand extends SimpleHelpCommand {
                                                                 .then(
                                                                         Commands.argument("player", EntityArgument.player())
                                                                                 .executes(context -> removeWhitelistPlayer(context, EntityArgument.getPlayer(context, "player")))
+                                                                )
+                                                                .then(
+                                                                        Commands.argument("name", StringArgumentType.string())
+                                                                                .executes(context -> removeWhitelistPlayer(context, StringArgumentType.getString(context, "name")))
                                                                 )
                                                 )
                                 )
@@ -330,6 +361,10 @@ public class EDGCommand extends SimpleHelpCommand {
                                                                         Commands.argument("player", EntityArgument.player())
                                                                                 .executes(context -> addBlacklistPlayer(context, EntityArgument.getPlayer(context, "player")))
                                                                 )
+                                                                .then(
+                                                                        Commands.argument("name", StringArgumentType.string())
+                                                                                .executes(context -> addBlacklistPlayer(context, StringArgumentType.getString(context, "name")))
+                                                                )
                                                 )
                                                 .then(
                                                         Commands.literal("remove")
@@ -337,6 +372,10 @@ public class EDGCommand extends SimpleHelpCommand {
                                                                 .then(
                                                                         Commands.argument("player", EntityArgument.player())
                                                                                 .executes(context -> removeBlacklistPlayer(context, EntityArgument.getPlayer(context, "player")))
+                                                                )
+                                                                .then(
+                                                                        Commands.argument("name", StringArgumentType.string())
+                                                                                .executes(context -> removeBlacklistPlayer(context, StringArgumentType.getString(context, "name")))
                                                                 )
                                                 )
                                 )
@@ -352,6 +391,19 @@ public class EDGCommand extends SimpleHelpCommand {
         ;
         CommandAliasHelper.registerWithAliases(dispatcher, getRoot(), "eroticdungeongame", "eroticdungeon", "dungeongame");
         registerCommandsInHelpSystem();
+    }
+    
+    /**
+     * Gets all tags that are present on at least one of the given entities.
+     */
+    private static @NotNull Collection<String> getTags(@NotNull Collection<? extends Entity> entities) {
+        Set<String> set = Sets.newHashSet();
+
+        for(Entity entity : entities) {
+            set.addAll(entity.getTags());
+        }
+
+        return set;
     }
 
     private void registerCommandsInHelpSystem() {
@@ -431,6 +483,10 @@ public class EDGCommand extends SimpleHelpCommand {
                                         .optional("mode")
                                         .leaf("[mode]", "commands.help.eroticdungeongame.filter.mode.desc")
                                 ;
+                            })
+                            .branch("ignoreOwner", "commands.help.eroticdungeongame.filter.ignoreowner", ignoreOwnerBuilder -> {
+                                ignoreOwnerBuilder
+                                        .optional("value");
                             })
                             .branch("gamemode", "commands.help.eroticdungeongame.filter.gamemode", gameModeBuilder -> {
                                     gameModeBuilder.branch("add", "commands.help.eroticdungeongame.filter.gamemode.add", addBuilder ->
@@ -1074,21 +1130,35 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     private static int setFilterMode(@NotNull CommandContext<CommandSourceStack> context, String modeStr) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
-
-        FilterTaskData.FilterMode mode = modeStr.equalsIgnoreCase("whitelist") ? FilterTaskData.FilterMode.WHITELIST : FilterTaskData.FilterMode.BLACKLIST;
+        FilterTaskData.FilterMode mode = modeStr.equalsIgnoreCase("whitelist") ? FilterTaskData.FilterMode.WHITELIST : modeStr.equalsIgnoreCase("blacklist") ? FilterTaskData.FilterMode.BLACKLIST : FilterTaskData.FilterMode.IDLE;
         FilterItem.setFilterMode(stack, mode);
 
         context.getSource().sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.mode.set", modeStr), true);
 
         return 1;
+    }
+
+    private static @Nullable ItemStack getFilterItemStackOnPlayerMainHand(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
+            return null;
+        }
+        return stack;
+    }
+
+    private int setIgnoreOwner(CommandContext<CommandSourceStack> context, boolean value) {
+        return 0;
+    }
+
+    private int isIgnoreOwner(CommandContext<CommandSourceStack> context) {
+        return 0;
     }
 
     private static int addGameMode(CommandContext<CommandSourceStack> context, String gameModeStr) throws CommandSyntaxException {
@@ -1100,13 +1170,8 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     private static int modifyGameMode(@NotNull CommandContext<CommandSourceStack> context, String gameModeStr, boolean add) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         FilterTaskData.GameMode gameMode = Arrays.stream(FilterTaskData.GameMode.values())
                 .filter(gm -> gm.getName().equalsIgnoreCase(gameModeStr))
@@ -1132,13 +1197,8 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     private static int clearGameModes(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         // 清除所有游戏模式
         for (FilterTaskData.GameMode gm : FilterTaskData.GameMode.values()) {
@@ -1152,13 +1212,8 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     private static int addTag(@NotNull CommandContext<CommandSourceStack> context, String tag) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         FilterItem.addTag(stack, tag);
         context.getSource().sendSuccess(() ->
@@ -1168,13 +1223,8 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     private static int removeTag(@NotNull CommandContext<CommandSourceStack> context, String tag) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         // 需要添加移除标签的方法
         context.getSource().sendSuccess(() ->
@@ -1184,13 +1234,8 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     private static int clearTags(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         // 需要添加清除所有标签的方法
         context.getSource().sendSuccess(() ->
@@ -1199,14 +1244,10 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
-    private static int addTeam(@NotNull CommandContext<CommandSourceStack> context, String team) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
 
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+    private static int addTeam(@NotNull CommandContext<CommandSourceStack> context, String team) throws CommandSyntaxException {
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         FilterItem.addTeam(stack, team);
         context.getSource().sendSuccess(() ->
@@ -1216,13 +1257,8 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     private static int removeTeam(@NotNull CommandContext<CommandSourceStack> context, String team) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         // 需要添加移除队伍的方法
         context.getSource().sendSuccess(() ->
@@ -1232,13 +1268,8 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     private static int clearTeams(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         // 需要添加清除所有队伍的方法
         context.getSource().sendSuccess(() ->
@@ -1249,12 +1280,8 @@ public class EDGCommand extends SimpleHelpCommand {
 
     private static int setWorkPosition(@NotNull CommandContext<CommandSourceStack> context, BlockPos pos) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         String dimension = player.level().dimension().location().toString();
         FilterItem.setWorkPosition(stack, pos, dimension);
@@ -1267,13 +1294,8 @@ public class EDGCommand extends SimpleHelpCommand {
     }
 
     private static int removeWorkPosition(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         FilterItem.removeWorkPosition(stack);
 
@@ -1283,138 +1305,186 @@ public class EDGCommand extends SimpleHelpCommand {
         return 1;
     }
 
+    private static int addWhitelistPlayer(@NotNull CommandContext<CommandSourceStack> context, String targetName) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
+
+        FilterItem.addNameOnlyPlayer(stack, targetName, true);
+        source.sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.whitelist.add", Component.literal(targetName)), true);
+
+        return 1;
+    }
+
     private static int addWhitelistPlayer(@NotNull CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
+        CommandSourceStack source = context.getSource();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
-
-        FilterItem.addWhitelistPlayer(stack, target.getUUID().toString());
-        context.getSource().sendSuccess(() ->
+        FilterItem.addPlayer(stack, target.getUUID(), target.getName().getString(), true);
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.whitelist.add", target.getName()), true);
 
         return 1;
     }
 
     private static int removeWhitelistPlayer(@NotNull CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
-
-        FilterItem.removeWhitelistPlayer(stack, target.getUUID().toString());
-        context.getSource().sendSuccess(() ->
+        FilterItem.removePlayer(stack, target.getUUID());
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.whitelist.remove", target.getName()), true);
 
         return 1;
     }
 
-    private static int clearWhitelist(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
+    private static int removeWhitelistPlayer(@NotNull CommandContext<CommandSourceStack> context, String targetName) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        FilterItem.removePlayer(stack, targetName);
+        source.sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.whitelist.remove", Component.literal(targetName)), true);
+
+        return 1;
+    }
+
+    private static int clearWhitelist(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         // 需要添加清除白名单的方法
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.whitelist.clear"), true);
 
         return 1;
     }
 
-    private static int addBlacklistPlayer(@NotNull CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
+    private static int addBlacklistPlayer(@NotNull CommandContext<CommandSourceStack> context, String targetName) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        FilterItem.addNameOnlyPlayer(stack, targetName, false);
+        source.sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.blacklist.add", Component.literal(targetName)), true);
+
+        return 1;
+    }
+
+    private static int addBlacklistPlayer(@NotNull CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         FilterItem.addBlacklistPlayer(stack, target.getUUID().toString());
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.blacklist.add", target.getName()), true);
 
         return 1;
     }
 
+    private static int removeBlacklistPlayer(@NotNull CommandContext<CommandSourceStack> context, String targetName) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
+
+        FilterItem.removePlayer(stack, targetName);
+        source.sendSuccess(() ->
+                Component.translatable("command.eroticdungeongame.filter.blacklist.remove", Component.literal(targetName)), true);
+
+        return 1;
+    }
+
     private static int removeBlacklistPlayer(@NotNull CommandContext<CommandSourceStack> context, ServerPlayer target) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
-
-        FilterItem.removeBlacklistPlayer(stack, target.getUUID().toString());
-        context.getSource().sendSuccess(() ->
+        FilterItem.removePlayer(stack, target.getUUID());
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.blacklist.remove", target.getName()), true);
 
         return 1;
     }
 
     private static int clearBlacklist(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         // 需要添加清除黑名单的方法
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.blacklist.clear"), true);
 
         return 1;
     }
 
     private static int listPlayers(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         var whitelist = FilterItem.getWhitelistPlayers(stack);
         var blacklist = FilterItem.getBlacklistPlayers(stack);
 
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.player.list.header"), true);
 
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.player.list.whitelist", whitelist.size()), true);
         whitelist.forEach(uuid ->
-                context.getSource().sendSuccess(() -> Component.literal("  - " + uuid), true));
+                source.sendSuccess(() -> Component.literal("  - " + uuid), true));
 
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.player.list.blacklist", blacklist.size()), true);
         blacklist.forEach(uuid ->
-                context.getSource().sendSuccess(() -> Component.literal("  - " + uuid), true));
+                source.sendSuccess(() -> Component.literal("  - " + uuid), true));
 
         return 1;
     }
 
-    private static int showFilterInfo(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static @NotNull @Unmodifiable Set<String> getFilterGameModeInfo(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack stack = player.getMainHandItem();
 
         if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
+            return Collections.emptySet();
         }
+        return FilterItem.getGameModes(stack).stream().map(FilterTaskData.GameMode::getName).collect(Collectors.toSet());
+    }
+
+    private static @NotNull @Unmodifiable Set<String> getFilterTagsInfo(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack stack = player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof FilterItem)) {
+            return Collections.emptySet();
+        }
+        return FilterItem.getTags(stack);
+    }
+
+
+
+    private static int showFilterInfo(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         FilterTaskData.FilterMode mode = FilterItem.getFilterMode(stack);
         var gameModes = FilterItem.getGameModes(stack);
@@ -1425,37 +1495,37 @@ public class EDGCommand extends SimpleHelpCommand {
         var whitelist = FilterItem.getWhitelistPlayers(stack);
         var blacklist = FilterItem.getBlacklistPlayers(stack);
 
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.info.header"), true);
 
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.info.mode", mode.getName()), true);
 
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.info.gamemodes",
                         gameModes.stream().map(FilterTaskData.GameMode::getName).collect(Collectors.joining(", "))), true);
 
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.info.tags",
                         String.join(", ", tags)), true);
 
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.info.teams",
                         String.join(", ", teams)), true);
 
         if (workPos != null) {
-            context.getSource().sendSuccess(() ->
+            source.sendSuccess(() ->
                     Component.translatable("command.eroticdungeongame.filter.info.workpos",
                             workPos.getX(), workPos.getY(), workPos.getZ(), workDim), true);
         } else {
-            context.getSource().sendSuccess(() ->
+            source.sendSuccess(() ->
                     Component.translatable("command.eroticdungeongame.filter.info.workpos.none"), true);
         }
 
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.info.whitelist", whitelist.size()), true);
 
-        context.getSource().sendSuccess(() ->
+        source.sendSuccess(() ->
                 Component.translatable("command.eroticdungeongame.filter.info.blacklist", blacklist.size()), true);
 
         return 1;
@@ -1463,12 +1533,8 @@ public class EDGCommand extends SimpleHelpCommand {
 
     private static int resetFilter(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
-        ItemStack stack = player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof FilterItem)) {
-            context.getSource().sendFailure(Component.translatable("command.eroticdungeongame.filter.error.not_filter"));
-            return 0;
-        }
+        ItemStack stack = getFilterItemStackOnPlayerMainHand(context);
+        if (stack == null) return 0;
 
         // 重置为新的过滤器
         ItemStack newFilter = FilterItem.createFilter(FilterTaskData.FilterMode.WHITELIST);

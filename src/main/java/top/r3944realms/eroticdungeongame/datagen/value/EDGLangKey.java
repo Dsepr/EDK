@@ -2294,6 +2294,206 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                         "為 %s 帝國，當倍加勤勉"
                 )
         );
+
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.found_device.1", ModPartEnum.MESSAGE,
+                        "Found a nice device nearby!",
+                        "附近找到一个好设备！",
+                        "附近找到一個好設備！",
+                        "於附近覓得佳器！"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.found_device.2", ModPartEnum.MESSAGE,
+                        "A device is ready, let's go!",
+                        "设备准备好了，走吧！",
+                        "設備準備好了，走吧！",
+                        "設備已備，行矣！"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.found_device.3", ModPartEnum.MESSAGE,
+                        "Got a device, now find the target",
+                        "找到设备了，现在去找目标",
+                        "找到設備了，現在去找目標",
+                        "已得設備，今尋目標"
+                )
+        );
+
+        // 设备查找重试
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.no_device_retry.1", ModPartEnum.MESSAGE,
+                        "No free device... I'll look again later",
+                        "没有空设备...我待会再来找找",
+                        "沒有空設備...我待會再來找找",
+                        "無空設備...稍後再尋"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.no_device_retry.2", ModPartEnum.MESSAGE,
+                        "Still no device, keep searching...",
+                        "还是没有设备，继续找找看...",
+                        "還是沒有設備，繼續找找看...",
+                        "猶無設備，續尋之..."
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.no_device_retry.3", ModPartEnum.MESSAGE,
+                        "Device not found, retrying...",
+                        "未找到设备，重试中...",
+                        "未找到設備，重試中...",
+                        "未得設備，重試中..."
+                )
+        );
+
+        // 还在寻找中
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.no_device_still_looking.1", ModPartEnum.MESSAGE,
+                        "Still looking for a device, please wait...",
+                        "还在寻找设备，请稍候...",
+                        "還在尋找設備，請稍候...",
+                        "仍在尋器，請稍待..."
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.no_device_still_looking.2", ModPartEnum.MESSAGE,
+                        "Hmm... where did all the devices go?",
+                        "嗯...设备都去哪了？",
+                        "嗯...設備都去哪了？",
+                        "噫...器皆何往？"
+                )
+        );
+
+        // 放弃查找
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.device_search_giveup.1", ModPartEnum.MESSAGE,
+                        "Giving up... I can't find any device nearby",
+                        "放弃了...附近找不到任何设备",
+                        "放棄了...附近找不到任何設備",
+                        "棄矣...周邊無器可尋"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.device_search_giveup.master.1", ModPartEnum.MESSAGE,
+                        "%s, I'm sorry... I couldn't find a device anywhere",
+                        "%s，对不起...我到处都找不到设备",
+                        "%s，對不起...我到處都找不到設備",
+                        "%s，吾之過...四處尋器不得"
+                )
+        );
+
+        // 正在搜索设备
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.searching_device.1", ModPartEnum.MESSAGE,
+                        "Looking for a device nearby...",
+                        "正在附近寻找设备...",
+                        "正在附近尋找設備...",
+                        "正在周邊尋器..."
+                )
+        );
+
+        // 读取设备
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.reading_device.1", ModPartEnum.MESSAGE,
+                        "Device found, heading there now!",
+                        "设备已找到，正在前往！",
+                        "設備已找到，正在前往！",
+                        "器已得，正在前往！"
+                )
+        );
+
+        // 设备无效
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.device_invalid.1", ModPartEnum.MESSAGE,
+                        "The device is no longer available...",
+                        "设备不可用了...",
+                        "設備不可用了...",
+                        "器已不可用矣..."
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.device_invalid.master.1", ModPartEnum.MESSAGE,
+                        "%s, the device I found is gone...",
+                        "%s，我找到的设备不见了...",
+                        "%s，我找到的設備不見了...",
+                        "%s，吾尋之器已失..."
+                )
+        );
+
+        // 没有设备数据
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.no_device_data.1", ModPartEnum.MESSAGE,
+                        "No device data available, I need to find one first",
+                        "没有设备数据，我需要先找一个",
+                        "沒有設備數據，我需要先找一個",
+                        "無設備數據，當先尋器"
+                )
+        );
+
+        // 没有拴住的玩家
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.no_player_leashed.1", ModPartEnum.MESSAGE,
+                        "No one is tied to me...",
+                        "没有人被我拴住...",
+                        "沒有人被我拴住...",
+                        "無從縛者..."
+                )
+        );
+
+        // 设备丢失
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.device_lost.1", ModPartEnum.MESSAGE,
+                        "Oh no! I lost the device!",
+                        "糟糕！设备不见了！",
+                        "糟糕！設備不見了！",
+                        "噫！器失矣！"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.device_lost.master.1", ModPartEnum.MESSAGE,
+                        "%s, I lost the device on the way...",
+                        "%s，我把设备弄丢了...",
+                        "%s，我把設備弄丟了...",
+                        "%s，吾途中失器矣..."
+                )
+        );
+
+        // 已拴住玩家
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.leashed_player.1", ModPartEnum.MESSAGE,
+                        "Got you! Now let's go to the device",
+                        "抓到你了！现在去设备那边吧",
+                        "抓到你了！現在去設備那邊吧",
+                        "擒汝矣！今往器邊"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.leashed_player.2", ModPartEnum.MESSAGE,
+                        "One secured, heading to the device",
+                        "一个到位了，前往设备",
+                        "一個到位了，前往設備",
+                        "一縛已就，往器"
+                )
+        );
+
+        // 任务完成
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.task_complete.1", ModPartEnum.MESSAGE,
+                        "Mission complete!",
+                        "任务完成！",
+                        "任務完成！",
+                        "事畢矣！"
+                )
+        );
+        addLang(
+                LangKeyValue.ofKey("message.eroticdungeongame.task_complete.master.1", ModPartEnum.MESSAGE,
+                        "%s, mission accomplished!",
+                        "%s，任务完成了！",
+                        "%s，任務完成了！",
+                        "%s，事已成矣！"
+                )
+        );
+
         addLang(
                 LangKeyValue.ofKey("message.eroticdungeongame.empty", ModPartEnum.MESSAGE,
                         "",
@@ -2418,6 +2618,290 @@ public enum EDGLangKey implements ILangKeyValueCollection {
                         "%d/%d",
                         "%d/%d",
                         "%d/%d"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.idle", ModPartEnum.GUI,
+                        "Idle",
+                        "空闲",
+                        "空閒",
+                        "閒"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.player_list", ModPartEnum.GUI,
+                        "Players",
+                        "玩家列表",
+                        "玩家列表",
+                        "玩家列"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.team_list", ModPartEnum.GUI,
+                        "Teams",
+                        "队伍列表",
+                        "隊伍列表",
+                        "隊伍列"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.tag_list", ModPartEnum.GUI,
+                        "Tags",
+                        "标签列表",
+                        "標籤列表",
+                        "標籤列"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.work_pos", ModPartEnum.GUI,
+                        "Work Pos",
+                        "工作坐标",
+                        "工作座標",
+                        "工座"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.game_mode", ModPartEnum.GUI,
+                        "Game Mode",
+                        "游戏模式",
+                        "遊戲模式",
+                        "遊式"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.import_export", ModPartEnum.GUI,
+                        "Import/Ex",
+                        "导入/导出",
+                        "導入/匯出",
+                        "入出"
+                )
+        );
+
+        // 模式描述 Tooltip
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.idle.desc", ModPartEnum.GUI,
+                        "Idle mode - no editing in progress",
+                        "空闲模式 - 未进行编辑",
+                        "空閒模式 - 未進行編輯",
+                        "閒置中"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.player_list.desc", ModPartEnum.GUI,
+                        "Add or remove players, switch between whitelist and blacklist",
+                        "添加或移除玩家，切换白名单/黑名单",
+                        "添加或移除玩家，切換白名單/黑名單",
+                        "增刪玩家，切換黑白名冊"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.team_list.desc", ModPartEnum.GUI,
+                        "Add or remove teams",
+                        "添加或移除队伍",
+                        "添加或移除隊伍",
+                        "增刪隊伍"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.tag_list.desc", ModPartEnum.GUI,
+                        "Add or remove tags",
+                        "添加或移除标签",
+                        "添加或移除標籤",
+                        "增刪標籤"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.work_pos.desc", ModPartEnum.GUI,
+                        "Set the work position coordinates",
+                        "设置工作坐标",
+                        "設定工作座標",
+                        "設定工座"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.game_mode.desc", ModPartEnum.GUI,
+                        "Toggle which game modes are allowed",
+                        "切换允许的游戏模式",
+                        "切換允許的遊戲模式",
+                        "切換允許遊式"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.import_export.desc", ModPartEnum.GUI,
+                        "Import or export filter configuration",
+                        "导入或导出过滤配置",
+                        "導入或匯出過濾配置",
+                        "出入過濾配置"
+                )
+        );
+
+        // 过滤模式
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.whitelist", ModPartEnum.GUI,
+                        "Whitelist",
+                        "白名单",
+                        "白名單",
+                        "白名册"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.mode.blacklist", ModPartEnum.GUI,
+                        "Blacklist",
+                        "黑名单",
+                        "黑名單",
+                        "黑名册"
+                )
+        );
+
+        // 忽略主人
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.ignoreowner", ModPartEnum.GUI,
+                        "Ignore Owner",
+                        "忽略主人",
+                        "忽略主人",
+                        "略主"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.ignoreowner.desc", ModPartEnum.GUI,
+                        "When enabled, the owner will be ignored by the filter",
+                        "启用时，主人将被过滤忽略",
+                        "啟用時，主人將被過濾忽略",
+                        "啟用時忽略主人"
+                )
+        );
+
+        // 按钮
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.add", ModPartEnum.GUI,
+                        "Add",
+                        "添加",
+                        "添加",
+                        "增"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.reset", ModPartEnum.GUI,
+                        "Reset",
+                        "重置",
+                        "重置",
+                        "重設"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.clear", ModPartEnum.GUI,
+                        "Clear",
+                        "清空",
+                        "清空",
+                        "清"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.apply_pos", ModPartEnum.GUI,
+                        "Apply Pos",
+                        "应用坐标",
+                        "應用座標",
+                        "應坐"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.set_current", ModPartEnum.GUI,
+                        "Set Current",
+                        "设为当前位置",
+                        "設為當前位置",
+                        "設當下"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.import", ModPartEnum.GUI,
+                        "Import",
+                        "导入",
+                        "導入",
+                        "入"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.export", ModPartEnum.GUI,
+                        "Export",
+                        "导出",
+                        "匯出",
+                        "出"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.switch_mode", ModPartEnum.GUI,
+                        "Switch Mode",
+                        "切换模式",
+                        "切換模式",
+                        "切式"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.current_mode", ModPartEnum.GUI,
+                        "Current Mode:",
+                        "当前模式:",
+                        "當前模式:",
+                        "今式:"
+                )
+        );
+
+        // 游戏模式
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.gamemode.survival", ModPartEnum.GUI,
+                        "Survival",
+                        "生存",
+                        "生存",
+                        "生"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.gamemode.creative", ModPartEnum.GUI,
+                        "Creative",
+                        "创造",
+                        "創造",
+                        "創"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.gamemode.adventure", ModPartEnum.GUI,
+                        "Adventure",
+                        "冒险",
+                        "冒險",
+                        "冒"
+                )
+        );
+
+        addLang(
+                LangKeyValue.ofKey("gui.eroticdungeongame.filter.gamemode.spectator", ModPartEnum.GUI,
+                        "Spectator",
+                        "旁观",
+                        "旁觀",
+                        "觀"
                 )
         );
     }

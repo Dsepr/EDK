@@ -30,86 +30,8 @@ import java.util.Optional;
 import java.util.Set;
 
 public class DungeonFilterBauble implements IMaidBauble {
-    public FilterTaskData.FilterMode filterMode = FilterTaskData.FilterMode.WHITELIST;
-    public Set<FilterTaskData.GameMode> gameModes = Set.of();
-    public Set<String> tags = Set.of();
-    public BlockPos workPos = null;
-    public Set<String> teams = Set.of();
-    public Set<String> whitelist = Set.of(), blacklist = Set.of();
     @Override
     public void onTick(EntityMaid maid, ItemStack baubleItem) {
-       if (maid.tickCount % 150 == 0) {
-           if(baubleItem.getItem() instanceof FilterItem) {
-              filterMode = FilterItem.getFilterMode(baubleItem);
-              gameModes = FilterItem.getGameModes(baubleItem);
-              tags = FilterItem.getTags(baubleItem);
-              workPos = FilterItem.getWorkPosition(baubleItem);
-              teams = FilterItem.getTeams(baubleItem);
-              whitelist = FilterItem.getWhitelistPlayers(baubleItem);
-              blacklist = FilterItem.getBlacklistPlayers(baubleItem);
-           }
-       }
-    }
-
-    @Nullable
-    public static DungeonFilterBauble getFirstFilterBauble(@NotNull EntityMaid maid) {
-        int slots = maid.getMaidBauble().getSlots();
-        for (int slot = 0; slot < slots; slot++) {
-            IMaidBauble baubleInSlot = maid.getMaidBauble().getBaubleInSlot(slot);
-            if (baubleInSlot instanceof DungeonFilterBauble bauble) {
-                return bauble;
-            }
-        }
-        return null;
-    }
-
-    public static boolean hasVaildFilterBauble(@NotNull EntityMaid maid) {
-        DungeonFilterBauble firstFilterBauble = getFirstFilterBauble(maid);
-        return (firstFilterBauble != null ? firstFilterBauble.workPos : null) != null;
-    }
-
-    public static Optional<DungeonFilterBauble> getFirstFilterBaubleOpt(@NotNull EntityMaid maid) {
-        int slots = maid.getMaidBauble().getSlots();
-        for (int slot = 0; slot < slots; slot++) {
-            IMaidBauble baubleInSlot = maid.getMaidBauble().getBaubleInSlot(slot);
-            if (baubleInSlot instanceof DungeonFilterBauble bauble) {
-                return Optional.of(bauble);
-            }
-        }
-        return Optional.empty();
-    }
-
-    /**
-     * 获取工作点的距离
-     */
-    public double getDistanceToWorkPos(EntityMaid maid) {
-        if (workPos == null) {
-            return -1;
-        }
-        return Math.sqrt(maid.distanceToSqr(workPos.getX(), workPos.getY(), workPos.getZ()));
-    }
-
-
-    /**
-     * 当找到玩家时调用
-     */
-    public void onPlayerFound(EntityMaid maid, Player player) {
-        // 饰品发现玩家时的逻辑
-
-    }
-
-    /**
-     * 当玩家在附近时周期性调用
-     */
-    public void onPlayerNearby(EntityMaid maid, Player player) {
-        // 玩家在附近的持续效果
-
-    }
-
-    /**
-     * 当失去玩家目标时调用
-     */
-    public void onPlayerLost(EntityMaid maid) {
-        // 玩家离开时的清理逻辑
+        IMaidBauble.super.onTick(maid, baubleItem);
     }
 }
